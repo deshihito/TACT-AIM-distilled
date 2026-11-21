@@ -8,7 +8,7 @@ import { Title } from "../distilled/Title.js";
 import { Map } from "../distilled/Map.js";
 import { April } from "../distilled/April.js";
 import { Combat_rating } from "../distilled/Combat_rating.js";
-import { TEAMMODE } from "./TEAMMODE.js";
+import { TEAMMODE } from "../distilled/TEAMMODE.js";
 import { 開発者ツール } from "../distilled/開発者ツール.js";
 
 export function createProject(rt: Runtime): void {
