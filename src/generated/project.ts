@@ -5,7 +5,7 @@ import { Idea } from "../distilled/Idea.js";
 import { Pen_All } from "./Pen_All.js";
 import { Tutorial_Others } from "./Tutorial_Others.js";
 import { Title } from "../distilled/Title.js";
-import { Map } from "./Map.js";
+import { Map } from "../distilled/Map.js";
 import { April } from "../distilled/April.js";
 import { Combat_rating } from "../distilled/Combat_rating.js";
 import { TEAMMODE } from "./TEAMMODE.js";
