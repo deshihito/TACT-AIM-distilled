@@ -1836,6 +1836,10 @@ export class Pen_All extends Sprite {
   *All(UI_closed: any): ScriptGen {
     this.rt.pushWarp();
     try {
+        // メインループ本体（warp）。毎フレーム、描画と状態更新の全部をここから回す。
+        // UI_closed は「UI が閉じている＝通常プレイ中」フラグで、開いている間は
+        // 回復・バフ・武器モーション等の実処理を止めて描画だけにする箇所が多い。
+        // 画面クリア: めまい（Buff_effect[13]）中は消さずに灰色のベールを重ねる
         if (B(equals(G.Buff_effect.item(13), "0"))) {
           this.rt.penLayer.clear();
         } else {
@@ -1846,14 +1850,16 @@ export class Pen_All extends Sprite {
           this.penDown();
           this.penUp();
         }
+        // マップ差し替え（Menu[115]）で壁リスト 3 種を Wall___object から再構築する。
+        // Bullet_wall=弾が当たる、Player_wall=人が当たる、Gimmick_wall=ギミック
         if (B(equals(G.Menu.item(115), "1"))) {
           G.Menu.replace(115, "0");
           G.Bullet_wall.deleteAll();
           this.Player_wall.deleteAll();
           this.Gimmick_wall.deleteAll();
           this.a = "0";
-          const _cnt8 = Math.max(0, Math.floor(N((N(G.Wall___object.length) / N(7)))));
-          for (let _rep8 = 0; _rep8 < _cnt8; _rep8++) {
+          const wallRecs = Math.max(0, Math.floor(N((N(G.Wall___object.length) / N(7)))));
+          for (let r = 0; r < wallRecs; r++) {
             this.b = G.Wall___object.item((N(this.a) + N(2)));
             if (B(equals(S(this.b).length, "1"))) {
               this.b = (S("0") + S(this.b));
@@ -1871,6 +1877,7 @@ export class Pen_All extends Sprite {
             if (!this.rt.warpActive) yield;
           }
         }
+        // フレーム基礎値: ズームは Target_zoom へイージング（開発者ツール中は固定）
         G.Frame = N(G.Frame) + N(1);
         if (B(equals(G.開発者ツール, "0"))) {
           if (B((compare(G.Target_zoom, "50") < 0))) {
@@ -1896,6 +1903,8 @@ export class Pen_All extends Sprite {
         if (B((compare("0", G.Menu.item(7)) < 0))) {
           yield* this.CSM_menu("7", "-5", "C", "0");
         }
+        // 死亡タイマー（Menu[15]）: 尽きたらリスポーン、残り 135 未満では
+        // 位置を原点へ戻し、カメラをキラー（Menu[16]）へ寄せる
         if (B((compare("0", G.Menu.item(15)) < 0))) {
           yield* this.CSM_menu("15", "-1", "C", "0");
           if (B((compare(G.Menu.item(15), "0.1") < 0))) {
@@ -1913,6 +1922,7 @@ export class Pen_All extends Sprite {
           G.Camera_y = N(G.Camera_y) + N((N((N((N(G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(G.Menu.item(16)))) + N(3)))) - N(G.Y))) - N(G.Camera_y))) / N((N(2) * N((N(G.FPS) / N(34)))))));
         }
         if (B((compare(G.Menu.item(15), "1") < 0))) {
+          // 生存中の処理
           if (B(UI_closed)) {
             if (B((compare("0", G.Sound) < 0))) {
               G.Sound = N(G.Sound) + N((N(-0.8) * N(G.FPS_temp)));
@@ -1923,6 +1933,8 @@ export class Pen_All extends Sprite {
             if (B((compare("0", G.Menu.item(21)) < 0))) {
               yield* this.CSM_menu("21", "-5", "C", "0");
             }
+            // 回復レート a: キャラ固有値（Character_2[+8]、負値）×バフ。
+            // Health_timer は「回復待ちプール」で、溜まった分だけ体力が戻る
             this.a = G.Character_2.item((N(G.Character) + N(8)));
             this.a = (N(this.a) * N((N(1) - N(G.Buff_effect.item(6)))));
             if (B(equals(G.Special_weapon, "1"))) {
@@ -1966,6 +1978,8 @@ export class Pen_All extends Sprite {
                 }
               }
             }
+            // カメラ: カットシーン（Menu[56]）中は指定座標へ、それ以外は
+            // 武器の照準係数（Item_list[+4]）だけマウス方向へ寄せる
             if (B((B((B((compare("0", G.Menu.item(56)) < 0)) && B((compare(G.Menu.item(56), "90") < 0)))) || B(equals(G.Menu.item(56), "OK"))))) {
               G.Camera_x = N(G.Camera_x) + N((N((N((N(G.Menu.item(57)) - N(G.X))) - N(G.Camera_x))) / N((N(2) * N((N(G.FPS) / N(34)))))));
               G.Camera_y = N(G.Camera_y) + N((N((N((N(G.Menu.item(58)) - N(G.Y))) - N(G.Camera_y))) / N((N(2) * N((N(G.FPS) / N(34)))))));
@@ -1974,6 +1988,7 @@ export class Pen_All extends Sprite {
               if (B(equals(G.Mouse_camera_lock, "0"))) {
                 this.a = G.Inventory_2.item((N(G.Inventory) + N(1)));
                 if (B((B(equals(this.a, "")) || B(S(G.Inventory_2.item((N(G.Inventory) + N(2)))).toLowerCase().includes(S("サブ").toLowerCase()))))) {
+                  // 素手/サブ武器: メイン武器（Menu[17] 切替中のみ）を見るか原点へ
                   this.b = G.Inventory_2.item((N((N((N(G.Menu.item(18)) - N(1))) * N(6))) + N(1)));
                   if (B((B(equals(G.Menu.item(17), "1")) && B((!B(equals(this.b, ""))))))) {
                     this.b = G.Item_list.item((N(G.Weapon.item(G.Weapon_name.itemNum(this.b))) + N(4)));
@@ -1986,12 +2001,14 @@ export class Pen_All extends Sprite {
                   G.Target_zoom = "100";
                 } else {
                   if (B(equals(G.X_Y, "6/-5"))) {
+                    // ショップ前の特定マスではマウス×4 の強い寄せ＋距離ズーム
                     G.Camera_x = N(G.Camera_x) + N((N((N((N(this.rt.mouse.x) * N(4))) - N(G.Camera_x))) / N((N(5) * N((N(G.FPS) / N(34)))))));
                     G.Camera_y = N(G.Camera_y) + N((N((N((N(this.rt.mouse.y) * N(4))) - N(G.Camera_y))) / N((N(5) * N((N(G.FPS) / N(34)))))));
                     G.Target_zoom = (N(100) + N((N(mathop("sqrt", (N((N(this.rt.mouse.x) * N(this.rt.mouse.x))) + N((N(this.rt.mouse.y) * N(this.rt.mouse.y)))))) / N(12))));
                   } else {
                     if (B(equals(G.Item_list.item(G.Use_Item_ID), G.Inventory_2.item((N(G.Inventory) + N(1)))))) {
                       if (B((B(equals(G.Scoping, "1")) && B(equals(G.Item_list.item((N(G.Use_Item_ID) + N(6))), "1"))))) {
+                        // スコープ対応武器: 係数 Item_list[+5] で寄せ、ズームも距離連動
                         G.Camera_x = N(G.Camera_x) + N((N((N((N(this.rt.mouse.x) * N(G.Item_list.item((N(G.Use_Item_ID) + N(5)))))) - N(G.Camera_x))) / N((N(5) * N((N(G.FPS) / N(34)))))));
                         G.Camera_y = N(G.Camera_y) + N((N((N((N(this.rt.mouse.y) * N(G.Item_list.item((N(G.Use_Item_ID) + N(5)))))) - N(G.Camera_y))) / N((N(5) * N((N(G.FPS) / N(34)))))));
                         G.Target_zoom = (N(100) + N((N(mathop("sqrt", (N((N(this.rt.mouse.x) * N(this.rt.mouse.x))) + N((N(this.rt.mouse.y) * N(this.rt.mouse.y)))))) / N(12))));
@@ -2026,6 +2043,8 @@ export class Pen_All extends Sprite {
           if (B(equals(G.gamePad, "1"))) {
             this.pointInDirection((N(mathop("atan", (N((N(this.rt.mouse.x) - N(G.Menu.item(54)))) / N((N(this.rt.mouse.y) - N(G.Menu.item(55))))))) + N((N((compare(this.rt.mouse.y, G.Menu.item(55)) < 0)) * N(180)))));
           }
+          // Motion[3] = 向き（"The player" は 45° 刻みに丸める）。
+          // ゲームパッドのスティックがほぼ原点なら向きを維持する
           if (B((B(equals(G.gamePad, "0")) || B((B(equals(G.gamePad, "1")) && B((compare("4", mathop("sqrt", (N((N((N(this.rt.mouse.x) - N(G.Menu.item(54)))) * N((N(this.rt.mouse.x) - N(G.Menu.item(54)))))) + N((N((N(this.rt.mouse.y) - N(G.Menu.item(55)))) * N((N(this.rt.mouse.y) - N(G.Menu.item(55))))))))) < 0))))))) {
             if (B(equals(G.Character_2.item((N(G.Character) + N(1))), "The player"))) {
               G.Motion.replace(3, (N(Math.round(N((N(this.direction) / N(45))))) * N(45)));
@@ -2034,6 +2053,7 @@ export class Pen_All extends Sprite {
             }
           }
           yield* this.Set_motion();
+          // チャージ（Motion[10]、負値）の回復: 戦車は 1/s、それ以外は 2/s
           if (B((compare(G.Motion.item(10), "0") < 0))) {
             if (B(equals(G.Inventory_2.item((N(G.Inventory) + N(2))), "戦車"))) {
               G.Motion.replace(10, (N(G.Motion.item(10)) + N((N(1) * N(G.FPS_temp)))));
@@ -2048,6 +2068,8 @@ export class Pen_All extends Sprite {
           if (B((compare(this.Attack_power, "0") < 0))) {
             this.Attack_power = "0";
           }
+          // 移動速度: キャラ固有値に所持品の鈍足（Item_list[+8]）、
+          // スコープ中の補正、重火器の射撃中補正、バフを順に掛ける
           G.Speed = (N(G.Character_2.item((N(G.Character) + N(5)))) - N(1));
           if (B(equals(G.Use_item, "100"))) {
             this.a = "0";
@@ -2084,6 +2106,9 @@ export class Pen_All extends Sprite {
           if (B((B((compare("0", G.Menu.item(56)) < 0)) || B((compare("0", G.Menu.item(76)) < 0))))) {
             G.Speed = "0";
           }
+          // 移動入力（Menu[50]=="2" のプレイ画面のみ、Move_lock が無いとき）。
+          // Buff_effect[11] が 0.15（通常）なら位置を直接、そうでなければ
+          // 速度へ加算する（氷上など）。モバイルはスティック角度（45° 刻み）
           if (B((B(equals(G.Menu.item(50), "2")) && B(equals(G.Move_lock, "0"))))) {
             if (B(equals(G.Mobile, "0"))) {
               if (B(equals(G.Buff_effect.item(11), "0.15"))) {
@@ -2124,6 +2149,7 @@ export class Pen_All extends Sprite {
           G.Speed_x = (N(G.Speed_x) * N(this.a));
           G.Speed_y = (N(G.Speed_y) * N(this.a));
           G.X_Y = (S(Math.round(N((N(G.X) / N(50))))) + S((S("/") + S(Math.round(N((N(G.Y) / N(50))))))));
+          // 足音と無操作検出: 前フレーム位置（Menu[10]/[11]）からの移動量を見る
           this.a = mathop("sqrt", (N((N((N(G.X) - N(G.Menu.item(10)))) * N((N(G.X) - N(G.Menu.item(10)))))) + N((N((N(G.Y) - N(G.Menu.item(11)))) * N((N(G.Y) - N(G.Menu.item(11))))))));
           if (B((compare("0.5", this.a) < 0))) {
             yield* this.Sound("10");
@@ -2138,10 +2164,13 @@ export class Pen_All extends Sprite {
           } else {
             yield* this.CSM_menu("13", "1", "C", "0");
             if (B((B((B((compare(G.Tutorial.item(2), "2") < 0)) && B((compare("450", G.Menu.item(13)) < 0)))) || B((B((compare("1", G.Tutorial.item(2)) < 0)) && B((compare("10000", G.Menu.item(13)) < 0))))))) {
+              // 無操作が続いたら全停止（チュートリアル前 450、以降 10000 フレーム）
               this.rt.stopAll();
               return;
             }
           }
+          // 武器切替: Menu[12] は切替クールダウン。選択スロットは Inventory_2[31]。
+          // キー 1–5 / e / q / ホイール / モバイル（Mobile_2[6]）で変わる
           this.a = "2";
           if (B((compare("0", G.Menu.item(12)) < 0))) {
             yield* this.CSM_menu("12", "-1", "C", "0");
@@ -2203,6 +2232,7 @@ export class Pen_All extends Sprite {
                   if (B((!B(equals(this.b, G.Inventory_2.item(31)))))) {
                     yield* this.Sound("30");
                     this.b = (N((N(G.Inventory_2.item(31)) - N(1))) * N(6));
+                    // 切替先がサブ/オーバーヒート系でなければ熱量を 85% に抑える
                     if (B((!B((B(S(G.Inventory_2.item((N(this.b) + N(2)))).toLowerCase().includes(S("サブ").toLowerCase())) || B(S(G.Inventory_2.item((N(this.b) + N(2)))).toLowerCase().includes(S("オーバーヒート").toLowerCase()))))))) {
                       if (B((compare((N(G.Inventory_2.item((N(this.b) + N(4)))) * N(0.85)), G.Inventory_2.item((N(this.b) + N(3)))) < 0))) {
                         G.Inventory_2.replace((N(this.b) + N(3)), (N(G.Inventory_2.item((N(this.b) + N(4)))) * N(0.85)));
@@ -2240,6 +2270,7 @@ export class Pen_All extends Sprite {
           yield* this.Reload_inventory("12");
           yield* this.Reload_inventory("18");
           yield* this.Reload_inventory("24");
+          // Combat Nano: スコープ中、チャージが満タンに近いとスキルポイントへ変換
           if (B(equals(G.Character_name, "Combat Nano"))) {
             if (B((B(equals(G.Scoping, "1")) && B((compare("1", G.Skill_point) < 0))))) {
               this.a = G.Inventory_2.item((N(G.Inventory) + N(3)));
@@ -2257,6 +2288,7 @@ export class Pen_All extends Sprite {
         G.Character_name = G.Character_2.item((N(G.Character) + N(1)));
         G.Mission = G.Character_tree.item((N(G.Tree) + N(4)));
         G.Mouse_camera_lock = "0";
+        // 発射/被弾のリングバッファ: 3 フレームごとに先頭を落として末尾を補充
         if (B((compare(mod(this.Frame_cutter, 3), "1") < 0))) {
           G.My_shot.delete(1);
           if (B((compare(G.My_shot.length, "9") < 0))) {
@@ -2269,14 +2301,14 @@ export class Pen_All extends Sprite {
             G.My_hit.add("000000000");
           }
         }
+        // 被弾記録（Players_hit）のエージング: [相手, 経過] の組、60 超で削除
         this.a = this.Players_hit.length;
-        const _cnt9 = Math.max(0, Math.floor(N((N(this.Players_hit.length) / N(2)))));
-        for (let _rep9 = 0; _rep9 < _cnt9; _rep9++) {
+        const hitPairs = Math.max(0, Math.floor(N((N(this.Players_hit.length) / N(2)))));
+        for (let r = 0; r < hitPairs; r++) {
           this.a = N(this.a) + N(-2);
           this.Players_hit.replace((N(this.a) + N(2)), (N(this.Players_hit.item((N(this.a) + N(2)))) + N(1)));
           if (B((compare("60", this.Players_hit.item((N(this.a) + N(2)))) < 0))) {
-            const _cnt10 = Math.max(0, Math.floor(N(2)));
-            for (let _rep10 = 0; _rep10 < _cnt10; _rep10++) {
+            for (let k = 0; k < 2; k++) {
               this.Players_hit.delete((N(this.a) + N(1)));
               if (!this.rt.warpActive) yield;
             }
@@ -2287,18 +2319,19 @@ export class Pen_All extends Sprite {
         yield* this.Hit_wall();
         if (B(UI_closed)) {
           yield* this.CSM_menu("38", "-1", "C", "0");
+          // Buff_effect の再構築（基礎値）: [1]=攻撃補正 [2]=速度倍率（泥で低下）
+          // [3..5]=弾/爆/回復係数 [6]=回復抑制 [7..9]=係数 [10]=ステップ（戦車 0.1/他 0.15）
+          // [11]=摩擦 [12]=平和 [13]=めまい [14]=ズーム倍率
           G.Buff_effect.deleteAll();
           G.Buff_effect.add("0");
           G.Buff_effect.add((N(1) - N((N(this.Mud) * N(0.2)))));
-          const _cnt11 = Math.max(0, Math.floor(N(3)));
-          for (let _rep11 = 0; _rep11 < _cnt11; _rep11++) {
+          for (let i = 0; i < 3; i++) {
             G.Buff_effect.add("1");
             if (!this.rt.warpActive) yield;
           }
           G.Buff_effect.add("0");
           G.Buff_effect.add("0");
-          const _cnt12 = Math.max(0, Math.floor(N(3)));
-          for (let _rep12 = 0; _rep12 < _cnt12; _rep12++) {
+          for (let i = 0; i < 3; i++) {
             G.Buff_effect.add("1");
             if (!this.rt.warpActive) yield;
           }
@@ -2307,12 +2340,13 @@ export class Pen_All extends Sprite {
           } else {
             G.Buff_effect.add("0.15");
           }
-          const _cnt13 = Math.max(0, Math.floor(N(2)));
-          for (let _rep13 = 0; _rep13 < _cnt13; _rep13++) {
+          for (let i = 0; i < 2; i++) {
             G.Buff_effect.add("0");
             if (!this.rt.warpActive) yield;
           }
           G.Buff_effect.add("1");
+          // ショップエリア（X -750..400, Y -500..600）: 被弾無効。
+          // 内側（X > -650 かつ Y < 200）は攻撃も可、それ以外は攻撃不可＋全回復
           if (B((B((B((compare("-750", G.X) < 0)) && B((compare(G.X, "400") < 0)))) && B((B((compare("-500", G.Y) < 0)) && B((compare(G.Y, "600") < 0))))))) {
             yield* this.CSM_menu("92", "-1", "C", "0");
             G.Not_hit = "1";
@@ -2335,12 +2369,14 @@ export class Pen_All extends Sprite {
             } else {
               yield* this.CSM_menu("23", "40", "M", "4");
             }
+            // "h" キー: カットシーン（Menu[56]）で自位置の 3000 左へカメラを飛ばす
             if (B((B((B(this.rt.keyIsPressed(S("h"))) || B(equals(G.Mobile_2.item(15), "1")))) && B(equals(G.Menu.item(56), "0"))))) {
               G.Menu.replace(56, "300");
               G.Menu.replace(57, (N(G.X) - N(3000)));
               G.Menu.replace(58, G.Y);
               G.Menu.replace(60, G.X);
             }
+            // タレット配置は 300 フレームごと、日付から決まる位置へ回る
             if (B(equals(mod(this.Frame_cutter, 300), "0"))) {
               this.a = mathop("floor", (N(this.rt.daysSince2000()) + N(0.2666)));
               this.b = (N((S(letterOf(this.a, (N(S(this.a).length) - N(1)))) + S(letterOf(this.a, S(this.a).length)))) + N((N(letterOf(this.a, S(this.a).length)) - N(letterOf(this.a, (N(S(this.a).length) - N(1)))))));
@@ -2360,9 +2396,13 @@ export class Pen_All extends Sprite {
             }
           }
           if (B(equals(G.Not_attack, "0"))) {
+            // バフ/デバフの適用（攻撃可能なときだけ効果を出す）。
+            // Buff_Debuff は [名前, 残りフレーム] の組を後ろから処理する。
+            // 汎用バフは Buff テーブル（stride 20）の [+5..] を Buff_effect へ合成し、
+            // [+4] は定期回復/ダメージ、[+3] は終了時の下位バフへの連鎖
             this.a = G.Buff_Debuff.length;
-            const _cnt14 = Math.max(0, Math.floor(N((N(G.Buff_Debuff.length) / N(2)))));
-            for (let _rep14 = 0; _rep14 < _cnt14; _rep14++) {
+            const buffPairs = Math.max(0, Math.floor(N((N(G.Buff_Debuff.length) / N(2)))));
+            for (let r = 0; r < buffPairs; r++) {
               this.b = G.Buff_Debuff.item(this.a);
               G.Buff_Debuff.replace(this.a, (N(G.Buff_Debuff.item(this.a)) - N(G.FPS_temp)));
               this.c = G.Buff_Debuff.item((N(this.a) - N(1)));
@@ -2385,8 +2425,8 @@ export class Pen_All extends Sprite {
                   } else {
                     this.c = (N((N(this.Buff_name.itemNum(this.c)) - N(1))) * N(20));
                     this.d = "4";
-                    const _cnt15 = Math.max(0, Math.floor(N(G.Buff_effect.length)));
-                    for (let _rep15 = 0; _rep15 < _cnt15; _rep15++) {
+                    const effLen = Math.max(0, Math.floor(N(G.Buff_effect.length)));
+                    for (let k = 0; k < effLen; k++) {
                       this.d = N(this.d) + N(1);
                       if (B((B(equals(this.d, "11")) || B(equals(this.d, "16"))))) {
                         this.e = G.Buff.item((N(this.c) + N(this.d)));
@@ -2433,18 +2473,18 @@ export class Pen_All extends Sprite {
               }
               if (B((compare(G.Buff_Debuff.item(this.a), "1") < 0))) {
                 if (B((!B(equals(G.Buff.item((N(this.c) + N(3))), "0"))))) {
+                  // 連鎖: 名前の末尾1文字を 1 段下げた名前で付け直す
                   this.d = "0";
                   this.e = "";
-                  const _cnt16 = Math.max(0, Math.floor(N((N(S(G.Buff.item((N(this.c) + N(1)))).length) - N(1)))));
-                  for (let _rep16 = 0; _rep16 < _cnt16; _rep16++) {
+                  const nameLen = Math.max(0, Math.floor(N((N(S(G.Buff.item((N(this.c) + N(1)))).length) - N(1)))));
+                  for (let k = 0; k < nameLen; k++) {
                     this.d = N(this.d) + N(1);
                     this.e = (S(this.e) + S(letterOf(G.Buff.item((N(this.c) + N(1))), this.d)));
                     if (!this.rt.warpActive) yield;
                   }
                   yield* this.Put_buff((S(this.e) + S((N(letterOf(G.Buff.item((N(this.c) + N(1))), S(G.Buff.item((N(this.c) + N(1)))).length)) - N(1)))), G.Buff.item((N(this.c) + N(3))));
                 }
-                const _cnt17 = Math.max(0, Math.floor(N(2)));
-                for (let _rep17 = 0; _rep17 < _cnt17; _rep17++) {
+                for (let k = 0; k < 2; k++) {
                   G.Buff_Debuff.delete((N(this.a) - N(1)));
                   if (!this.rt.warpActive) yield;
                 }
@@ -2453,15 +2493,15 @@ export class Pen_All extends Sprite {
               if (!this.rt.warpActive) yield;
             }
           } else {
+            // 攻撃不可エリアではタイマーだけ進めて期限切れを捨てる
             this.a = G.Buff_Debuff.length;
-            const _cnt18 = Math.max(0, Math.floor(N((N(G.Buff_Debuff.length) / N(2)))));
-            for (let _rep18 = 0; _rep18 < _cnt18; _rep18++) {
+            const buffPairs2 = Math.max(0, Math.floor(N((N(G.Buff_Debuff.length) / N(2)))));
+            for (let r = 0; r < buffPairs2; r++) {
               this.b = G.Buff_Debuff.item(this.a);
               G.Buff_Debuff.replace(this.a, (N(G.Buff_Debuff.item(this.a)) - N(G.FPS_temp)));
               this.c = G.Buff_Debuff.item((N(this.a) - N(1)));
               if (B((compare(G.Buff_Debuff.item(this.a), "1") < 0))) {
-                const _cnt19 = Math.max(0, Math.floor(N(2)));
-                for (let _rep19 = 0; _rep19 < _cnt19; _rep19++) {
+                for (let k = 0; k < 2; k++) {
                   G.Buff_Debuff.delete((N(this.a) - N(1)));
                   if (!this.rt.warpActive) yield;
                 }
@@ -2472,6 +2512,11 @@ export class Pen_All extends Sprite {
           }
         }
         yield* this.Set_pet_position();
+        // クラウド送信用パックの組み立て（Temp1_2）:
+        // [1]=Motion[3..9] の 3 桁パック [2]=My_shot [3]=My_hit
+        // [4]=Hide_ghost [5]=Sound（どちらも Data cut 3 to 2 で 2 桁化）
+        // [6]=User_ID の 4 文字 + 抜き出し位置 [7]=リロード一致フラグ
+        // [8]=ローテーション統計（下記） [9]=チームスコア差
         this.Mouse_touch = "Shot";
         this.Touch = "0";
         this.a = G.Inventory_2.item((N(G.Inventory) + N(1)));
@@ -2483,8 +2528,7 @@ export class Pen_All extends Sprite {
         this.Temp1_2.deleteAll();
         this.a = "2";
         this.b = "";
-        const _cnt20 = Math.max(0, Math.floor(N(7)));
-        for (let _rep20 = 0; _rep20 < _cnt20; _rep20++) {
+        for (let i = 0; i < 7; i++) {
           this.a = N(this.a) + N(1);
           this.b = (S(this.b) + S((N(Math.round(N(G.Motion.item(this.a)))) + N(500))));
           if (!this.rt.warpActive) yield;
@@ -2492,8 +2536,7 @@ export class Pen_All extends Sprite {
         this.Temp1_2.add(this.b);
         this.a = "0";
         this.b = "";
-        const _cnt21 = Math.max(0, Math.floor(N(9)));
-        for (let _rep21 = 0; _rep21 < _cnt21; _rep21++) {
+        for (let i = 0; i < 9; i++) {
           this.a = N(this.a) + N(1);
           if (B(equals(G.Block_num, "0"))) {
             this.b = (S(this.b) + S(G.My_shot.item(this.a)));
@@ -2505,8 +2548,7 @@ export class Pen_All extends Sprite {
         this.Temp1_2.add(this.b);
         this.a = "0";
         this.b = "";
-        const _cnt22 = Math.max(0, Math.floor(N(6)));
-        for (let _rep22 = 0; _rep22 < _cnt22; _rep22++) {
+        for (let i = 0; i < 6; i++) {
           this.a = N(this.a) + N(1);
           this.b = (S(this.b) + S(G.My_hit.item(this.a)));
           if (!this.rt.warpActive) yield;
@@ -2514,6 +2556,7 @@ export class Pen_All extends Sprite {
         this.Temp1_2.add(this.b);
         yield* this.Data_cut_3_to_2(G.Hide_ghost);
         yield* this.Data_cut_3_to_2(G.Sound);
+        // User_ID から 4 文字を抜く（位置はユーザー名の長さで変わる）
         if (B((compare("16", S(this.rt.username).length) < 0))) {
           this.a = random(0, 9);
         } else {
@@ -2521,6 +2564,8 @@ export class Pen_All extends Sprite {
         }
         this.Temp1_2.add((S(letterOf(G.User_ID, (N((N(this.a) * N(4))) + N(1)))) + S((S(letterOf(G.User_ID, (N((N(this.a) * N(4))) + N(2)))) + S((S(letterOf(G.User_ID, (N((N(this.a) * N(4))) + N(3)))) + S((S(letterOf(G.User_ID, (N((N(this.a) * N(4))) + N(4)))) + S(this.a)))))))));
         this.Temp1_2.add((N(equals(G.Inventory_2.item((N(G.Inventory) + N(3))), G.Inventory_2.item((N(G.Inventory) + N(4))))) - N(0)));
+        // ローテーション統計: a = 10..25 のどれか 1 つだけを毎フレーム送る。
+        // 作者アカウントなのに User_ID が作者のものでなければ全停止する（原作の保護）
         if (B(equals(G.User_ID, "3121736763630000000000000000000000000000"))) {
           this.a = random(10, 25);
         } else {
@@ -2545,8 +2590,8 @@ export class Pen_All extends Sprite {
         if (B(equals(this.a, "18"))) {
           this.c = "5";
           this.b = "0";
-          const _cnt23 = Math.max(0, Math.floor(N((N(G.Character_tree.length) / N(10)))));
-          for (let _rep23 = 0; _rep23 < _cnt23; _rep23++) {
+          const treeNodes = Math.max(0, Math.floor(N((N(G.Character_tree.length) / N(10)))));
+          for (let r = 0; r < treeNodes; r++) {
             if (B((compare((N(G.Character_tree.item(this.c)) / N(10)), (N(G.Character_tree.item((N(this.c) + N(1)))) + N(1))) < 0))) {
               this.b = N(this.b) + N(1);
               if (B(equals(G.Character_tree.item(this.c), G.Character_tree.item((N(this.c) + N(1)))))) {
@@ -2592,6 +2637,8 @@ export class Pen_All extends Sprite {
           this.a = "999";
         }
         this.Temp1_2.add(this.a);
+        // 速度推定（Menu[107]/[108]）: World_timer の差分から割り出す。
+        // 差分の基準に Menu[108] を使うのは原作のまま（107 側も同じ a で割る）
         G.World_timer = (N(mod(mathop("floor", (N(this.rt.daysSince2000()) * N(8640000))), 90000)) + N(10000));
         this.a = (N(mod((N((N(G.World_timer) - N(G.Menu.item(108)))) + N(45000)), 89999)) - N(45000));
         G.Menu.replace(107, (N(mathop("floor", (N((N(G.X) - N(G.Menu.item(107)))) / N(this.a)))) + N(50)));
@@ -2600,6 +2647,7 @@ export class Pen_All extends Sprite {
           G.Menu.replace(107, "50");
           G.Menu.replace(108, "50");
         }
+        // ワイヤ形式への連結（デコード順は Load cloud data と対）
         G.Cloud_data = (S(G.ID) + S((S(G.World_timer) + S((S(G.Version) + S((S((N(Math.round(N(G.X))) + N(5000))) + S((S((N(Math.round(N(G.Y))) + N(5000))) + S((S(this.Temp1_2.item(1)) + S((S(G.Team_ID) + S((S((N(G.Laser_sight_length) + N(1000))) + S((S(this.Temp1_2.item(2)) + S((S((N((N(G.Character) / N(15))) + N(10))) + S((S((N((B(equals(G.Not_hit, "1")) || B(equals(G.Buff_effect.item(12), "1")))) - N(0))) + S((S(G.Use_item) + S((S(G.Hiding) + S((S(this.Temp1_2.item(4)) + S((S(this.Temp1_2.item(3)) + S((S((N(Math.round(N(G.Health))) + N(2000))) + S((S((N(Math.round(N(G.Max_health))) + N(2000))) + S((S(this.Temp1_2.item(5)) + S((S(Math.round(N((N((N(this.Attack_power) * N(100))) + N(100))))) + S((S(G.Special_skin) + S((S(G.Scoping) + S((S(this.Temp1_2.item(7)) + S((S(G.Team_color) + S((S(G.Team_menu) + S((S((N(Math.round(N(G.Skill_point))) + N(100))) + S((S(G.Lock_on_player) + S((S(G.Object_trigger) + S((S(G.Menu.item(65)) + S((S(this.Chat) + S((S(this.Temp1_2.item(8)) + S((S(this.Turreting) + S((S(G.Special_weapon) + S((S((N(Math.round(N(G.Pet_x))) + N(500))) + S((S((N(Math.round(N(G.Pet_y))) + N(500))) + S((S((N(mod(Math.round(N(G.Pet_direction)), 360)) + N(500))) + S((S((N(Math.round(N(G.Pet_animation))) + N(100))) + S((S(G.Menu.item(105)) + S((S(G.Menu.item(106)) + S((S(G.Menu.item(107)) + S((S(G.Menu.item(108)) + S((S(G.Menu.item(111)) + S((S(this.Temp1_2.item(9)) + S(this.Temp1_2.item(6)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))));
         G.Menu.replace(107, G.X);
         G.Menu.replace(108, G.Y);
@@ -2607,6 +2655,7 @@ export class Pen_All extends Sprite {
         G.Lock_on_player = "0000";
         this.Turreting = "0";
         G.Menu.replace(52, "0");
+        // 隠れ（Hiding）: 茂み（Bush_buff）と連動。茂みは音で薄れる
         if (B(equals(G.Hiding, "0"))) {
           if (B((compare("0", G.Hide_ghost) < 0))) {
             G.Hide_ghost = N(G.Hide_ghost) + N((N(-10) * N(G.FPS_temp)));
@@ -2639,6 +2688,7 @@ export class Pen_All extends Sprite {
         }
         G.Hiding = (N((compare("0", G.Bush_buff) < 0)) + N(0));
         yield* this.Cloud("1");
+        // ---- 描画フェーズ ----
         if (B(equals(G.Buff_effect.item(13), "0"))) {
           yield* this.Draw_square();
         }
@@ -2648,6 +2698,7 @@ export class Pen_All extends Sprite {
             yield* this.Draw_map_object((N((N(3200) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(0) - N(G.All_camera_y))) * N(G.Zoom_temp)), "0");
           }
         } else {
+          // TEAMMODE のゾーン枠
           yield* this.Pen_mode();
           this.gotoXY((N((N((N(G.TEAMMODE_2.item(10)) - N((N(G.TEAMMODE_2.item(12)) / N(2))))) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N((N(G.TEAMMODE_2.item(11)) - N((N(G.TEAMMODE_2.item(13)) / N(2))))) - N(G.All_camera_y))) * N(G.Zoom_temp)));
           this.setPenColor("#fbff19");
@@ -2674,6 +2725,7 @@ export class Pen_All extends Sprite {
         G.Menu.replace(116, "-");
         yield* this.Draw_bullet((N(100) * N(G.Zoom_temp)), equals(G.Character_name, "Golden Bot"));
         if (B((compare(G.X, "400") < 0))) {
+          // ロビー（X < 400）の NPC と、ショップ/チーム UI の開閉位置の追随
           this.a = (N(62) + N((N(mathop("sin", (N(this.rt.timer()) * N(150)))) * N(5))));
           this.b = (N(100) * N(G.Zoom_temp));
           this.rotationStyle = "all around";
@@ -2713,6 +2765,7 @@ export class Pen_All extends Sprite {
           yield* this.Draw_ship();
           yield* this.Damage_effect();
           yield* this.Pen_mode();
+          // Golden Bot の狙撃センサー警告（点滅スタンプ＋音）
           if (B((B(equals(G.Character_2.item((N(G.Character) + N(1))), "Golden Bot")) && B((B((!B(equals(G.Sniping_player, "0000")))) && B((compare("400", G.X) < 0))))))) {
             this.a = mod(Math.round(N((N(this.rt.timer()) * N(10)))), 8);
             if (B((compare(this.a, "4") < 0))) {
@@ -2730,12 +2783,12 @@ export class Pen_All extends Sprite {
             }
             yield* this.Pen_mode();
           }
+          // インベントリ描画: 特殊武器はスロット数が可変
           this.gotoXY(-232, -133);
           if (B(equals(G.Special_weapon, "1"))) {
             this.Temp1 = G.Special_weapon_2.item((N(G.Special_weapon_2.itemNum(G.Inventory_2.item(2))) + N(2)));
             this.Temp2 = "0";
-            const _cnt24 = Math.max(0, Math.floor(N(5)));
-            for (let _rep24 = 0; _rep24 < _cnt24; _rep24++) {
+            for (let r = 0; r < 5; r++) {
               if (B((compare(this.Temp2, (N(this.Temp1) * N(6))) < 0))) {
                 if (B(equals(this.Temp2, "0"))) {
                   yield* this.Draw_inventory__a_b_c(this.Temp2, (N(40) + N((N((N(5) - N(this.Temp1))) * N(48)))));
@@ -2765,6 +2818,7 @@ export class Pen_All extends Sprite {
           yield* this.Draw_screen_effect();
           G.Menu.replace(67, "1");
           G.Menu.replace(68, "0");
+          // チーム結束バフ: 自チームが居れば常時、TEAMMODE では人数/スコア条件つき
           this.c = G.Team.itemNum((S("2") + S(G.Team_ID)));
           if (B((!B(equals(this.c, "0"))))) {
             if (B(equals(G.TEAMMODE, "0"))) {
@@ -2786,6 +2840,7 @@ export class Pen_All extends Sprite {
             yield* this.Put_buff("モバイル", "5");
           }
         }
+        // 通報ボタン（死亡タイマー明け、6 人以上、まだ通報されていない相手）
         if (B((compare("15", G.Menu.item(15)) < 0))) {
           if (B((compare("5", G.Active_players) < 0))) {
             if (B((compare("1", (N(S(G.Blocked_player.item((N(G.Blocked_player.itemNum((S("#") + S(G.Menu.item(16))))) + N(1)))).length) / N(4))) < 0))) {
@@ -2837,6 +2892,8 @@ export class Pen_All extends Sprite {
           yield* this.CSM_menu("62", "270", "M", "4");
         }
         this.Screen_stamp.deleteAll();
+        // セッション時間制限: ロビー 7200 秒 / 対戦 1 秒（Menu[49] 起点）。
+        // Creator は対象外。対戦側の 1 秒は実質「入室直後の再計測」の原作仕様
         this.a = (N((N(this.rt.daysSince2000()) * N(86400))) - N(G.Menu.item(49)));
         if (B((B((B((!B((compare("400", G.X) < 0)))) && B((compare("7200", this.a) < 0)))) || B((B((compare("400", G.X) < 0)) && B((compare("1", this.a) < 0))))))) {
           if (B(equals(G.Creator, "0"))) {
@@ -2845,6 +2902,7 @@ export class Pen_All extends Sprite {
           }
         }
         G.Menu.replace(49, (N(this.rt.daysSince2000()) * N(86400)));
+        // 自分の ID 履歴（My_IDs）: 10 個を超えたら Block_num が立つ（多重起動検出）
         if (B((!B(equals(G.My_IDs.item("last"), G.ID))))) {
           G.My_IDs.add(G.ID);
           if (B((compare("10", G.My_IDs.length) < 0))) {
@@ -2870,7 +2928,6 @@ export class Pen_All extends Sprite {
       this.rt.popWarp();
     }
   }
-
   // procedure: "Cloud %s" (warp)
   *Cloud(Save: any): ScriptGen {
     this.rt.pushWarp();
@@ -3097,6 +3154,9 @@ export class Pen_All extends Sprite {
 
   // procedure: "Button"
   *Button(): ScriptGen {
+      // 入力処理の本体。Draw UI が決めた Mouse_touch / Touch を読んで状態を書き換える。
+      // 押し続け（ロッカーのスクロールとドラッグ）、ドラッグ終了時のドロップ、
+      // クリック（Clicking == "1"、スクリプト側で立てる）の 3 種類を扱う
       if (B(this.rt.mouse.down)) {
         if (B(equals(this.Mouse_touch, "Locker camera1 right"))) {
           G.Menu.replace(26, (N(G.Menu.item(26)) + N((N(15) * N(G.FPS_temp)))));
@@ -3226,8 +3286,7 @@ export class Pen_All extends Sprite {
           this.b = Math.round(N((N((N(G.Y) + N((N(G.Camera_y) + N((N(this.rt.mouse.y) / N(G.Zoom_temp))))))) / N(50))));
           if (B(G.Wall___object.contains((S(this.a) + S((S("/") + S(this.b))))))) {
             this.a = G.Wall___object.itemNum((S(this.a) + S((S("/") + S(this.b)))));
-            const _cnt40 = Math.max(0, Math.floor(N(7)));
-            for (let _rep40 = 0; _rep40 < _cnt40; _rep40++) {
+            for (let i = 0; i < 7; i++) {
               G.Wall___object.delete(this.a);
               if (!this.rt.warpActive) yield;
             }
@@ -3245,6 +3304,7 @@ export class Pen_All extends Sprite {
             G.Wall___object.add("0");
           }
         } else {
+          // スポーン確定: ワープ先へ移動してリスポーン扱い（体力・記録リセット）
           if (B(equals(this.Mouse_touch, "Spawn area"))) {
             if (B((compare(G.Menu.item(92), "0") < 0))) {
               this.rt.soundPlay("ca59bd66b9a2dd04c17bd3658227b194.wav");
@@ -3281,8 +3341,7 @@ export class Pen_All extends Sprite {
               G.Special_skin = this.Inventory_mode.item((N(this.a) + N(4)));
               G.Inventory_2.deleteAll();
               this.b = (N(7) + N((N((N(this.a) - N(1))) * N(30))));
-              const _cnt41 = Math.max(0, Math.floor(N(30)));
-              for (let _rep41 = 0; _rep41 < _cnt41; _rep41++) {
+              for (let i = 0; i < 30; i++) {
                 this.b = N(this.b) + N(1);
                 G.Inventory_2.add(this.Inventory_mode.item(this.b));
                 if (!this.rt.warpActive) yield;
@@ -3450,6 +3509,9 @@ export class Pen_All extends Sprite {
             G.Shield = "0";
             G.Health_timer = "0";
           }
+          // 購入: ショップ画面が開いている（Menu[20] が 160）ときだけ。
+          // 通貨は "6" 面が Tektite、それ以外は Money。買った武器名は this.c 経由で
+          // Got_weapon の先頭へ入れ、Set weapon が装備まで面倒を見る
           if (B(equals(this.Mouse_touch, "Shop buy"))) {
             if (B(equals(Math.round(N(G.Menu.item(20))), "160"))) {
               if (B(equals(G.Menu.item(19), "6"))) {
@@ -3470,6 +3532,8 @@ export class Pen_All extends Sprite {
               }
             }
           }
+          // 装備中（Inventory_2 に同名がある）なら 6 フィールドを消して外し、
+          // 未装備なら this.c に名前を置いて Set weapon で装備する
           if (B(equals(this.Mouse_touch, "Shop set"))) {
             this.rt.soundPlay("34573c1f70d1d62826c1eefde526d9fd.wav");
             this.a = G.Shop_menu.item(G.Menu.item(26));
@@ -3494,6 +3558,9 @@ export class Pen_All extends Sprite {
             this.rt.soundPlay("34573c1f70d1d62826c1eefde526d9fd.wav");
             G.Menu.replace(26, this.Touch);
           }
+          // ページ切替: ページ番号を Touch に変えた後、そのページの先頭項目を
+          // Menu[26]/[27] にそろえる。先頭の探し方は武器店（"1"）が Shop_menu 先頭から
+          // "Bomb" までの "" の数、サブ店は "Bomb" 以降の "" の数で数える
           if (B(equals(this.Mouse_touch, "Shop page button"))) {
             this.rt.soundPlay("3a89da68f158134b2d8d9672d6345026.wav");
             G.Menu.replace(25, this.Touch);
@@ -3513,8 +3580,8 @@ export class Pen_All extends Sprite {
             } else {
               this.a = (N(G.Shop_menu.itemNum("Bomb")) - N(1));
               this.b = "0";
-              const _cnt42 = Math.max(0, Math.floor(N((N(G.Shop_menu.length) - N(this.a)))));
-              for (let _rep42 = 0; _rep42 < _cnt42; _rep42++) {
+              const seps = Math.max(0, Math.floor(N((N(G.Shop_menu.length) - N(this.a)))));
+              for (let r = 0; r < seps; r++) {
                 this.a = N(this.a) + N(1);
                 if (B(equals(G.Shop_menu.item((N(this.a) - N(1))), ""))) {
                   this.b = N(this.b) + N(1);
@@ -3531,6 +3598,8 @@ export class Pen_All extends Sprite {
           }
           if (B((B(equals(this.Mouse_touch, "Shop page right")) || B(equals(this.Mouse_touch, "Shop page left"))))) {
             this.rt.soundPlay("3a89da68f158134b2d8d9672d6345026.wav");
+            // ページ送り（右/左）: 番号を進めて範囲外は巻き戻し（武器店は Menu[29]、
+            // サブ店は Menu[30] がページ数）、先頭項目の探し方はページ切替と同じ
             if (B(equals(this.Mouse_touch, "Shop page right"))) {
               G.Menu.replace(25, (N(G.Menu.item(25)) + N(1)));
             } else {
@@ -3570,8 +3639,8 @@ export class Pen_All extends Sprite {
               }
               this.a = (N(G.Shop_menu.itemNum("Bomb")) - N(1));
               this.b = "0";
-              const _cnt43 = Math.max(0, Math.floor(N((N(G.Shop_menu.length) - N(this.a)))));
-              for (let _rep43 = 0; _rep43 < _cnt43; _rep43++) {
+              const seps = Math.max(0, Math.floor(N((N(G.Shop_menu.length) - N(this.a)))));
+              for (let r = 0; r < seps; r++) {
                 this.a = N(this.a) + N(1);
                 if (B(equals(G.Shop_menu.item((N(this.a) - N(1))), ""))) {
                   this.b = N(this.b) + N(1);
@@ -3586,6 +3655,8 @@ export class Pen_All extends Sprite {
             G.Menu.replace(27, this.c);
             G.Menu.replace(28, "0");
           }
+          // チーム設定の値エンコーディングは bit0=Private、bit1=スキルON。
+          // Touch == "1" が自チーム（Team_menu）、それ以外は Menu[42]（他チーム/作成中）
           if (B(equals(this.Mouse_touch, "Turn on team skill"))) {
             this.rt.soundPlay("6fcd835bc0a7b83947a54e7ce3392b04.wav");
             if (B(equals(this.Touch, "1"))) {
@@ -3691,17 +3762,17 @@ export class Pen_All extends Sprite {
             G.Team_color = "0";
             G.Menu.replace(40, "0");
           }
+          // 作成開始: チーム一覧（5 件組）のリーダー行から各チームのカラー
+          // （相手レコード field 27）を Temp1_2 に印し、空いている最初のカラーを Menu[40] へ
           if (B(equals(this.Mouse_touch, "New team"))) {
             this.rt.soundPlay("6fcd835bc0a7b83947a54e7ce3392b04.wav");
             this.Temp1_2.deleteAll();
-            const _cnt44 = Math.max(0, Math.floor(N(8)));
-            for (let _rep44 = 0; _rep44 < _cnt44; _rep44++) {
+            for (let i = 0; i < 8; i++) {
               this.Temp1_2.add("0");
               if (!this.rt.warpActive) yield;
             }
             this.a = "1";
-            const _cnt45 = Math.max(0, Math.floor(N(5)));
-            for (let _rep45 = 0; _rep45 < _cnt45; _rep45++) {
+            for (let i = 0; i < 5; i++) {
               if (B(equals(letterOf(G.Team.item(this.a), 1), "2"))) {
                 this.Temp1_2.replace(G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum((N(G.Team.item(this.a)) - N(20000))))) + N(27))), "1");
               }
@@ -3722,6 +3793,7 @@ export class Pen_All extends Sprite {
             this.rt.soundPlay("34573c1f70d1d62826c1eefde526d9fd.wav");
             G.Menu.replace(85, G.Menu.item(16));
           }
+          // ブロック切替: Menu[85] が "0000" なら対象（Menu[16]）を入れ、他は "0000" に戻す
           if (B(equals(this.Mouse_touch, "Player block"))) {
             this.rt.soundPlay("34573c1f70d1d62826c1eefde526d9fd.wav");
             if (B(equals(G.Menu.item(85), "0000"))) {
@@ -3740,7 +3812,6 @@ export class Pen_All extends Sprite {
         }
       }
   }
-
   // procedure: "Pen mode"
   *Pen_mode(): ScriptGen {
       this.switchCostume("Pen");
@@ -13065,8 +13136,13 @@ export class Pen_All extends Sprite {
   }
   // procedure: "Bullet wall %s %s"
   *Bullet_wall_2(position: any, damage: any): ScriptGen {
+      // 弾が壁/ギミック/ガードに当たったかの判定（Bullet action から呼ばれる）。
+      // 呼び出し前提: Temp1_2 = 弾レコード（[1]=所有者 [2]=種別）、
+      // position = 弾のグリッド位置キー、damage = 弾量フラグ。結果は this.Bullet_wall。
       if (B(G.Bullet_wall.contains(position))) {
         this.Bullet_wall = "1";
+        // ギミック壁なら、自分が撃った記録として My_shot にも残す
+        // （Shot は 00..99 の 2 桁連番）
         if (B(equals(G.ID, this.Temp1_2.item(1)))) {
           if (B(equals(damage, "1"))) {
             if (B(this.Gimmick_wall.contains(position))) {
@@ -13083,9 +13159,13 @@ export class Pen_All extends Sprite {
         }
       } else {
         this.Bullet_wall = "0";
+        // ガード判定: Guard は [位置, 向き, 耐久] の 3 件組（走査位置は Menu[104]）。
+        // 向きが "A"（全方位）か、弾の向きとの角度差 60 未満のときだけ弾を受け、
+        // 耐久へ 弾量 × 所有者の field 24 を加算して即 return する。
+        // 弾の向きは Bullet_damage テーブルの [+2] が指す Temp1_2 フィールド
         G.Menu.replace(104, "0");
-        const _cnt265 = Math.max(0, Math.floor(N((N(G.Guard.length) / N(3)))));
-        for (let _rep265 = 0; _rep265 < _cnt265; _rep265++) {
+        const guardSlots = Math.max(0, Math.floor(N((N(G.Guard.length) / N(3)))));
+        for (let r = 0; r < guardSlots; r++) {
           if (B(equals(G.Guard.item((N(G.Menu.item(104)) + N(1))), position))) {
             if (B((B(equals(G.Guard.item((N(G.Menu.item(104)) + N(2))), "A")) || B((compare(mathop("abs", (N(mod((N((N(G.Guard.item((N(G.Menu.item(104)) + N(2)))) - N(this.Temp1_2.item(G.Bullet_damage.item((N(G.Bullet_damage.itemNum(this.Temp1_2.item(2))) + N(2))))))) + N(180)), 360)) - N(180))), "60") < 0))))) {
               this.Bullet_wall = "1";
@@ -13100,7 +13180,6 @@ export class Pen_All extends Sprite {
         }
       }
   }
-
   // procedure: "Add player movement %s"
   *Add_player_movement(ID: any): ScriptGen {
       // 位置・モーションの補間キュー Player_movement への登録。
