@@ -5,6 +5,8 @@
 // 蒸留済みチャンク:
 //   チャンク1（クラウド・同期）: Cloud / Load cloud data / Pick up data /
 //     Pick up user name / Find player / Add player movement / Static data / Create user ID
+//   チャンク2（初期化・共通）: Set val / Set size / Search first / Data cut 3 to 2 /
+//     ID check / Set pet position / Reset val / Add combat data
 //
 // 共有フィールドの方針（このスプライト特有）:
 //   a〜i 等の 1 文字フィールドは手順間の受け渡しインターフェースそのもの
@@ -3743,9 +3745,10 @@ export class Pen_All extends Sprite {
   *Load_cloud_data(number: any, v_var: any): ScriptGen {
       // クラウド変数 number の内容（"=" + 数字文字列）を解読し、G.CLOUD へ反映する。
       // G.DATA と一致する（変更なし）場合は即 return。解読結果は Pickupped に積まれ、
-      // 59 フィールドのレコードとして配置・マージされる。Pickupped 自体は 62 項目あり、
-      // 項目 60..62 もマージ対象になるため、61・62 は次のレコードのフィールド 2・3 を
-      // 上書きする（60 は "-" でスキップされる）。原作のクセとして保持。
+      // レコードとして配置・マージされる。レコードは 62 フィールド構成で、
+      // G.Cloud_memo のフィールド名一覧と一致する（59=Combat Power, 60=MVP rec,
+      // 61=Team score dif, 62=User name）。G.Number_of_data は起動時に Set val が
+      // Cloud_memo の長さ（62）へ設定する（globals の初期値 59 は起動前の仮値）。
       //
       // ワイヤ形式（"=" の後ろ、デコード順）:
       //   ID(4) seq(5) version(1) X(4) Y(4) motion(3×7) Team_ID(4) f13(4)
@@ -5755,9 +5758,12 @@ export class Pen_All extends Sprite {
   *Set_val(): ScriptGen {
     this.rt.pushWarp();
     try {
+        // 全体初期化。起動時に一度だけ呼ばれる。
+        // レコード長は Cloud memo（フィールド名一覧）の項目数 = 62 が正。
         this.visible = false;
         G.Number_of_data = G.Cloud_memo.length;
         yield* this.Create_user_ID();
+        // 作業用リストをすべて空にする
         G.CLOUD.deleteAll();
         this.Cloud_check.deleteAll();
         this.Player_movement.deleteAll();
@@ -5775,98 +5781,37 @@ export class Pen_All extends Sprite {
         this.Skill_counter.deleteAll();
         G.Ignored_invitation.deleteAll();
         G.My_IDs.deleteAll();
+        // Menu（116 項目の状態配列）の初期値。[値, 個数] の並びで組み立てる。
+        // 意味のある位置: 2=520（基準幅）, 23=40, 24=-250, 51=160, 62=270,
+        // 63="-", 85="0000"（通報対象の初期値）, 98=100, 100..103="-352"。
+        // 組み立て後に 49=経過秒数, 76="-1", 111="0000", 113="233", 116="-" を差し替え、
+        // 29/30 はショップ集計、88 はペット集計で後から書く。
         G.Menu.deleteAll();
-        G.Menu.add("0");
-        G.Menu.add("520");
-        const _cnt100 = Math.max(0, Math.floor(N(17)));
-        for (let _rep100 = 0; _rep100 < _cnt100; _rep100++) {
-          G.Menu.add("0");
-          if (!this.rt.warpActive) yield;
+        const menuInit: [string, number][] = [
+          ["0", 1], ["520", 1], ["0", 17], ["520", 1], ["0", 2], ["40", 1], ["-250", 1],
+          ["0", 16], ["520", 1], ["0", 9], ["160", 1], ["0", 10], ["270", 1], ["-", 1],
+          ["0", 5], ["520", 2], ["0", 14], ["0000", 1], ["520", 1], ["0", 7], ["520", 2],
+          ["0", 2], ["100", 1], ["0", 1], ["-352", 4], ["0", 13],
+        ];
+        for (const [value, count] of menuInit) {
+          for (let i = 0; i < count; i++) {
+            G.Menu.add(value);
+            if (!this.rt.warpActive) yield;
+          }
         }
-        G.Menu.add("520");
-        const _cnt101 = Math.max(0, Math.floor(N(2)));
-        for (let _rep101 = 0; _rep101 < _cnt101; _rep101++) {
-          G.Menu.add("0");
-          if (!this.rt.warpActive) yield;
-        }
-        G.Menu.add("40");
-        G.Menu.add("-250");
-        const _cnt102 = Math.max(0, Math.floor(N(16)));
-        for (let _rep102 = 0; _rep102 < _cnt102; _rep102++) {
-          G.Menu.add("0");
-          if (!this.rt.warpActive) yield;
-        }
-        G.Menu.add("520");
-        const _cnt103 = Math.max(0, Math.floor(N(9)));
-        for (let _rep103 = 0; _rep103 < _cnt103; _rep103++) {
-          G.Menu.add("0");
-          if (!this.rt.warpActive) yield;
-        }
-        G.Menu.add("160");
-        const _cnt104 = Math.max(0, Math.floor(N(10)));
-        for (let _rep104 = 0; _rep104 < _cnt104; _rep104++) {
-          G.Menu.add("0");
-          if (!this.rt.warpActive) yield;
-        }
-        G.Menu.add("270");
-        G.Menu.add("-");
-        const _cnt105 = Math.max(0, Math.floor(N(5)));
-        for (let _rep105 = 0; _rep105 < _cnt105; _rep105++) {
-          G.Menu.add("0");
-          if (!this.rt.warpActive) yield;
-        }
-        G.Menu.add("520");
-        G.Menu.add("520");
-        const _cnt106 = Math.max(0, Math.floor(N(9)));
-        for (let _rep106 = 0; _rep106 < _cnt106; _rep106++) {
-          G.Menu.add("0");
-          if (!this.rt.warpActive) yield;
-        }
-        const _cnt107 = Math.max(0, Math.floor(N(5)));
-        for (let _rep107 = 0; _rep107 < _cnt107; _rep107++) {
-          G.Menu.add("0");
-          if (!this.rt.warpActive) yield;
-        }
-        G.Menu.add("0000");
-        G.Menu.add("520");
-        const _cnt108 = Math.max(0, Math.floor(N(7)));
-        for (let _rep108 = 0; _rep108 < _cnt108; _rep108++) {
-          G.Menu.add("0");
-          if (!this.rt.warpActive) yield;
-        }
-        G.Menu.add("520");
-        G.Menu.add("520");
-        const _cnt109 = Math.max(0, Math.floor(N(2)));
-        for (let _rep109 = 0; _rep109 < _cnt109; _rep109++) {
-          G.Menu.add("0");
-          if (!this.rt.warpActive) yield;
-        }
-        G.Menu.add("100");
-        G.Menu.add("0");
-        const _cnt110 = Math.max(0, Math.floor(N(4)));
-        for (let _rep110 = 0; _rep110 < _cnt110; _rep110++) {
-          G.Menu.add("-352");
-          if (!this.rt.warpActive) yield;
-        }
-        const _cnt111 = Math.max(0, Math.floor(N(13)));
-        for (let _rep111 = 0; _rep111 < _cnt111; _rep111++) {
-          G.Menu.add("0");
-          if (!this.rt.warpActive) yield;
-        }
-        G.Menu.replace(49, (N(this.rt.daysSince2000()) * N(86400)));
+        G.Menu.replace(49, N(this.rt.daysSince2000()) * 86400);
         G.Menu.replace(76, "-1");
         G.Menu.replace(111, "0000");
         G.Menu.replace(113, "233");
         G.Menu.replace(116, "-");
+        // Inventory mode: 先頭 "1" + 空 6 + （"", "", 0, 0, 0, 0）× 15 = 97 項目
         this.Inventory_mode.deleteAll();
         this.Inventory_mode.add("1");
-        const _cnt112 = Math.max(0, Math.floor(N(6)));
-        for (let _rep112 = 0; _rep112 < _cnt112; _rep112++) {
+        for (let i = 0; i < 6; i++) {
           this.Inventory_mode.add("");
           if (!this.rt.warpActive) yield;
         }
-        const _cnt113 = Math.max(0, Math.floor(N(15)));
-        for (let _rep113 = 0; _rep113 < _cnt113; _rep113++) {
+        for (let i = 0; i < 15; i++) {
           this.Inventory_mode.add("");
           this.Inventory_mode.add("");
           this.Inventory_mode.add("0");
@@ -5875,121 +5820,112 @@ export class Pen_All extends Sprite {
           this.Inventory_mode.add("0");
           if (!this.rt.warpActive) yield;
         }
+        // Turrets: 15 フィールド × 2 基の初期配置（x, y, 向き, ?, ?, 名前, ...）
         G.Turrets.deleteAll();
-        G.Turrets.add("3200");
-        G.Turrets.add("0");
-        G.Turrets.add("90");
-        G.Turrets.add("83");
-        G.Turrets.add("0");
-        G.Turrets.add("戦車");
-        G.Turrets.add("0");
-        const _cnt114 = Math.max(0, Math.floor(N(8)));
-        for (let _rep114 = 0; _rep114 < _cnt114; _rep114++) {
-          G.Turrets.add("");
-          if (!this.rt.warpActive) yield;
-        }
-        G.Turrets.add("4300");
-        G.Turrets.add("-750");
-        G.Turrets.add("90");
-        G.Turrets.add("83");
-        G.Turrets.add("0");
-        G.Turrets.add("0");
-        G.Turrets.add("0");
-        G.Turrets.add("-");
-        const _cnt115 = Math.max(0, Math.floor(N(7)));
-        for (let _rep115 = 0; _rep115 < _cnt115; _rep115++) {
-          G.Turrets.add("0");
-          if (!this.rt.warpActive) yield;
-        }
+        const turretInit = [
+          "3200", "0", "90", "83", "0", "戦車", "0", "", "", "", "", "", "", "", "",
+          "4300", "-750", "90", "83", "0", "0", "0", "-", "0", "0", "0", "0", "0", "0", "0",
+        ];
+        for (const v of turretInit) G.Turrets.add(v);
         this.Team_chat.deleteAll();
+        // 自分の発射・被弾イベントの送信バッファ（空イベントで初期化）
         G.My_shot.deleteAll();
-        const _cnt116 = Math.max(0, Math.floor(N(9)));
-        for (let _rep116 = 0; _rep116 < _cnt116; _rep116++) {
+        for (let i = 0; i < 9; i++) {
           G.My_shot.add("0000000");
           if (!this.rt.warpActive) yield;
         }
         this.Players_hit.deleteAll();
         G.My_hit.deleteAll();
-        const _cnt117 = Math.max(0, Math.floor(N(6)));
-        for (let _rep117 = 0; _rep117 < _cnt117; _rep117++) {
+        for (let i = 0; i < 6; i++) {
           G.My_hit.add("000000000");
           if (!this.rt.warpActive) yield;
         }
         G.DATA.deleteAll();
-        const _cnt118 = Math.max(0, Math.floor(N(10)));
-        for (let _rep118 = 0; _rep118 < _cnt118; _rep118++) {
+        for (let i = 0; i < 10; i++) {
           G.DATA.add("0");
           if (!this.rt.warpActive) yield;
         }
         G.Motion.deleteAll();
-        const _cnt119 = Math.max(0, Math.floor(N(10)));
-        for (let _rep119 = 0; _rep119 < _cnt119; _rep119++) {
+        for (let i = 0; i < 10; i++) {
           G.Motion.add("0");
           if (!this.rt.warpActive) yield;
         }
         this.Buff_name.deleteAll();
+        // Mobile_2: タッチ UI のレイアウト初期値
         G.Mobile_2.deleteAll();
         G.Mobile_2.add("-100");
         G.Mobile_2.add("0");
         G.Mobile_2.add("100");
         G.Mobile_2.add("0");
         G.Mobile_2.add("-");
-        const _cnt120 = Math.max(0, Math.floor(N(19)));
-        for (let _rep120 = 0; _rep120 < _cnt120; _rep120++) {
+        for (let i = 0; i < 19; i++) {
           G.Mobile_2.add("0");
           if (!this.rt.warpActive) yield;
         }
+        // Buff name: Buff（20 フィールド × n）から名前だけ抜く
         this.a = "1";
-        const _cnt121 = Math.max(0, Math.floor(N((N(G.Buff.length) / N(20)))));
-        for (let _rep121 = 0; _rep121 < _cnt121; _rep121++) {
+        const buffCount = Math.max(0, Math.floor(N(G.Buff.length) / 20));
+        for (let i = 0; i < buffCount; i++) {
           this.Buff_name.add(G.Buff.item(this.a));
-          this.a = N(this.a) + N(20);
+          this.a = N(this.a) + 20;
           if (!this.rt.warpActive) yield;
         }
+        // Bullet name: Bullet list の "" 区切りの直後にある名前を集める。
+        // Bullet にはその名前の Bullet list 内の位置（先頭オフセット）を入れる。
         this.Bullet_name.deleteAll();
         this.a = "0";
-        const _cnt122 = Math.max(0, Math.floor(N(G.Bullet_list.length)));
-        for (let _rep122 = 0; _rep122 < _cnt122; _rep122++) {
-          this.a = N(this.a) + N(1);
-          if (B(equals(G.Bullet_list.item((N(this.a) - N(1))), ""))) {
+        const bulletFields = Math.max(0, Math.floor(N(G.Bullet_list.length)));
+        for (let i = 0; i < bulletFields; i++) {
+          this.a = N(this.a) + 1;
+          if (B(equals(G.Bullet_list.item(N(this.a) - 1), ""))) {
             this.Bullet_name.add(G.Bullet_list.item(this.a));
           }
           if (!this.rt.warpActive) yield;
         }
         this.Bullet.deleteAll();
         this.a = "0";
-        const _cnt123 = Math.max(0, Math.floor(N(this.Bullet_name.length)));
-        for (let _rep123 = 0; _rep123 < _cnt123; _rep123++) {
-          this.a = N(this.a) + N(1);
+        const bulletNames = Math.max(0, Math.floor(N(this.Bullet_name.length)));
+        for (let i = 0; i < bulletNames; i++) {
+          this.a = N(this.a) + 1;
           this.Bullet.add(G.Bullet_list.itemNum(this.Bullet_name.item(this.a)));
           if (!this.rt.warpActive) yield;
         }
+        // Character tree の進行度（10 ごとに並ぶ 6 番目）を 0 に戻す
         this.a = "6";
-        const _cnt124 = Math.max(0, Math.floor(N((N(G.Character_tree.length) / N(10)))));
-        for (let _rep124 = 0; _rep124 < _cnt124; _rep124++) {
+        const treeCount = Math.max(0, Math.floor(N(G.Character_tree.length) / 10));
+        for (let i = 0; i < treeCount; i++) {
           G.Character_tree.replace(this.a, "0");
-          this.a = N(this.a) + N(10);
+          this.a = N(this.a) + 10;
           if (!this.rt.warpActive) yield;
         }
+        // Weapon name / Weapon: Item list（14 フィールド × n）から武器名と
+        // レコード先頭オフセットを集める。ついでに期間限定武器の価格フィールド
+        // （+3、"m" を含む形式）: 対象月なら "10"、それ以外は "60" に書き換える。
         G.Weapon_name.deleteAll();
         G.Weapon.deleteAll();
         this.a = "1";
-        const _cnt125 = Math.max(0, Math.floor(N((N(G.Item_list.length) / N(14)))));
-        for (let _rep125 = 0; _rep125 < _cnt125; _rep125++) {
+        const itemCount = Math.max(0, Math.floor(N(G.Item_list.length) / 14));
+        for (let i = 0; i < itemCount; i++) {
           this.b = G.Item_list.item(this.a);
           G.Weapon_name.add(this.b);
-          this.b = G.Item_list.item((N(this.a) + N(3)));
-          if (B(S(this.b).toLowerCase().includes(S("m").toLowerCase()))) {
-            if (B(equals(this.rt.current("MONTH"), (S(letterOf(this.b, 2)) + S(letterOf(this.b, 3)))))) {
-              G.Item_list.replace((N(this.a) + N(3)), "10");
+          this.b = G.Item_list.item(N(this.a) + 3);
+          if (B(S(this.b).toLowerCase().includes("m"))) {
+            if (B(equals(this.rt.current("MONTH"), S(letterOf(this.b, 2)) + S(letterOf(this.b, 3))))) {
+              G.Item_list.replace(N(this.a) + 3, "10");
             } else {
-              G.Item_list.replace((N(this.a) + N(3)), "60");
+              G.Item_list.replace(N(this.a) + 3, "60");
             }
           }
           G.Weapon.add(this.a);
-          this.a = N(this.a) + N(14);
+          this.a = N(this.a) + 14;
           if (!this.rt.warpActive) yield;
         }
+        // Shop menu: "*カテゴリ名" コスチュームを順にたどり、先頭 1 文字を除いた
+        // 名前を並べる。武器名簿に無いカテゴリの前には "" の区切りを入れ、
+        // カテゴリ数を数える（通常は c、Bomb 系は d。e は現在のセクションを保持し、
+        // Bomb で 1、Curse で 2 になる。Curse 系はどちらにも数えない）。
+        // f は直前に区切りが入ったカテゴリ名で、"Team" の間は後続の全項目が
+        // Team sub にも入る（原作の判定のまま）。
         G.Shop_menu.deleteAll();
         G.Team_sub.deleteAll();
         this.c = "1";
@@ -5997,16 +5933,16 @@ export class Pen_All extends Sprite {
         this.e = "0";
         this.f = "0";
         this.switchCostume("*Gun");
-        while (!B((!B(S(this.costumeNumberName("name")).toLowerCase().includes(S("*").toLowerCase()))))) {
+        while (!B(!B(S(this.costumeNumberName("name")).toLowerCase().includes("*")))) {
           this.a = "1";
           this.b = "";
-          const _cnt126 = Math.max(0, Math.floor(N((N(S(this.costumeNumberName("name")).length) - N(1)))));
-          for (let _rep126 = 0; _rep126 < _cnt126; _rep126++) {
-            this.a = N(this.a) + N(1);
-            this.b = (S(this.b) + S(letterOf(this.costumeNumberName("name"), this.a)));
+          const nameLen = Math.max(0, Math.floor(N(S(this.costumeNumberName("name")).length) - 1));
+          for (let i = 0; i < nameLen; i++) {
+            this.a = N(this.a) + 1;
+            this.b = S(this.b) + S(letterOf(this.costumeNumberName("name"), this.a));
             if (!this.rt.warpActive) yield;
           }
-          if (B((B((!B(equals(this.b, "Gun")))) && B((!B(G.Weapon_name.contains(this.b))))))) {
+          if (!B(equals(this.b, "Gun")) && !B(G.Weapon_name.contains(this.b))) {
             G.Shop_menu.add("");
             this.f = this.b;
             if (B(equals(this.b, "Bomb"))) {
@@ -6016,11 +5952,9 @@ export class Pen_All extends Sprite {
               this.e = "2";
             }
             if (B(equals(this.e, "0"))) {
-              this.c = N(this.c) + N(1);
-            } else {
-              if (B(equals(this.e, "1"))) {
-                this.d = N(this.d) + N(1);
-              }
+              this.c = N(this.c) + 1;
+            } else if (B(equals(this.e, "1"))) {
+              this.d = N(this.d) + 1;
             }
           }
           G.Shop_menu.add(this.b);
@@ -6032,6 +5966,8 @@ export class Pen_All extends Sprite {
         }
         G.Menu.replace(29, this.c);
         G.Menu.replace(30, this.d);
+        // 作者（uk-400）だけが使えるキャラ。それ以外では "-" に潰す
+        // （61 番への代入はどちらの分岐も if(false) で無効化済み）
         if (B(equals(this.rt.username, "uk-400"))) {
           if (B(false)) {
             G.Character_tree.replace(61, "Spiky Gobo");
@@ -6045,56 +5981,62 @@ export class Pen_All extends Sprite {
           G.Character_tree.replace(231, "-");
           G.Character_tree.replace(241, "-");
         }
-        if (B((!B(equals(this.rt.username, "uk-400"))))) {
+        // 作者以外ではショップから一部の武器を外す
+        if (!B(equals(this.rt.username, "uk-400"))) {
           G.Shop_menu.delete(G.Shop_menu.itemNum("コインガン"));
           G.Shop_menu.delete(G.Shop_menu.itemNum("ワープボム"));
           G.Shop_menu.delete(G.Shop_menu.itemNum("サンライトボム"));
           G.Shop_menu.delete(G.Shop_menu.itemNum("ショルダーファン"));
         }
+        // Starter（初期所持品）: 固定枠 + 季節枠 + 日替わり枠で組み立てる
         this.Starter.deleteAll();
         this.Starter.add("ピストル");
-        if (B((B(equals(this.rt.current("MONTH"), "8")) && B(equals(mod(this.rt.current("DATE"), 2), "1"))))) {
+        if (B(equals(this.rt.current("MONTH"), "8")) && B(equals(mod(this.rt.current("DATE"), 2), "1"))) {
           this.Starter.add("スイカSMG");
         } else {
           this.Starter.add("マシンガン");
         }
-        if (B((B(equals(this.rt.current("MONTH"), "12")) && B(equals(mod(this.rt.current("DATE"), 2), "0"))))) {
+        if (B(equals(this.rt.current("MONTH"), "12")) && B(equals(mod(this.rt.current("DATE"), 2), "0"))) {
           this.Starter.add("スノーボールキャノン");
         } else {
           this.Starter.add("アサルトライフル");
         }
+        // 日替わり枠 1: サブでも呪いでもない武器から 2 つ（候補プールは Temp1_2。
+        // プール構築中は d を種別フィールドの一時置き場に使う）
         this.b = "0";
         this.Temp1_2.deleteAll();
-        const _cnt127 = Math.max(0, Math.floor(N(G.Weapon_name.length)));
-        for (let _rep127 = 0; _rep127 < _cnt127; _rep127++) {
-          this.b = N(this.b) + N(1);
+        const weaponCount1 = Math.max(0, Math.floor(N(G.Weapon_name.length)));
+        for (let i = 0; i < weaponCount1; i++) {
+          this.b = N(this.b) + 1;
           this.c = G.Weapon_name.item(this.b);
-          if (B((!B(equals(this.c, ""))))) {
-            this.d = G.Item_list.item((N(G.Weapon.item(G.Weapon_name.itemNum(this.c))) + N(1)));
-            if (B((B((!B((B(S(this.d).toLowerCase().includes(S("サブ").toLowerCase())) || B(S(this.d).toLowerCase().includes(S("呪い").toLowerCase())))))) && B((B(G.Shop_menu.contains(this.c)) && B((!B(this.Starter.contains(this.c))))))))) {
+          if (!B(equals(this.c, ""))) {
+            this.d = G.Item_list.item(N(G.Weapon.item(G.Weapon_name.itemNum(this.c))) + 1);
+            if (!B(S(this.d).toLowerCase().includes("サブ") || S(this.d).toLowerCase().includes("呪い")) &&
+                B(G.Shop_menu.contains(this.c)) && !B(this.Starter.contains(this.c))) {
               this.Temp1_2.add(this.c);
             }
           }
           if (!this.rt.warpActive) yield;
         }
-        if (B((!B(0)))) {
+        if (!B(0)) {
           this.Temp1_2.delete(this.Temp1_2.itemNum("コインガン"));
           this.Temp1_2.delete(this.Temp1_2.itemNum("ショルダーファン"));
           this.Temp1_2.delete(this.Temp1_2.itemNum("アキュレートスナイパー"));
         }
-        this.b = mathop("floor", (N(this.rt.daysSince2000()) + N(0.2666)));
-        this.d = (N((S(letterOf(this.b, (N(S(this.b).length) - N(1)))) + S(letterOf(this.b, S(this.b).length)))) + N((N(letterOf(this.b, S(this.b).length)) - N(letterOf(this.b, (N(S(this.b).length) - N(1)))))));
-        this.Starter.add(this.Temp1_2.item((N(mod(this.d, this.Temp1_2.length)) + N(1))));
-        this.Starter.add(this.Temp1_2.item((N(mod((N(this.d) + N((N(letterOf(this.b, S(this.b).length)) + N(1)))), this.Temp1_2.length)) + N(1))));
+        // 日替わりインデックス d: 日数（2000 年からの経過 + 0.2666）の下 2 桁から作る
+        this.b = mathop("floor", N(this.rt.daysSince2000()) + 0.2666);
+        this.d = N(S(letterOf(this.b, N(S(this.b).length) - 1)) + S(letterOf(this.b, S(this.b).length))) + (N(letterOf(this.b, S(this.b).length)) - N(letterOf(this.b, N(S(this.b).length) - 1)));
+        this.Starter.add(this.Temp1_2.item(N(mod(this.d, this.Temp1_2.length)) + 1));
+        this.Starter.add(this.Temp1_2.item(N(mod(N(this.d) + (N(letterOf(this.b, S(this.b).length)) + 1), this.Temp1_2.length)) + 1));
         this.Starter.add("");
-        this.a = (N(this.Starter.length) + N(1));
-        if (B((B(equals(this.rt.current("MONTH"), "12")) && B(equals(mod(this.rt.current("DATE"), 2), "1"))))) {
+        this.a = N(this.Starter.length) + 1;
+        if (B(equals(this.rt.current("MONTH"), "12")) && B(equals(mod(this.rt.current("DATE"), 2), "1"))) {
           this.Starter.add("幸福のポーチ");
           this.Starter.add("アイスブーツ");
           this.Starter.add("かまくら");
         } else {
           this.Starter.add("手榴弾");
-          if (B((B(equals(this.rt.current("MONTH"), "10")) && B(equals(mod(this.rt.current("DATE"), 2), "1"))))) {
+          if (B(equals(this.rt.current("MONTH"), "10")) && B(equals(mod(this.rt.current("DATE"), 2), "1"))) {
             this.Starter.add("トリック");
             this.Starter.add("トリート");
           } else {
@@ -6102,20 +6044,22 @@ export class Pen_All extends Sprite {
             this.Starter.add("フラッシュボム");
           }
         }
+        // 日替わり枠 2: サブ武器から 1 つ
         this.b = "0";
         this.Temp1_2.deleteAll();
-        const _cnt128 = Math.max(0, Math.floor(N(G.Weapon_name.length)));
-        for (let _rep128 = 0; _rep128 < _cnt128; _rep128++) {
-          this.b = N(this.b) + N(1);
+        const weaponCount2 = Math.max(0, Math.floor(N(G.Weapon_name.length)));
+        for (let i = 0; i < weaponCount2; i++) {
+          this.b = N(this.b) + 1;
           this.c = G.Weapon_name.item(this.b);
-          if (B((!B(equals(this.c, ""))))) {
-            if (B((B(S(G.Item_list.item((N(G.Weapon.item(G.Weapon_name.itemNum(this.c))) + N(1)))).toLowerCase().includes(S("サブ").toLowerCase())) && B((B(G.Shop_menu.contains(this.c)) && B((!B(this.Starter.contains(this.c))))))))) {
+          if (!B(equals(this.c, ""))) {
+            if (B(S(G.Item_list.item(N(G.Weapon.item(G.Weapon_name.itemNum(this.c))) + 1)).toLowerCase().includes("サブ")) &&
+                B(G.Shop_menu.contains(this.c)) && !B(this.Starter.contains(this.c))) {
               this.Temp1_2.add(this.c);
             }
           }
           if (!this.rt.warpActive) yield;
         }
-        if (B((!B(0)))) {
+        if (!B(0)) {
           if (B(false)) {
             this.Temp1_2.delete(this.Temp1_2.itemNum("賢者の石"));
           }
@@ -6124,66 +6068,66 @@ export class Pen_All extends Sprite {
           this.Temp1_2.delete(this.Temp1_2.itemNum("マジックワープ"));
           this.Temp1_2.delete(this.Temp1_2.itemNum("サンライトボム"));
         }
-        this.b = mathop("floor", (N(this.rt.daysSince2000()) + N(0.2666)));
-        this.Starter.add(this.Temp1_2.item((N(mod((N(this.d) - N((N(letterOf(this.b, S(this.b).length)) + N(1)))), this.Temp1_2.length)) + N(1))));
+        this.b = mathop("floor", N(this.rt.daysSince2000()) + 0.2666);
+        this.Starter.add(this.Temp1_2.item(N(mod(N(this.d) - (N(letterOf(this.b, S(this.b).length)) + 1), this.Temp1_2.length)) + 1));
         this.Starter.add("1");
         this.Starter.add(this.a);
+        // ペット集計: Pet data（10 フィールド × n）の 3・6 番を 0 に戻しつつ、
+        // Menu[88] に解放済みペット数を数える（作者のエントリより前は作者以外なら
+        // 一律 3 に上書きされる。自分のエントリがあれば Menu[89] にその番号）
         G.Guard.deleteAll();
         this.a = "0";
-        const _cnt129 = Math.max(0, Math.floor(N((N(G.Pet_data.length) / N(10)))));
-        for (let _rep129 = 0; _rep129 < _cnt129; _rep129++) {
-          G.Pet_data.replace((N(this.a) + N(3)), "0");
-          G.Pet_data.replace((N(this.a) + N(6)), "0");
-          if (B((compare((N(this.a) + N(1)), G.Pet_data.itemNum("uk-400")) < 0))) {
-            G.Menu.replace(88, (N(G.Menu.item(88)) + N(1)));
-            if (B((!B(equals(this.rt.username, "uk-400"))))) {
+        const petCount = Math.max(0, Math.floor(N(G.Pet_data.length) / 10));
+        for (let i = 0; i < petCount; i++) {
+          G.Pet_data.replace(N(this.a) + 3, "0");
+          G.Pet_data.replace(N(this.a) + 6, "0");
+          if (B(compare(N(this.a) + 1, G.Pet_data.itemNum("uk-400")) < 0)) {
+            G.Menu.replace(88, N(G.Menu.item(88)) + 1);
+            if (!B(equals(this.rt.username, "uk-400"))) {
               G.Menu.replace(88, "3");
             }
-          } else {
-            if (B(equals(G.Pet_data.item((N(this.a) + N(1))), this.rt.username))) {
-              G.Menu.replace(88, (N(G.Menu.item(88)) + N(1)));
-              G.Menu.replace(89, (N(this.a) / N(10)));
-            }
+          } else if (B(equals(G.Pet_data.item(N(this.a) + 1), this.rt.username))) {
+            G.Menu.replace(88, N(G.Menu.item(88)) + 1);
+            G.Menu.replace(89, N(this.a) / 10);
           }
-          this.a = N(this.a) + N(10);
+          this.a = N(this.a) + 10;
           if (!this.rt.warpActive) yield;
         }
+        // Character status: Character_2（15 フィールド × n）の属性列 3..8 ごとに
+        // 最小値と最大値を集める（12 項目 = min/max × 6）
         this.Character_status.deleteAll();
         this.a = "2";
-        const _cnt130 = Math.max(0, Math.floor(N(6)));
-        for (let _rep130 = 0; _rep130 < _cnt130; _rep130++) {
-          this.a = N(this.a) + N(1);
+        for (let col = 0; col < 6; col++) {
+          this.a = N(this.a) + 1;
           this.b = "0";
           this.c = "99999";
           this.d = "-99999";
-          const _cnt131 = Math.max(0, Math.floor(N((N(G.Character_2.length) / N(15)))));
-          for (let _rep131 = 0; _rep131 < _cnt131; _rep131++) {
-            if (B((!B(equals(G.Character_2.item((N((N(mathop("floor", (N((N(this.b) + N(this.a))) / N(15)))) * N(15))) + N(1))), "-"))))) {
-              this.e = G.Character_2.item((N(this.b) + N(this.a)));
-              if (B((compare(this.e, this.c) < 0))) {
+          const charCount = Math.max(0, Math.floor(N(G.Character_2.length) / 15));
+          for (let i = 0; i < charCount; i++) {
+            if (!B(equals(G.Character_2.item(N(mathop("floor", (N(this.b) + N(this.a)) / 15)) * 15 + 1), "-"))) {
+              this.e = G.Character_2.item(N(this.b) + N(this.a));
+              if (B(compare(this.e, this.c) < 0)) {
                 this.c = this.e;
               }
-              if (B((compare(this.d, this.e) < 0))) {
+              if (B(compare(this.d, this.e) < 0)) {
                 this.d = this.e;
               }
             }
-            this.b = N(this.b) + N(15);
+            this.b = N(this.b) + 15;
             if (!this.rt.warpActive) yield;
           }
           this.Character_status.add(this.c);
           this.Character_status.add(this.d);
           if (!this.rt.warpActive) yield;
         }
+        // Inventory_2: 5 スロット × 6 フィールド（名前 2 + 数値 4）の空枠 + 末尾 "1"
         G.Inventory_2.deleteAll();
-        const _cnt132 = Math.max(0, Math.floor(N(5)));
-        for (let _rep132 = 0; _rep132 < _cnt132; _rep132++) {
-          const _cnt133 = Math.max(0, Math.floor(N(2)));
-          for (let _rep133 = 0; _rep133 < _cnt133; _rep133++) {
+        for (let slot = 0; slot < 5; slot++) {
+          for (let i = 0; i < 2; i++) {
             G.Inventory_2.add("");
             if (!this.rt.warpActive) yield;
           }
-          const _cnt134 = Math.max(0, Math.floor(N(4)));
-          for (let _rep134 = 0; _rep134 < _cnt134; _rep134++) {
+          for (let i = 0; i < 4; i++) {
             G.Inventory_2.add("0");
             if (!this.rt.warpActive) yield;
           }
@@ -6191,6 +6135,7 @@ export class Pen_All extends Sprite {
         }
         G.Inventory_2.add("1");
         G.Temp_inventory.deleteAll();
+        // スカラーの初期値
         G.X = "0";
         G.Y = "0";
         G.X_Y = "0/0";
@@ -6239,7 +6184,8 @@ export class Pen_All extends Sprite {
         G.Select_pet = "-1";
         G.Pet_animation = "0";
         G.Frame = "0";
-        G.Creator = (N((B(S(this.rt.username).toLowerCase().includes(S("k-400").toLowerCase())) || B((B(equals(this.rt.username, "uk-300")) || B((B(equals(this.rt.username, "kz-104")) || B((B(equals(this.rt.username, "urukazu")) || B((B(equals(this.rt.username, "Takomaru-s")) || B((B(equals(this.rt.username, "011208tree")) || B((B(equals(this.rt.username, "TACT-AIM")) || B(equals(this.rt.username, "Nichium")))))))))))))))) - N(0));
+        // Creator フラグ: 作者と協力者のユーザー名かどうか
+        G.Creator = N(B(S(this.rt.username).toLowerCase().includes("k-400")) || B(equals(this.rt.username, "uk-300")) || B(equals(this.rt.username, "kz-104")) || B(equals(this.rt.username, "urukazu")) || B(equals(this.rt.username, "Takomaru-s")) || B(equals(this.rt.username, "011208tree")) || B(equals(this.rt.username, "TACT-AIM")) || B(equals(this.rt.username, "Nichium"))) - 0;
         if (B(equals(this.rt.language, "日本語"))) {
           G.Language = "1";
         } else {
@@ -6252,7 +6198,9 @@ export class Pen_All extends Sprite {
 
   // procedure: "Set size %s %s"
   *Set_size(size: any, costume: any): ScriptGen {
-      if (B((compare(size, "100") < 0))) {
+      // サイズを設定する。100 未満なら "Small"、それ以外は "Pen" コスチュームに
+      // 一瞬切り替えてから（当たり判定用のサイズ計測）目的のコスチュームへ戻す。
+      if (B(compare(size, "100") < 0)) {
         this.switchCostume("Small");
       } else {
         this.switchCostume("Pen");
@@ -6664,27 +6612,41 @@ export class Pen_All extends Sprite {
 
   // procedure: "Search first [b] %s %s"
   *Search_first__b(type: any, sound: any): ScriptGen {
-      if (B((B((compare("0", sound) < 0)) || B((B(equals(this.First_number, "-")) || B((!B(equals(this.First_type, type))))))))) {
+      // 最寄りのプレイヤーを探し、First number（ID）と First distance（距離）へ返す。
+      // 結果はキャッシュされ、sound > 0 のとき、前回と type が違うとき、
+      // または未探索（First number が "-"）のときだけ再探索する。
+      // 探索は二乗距離で行い、最後に sqrt する（type "M" だけは早期 return のため
+      // 二乗のまま返る。原作のクセ）。
+      //   type "E": 敵（チームが違う） / "T": 味方（発射者以外） / "U": 同チーム /
+      //   "M": 自分自身。候補は CLOUD の 16 番（Not hit）が "0" で、
+      //   sound < 相手の 23 番（Sound）のものだけ。
+      if (B(compare("0", sound) < 0) || B(equals(this.First_number, "-")) || !B(equals(this.First_type, type))) {
+        const dist2 = (x1: any, y1: any, x2: any, y2: any) =>
+          (N(x1) - N(x2)) * (N(x1) - N(x2)) + (N(y1) - N(y2)) * (N(y1) - N(y2));
         this.First_number = "0";
         this.First_distance = "99999999";
         if (B(equals(type, "M"))) {
           this.First_number = G.ID;
-          this.First_distance = (N((N((N(G.X) - N(this.Temp1_2.item(3)))) * N((N(G.X) - N(this.Temp1_2.item(3)))))) + N((N((N(G.Y) - N(this.Temp1_2.item(4)))) * N((N(G.Y) - N(this.Temp1_2.item(4)))))));
+          this.First_distance = dist2(G.X, G.Y, this.Temp1_2.item(3), this.Temp1_2.item(4));
           this.First_type = type;
-          if (B(equals(type, "M"))) {
-            return;
-          }
+          return;
         }
-        if (B((B(equals(G.Not_hit, "0")) && B(equals(G.Buff_effect.item(12), "0"))))) {
+        if (B(equals(G.Not_hit, "0")) && B(equals(G.Buff_effect.item(12), "0"))) {
           this.e = "0";
           this.First_type = type;
-          const _cnt143 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
-          for (let _rep143 = 0; _rep143 < _cnt143; _rep143++) {
-            if (B(equals(G.CLOUD.item((N(this.e) + N(16))), "0"))) {
-              this.f = (N((N((N(G.CLOUD.item((N(this.e) + N(3)))) - N(this.Temp1_2.item(3)))) * N((N(G.CLOUD.item((N(this.e) + N(3)))) - N(this.Temp1_2.item(3)))))) + N((N((N(G.CLOUD.item((N(this.e) + N(4)))) - N(this.Temp1_2.item(4)))) * N((N(G.CLOUD.item((N(this.e) + N(4)))) - N(this.Temp1_2.item(4)))))));
-              if (B((B((compare(this.f, this.First_distance) < 0)) && B((B((B(equals(type, "E")) && B((!B(equals(this.Bullet_team_ID, G.CLOUD.item((N(this.e) + N(12))))))))) || B((B((B(equals(type, "T")) && B((B((!B(equals(this.Temp1_2.item(1), G.CLOUD.item((N(this.e) + N(1))))))) && B(equals(this.Bullet_team_ID, G.CLOUD.item((N(this.e) + N(12))))))))) || B((B(equals(type, "U")) && B(equals(this.Bullet_team_ID, G.CLOUD.item((N(this.e) + N(12)))))))))))))) {
-                if (B((compare(sound, G.CLOUD.item((N(this.e) + N(23)))) < 0))) {
-                  this.First_number = G.CLOUD.item((N(this.e) + N(1)));
+          const records = Math.max(0, Math.floor(N(G.CLOUD.length) / N(G.Number_of_data)));
+          for (let i = 0; i < records; i++) {
+            const base = N(this.e);
+            if (B(equals(G.CLOUD.item(base + 16), "0"))) {
+              this.f = dist2(G.CLOUD.item(base + 3), G.CLOUD.item(base + 4), this.Temp1_2.item(3), this.Temp1_2.item(4));
+              const sameTeam = B(equals(this.Bullet_team_ID, G.CLOUD.item(base + 12)));
+              const matches =
+                (B(equals(type, "E")) && !sameTeam) ||
+                (B(equals(type, "T")) && !B(equals(this.Temp1_2.item(1), G.CLOUD.item(base + 1))) && sameTeam) ||
+                (B(equals(type, "U")) && sameTeam);
+              if (B(compare(this.f, this.First_distance) < 0) && matches) {
+                if (B(compare(sound, G.CLOUD.item(base + 23)) < 0)) {
+                  this.First_number = G.CLOUD.item(base + 1);
                   this.First_distance = this.f;
                 }
               }
@@ -6693,8 +6655,9 @@ export class Pen_All extends Sprite {
             if (!this.rt.warpActive) yield;
           }
         } else {
+          // ダミーモード: ダミー人形との距離を返す
           this.First_number = G.ID;
-          this.First_distance = (N((N((N(this.Dummy_X) - N(this.Temp1_2.item(3)))) * N((N(this.Dummy_X) - N(this.Temp1_2.item(3)))))) + N((N((N(this.Dummy_Y) - N(this.Temp1_2.item(4)))) * N((N(this.Dummy_Y) - N(this.Temp1_2.item(4)))))));
+          this.First_distance = dist2(this.Dummy_X, this.Dummy_Y, this.Temp1_2.item(3), this.Temp1_2.item(4));
         }
         this.First_distance = mathop("sqrt", this.First_distance);
       }
@@ -10362,15 +10325,18 @@ export class Pen_All extends Sprite {
 
   // procedure: "Data cut 3 to 2 %s"
   *Data_cut_3_to_2(data: any): ScriptGen {
-      this.a = Math.round(N((N(data) - N(1))));
-      if (B((compare(this.a, "0") < 0))) {
+      // 数値を round(data - 1) して [0, 99] に丸め、1 桁なら 0 埋めして
+      // Temp1_2 の末尾へ追加する（クラウド送信用の 2 桁パック部品）。
+      // 2 桁に整った場合は数値のまま、0 埋めした場合は文字列になる。
+      this.a = Math.round(N(data) - 1);
+      if (B(compare(this.a, "0") < 0)) {
         this.a = "0";
       }
-      if (B((compare("99", this.a) < 0))) {
+      if (B(compare("99", this.a) < 0)) {
         this.a = "99";
       }
       if (B(equals(S(this.a).length, "1"))) {
-        this.a = (S("0") + S(this.a));
+        this.a = S("0") + S(this.a);
       }
       this.Temp1_2.add(this.a);
   }
@@ -13303,32 +13269,38 @@ export class Pen_All extends Sprite {
   *ID_check(level: any): ScriptGen {
     this.rt.pushWarp();
     try {
+        // 自分のプレイヤー ID（4 桁）の重複チェックと振り直し。
+        // 禁止 ID は "0000" とチーム ID の "1000" / "2000"。
+        // level "1": まず振り直し、CLOUD に同 ID が無くなるまで繰り返す。
+        // level "2": 同 ID のレコードがちょうど 1 つ（自分だけ）なら維持し、
+        //   それ以外なら 1 回だけ振り直して終わる。
+        const rt = this.rt;
+        const rollId = function* (): ScriptGen {
+          G.ID = "0000";
+          while (B(equals(G.ID, "0000")) || B(equals(G.ID, "1000")) || B(equals(G.ID, "2000"))) {
+            G.ID = S(random(0, 9)) + S(S(random(0, 9)) + S(S(random(0, 9)) + S(random(0, 9))));
+            if (!rt.warpActive) yield;
+          }
+        };
         this.b = "1";
         while (!B(equals(this.b, "0"))) {
           if (B(equals(level, "1"))) {
-            G.ID = "0000";
-            while (!B((!B((B(equals(G.ID, "0000")) || B((B(equals(G.ID, "1000")) || B(equals(G.ID, "2000"))))))))) {
-              G.ID = (S(random(0, 9)) + S((S(random(0, 9)) + S((S(random(0, 9)) + S(random(0, 9)))))));
-              if (!this.rt.warpActive) yield;
-            }
+            yield* rollId();
           }
+          // CLOUD 内で同じ ID のレコード数を数える（b がその数になる）
           this.a = "0";
           this.b = "0";
-          const _cnt261 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
-          for (let _rep261 = 0; _rep261 < _cnt261; _rep261++) {
-            if (B(equals(G.CLOUD.item((N(this.a) + N(1))), G.ID))) {
-              this.b = N(this.b) + N(1);
+          const records = Math.max(0, Math.floor(N(G.CLOUD.length) / N(G.Number_of_data)));
+          for (let i = 0; i < records; i++) {
+            if (B(equals(G.CLOUD.item(N(this.a) + 1), G.ID))) {
+              this.b = N(this.b) + 1;
             }
             this.a = N(this.a) + N(G.Number_of_data);
             if (!this.rt.warpActive) yield;
           }
           if (B(equals(level, "2"))) {
-            if (B((!B(equals(this.b, "1"))))) {
-              G.ID = "0000";
-              while (!B((!B((B(equals(G.ID, "0000")) || B((B(equals(G.ID, "1000")) || B(equals(G.ID, "2000"))))))))) {
-                G.ID = (S(random(0, 9)) + S((S(random(0, 9)) + S((S(random(0, 9)) + S(random(0, 9)))))));
-                if (!this.rt.warpActive) yield;
-              }
+            if (!B(equals(this.b, "1"))) {
+              yield* rollId();
             }
             this.b = "0";
           }
@@ -13341,42 +13313,48 @@ export class Pen_All extends Sprite {
 
   // procedure: "Set pet position"
   *Set_pet_position(): ScriptGen {
-      if (B((!B(equals(G.Select_pet, "-1"))))) {
-        this.a = G.Pet_data.item((N((N(G.Select_pet) * N(10))) + N(7)));
+      // 選択中のペットの表示位置（Menu[80..84]）を更新する。
+      // Pet data の 7 番がモード: "2" は頭上追従（角度 Menu[84] の周囲 50 px）、
+      // それ以外は一定間隔でランダムな近傍へ。実際の座標は CSM menu の
+      // "M"（目標へ speed 分の 1 ずつ FPS_temp 倍で接近）で Menu[82]/[83] に滑らかに入り、
+      // Pet x / Pet y は自分との相対位置（±400 でクランプ）。
+      if (!B(equals(G.Select_pet, "-1"))) {
+        this.a = G.Pet_data.item(N(G.Select_pet) * 10 + 7);
         if (B(equals(this.a, "2"))) {
-          G.Menu.replace(80, (N(G.X) + N((N(mathop("sin", G.Menu.item(84))) * N(50)))));
-          G.Menu.replace(81, (N(G.Y) + N((N(mathop("cos", G.Menu.item(84))) * N(50)))));
+          G.Menu.replace(80, N(G.X) + N(mathop("sin", G.Menu.item(84))) * 50);
+          G.Menu.replace(81, N(G.Y) + N(mathop("cos", G.Menu.item(84))) * 50);
           this.b = "8";
         } else {
-          if (B(equals(mod(this.Frame_cutter, (N(0.75) * N(G.FPS))), "0"))) {
-            G.Menu.replace(80, (N(G.X) + N(random(-75, 75))));
-            G.Menu.replace(81, (N(G.Y) + N(random(-75, 75))));
+          if (B(equals(mod(this.Frame_cutter, N(0.75) * N(G.FPS)), "0"))) {
+            G.Menu.replace(80, N(G.X) + N(random(-75, 75)));
+            G.Menu.replace(81, N(G.Y) + N(random(-75, 75)));
           }
           this.b = "6";
         }
         yield* this.CSM_menu("82", G.Menu.item(80), "M", this.b);
         yield* this.CSM_menu("83", G.Menu.item(81), "M", this.b);
-        G.Pet_x = (N(G.Menu.item(82)) - N(G.X));
-        G.Pet_y = (N(G.Menu.item(83)) - N(G.Y));
-        if (B((compare(G.Pet_x, "-400") < 0))) {
+        G.Pet_x = N(G.Menu.item(82)) - N(G.X);
+        G.Pet_y = N(G.Menu.item(83)) - N(G.Y);
+        if (B(compare(G.Pet_x, "-400") < 0)) {
           G.Pet_x = "-400";
         }
-        if (B((compare("400", G.Pet_x) < 0))) {
+        if (B(compare("400", G.Pet_x) < 0)) {
           G.Pet_x = "400";
         }
-        if (B((compare(G.Pet_y, "-400") < 0))) {
+        if (B(compare(G.Pet_y, "-400") < 0)) {
           G.Pet_y = "-400";
         }
-        if (B((compare("400", G.Pet_y) < 0))) {
+        if (B(compare("400", G.Pet_y) < 0)) {
           G.Pet_y = "400";
         }
         if (B(equals(this.a, "0"))) {
-          this.b = (N(G.Menu.item(80)) - N(G.Menu.item(82)));
-          this.c = (N(G.Menu.item(81)) - N(G.Menu.item(83)));
-          this.b = (N(mathop("atan", (N(this.b) / N(this.c)))) + N((N((compare(this.c, "0") < 0)) * N(180))));
-          G.Pet_direction = N(G.Pet_direction) + N((N((N(mod((N((N(this.b) - N(G.Pet_direction))) + N(180)), 360)) - N(180))) / N(4)));
+          // モード 0 は目標方向へ Pet direction を 1/4 ずつ回す
+          this.b = N(G.Menu.item(80)) - N(G.Menu.item(82));
+          this.c = N(G.Menu.item(81)) - N(G.Menu.item(83));
+          this.b = N(mathop("atan", N(this.b) / N(this.c))) + N(compare(this.c, "0") < 0) * 180;
+          G.Pet_direction = N(G.Pet_direction) + (mod(N(this.b) - N(G.Pet_direction) + 180, 360) - 180) / 4;
         }
-        if (B((B(equals(this.a, "1")) || B(equals(this.a, "2"))))) {
+        if (B(equals(this.a, "1")) || B(equals(this.a, "2"))) {
           yield* this.CSM_menu("84", "2", "C", "");
           G.Pet_direction = G.Menu.item(84);
         }
@@ -13424,6 +13402,8 @@ export class Pen_All extends Sprite {
 
   // procedure: "Reset val %s %s %s"
   *Reset_val(v_name: any, sec: any, before: any): ScriptGen {
+      // 遅延リセット: sec 秒待ってから、値が before のまま変わっていなければ戻す。
+      // スクリプト側が broadcast 等で並行に起動する前提の手順。
       yield { waitSeconds: N(sec) };
       if (B(equals(v_name, "Sniping player"))) {
         if (B(equals(before, "0"))) {
@@ -13434,7 +13414,8 @@ export class Pen_All extends Sprite {
       }
       if (B(equals(v_name, "Team"))) {
         if (B(equals(before, "1"))) {
-          if (B(equals((N(G.Team.contains((S("1") + S(G.Team_ID)))) - N(0)), "1"))) {
+          // チームに自分 1 人だけが残っていたら解散してソロに戻る
+          if (B(equals(N(G.Team.contains(S("1") + S(G.Team_ID))) - 0, "1"))) {
             if (B(equals(G.TEAMMODE, "0"))) {
               G.Team_color = "0";
               G.Team_ID = G.ID;
@@ -13806,13 +13787,17 @@ export class Pen_All extends Sprite {
 
   // procedure: "Add combat data %s %s %s"
   *Add_combat_data(type: any, val1: any, val2: any): ScriptGen {
+      // 戦闘レコードを G.Combat data へ 7 フィールドで追加する
+      // [種別, OtherCP, CP_freq, val1, val2（相手 ID）, Special weapon,
+      //  相手レコードの 45 番フィールド]。Combat rating が集計に使う。
+      // 追加のたびに CP_freq は 0 に戻る。
       G.Combat_data.add(type);
       G.Combat_data.add(this.OtherCP);
       G.Combat_data.add(G.CP_freq);
       G.Combat_data.add(val1);
       G.Combat_data.add(val2);
       G.Combat_data.add(G.Special_weapon);
-      G.Combat_data.add(G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(val2))) + N(44))));
+      G.Combat_data.add(G.CLOUD.item(N(G.ID_num.item(G.IDs.itemNum(val2))) + 44));
       G.CP_freq = "0";
   }
 

@@ -13,10 +13,11 @@
 //   chat(2) skillType(2) skillVal(4) f44(1) f45(1) f47-49(3×3,-500)
 //   f50(3,-100) f52(1) f53(1) f54(2,-50) f55(2,-50) f56(4) f61(3,-550)
 //   name(名前コード 5 文字)
-// デコード結果 Pickupped は 62 項目。レコード本体は 59 フィールドで、
-// 新規プレイヤーは項目 1..58 + パックした名前（59）で追加される。
-// 既存プレイヤーのマージでは項目 60..62 も処理対象になり、
-// 61・62 は次のレコードのフィールド 2・3 に書き込まれる（原作のクセ）。
+// デコード結果 Pickupped は 62 項目で、レコードも 62 フィールド構成
+// （G.Cloud_memo のフィールド名一覧と一致: 59=Combat Power, 60=MVP rec,
+// 61=Team score dif, 62=User name）。G.Number_of_data は起動時に Set val が
+// Cloud_memo の長さ 62 に設定する（globals の初期値 59 は起動前の仮値）。
+// 新規プレイヤーは項目 1..61 + パックした名前（62 番）で追加される。
 function makeCtx() {
   const t = {};
   return new Proxy(t, {
@@ -70,6 +71,7 @@ function resetAll() {
   G.Buff_effect.replace(10, '3');
   G.Motion.deleteAll(); for (let i = 0; i < 10; i++) G.Motion.add('0');
   G.ID = '5555'; G.X = '0'; G.Y = '0'; G.Frame = '1'; G.FPS_temp = 0.57;
+  G.Number_of_data = '62'; // 起動時に Set val が Cloud_memo の長さへ設定する値
   G.Combat_data.deleteAll(); G.Bullet_and_effect.deleteAll();
   G.Skill_point = '0'; pen.Match_damage = '0';
   pen.Cloud_check.deleteAll(); pen.Pickupped.deleteAll();
@@ -113,11 +115,11 @@ rt.username = 'unittest';
 
 // ---- Find player [a]: レコード先頭オフセット（0始まり）か -1 ----
 resetAll();
-for (let i = 0; i < 118; i++) G.CLOUD.add('0');
-G.CLOUD.replace(1, '1111'); G.CLOUD.replace(60, '2222');
+for (let i = 0; i < 124; i++) G.CLOUD.add('0');
+G.CLOUD.replace(1, '1111'); G.CLOUD.replace(63, '2222');
 pen.Pickupped.add('2222');
 drive(pen.Find_player__a());
-expectEq('find: second record offset', pen.a, '59');
+expectEq('find: second record offset', pen.a, '62');
 pen.Pickupped.replace(1, '9999');
 drive(pen.Find_player__a());
 expectEq('find: missing is -1', pen.a, '-1');
@@ -188,9 +190,12 @@ expectEq('load: [24] (-100)/100', pen.Pickupped.item(24), '2.5');
 expectEq('load: [51] static slot', pen.Pickupped.item(51), '0000');
 expectEq('load: [61] -550', pen.Pickupped.item(61), '50');
 expectEq('load: [62] name decoded', pen.Pickupped.item(62), '==Z');
-expectEq('load: CLOUD is one record', G.CLOUD.length, '59');
+expectEq('load: CLOUD is one record', G.CLOUD.length, '62');
 expectEq('load: CLOUD f1', G.CLOUD.item(1), '1234');
-expectEq('load: CLOUD f59 packed name', G.CLOUD.item(59), '-!!!!!!!!!!!!!!!!!!');
+expectEq('load: CLOUD f59 verbatim', G.CLOUD.item(59), '-');
+expectEq('load: CLOUD f60 dash', G.CLOUD.item(60), '-');
+expectEq('load: CLOUD f61', G.CLOUD.item(61), '50');
+expectEq('load: CLOUD f62 packed name', G.CLOUD.item(62), '==!!!!!!!!!!!!!!!!!!');
 expectEq('load: Cloud_check added', JSON.stringify(arr(pen.Cloud_check)), JSON.stringify(['0']));
 expectEq('load: no blocked entry', G.Blocked_player.length, '0');
 
@@ -204,21 +209,23 @@ drive(pen.Load_cloud_data('1', '=' + buildRecord({ seq: '10001', ver: '4' })));
 expectEq('load: version gate keeps CLOUD', JSON.stringify(arr(G.CLOUD)), snap1);
 expectEq('load: version gate stops early', pen.Pickupped.length, '2');
 
-// ---- マージ経路: 補間キュー / スナップ / 次レコードへの spill ----
+// ---- マージ経路: 補間キュー / スナップ / 自レコード内フィールド ----
 drive(pen.Load_cloud_data('2', '=' + buildRecord({ id: '7777', team: '7777', f31: '7777' })));
-expectEq('merge: second record appended', G.CLOUD.length, '118');
+expectEq('merge: second record appended', G.CLOUD.length, '124');
 G.IDs.deleteAll(); G.IDs.add('1234'); G.IDs.add('7777');
-G.ID_num.deleteAll(); G.ID_num.add('1'); G.ID_num.add('60');
+G.ID_num.deleteAll(); G.ID_num.add('1'); G.ID_num.add('63');
 drive(pen.Load_cloud_data('1', '=' + buildRecord({ seq: '10001', x: '6100', y: '4600' })));
 expectEq('merge: X queued, not replaced', G.CLOUD.item(3), '1000');
 expectEq('merge: Y snapped over 500', G.CLOUD.item(4), '-400');
 const mv = arr(pen.Player_movement);
 expectEq('merge: 8 movement records', mv.length, '32');
 expectEq('merge: @3 target', JSON.stringify(mv.slice(0, 4)), JSON.stringify(['@3', '0', 3, 1100]));
-expectEq('spill: next rec f1 kept (-)', G.CLOUD.item(60), '7777');
-expectEq('spill: next rec f2 = item61', G.CLOUD.item(61), '50');
-expectEq('spill: next rec f3 = item62', G.CLOUD.item(62), '==Z');
-expectEq('merge: name field untouched', G.CLOUD.item(59), '-!!!!!!!!!!!!!!!!!!');
+expectEq('merge: own f60 from queue', G.CLOUD.item(60), '-');
+expectEq('merge: own f61 updated', G.CLOUD.item(61), '50');
+// 名前マージは c=0 で letter 0（""）を読むため先頭ペアがずれて "==" が増える（原作のクセ）
+expectEq('merge: packed name rebuilt', G.CLOUD.item(62), '====!!!!!!!!!!!!!!!!');
+expectEq('merge: next rec f2 intact', G.CLOUD.item(64), '10000');
+expectEq('merge: next rec f3 intact', G.CLOUD.item(65), '1000');
 
 // 古い seq は IDY チェックで棄却
 const snap2 = JSON.stringify(arr(G.CLOUD));
@@ -268,7 +275,7 @@ expectEq('hit kill: screen effect', JSON.stringify(arr(pen.Screen_effect).slice(
 // ---- Cloud(): ハウスキーピング ----
 resetAll();
 G.DATA.deleteAll(); for (let i = 0; i < 10; i++) G.DATA.add('=');
-for (let i = 0; i < 59; i++) G.CLOUD.add('0');
+for (let i = 0; i < 62; i++) G.CLOUD.add('0');
 G.CLOUD.replace(1, '1234'); G.CLOUD.replace(5, '100');
 G.ID = '1234'; G.X = '111'; G.Y = '222';
 pen.Cloud_check.add('10');
@@ -296,7 +303,7 @@ expectEq('wipe: Y lands on field 3', G.CLOUD.item(3), '222');
 // セーブ: ID が 4 文字のときだけ、10 本のうちランダムな 1 本へ書く
 resetAll();
 G.DATA.deleteAll(); for (let i = 0; i < 10; i++) G.DATA.add('=');
-for (let i = 0; i < 59; i++) G.CLOUD.add('0');
+for (let i = 0; i < 62; i++) G.CLOUD.add('0');
 G.CLOUD.replace(1, '1234');
 G.ID = '1234'; G.Cloud_data = 'SAVEDATA';
 pen.Cloud_check.add('0');
