@@ -1767,12 +1767,16 @@ export class Pen_All extends Sprite {
 
   // procedure: "Draw text %s %s %s %s"
   *Draw_text(text: any, size: any, position: any, X: any): ScriptGen {
+    // フォントコスチュームを1文字ずつスタンプして文字列を描く。
+    // position "R"/"C" のときは先に計測パスで幅を測ってから本描画する（2パス）。
+    // "`" は改行、空白は詰めるだけ。カウンタ Font_size___Draw[88] は
+    // 呼び出し後も文字数を持ったまま残る（次の呼び出しの先頭で 0 に戻る）。
       this.rotationStyle = "don't rotate";
       if (B((B(equals(position, "R")) || B(equals(position, "C"))))) {
         this.setX(-220);
         this.Font_size___Draw.replace(88, "0");
-        const _cnt6 = Math.max(0, Math.floor(N(S(text).length)));
-        for (let _rep6 = 0; _rep6 < _cnt6; _rep6++) {
+        const textLen = Math.max(0, Math.floor(N(S(text).length)));
+        for (let r = 0; r < textLen; r++) {
           this.Font_size___Draw.replace(88, (N(this.Font_size___Draw.item(88)) + N(1)));
           if (B(equals(letterOf(text, this.Font_size___Draw.item(88)), "`"))) {
             yield* this.Pen_mode();
@@ -1802,8 +1806,9 @@ export class Pen_All extends Sprite {
         this.setX((N(X) - N((N((N(this.x) + N(220))) / N(2)))));
       }
       this.Font_size___Draw.replace(88, "0");
-      const _cnt7 = Math.max(0, Math.floor(N(S(text).length)));
-      for (let _rep7 = 0; _rep7 < _cnt7; _rep7++) {
+      // 本描画パス（計測パスと同じ走査でスタンプする）
+      const textLen = Math.max(0, Math.floor(N(S(text).length)));
+      for (let r = 0; r < textLen; r++) {
         this.Font_size___Draw.replace(88, (N(this.Font_size___Draw.item(88)) + N(1)));
         if (B(equals(letterOf(text, this.Font_size___Draw.item(88)), "`"))) {
           yield* this.Pen_mode();
@@ -1831,7 +1836,6 @@ export class Pen_All extends Sprite {
       this.setX(X);
       yield* this.Pen_mode();
   }
-
   // procedure: "All %b" (warp)
   *All(UI_closed: any): ScriptGen {
     this.rt.pushWarp();
@@ -3814,10 +3818,11 @@ export class Pen_All extends Sprite {
   }
   // procedure: "Pen mode"
   *Pen_mode(): ScriptGen {
+    // ペン描画用のコスチュームに戻す。size = 1/0 = Infinity は原作の常套で、
+    // スタンプ系の前後に挟んで描画状態をリセットする役割。
       this.switchCostume("Pen");
       this.size = N((N(1) / N(0)));
   }
-
   // procedure: "Load cloud data %s %s"
   *Load_cloud_data(number: any, v_var: any): ScriptGen {
       // クラウド変数 number の内容（"=" + 数字文字列）を解読し、G.CLOUD へ反映する。
@@ -5152,25 +5157,26 @@ export class Pen_All extends Sprite {
   }
   // procedure: "Set player data temp [b]"
   *Set_player_data_temp__b(): ScriptGen {
+    // a が指すレコード（CLOUD の a+1 .. a+Number_of_data）を Temp1_2 へ丸ごとコピーする。
       this.Temp1_2.deleteAll();
       this.b = "0";
-      const _cnt87 = Math.max(0, Math.floor(N(G.Number_of_data)));
-      for (let _rep87 = 0; _rep87 < _cnt87; _rep87++) {
+      const fields = Math.max(0, Math.floor(N(G.Number_of_data)));
+      for (let r = 0; r < fields; r++) {
         this.b = N(this.b) + N(1);
         this.Temp1_2.add(G.CLOUD.item((N(this.a) + N(this.b))));
         if (!this.rt.warpActive) yield;
       }
   }
-
   // procedure: "Draw square" (warp)
   *Draw_square(): ScriptGen {
     this.rt.pushWarp();
     try {
+    // 画面にグリッド線（50px 間隔）を引く（warp）。カメラ位置の mod 50 でスクロールに追随する。
         this.a = mathop("floor", (N((N((N(-240) / N(G.Zoom_temp))) + N(25))) / N(50)));
         this.setPenColor("#b5b5b5");
         this.setPenSize((N(2) * N(G.Zoom_temp)));
-        const _cnt88 = Math.max(0, Math.floor(N((N((N(mathop("abs", this.a)) * N(2))) + N(1)))));
-        for (let _rep88 = 0; _rep88 < _cnt88; _rep88++) {
+        const vLines = Math.max(0, Math.floor(N((N((N(mathop("abs", this.a)) * N(2))) + N(1)))));
+        for (let r = 0; r < vLines; r++) {
           this.gotoXY((N((N((N((N(this.a) * N(50))) - N(25))) + N(mod((N(0) - N(G.All_camera_x)), 50)))) * N(G.Zoom_temp)), 180);
           this.penDown();
           this.gotoXY((N((N((N((N(this.a) * N(50))) - N(25))) + N(mod((N(0) - N(G.All_camera_x)), 50)))) * N(G.Zoom_temp)), -180);
@@ -5179,8 +5185,8 @@ export class Pen_All extends Sprite {
           if (!this.rt.warpActive) yield;
         }
         this.a = mathop("floor", (N((N((N(180) / N(G.Zoom_temp))) + N(25))) / N(50)));
-        const _cnt89 = Math.max(0, Math.floor(N((N((N(this.a) * N(2))) + N(1)))));
-        for (let _rep89 = 0; _rep89 < _cnt89; _rep89++) {
+        const hLines = Math.max(0, Math.floor(N((N((N(this.a) * N(2))) + N(1)))));
+        for (let r = 0; r < hLines; r++) {
           this.gotoXY(-240, (N((N((N((N(this.a) * N(50))) - N(25))) + N(mod((N(0) - N(G.All_camera_y)), 50)))) * N(G.Zoom_temp)));
           this.penDown();
           this.gotoXY(240, (N((N((N((N(this.a) * N(50))) - N(25))) + N(mod((N(0) - N(G.All_camera_y)), 50)))) * N(G.Zoom_temp)));
@@ -5192,7 +5198,6 @@ export class Pen_All extends Sprite {
       this.rt.popWarp();
     }
   }
-
   // procedure: "Draw wall & object %s %s %s %s %s %s"
   *Draw_wall___object(size: any, Max_X: any, Max_Y: any, X: any, Y: any, Zoom_temp: any): ScriptGen {
       // 壁・オブジェクトの描画。Wall___object は 7 フィールドレコード
@@ -5587,6 +5592,9 @@ export class Pen_All extends Sprite {
   }
   // procedure: "Draw inventory [a,b,c] %s %s"
   *Draw_inventory__a_b_c(number: any, v_length: any): ScriptGen {
+    // インベントリ1スロットの描画: 枠（選択中は赤、呪いは色が明滅）、
+    // 残量バー 18 段、アイコンのスタンプ、サブ武器のチャージピップ。
+    // number はスロット先頭オフセット（0/6/12/18/24）、v_length は枠の横幅。
       this.c = (N(S(G.Inventory_2.item((N(number) + N(2)))).toLowerCase().includes(S("呪い").toLowerCase())) - N(0));
       if (B(equals(G.Inventory_2.item(31), (N((N(number) / N(6))) + N(1))))) {
         this.setPenColor("#ff0000");
@@ -5637,8 +5645,8 @@ export class Pen_All extends Sprite {
         }
       }
       this.setPenSize(3);
-      const _cnt97 = Math.max(0, Math.floor(N(this.a)));
-      for (let _rep97 = 0; _rep97 < _cnt97; _rep97++) {
+      const segs = Math.max(0, Math.floor(N(this.a)));
+      for (let r = 0; r < segs; r++) {
         this.penDown();
         this.changeXBy((N(v_length) - N(9)));
         this.penUp();
@@ -5651,8 +5659,8 @@ export class Pen_All extends Sprite {
       } else {
         this.setPenColor("#9a9a9a");
       }
-      const _cnt98 = Math.max(0, Math.floor(N((N(18) - N(this.a)))));
-      for (let _rep98 = 0; _rep98 < _cnt98; _rep98++) {
+      const rest = Math.max(0, Math.floor(N((N(18) - N(this.a)))));
+      for (let r = 0; r < rest; r++) {
         this.penDown();
         this.changeXBy((N(v_length) - N(9)));
         this.penUp();
@@ -5673,8 +5681,8 @@ export class Pen_All extends Sprite {
         if (B((compare("1", this.a) < 0))) {
           this.changeXBy((N((N(this.a) - N(1))) * N(-6)));
           this.b = "0";
-          const _cnt99 = Math.max(0, Math.floor(N(this.a)));
-          for (let _rep99 = 0; _rep99 < _cnt99; _rep99++) {
+          const pips = Math.max(0, Math.floor(N(this.a)));
+          for (let r = 0; r < pips; r++) {
             this.b = N(this.b) + N(1);
             if (B((compare(this.b, (N(mathop("floor", (N(G.Inventory_2.item((N(number) + N(3)))) / N(G.Inventory_2.item((N(number) + N(4))))))) + N(1))) < 0))) {
               this.setPenColor("#ffb700");
@@ -5693,7 +5701,6 @@ export class Pen_All extends Sprite {
       this.changeYBy(40.5);
       this.changeXBy((N(28) + N((N((N(v_length) - N(40))) / N(2)))));
   }
-
   // procedure: "Shot [c] %s %b"
   *Shot__c(number: any, Full: any): ScriptGen {
       // 発射。number はインベントリのスロット位置（0始まりのオフセット）。
@@ -9853,6 +9860,9 @@ export class Pen_All extends Sprite {
   }
   // procedure: "Draw lock on"
   *Draw_lock_on(): ScriptGen {
+    // 照準マーカー。マウス方向へ d だけ進んだ位置に中央マーカーを置き、
+    // 武器の拡散角（Item_list[+7]）があれば tan(拡散) × d で広がるサイドマーカーも描く。
+    // 二丁拳銃は構え位置にもう1つ中央マーカーを出す。
       if (B((B(equals(G.Mouse_camera_lock, "0")) && B((B((compare(G.Menu.item(15), "1") < 0)) && B(equals(G.Menu.item(56), "0"))))))) {
         yield* this.Pen_mode();
         this.gotoXY((N((N(0) - N(G.Camera_x))) * N(G.Zoom_temp)), (N((N(0) - N(G.Camera_y))) * N(G.Zoom_temp)));
@@ -9942,9 +9952,10 @@ export class Pen_All extends Sprite {
         }
       }
   }
-
   // procedure: "Draw my combat status"
   *Draw_my_combat_status(): ScriptGen {
+    // 左下の体力バー + ランクプレート + バフアイコン列。
+    // Menu[5] は表示用体力（実体力へ M 追随）、Menu[98] は被弾フラッシュの透明度。
       yield* this.CSM_menu("5", G.Health, "M", "4");
       if (B(equals(G.Not_attack, "0"))) {
         yield* this.CSM_menu("98", "10", "C", "0");
@@ -10043,8 +10054,10 @@ export class Pen_All extends Sprite {
         this.a = "1";
         this.b = "0";
         this.c = "0";
-        const _cnt209 = Math.max(0, Math.floor(N((N(this.Rank.length) / N(2)))));
-        for (let _rep209 = 0; _rep209 < _cnt209; _rep209++) {
+        // ランク走査: Rank は [名前, 閾値] の組。閾値 - 0.1 を Kill_point が超えた組が現在ランクで、
+        // b/d はその組が属する大区分（6 項目）の上限/下限。Max_rank は到達した最大の組番号
+        const rankPairs = Math.max(0, Math.floor(N((N(this.Rank.length) / N(2)))));
+        for (let r = 0; r < rankPairs; r++) {
           if (B((compare((N(this.Rank.item((N(this.a) + N(1)))) - N(0.1)), this.Kill_point) < 0))) {
             this.b = this.Rank.item((N((N(mathop("ceiling", (N(this.a) / N(6)))) * N(6))) + N(2)));
             this.d = this.Rank.item((N((N(mathop("ceiling", (N(this.a) / N(6)))) * N(6))) - N(4)));
@@ -10088,8 +10101,9 @@ export class Pen_All extends Sprite {
         G.Menu.replace(105, "0");
         G.Menu.replace(106, "0");
       }
-      const _cnt210 = Math.max(0, Math.floor(N((N(G.Buff_Debuff.length) / N(2)))));
-      for (let _rep210 = 0; _rep210 < _cnt210; _rep210++) {
+      // バフアイコン列: 15 フレームごとに Menu[105]/[106]（バフ/デバフ数）も数え直す
+      const buffPairs = Math.max(0, Math.floor(N((N(G.Buff_Debuff.length) / N(2)))));
+      for (let r = 0; r < buffPairs; r++) {
         if (B((compare(G.Buff_Debuff.item((N(this.a) + N(1))), "150") < 0))) {
           this.setEffect("GHOST", (N(30) + N((N(mathop("sin", (N(this.rt.timer()) * N(450)))) * N(30)))));
         }
@@ -10111,7 +10125,6 @@ export class Pen_All extends Sprite {
         if (!this.rt.warpActive) yield;
       }
   }
-
   // procedure: "Damage effect"
   *Damage_effect(): ScriptGen {
       // 被弾時の画面エフェクト。Menu[7] が強さ（0 で無効）、Menu[6] が色、
@@ -10426,6 +10439,9 @@ export class Pen_All extends Sprite {
   }
   // procedure: "Draw screen effect"
   *Draw_screen_effect(): ScriptGen {
+    // 画面メッセージ（Kill / Money）の表示と決済。レコードは 10 フィールド組で
+    // [2]=種別 [6]=相手名 [7..8]=表示位置 [9]=寿命カウンタ [10]=Kill の tier。
+    // 位置と寿命は CS val で毎フレーム書き戻され、寿命 210 超で削除される。
       if (B((B((compare("225", this.rt.mouse.x) < 0)) && B((compare("165", this.rt.mouse.y) < 0))))) {
         G.Menu.replace(22, "1");
       } else {
@@ -10433,12 +10449,11 @@ export class Pen_All extends Sprite {
       }
       this.rotationStyle = "all around";
       this.a = "0";
-      const _cnt213 = Math.max(0, Math.floor(N((N(this.Screen_effect.length) / N(10)))));
-      for (let _rep213 = 0; _rep213 < _cnt213; _rep213++) {
+      const records = Math.max(0, Math.floor(N((N(this.Screen_effect.length) / N(10)))));
+      for (let r = 0; r < records; r++) {
         this.b = "0";
         this.Temp1_2.deleteAll();
-        const _cnt214 = Math.max(0, Math.floor(N(10)));
-        for (let _rep214 = 0; _rep214 < _cnt214; _rep214++) {
+        for (let i = 0; i < 10; i++) {
           this.b = N(this.b) + N(1);
           this.Temp1_2.add(this.Screen_effect.item((N(this.a) + N(this.b))));
           if (!this.rt.warpActive) yield;
@@ -10454,8 +10469,8 @@ export class Pen_All extends Sprite {
           if (B(equals(this.Temp1_2.item(2), "Kill message"))) {
             this.b = "0";
             this.c = "0";
-            const _cnt215 = Math.max(0, Math.floor(N((N(this.Screen_effect.length) / N(10)))));
-            for (let _rep215 = 0; _rep215 < _cnt215; _rep215++) {
+            const allRecords = Math.max(0, Math.floor(N((N(this.Screen_effect.length) / N(10)))));
+            for (let r = 0; r < allRecords; r++) {
               if (B((!B(equals(this.a, this.b))))) {
                 if (B(equals(this.Screen_effect.item((N(this.b) + N(2))), "Kill message"))) {
                   if (B((compare(this.a, this.b) < 0))) {
@@ -10471,6 +10486,7 @@ export class Pen_All extends Sprite {
               this.b = N(this.b) + N(10);
               if (!this.rt.warpActive) yield;
             }
+            // Kill の決済は初回表示（[9] == 0）のときだけ: tier で Kill_point を加算（特殊武器は 0.5）
             if (B(equals(this.Temp1_2.item(9), "0"))) {
               if (B(equals(G.Special_weapon, "1"))) {
                 this.Kill_point = N(this.Kill_point) + N(0.5);
@@ -10557,8 +10573,7 @@ export class Pen_All extends Sprite {
         }
         this.clearEffects();
         this.b = "0";
-        const _cnt216 = Math.max(0, Math.floor(N(10)));
-        for (let _rep216 = 0; _rep216 < _cnt216; _rep216++) {
+        for (let i = 0; i < 10; i++) {
           this.b = N(this.b) + N(1);
           this.Screen_effect.replace((N(this.a) + N(this.b)), this.Temp1_2.item(this.b));
           if (!this.rt.warpActive) yield;
@@ -10567,10 +10582,9 @@ export class Pen_All extends Sprite {
         if (!this.rt.warpActive) yield;
       }
       this.a = this.Delete_screen_effect.length;
-      const _cnt217 = Math.max(0, Math.floor(N(this.Delete_screen_effect.length)));
-      for (let _rep217 = 0; _rep217 < _cnt217; _rep217++) {
-        const _cnt218 = Math.max(0, Math.floor(N(10)));
-        for (let _rep218 = 0; _rep218 < _cnt218; _rep218++) {
+      const delCount = Math.max(0, Math.floor(N(this.Delete_screen_effect.length)));
+      for (let r = 0; r < delCount; r++) {
+        for (let i = 0; i < 10; i++) {
           this.Screen_effect.delete((N(this.Delete_screen_effect.item(this.a)) + N(1)));
           if (!this.rt.warpActive) yield;
         }
@@ -10579,9 +10593,11 @@ export class Pen_All extends Sprite {
       }
       this.Delete_screen_effect.deleteAll();
   }
-
   // procedure: "Draw NPC %s %s %s %s %s"
   *Draw_NPC(X: any, Y: any, direction: any, costume: any, num: any): ScriptGen {
+    // ロビーの NPC 描画。プレイヤーが 75 以内かつショップ UI が閉じている
+    // （Menu[20] が 520）とき、NPC ごとのショップ初期状態を Menu に書き込んで開く。
+    // this.c は「触れた」フラグで、All が NPC 全体の表示可否に使う。
       yield* this.Pen_mode();
       this.gotoXY((N((N(X) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(Y) - N(G.All_camera_y))) * N(G.Zoom_temp)));
       if (B((B((compare(mathop("abs", (N(X) - N(G.X))), "75") < 0)) && B((compare(mathop("abs", (N(Y) - N(G.Y))), "75") < 0))))) {
@@ -10628,7 +10644,6 @@ export class Pen_All extends Sprite {
         yield* this.Stamp((N((N((N(X) + N((N(mathop("sin", (N(direction) - N(this.a)))) * N(30))))) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N((N(Y) + N((N(mathop("cos", (N(direction) - N(this.a)))) * N(30))))) - N(G.All_camera_y))) * N(G.Zoom_temp)), this.b, (S(costume) + S(" hand")));
       }
   }
-
   // procedure: "Direction to bullet [e, f]"
   *Direction_to_bullet__e__f(): ScriptGen {
       // 最寄りプレイヤー（First number）の方向を e へ返す（f は相手の Y）。
@@ -10670,22 +10685,24 @@ export class Pen_All extends Sprite {
   }
   // procedure: "Stamp %s %s %s %s"
   *Stamp(X: any, Y: any, size: any, costume: any): ScriptGen {
+    // Pen_mode → 移動 → Set_size → スタンプ → Pen_mode の定型。
       yield* this.Pen_mode();
       this.gotoXY(X, Y);
       yield* this.Set_size(size, costume);
       this.stamp();
       yield* this.Pen_mode();
   }
-
   // procedure: "Draw character status bar %s %s %s %s"
   *Draw_character_status_bar(val: any, min: any, max: any, center: any): ScriptGen {
+    // キャラステータスの偏差バー。center からの距離を 13/14 分割に量子化して描き、
+    // 末尾で数値（小数2桁）も Draw_text する。
       if (B((compare(val, center) < 0))) {
         this.a = (N(13) - N(Math.round(N((N(13) / N((N((N(min) - N(center))) / N((N(val) - N(center))))))))));
       } else {
         this.a = (N(13) + N(Math.round(N((N(14) / N((N((N(max) - N(center))) / N((N(val) - N(center))))))))));
       }
-      const _cnt220 = Math.max(0, Math.floor(N(this.a)));
-      for (let _rep220 = 0; _rep220 < _cnt220; _rep220++) {
+      const bars = Math.max(0, Math.floor(N(this.a)));
+      for (let r = 0; r < bars; r++) {
         this.penDown();
         this.changeYBy(-19);
         this.changeYBy(19);
@@ -10699,9 +10716,10 @@ export class Pen_All extends Sprite {
       yield* this.Draw_text((N(Math.round(N((N(val) * N(100))))) / N(100)), "75", "L", this.x);
       this.gotoXY(-232, this.a);
   }
-
   // procedure: "Draw player search"
   *Draw_player_search(): ScriptGen {
+    // Menu[73]/[74] への探索線、Cyborg Pico のスコープ透視（相手の体力を透明度に）、
+    // Menu[68]/[114] の追跡線。末尾の「My_shot が 40 件超で Inventory_2 全消去」は原作のクセ（そのまま保持）。
       if (B((!B(equals(G.Menu.item(73), "-"))))) {
         this.gotoXY((N((N(0) - N(G.Camera_x))) * N(G.Zoom_temp)), (N((N(0) - N(G.Camera_y))) * N(G.Zoom_temp)));
         this.setPenColor("#00ff6a");
@@ -10749,11 +10767,12 @@ export class Pen_All extends Sprite {
         G.Inventory_2.deleteAll();
       }
   }
-
   // procedure: "Fix position %s %s %s %s %s"
   *Fix_position(speed: any, X: any, Y: any, sen_x: any, sen_y: any): ScriptGen {
-      const _cnt221 = Math.max(0, Math.floor(N(speed)));
-      for (let _rep221 = 0; _rep221 < _cnt221; _rep221++) {
+    // 共有フィールド f/g の1ステップ移動を speed 回試行し、Wall_position に当たる軸だけ巻き戻す。
+    // 引数 X/Y は本体で使われない（原作のまま）。sen_x/sen_y は当たり判定の先読みオフセット。
+      const steps = Math.max(0, Math.floor(N(speed)));
+      for (let r = 0; r < steps; r++) {
         if (B((!B(equals(this.f, "0"))))) {
           this.e = G.X;
           G.X = N(G.X) + N(this.f);
@@ -10771,7 +10790,6 @@ export class Pen_All extends Sprite {
         if (!this.rt.warpActive) yield;
       }
   }
-
   // procedure: "Set weapon"
   *Set_weapon(): ScriptGen {
       // c に入れた武器名を、インベントリの最初の空きスロットへ Item_list から構築する。
@@ -10825,6 +10843,7 @@ export class Pen_All extends Sprite {
 
   // procedure: "Draw skill gage"
   *Draw_skill_gage(): ScriptGen {
+    // スキルゲージの描画と F キー発動。ポイントは Max × Skill_2[+3] でクランプされる。
       if (B((compare((N(G.Max_skill_point) * N(G.Skill_2.item((N(G.Skill) + N(3))))), G.Skill_point) < 0))) {
         G.Skill_point = (N(G.Max_skill_point) * N(G.Skill_2.item((N(G.Skill) + N(3)))));
       }
@@ -10855,8 +10874,7 @@ export class Pen_All extends Sprite {
         this.d = "1";
       }
       this.setPenSize(3);
-      const _cnt223 = Math.max(0, Math.floor(N(18)));
-      for (let _rep223 = 0; _rep223 < _cnt223; _rep223++) {
+      for (let i = 0; i < 18; i++) {
         this.penDown();
         this.changeXBy(31);
         this.penUp();
@@ -10876,8 +10894,8 @@ export class Pen_All extends Sprite {
       if (B((compare("1", this.a) < 0))) {
         this.changeXBy((N((N(this.a) - N(1))) * N(-6)));
         this.b = "0";
-        const _cnt224 = Math.max(0, Math.floor(N(this.a)));
-        for (let _rep224 = 0; _rep224 < _cnt224; _rep224++) {
+        const pips = Math.max(0, Math.floor(N(this.a)));
+        for (let r = 0; r < pips; r++) {
           this.b = N(this.b) + N(1);
           if (B((compare(this.b, (N(mathop("floor", (N(G.Skill_point) / N(G.Max_skill_point)))) + N(1))) < 0))) {
             this.setPenColor("#00ffff");
@@ -10897,8 +10915,7 @@ export class Pen_All extends Sprite {
       this.gotoXY(203.5, -129);
       this.setPenColor("#9a9a9a");
       this.setPenSize(3.3);
-      const _cnt225 = Math.max(0, Math.floor(N(8)));
-      for (let _rep225 = 0; _rep225 < _cnt225; _rep225++) {
+      for (let i = 0; i < 8; i++) {
         this.changeXBy(3);
         this.penDown();
         this.changeYBy(112);
@@ -10924,8 +10941,7 @@ export class Pen_All extends Sprite {
       }
       G.Menu.replace(39, this.a);
       this.setPenColor("#7664ff");
-      const _cnt226 = Math.max(0, Math.floor(N(8)));
-      for (let _rep226 = 0; _rep226 < _cnt226; _rep226++) {
+      for (let i = 0; i < 8; i++) {
         this.changeXBy(3);
         this.penDown();
         this.changeYBy(G.Menu.item(37));
@@ -10945,6 +10961,8 @@ export class Pen_All extends Sprite {
           this.d = "0";
         }
       }
+      // F キー発動: d == "1"（満タン表示中）かつ生存時のみ。全消費してスキル弾を撃ち、
+      // クールダウン Menu[38] はスキル表 [+5/+7/+9] の最大値。X < 400 では Menu[92] = 600（ワープ待ち）
       if (B(equals(this.F_key, "1"))) {
         this.F_key = "0";
         if (B((B(equals(this.d, "1")) && B((compare("0", G.Health) < 0))))) {
@@ -10953,8 +10971,7 @@ export class Pen_All extends Sprite {
           yield* this.Shot__c((N(Math.round(N((N(G.Skill) / N(15))))) + N(900)), equals("", ""));
           this.a = "3";
           this.b = "0";
-          const _cnt227 = Math.max(0, Math.floor(N(3)));
-          for (let _rep227 = 0; _rep227 < _cnt227; _rep227++) {
+          for (let i = 0; i < 3; i++) {
             this.a = N(this.a) + N(2);
             this.c = (N((N(G.Skill_2.item((N(G.Skill) + N(this.a)))) + N(1))) - N(1));
             if (B((compare(this.b, this.c) < 0))) {
@@ -10969,7 +10986,6 @@ export class Pen_All extends Sprite {
         }
       }
   }
-
   // procedure: "Get skill point %s %s"
   *Get_skill_point(kill: any, damage: any): ScriptGen {
       if (B(equals(kill, "1"))) {
@@ -10981,11 +10997,12 @@ export class Pen_All extends Sprite {
 
   // procedure: "Draw teammate"
   *Draw_teammate(): ScriptGen {
+    // チームメンバーの行表示（最大5行）。this.c が Team リストの読み開始位置で、
+    // All が自チーム見出しの位置を入れて呼ぶ。i は表示行番号。
       this.d = (N(163) + N((N(G.Menu.item(23)) - N(40))));
       this.h = (N((compare("1", G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(G.Team_ID))) + N(28)))) < 0)) + N(0));
       this.i = "0";
-      const _cnt228 = Math.max(0, Math.floor(N(5)));
-      for (let _rep228 = 0; _rep228 < _cnt228; _rep228++) {
+      for (let i = 0; i < 5; i++) {
         this.e = G.Team.item(this.c);
         if (B(equals(this.e, ""))) {
           this.i = N(this.i) + N(1);
@@ -10993,8 +11010,9 @@ export class Pen_All extends Sprite {
         } else {
           if (B(equals(S(this.e).length, "5"))) {
             this.e = N(this.e) + N(-20000);
-            const _cnt229 = Math.max(0, Math.floor(N((N(4) - N(S(this.e).length)))));
-            for (let _rep229 = 0; _rep229 < _cnt229; _rep229++) {
+            // 名前が5文字組でない行は ID を4桁0埋めに直す
+            const pad = Math.max(0, Math.floor(N((N(4) - N(S(this.e).length)))));
+            for (let r = 0; r < pad; r++) {
               this.e = (S("0") + S(this.e));
               if (!this.rt.warpActive) yield;
             }
@@ -11059,8 +11077,8 @@ export class Pen_All extends Sprite {
               this.f = G.CLOUD.item((N(this.e) + N((N(G.Number_of_data) - N(1)))));
               this.a = "0";
               this.b = "0";
-              const _cnt230 = Math.max(0, Math.floor(N(S(this.f).length)));
-              for (let _rep230 = 0; _rep230 < _cnt230; _rep230++) {
+              const nameChars = Math.max(0, Math.floor(N(S(this.f).length)));
+              for (let r = 0; r < nameChars; r++) {
                 this.a = N(this.a) + N(1);
                 this.switchCostume((S("Font ") + S(letterOf(this.f, this.a))));
                 this.b = N(this.b) + N((N((N(this.Font_size___Draw.item(this.costumeNumberName("number"))) * N(2))) + N(2)));
@@ -11083,8 +11101,8 @@ export class Pen_All extends Sprite {
                 this.changeXBy(-32);
                 this.setY((N(this.d) - N(14)));
                 this.a = "0";
-                const _cnt231 = Math.max(0, Math.floor(N(G.Skill_2.item((N(this.g) + N(2))))));
-                for (let _rep231 = 0; _rep231 < _cnt231; _rep231++) {
+                const pips = Math.max(0, Math.floor(N(G.Skill_2.item((N(this.g) + N(2))))));
+                for (let r = 0; r < pips; r++) {
                   this.a = N(this.a) + N(1);
                   if (B((compare(mathop("floor", (N(G.CLOUD.item((N(this.e) + N(29)))) / N(G.Skill_2.item((N(this.g) + N(1)))))), this.a) < 0))) {
                     this.setPenColor("#252525");
@@ -11132,12 +11150,13 @@ export class Pen_All extends Sprite {
         if (!this.rt.warpActive) yield;
       }
   }
-
   // procedure: "Draw screen stamp"
   *Draw_screen_stamp(): ScriptGen {
+    // Screen_stamp（6 フィールド組: [コスチューム, X, Y, 向き, サイズ, GHOST]）を
+    // カメラ換算して一括スタンプする。
       this.a = "1";
-      const _cnt232 = Math.max(0, Math.floor(N((N(this.Screen_stamp.length) / N(6)))));
-      for (let _rep232 = 0; _rep232 < _cnt232; _rep232++) {
+      const records = Math.max(0, Math.floor(N((N(this.Screen_stamp.length) / N(6)))));
+      for (let r = 0; r < records; r++) {
         this.setEffect("GHOST", this.Screen_stamp.item((N(this.a) + N(5))));
         this.pointInDirection(this.Screen_stamp.item((N(this.a) + N(3))));
         yield* this.Stamp((N((N(this.Screen_stamp.item((N(this.a) + N(1)))) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(this.Screen_stamp.item((N(this.a) + N(2)))) - N(G.All_camera_y))) * N(G.Zoom_temp)), (N(this.Screen_stamp.item((N(this.a) + N(4)))) * N(G.Zoom_temp)), this.Screen_stamp.item(this.a));
@@ -11146,7 +11165,6 @@ export class Pen_All extends Sprite {
         if (!this.rt.warpActive) yield;
       }
   }
-
   // procedure: "Draw map object %s %s %s"
   *Draw_map_object(X: any, Y: any, num: any): ScriptGen {
       // タレット / 車両パッドの状態更新と描画。G.Turrets は 15 フィールドレコードで、
@@ -11551,6 +11569,9 @@ export class Pen_All extends Sprite {
   }
   // procedure: "Draw arrow"
   *Draw_arrow(): ScriptGen {
+    // チュートリアル用の誘導矢印。Menu[48] が位相（毎フレーム -1、負で 180 に巻き戻し）、
+    // Menu[45] = (cos(位相)+1) × 距離 が矢印の進行量。ステップ 1/8/9 で経路が違う。
+    // Menu[79] は作成者チェック用のカウンタで、90 に達すると Create_user_ID を作り直す。
       if (B((compare(G.Tutorial.item(2), "10") < 0))) {
         if (B(S("1 8 9").toLowerCase().includes(S(G.Tutorial.item(2)).toLowerCase()))) {
           yield* this.Pen_mode();
@@ -11630,9 +11651,9 @@ export class Pen_All extends Sprite {
         }
       }
   }
-
   // procedure: "Arrow bar %s %s %s"
   *Arrow_bar(direction: any, start: any, finish: any): ScriptGen {
+    // 矢印の1区間。Menu[45] が区間内なら矢じりを描いて残りを進み、外なら区間全長を素通りする。
       this.pointInDirection(direction);
       if (B((compare(start, G.Menu.item(45)) < 0))) {
         if (B((compare(G.Menu.item(45), finish) < 0))) {
@@ -11658,9 +11679,9 @@ export class Pen_All extends Sprite {
         this.moveSteps((N((N(finish) - N(start))) * N(G.Zoom_temp)));
       }
   }
-
   // procedure: "Draw tutorial"
   *Draw_tutorial(): ScriptGen {
+    // チュートリアル枠のスタンプ。末尾の Check != "TACT-AIM" での stopAll は改竄検出（原作のまま）。
       if (B((compare(G.Tutorial.item(2), "10") < 0))) {
         this.pointInDirection(90);
         yield* this.Stamp("0", G.Tutorial.item(1), "100", "Tutorial frame");
@@ -11676,7 +11697,6 @@ export class Pen_All extends Sprite {
         return;
       }
   }
-
   // procedure: "Reset dummy damage %s"
   *Reset_dummy_damage(damage: any): ScriptGen {
       // 2秒後に、ダミーダメージ表示がそのままなら 0 へ戻す。
@@ -11687,11 +11707,11 @@ export class Pen_All extends Sprite {
   }
   // procedure: "Hand position %s %s %s %s %s %s"
   *Hand_position(X: any, Y: any, direction: any, distance: any, hand_direction: any, num: any): ScriptGen {
+    // 手の位置を Motion[num .. num+2] へ書く: 向き Motion[3] 基準で sin/cos 配置し、手の向きも記録する。
       G.Motion.replace(num, (N(X) + N((N(mathop("sin", (N(G.Motion.item(3)) + N(direction)))) * N(distance)))));
       G.Motion.replace((N(num) + N(1)), (N(Y) + N((N(mathop("cos", (N(G.Motion.item(3)) + N(direction)))) * N(distance)))));
       G.Motion.replace((N(num) + N(2)), mod((N(G.Motion.item(3)) + N(hand_direction)), 360));
   }
-
   // procedure: "Bullet action %s %s %b"
   *Bullet_action(v_name: any, size: any, Golden_Bot: any): ScriptGen {
       // 弾の振る舞いスクリプト（Bullet_list のデータ列）を1命令ずつ実行する解釈系。
@@ -12759,6 +12779,7 @@ export class Pen_All extends Sprite {
   }
   // procedure: "Draw dummy rail"
   *Draw_dummy_rail(): ScriptGen {
+    // ダミーの移動レール。Menu[49] の 120 フレーム周期で形が 3 種（なし/四角/ジグザグ）に変わる。
       this.a = (N(mod(mathop("floor", (N(G.Menu.item(49)) / N(120))), 3)) + N(1));
       if (B((compare("1", this.a) < 0))) {
         this.gotoXY((N((N(-550) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(400) - N(G.All_camera_y))) * N(G.Zoom_temp)));
@@ -12784,7 +12805,6 @@ export class Pen_All extends Sprite {
       }
       this.penUp();
   }
-
   // procedure: "Make sound %s %s %s"
   *Make_sound(X: any, Y: any, sound: any): ScriptGen {
       if (B((compare(mathop("sqrt", (N((N((N(X) - N(G.X))) * N((N(X) - N(G.X))))) + N((N((N(Y) - N(G.Y))) * N((N(Y) - N(G.Y))))))), G.Character_2.item((N(G.Character) + N(7)))) < 0))) {
@@ -12794,6 +12814,8 @@ export class Pen_All extends Sprite {
 
   // procedure: "Draw ship"
   *Draw_ship(): ScriptGen {
+    // 帰還ヘリのカットシーン。Menu[56] が残り時間で、1 未満になると "OK"（着陸完了:
+    // プレイヤーを原点へ戻し、カメラをヘリ位置へ）。Menu[57] が Menu[60] から 900 進んだら Respawn。
       if (B((compare("0", G.Menu.item(56)) < 0))) {
         this.pointInDirection(90);
         yield* this.Stamp((N((N(G.Menu.item(57)) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(G.Menu.item(58)) - N(G.All_camera_y))) * N(G.Zoom_temp)), "120", "帰還用ヘリコプター胴体");
@@ -12818,6 +12840,7 @@ export class Pen_All extends Sprite {
             G.Camera_y = G.Menu.item(58);
           }
         }
+        // ヘリが発進位置から 900 進んだら帰還完了として Respawn
         if (B((compare("900", (N(G.Menu.item(57)) - N(G.Menu.item(60)))) < 0))) {
           this.rt.soundPlay("ca59bd66b9a2dd04c17bd3658227b194.wav");
           yield* this.Respawn();
@@ -12843,7 +12866,6 @@ export class Pen_All extends Sprite {
         this.penUp();
       }
   }
-
   // procedure: "Respawn"
   *Respawn(): ScriptGen {
       if (B((B((compare(G.Kill_counter, "1") < 0)) && B((compare("29", this.Match_damage) < 0))))) {
@@ -13003,10 +13025,13 @@ export class Pen_All extends Sprite {
 
   // procedure: "Laser detect"
   *Laser_detect(): ScriptGen {
+    // レーザーの遮断判定（Bullet action の Laser から）。i/j は呼び出し側が入れた目標点。
+    // 最初の1周（k = -Number_of_data）は CLOUD を見ず、目標点との幾何判定だけを行う。
+    // レーザー帯に目標が入れば e = "-" で return し、途中のプレイヤーが帯に居れば i/j を差し替えて判定し直す。
       this.e = "0";
       this.k = (N(0) - N(G.Number_of_data));
-      const _cnt262 = Math.max(0, Math.floor(N(this.f)));
-      for (let _rep262 = 0; _rep262 < _cnt262; _rep262++) {
+      const steps = Math.max(0, Math.floor(N(this.f)));
+      for (let r = 0; r < steps; r++) {
         if (B(equals(this.Temp2_2.item(5), "0"))) {
           if (B((compare("-1", this.k) < 0))) {
             this.f = "0";
@@ -13039,7 +13064,6 @@ export class Pen_All extends Sprite {
         if (!this.rt.warpActive) yield;
       }
   }
-
   // procedure: "Reset val %s %s %s"
   *Reset_val(v_name: any, sec: any, before: any): ScriptGen {
       // 遅延リセット: sec 秒待ってから、値が before のまま変わっていなければ戻す。
@@ -13067,6 +13091,7 @@ export class Pen_All extends Sprite {
 
   // procedure: "Draw character mission"
   *Draw_character_mission(): ScriptGen {
+    // 画面下端のミッション進捗バー。Character_tree[Tree+5] が上限、[+6] が現在値。
       this.a = G.Character_tree.item((N(G.Tree) + N(5)));
       this.b = G.Character_tree.item((N(G.Tree) + N(6)));
       if (B((!B(equals(this.a, this.b))))) {
@@ -13087,7 +13112,6 @@ export class Pen_All extends Sprite {
         this.penUp();
       }
   }
-
   // procedure: "Create user ID"
   *Create_user_ID(): ScriptGen {
       // ユーザー名を「Font <文字>」コスチューム番号 + 10 の 2 桁コード列に変換し、
@@ -13453,6 +13477,8 @@ export class Pen_All extends Sprite {
 
   // procedure: "Draw team point"
   *Draw_team_point(): ScriptGen {
+    // TEAMMODE の上部表示。TEAMMODE_2[5] が "0" のときはチーム選択
+    // （ホバーで Mouse_touch = "Red team" / "Blue team"）、他はスコアバーと勝敗表示。
       this.setPenColor("#000000");
       this.setPenSize(50);
       this.setPenParam(S("transparency"), 100);
@@ -13469,8 +13495,7 @@ export class Pen_All extends Sprite {
         this.setEffect("BRIGHTNESS", 0);
         this.a = "0";
         this.gotoXY(-30, 160);
-        const _cnt275 = Math.max(0, Math.floor(N(2)));
-        for (let _rep275 = 0; _rep275 < _cnt275; _rep275++) {
+        for (let i = 0; i < 2; i++) {
           if (B(equals(G.TEAMMODE_2.item(6), (N(this.a) + N(1))))) {
             this.setPenColor("#ff0000");
           } else {
@@ -13553,7 +13578,6 @@ export class Pen_All extends Sprite {
         this.setEffect("BRIGHTNESS", 0);
       }
   }
-
   // procedure: "Static data %s"
   *Static_data(modificate: any): ScriptGen {
       // Temp1_2（Load cloud data のスキル節で積んだ保留値キュー）の先頭を
