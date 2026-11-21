@@ -70,9 +70,11 @@ function resetAll() {
   G.Buff_effect.replace(10, '3');
   G.Motion.deleteAll(); for (let i = 0; i < 10; i++) G.Motion.add('0');
   G.ID = '5555'; G.X = '0'; G.Y = '0'; G.Frame = '1'; G.FPS_temp = 0.57;
+  G.Combat_data.deleteAll(); G.Bullet_and_effect.deleteAll();
+  G.Skill_point = '0'; pen.Match_damage = '0';
   pen.Cloud_check.deleteAll(); pen.Pickupped.deleteAll();
-  pen.Player_movement.deleteAll(); pen.Players_shot.deleteAll();
-  pen.Temp1_2.deleteAll(); pen.Team_chat.deleteAll(); pen.Skill_counter.deleteAll();
+  pen.Player_movement.deleteAll(); pen.Players_shot.deleteAll(); pen.Players_hit.deleteAll();
+  pen.Temp1_2.deleteAll(); pen.Team_chat.deleteAll(); pen.Skill_counter.deleteAll(); pen.Screen_effect.deleteAll();
   for (let i = 1; i <= 10; i++) G.cloudSet('☁ CLOUD' + i, '');
 }
 
@@ -222,6 +224,46 @@ expectEq('merge: name field untouched', G.CLOUD.item(59), '-!!!!!!!!!!!!!!!!!!')
 const snap2 = JSON.stringify(arr(G.CLOUD));
 drive(pen.Load_cloud_data('1', '=' + buildRecord({ seq: '10001', x: '6200' })));
 expectEq('merge: stale seq rejected', JSON.stringify(arr(G.CLOUD)), snap2);
+
+// ---- 被弾イベント（hits）の処理: ダメージとキル ----
+resetAll();
+for (let i = 0; i < 120; i++) G.Menu.add('0');
+G.Menu.replace(67, '1');
+G.ID = '5555'; G.X = '1000'; G.Y = '-1000'; G.Lag_cutter = '0';
+// 被弾文字列 9 文字: [被弾者 ID(4)][ダメージ+300(3)][種別(2): "00"=キル]
+const hitDmg = '5555' + '350' + '01';
+drive(pen.Load_cloud_data('1', '=' + buildRecord({
+  f15: '10',
+  hits: [hitDmg, '000000000', '000000000', '000000000', '000000000', '000000000'],
+})));
+expectEq('hit dmg: Match_damage', pen.Match_damage, '50');
+expectEq('hit dmg: Menu[99] flag', G.Menu.item(99), '1');
+expectEq('hit dmg: skill point (50/10)*Buff5', G.Skill_point, '5');
+const beDmg = arr(G.Bullet_and_effect);
+expectEq('hit dmg: Damage val effect', beDmg[beDmg.length - 9], 'Damage val');
+expectEq('hit dmg: effect amount', beDmg[beDmg.length - 5], '50');
+expectEq('hit dmg: effect size 70+e/10', beDmg[beDmg.length - 4], '75');
+expectEq('hit dmg: combat data type', arr(G.Combat_data).slice(-7)[0], 'Hit');
+expectEq('hit dmg: registered once', pen.Players_hit.length, '2');
+
+resetAll();
+for (let i = 0; i < 120; i++) G.Menu.add('0');
+G.Menu.replace(67, '1');
+G.ID = '5555'; G.X = '1000'; G.Y = '-1000'; G.Lag_cutter = '0';
+G.Health = '50'; G.Max_health = '100'; G.Kill_counter = '0'; G.Max_kill = '0';
+const hitKill = '5555' + '350' + '00';
+drive(pen.Load_cloud_data('1', '=' + buildRecord({
+  f15: '10',
+  hits: [hitKill, '000000000', '000000000', '000000000', '000000000', '000000000'],
+})));
+expectEq('hit kill: Kill_counter', G.Kill_counter, '1');
+expectEq('hit kill: heal +10', G.Health, '60');
+expectEq('hit kill: Match_damage', pen.Match_damage, '50');
+expectEq('hit kill: skill point 10*Buff5', G.Skill_point, '10');
+expectEq('hit kill: combat data type', arr(G.Combat_data).slice(-7)[0], 'Kill');
+expectTrue('hit kill: My kill effect', arr(G.Bullet_and_effect).includes('My kill'));
+expectEq('hit kill: screen effect', JSON.stringify(arr(pen.Screen_effect).slice(-10)),
+  JSON.stringify(['0000', 'Kill message', '0', '0', '90', '', '-315', '-85', '0', '0']));
 
 // ---- Cloud(): ハウスキーピング ----
 resetAll();

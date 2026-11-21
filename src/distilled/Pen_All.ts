@@ -3,7 +3,7 @@
 // 完了条件は各チャンク共通: 対応する単体テスト（手計算の期待値）+ 起動ダイジェスト不変。
 //
 // 蒸留済みチャンク:
-//   チャンク1（クラウド・同期）: Cloud / Load cloud data（次段）/ Pick up data /
+//   チャンク1（クラウド・同期）: Cloud / Load cloud data / Pick up data /
 //     Pick up user name / Find player / Add player movement / Static data / Create user ID
 //
 // 共有フィールドの方針（このスプライト特有）:
@@ -3741,125 +3741,178 @@ export class Pen_All extends Sprite {
 
   // procedure: "Load cloud data %s %s"
   *Load_cloud_data(number: any, v_var: any): ScriptGen {
+      // クラウド変数 number の内容（"=" + 数字文字列）を解読し、G.CLOUD へ反映する。
+      // G.DATA と一致する（変更なし）場合は即 return。解読結果は Pickupped に積まれ、
+      // 59 フィールドのレコードとして配置・マージされる。Pickupped 自体は 62 項目あり、
+      // 項目 60..62 もマージ対象になるため、61・62 は次のレコードのフィールド 2・3 を
+      // 上書きする（60 は "-" でスキップされる）。原作のクセとして保持。
+      //
+      // ワイヤ形式（"=" の後ろ、デコード順）:
+      //   ID(4) seq(5) version(1) X(4) Y(4) motion(3×7) Team_ID(4) f13(4)
+      //   shots(7×9) f15(2) f16(1) f17(3) f18(1) f19(2) hits(9×6)
+      //   f21(4) f22(4) f23(2) f24(3) f25..29(1×5) f30(3) f31(4) f32(7) f33(1)
+      //   chat(2) skillType(2) skillVal(4) f44(1) f45(1) f47..49(3×3) f50(3)
+      //   f52(1) f53(1) f54(2) f55(2) f56(4) f61(3) name(5)
+      // Pickupped の主な項目: 1=ID, 2=seq, 3=X(-5000), 4=Y(-5000), 5..11=motion(-500),
+      //   12=Team_ID, 13(-1000), 14=最後の発射文字列, 15=(v-10)*15, 17(-100), 19(+1),
+      //   20=最後の被弾文字列, 21/22(-2000), 23(×Buff[10]), 24=(-100)/100, 30(-100),
+      //   34=チャットコード, 35..43=スキル節（"-" 詰め）, 46/51/57..60=Static data 経由,
+      //   61(-550), 62=表示名（復号済み）
       if (B(equals(v_var, G.DATA.item(number)))) {
         return;
       }
       G.DATA.replace(number, v_var);
       this.Pickupped.deleteAll();
       this.b = "2";
+      // [1] プレイヤー ID。ついでに送信者の既存レコード位置（senderBase）と
+      // 名前フィールド（IDX = 59 番）を引いておく
       yield* this.Pick_up_data__b_c("4", v_var);
       this.Pickupped.add(this.c);
-      this.IDX = G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(this.c))) + N((N(G.Number_of_data) - N(1)))));
+      const senderId = this.Pickupped.item(1);
+      const senderBase = N(G.ID_num.item(G.IDs.itemNum(senderId)));
+      this.IDX = G.CLOUD.item(senderBase + (N(G.Number_of_data) - 1));
+      // [2] シーケンス番号。在席中なら前回値との差（±45000 でラップ）で鮮度を判定し、
+      // 進んでいなければ棄却する（再送・遅延パケット対策）
       yield* this.Pick_up_data__b_c("5", v_var);
       this.Pickupped.add(this.c);
-      if (B(G.IDs.contains(this.Pickupped.item(1)))) {
-        this.IDY = (N(mod((N((N(this.Pickupped.item(2)) - N(G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(this.Pickupped.item(1)))) + N(1)))))) + N(45000)), 89999)) - N(45000));
-        if (B((compare(this.IDY, "1") < 0))) {
+      if (B(G.IDs.contains(senderId))) {
+        this.IDY = mod(N(this.Pickupped.item(2)) - N(G.CLOUD.item(senderBase + 1)) + 45000, 89999) - 45000;
+        if (B(compare(this.IDY, "1") < 0)) {
           return;
         }
       }
+      // バージョン（保存しない）。不一致なら打ち切り
       yield* this.Pick_up_data__b_c("1", v_var);
-      if (B((!B(equals(this.c, G.Version))))) {
+      if (!B(equals(this.c, G.Version))) {
         return;
       }
-      const _cnt46 = Math.max(0, Math.floor(N(2)));
-      for (let _rep46 = 0; _rep46 < _cnt46; _rep46++) {
+      // [3][4] X / Y
+      for (let k = 0; k < 2; k++) {
         yield* this.Pick_up_data__b_c("4", v_var);
-        this.Pickupped.add((N(this.c) - N(5000)));
+        this.Pickupped.add(N(this.c) - 5000);
         if (!this.rt.warpActive) yield;
       }
-      const _cnt47 = Math.max(0, Math.floor(N(7)));
-      for (let _rep47 = 0; _rep47 < _cnt47; _rep47++) {
+      // [5..11] モーション 7 つ
+      for (let k = 0; k < 7; k++) {
         yield* this.Pick_up_data__b_c("3", v_var);
-        this.Pickupped.add((N(this.c) - N(500)));
+        this.Pickupped.add(N(this.c) - 500);
         if (!this.rt.warpActive) yield;
       }
+      // [12] Team_ID
       yield* this.Pick_up_data__b_c("4", v_var);
       this.Pickupped.add(this.c);
-      this.d = G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(this.Pickupped.item(1)))) + N(57)));
-      if (B((B(G.CSPID.contains(this.Pickupped.item(1))) || B((B((B(equals(this.c, G.Menu.item(85))) && B(equals(G.Menu.item(87), "1")))) || B((B(equals(S(this.d).length, "2")) && B((!B(equals(this.d, G.Date))))))))))) {
+      // 棄却ゲート: 送信者が CSPID 入り / 自分の通報対象として成立済み /
+      // 既存レコードの 58 番（日付）が 2 桁で今日と違う、のいずれかなら反映しない
+      this.d = G.CLOUD.item(senderBase + 57);
+      if (B(G.CSPID.contains(senderId)) ||
+          (B(equals(this.c, G.Menu.item(85))) && B(equals(G.Menu.item(87), "1"))) ||
+          (B(equals(S(this.d).length, "2")) && !B(equals(this.d, G.Date)))) {
         return;
       }
+      // [13]
       yield* this.Pick_up_data__b_c("4", v_var);
-      this.Pickupped.add((N(this.c) - N(1000)));
+      this.Pickupped.add(N(this.c) - 1000);
+      // 発射イベントの処理可否フラグ i: 送信者の名前フィールドに "!" を含む（特殊状態）か
+      // 通報成立済みの相手なら 1 になり、発射は処理されない
       this.d = "";
-      this.i = (N((B(S(G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(this.Pickupped.item(1)))) + N((N(G.Number_of_data) - N(1)))))).toLowerCase().includes(S("!").toLowerCase())) || B((B(equals(this.Pickupped.item(1), G.Menu.item(85))) && B(equals(G.Menu.item(87), "1")))))) + N(0));
-      const _cnt48 = Math.max(0, Math.floor(N(9)));
-      for (let _rep48 = 0; _rep48 < _cnt48; _rep48++) {
+      this.i = N(B(
+        S(G.CLOUD.item(senderBase + (N(G.Number_of_data) - 1))).toLowerCase().includes("!") ||
+        (B(equals(senderId, G.Menu.item(85))) && B(equals(G.Menu.item(87), "1")))
+      ));
+      // 発射イベント ×9（7 文字のパック形式）。既読は Players shot で管理する。
+      // 先頭が "7" なら投擲・特殊武器（チャージ=2..4 文字目、武器=5..7 文字目 - 100）、
+      // それ以外は通常武器（チャージ=6..7 文字目、武器コード=1..3 文字目、700 未満なら
+      // Weapon リストで名前へ変換）。どちらも BU（連射検出ログ）へ記録し Player shot を呼ぶ。
+      for (let s = 0; s < 9; s++) {
         yield* this.Pick_up_data__b_c("7", v_var);
         if (B(equals(this.i, "0"))) {
-          if (B((!B(equals(this.c, "0000000"))))) {
-            this.d = (S(this.Pickupped.item(1)) + S(this.c));
-            if (B((!B(this.Players_shot.contains(this.d))))) {
+          if (!B(equals(this.c, "0000000"))) {
+            this.d = S(senderId) + S(this.c);
+            if (!B(this.Players_shot.contains(this.d))) {
               this.Players_shot.add(this.d);
               this.Players_shot.add("0");
-              if (B((!B((B(G.CSPID.contains(this.Pickupped.item(1))) || B(G.CSPID.contains(this.IDX))))))) {
+              if (!B(G.CSPID.contains(senderId)) && !B(G.CSPID.contains(this.IDX))) {
                 if (B(equals(letterOf(this.c, 1), "7"))) {
                   this.f = "2";
-                  G.Charge = (S(letterOf(this.c, 2)) + S((S(letterOf(this.c, 3)) + S(letterOf(this.c, 4)))));
-                  this.c = (N((S(letterOf(this.c, 5)) + S((S(letterOf(this.c, 6)) + S(letterOf(this.c, 7)))))) - N(100));
-                  G.BU.add(this.Pickupped.item(1));
+                  G.Charge = S(letterOf(this.c, 2)) + S(S(letterOf(this.c, 3)) + S(letterOf(this.c, 4)));
+                  this.c = N(S(letterOf(this.c, 5)) + S(S(letterOf(this.c, 6)) + S(letterOf(this.c, 7)))) - 100;
+                  G.BU.add(senderId);
                   G.BU.add(this.IDX);
                   G.BU.add("weapon");
                 } else {
                   this.f = "0";
-                  G.Charge = (S(letterOf(this.c, 6)) + S(letterOf(this.c, 7)));
-                  this.c = (S(letterOf(this.c, 1)) + S((S(letterOf(this.c, 2)) + S(letterOf(this.c, 3)))));
-                  if (B((compare(this.c, "700") < 0))) {
-                    this.c = G.Weapon.item((N(this.c) - N(100)));
+                  G.Charge = S(letterOf(this.c, 6)) + S(letterOf(this.c, 7));
+                  this.c = S(letterOf(this.c, 1)) + S(S(letterOf(this.c, 2)) + S(letterOf(this.c, 3)));
+                  if (B(compare(this.c, "700") < 0)) {
+                    this.c = G.Weapon.item(N(this.c) - 100);
                     this.f = "1";
-                    G.BU.add(this.Pickupped.item(1));
+                    G.BU.add(senderId);
                     G.BU.add(this.IDX);
                     G.BU.add(this.c);
                   }
-                  this.e = G.Item_list.item((N(this.c) + N(7)));
-                  if (B((B(equals(G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(this.Pickupped.item(1)))) + N(25))), "0")) && B((B(equals(G.Item_list.item((N(this.c) + N(6))), "1")) && B((compare(this.e, "2") < 0))))))) {
-                    this.e = N(this.e) + N(25);
+                  // 拡散 e: Item_list の +7。相手の 26 番が "0" で武器種別（+6）が "1"
+                  // かつ拡散が 2 未満なら +25 する
+                  this.e = G.Item_list.item(N(this.c) + 7);
+                  if (B(equals(G.CLOUD.item(senderBase + 25), "0")) &&
+                      B(equals(G.Item_list.item(N(this.c) + 6), "1")) &&
+                      B(compare(this.e, "2") < 0)) {
+                    this.e = N(this.e) + 25;
                   }
                 }
-                yield* this.Player_shot(G.Item_list.item((N(this.c) + N(10))), G.Item_list.item((N(this.c) + N(11))), G.Item_list.item((N(this.c) + N(12))), (N(this.Pickupped.item(5)) + N(random((N(0) - N(this.e)), this.e))));
+                yield* this.Player_shot(
+                  G.Item_list.item(N(this.c) + 10),
+                  G.Item_list.item(N(this.c) + 11),
+                  G.Item_list.item(N(this.c) + 12),
+                  N(this.Pickupped.item(5)) + N(random(0 - N(this.e), this.e))
+                );
               }
             }
           }
         }
         if (!this.rt.warpActive) yield;
       }
-      this.Pickupped.add(this.c);
+      this.Pickupped.add(this.c); // [14] 最後の発射文字列（武器名等へ変換後の c）
+      // [15] (v - 10) * 15
       yield* this.Pick_up_data__b_c("2", v_var);
-      this.Pickupped.add((N((N(this.c) - N(10))) * N(15)));
+      this.Pickupped.add((N(this.c) - 10) * 15);
+      // [16]
       yield* this.Pick_up_data__b_c("1", v_var);
       this.Pickupped.add(this.c);
+      // [17] -100
       yield* this.Pick_up_data__b_c("3", v_var);
-      this.Pickupped.add((N(this.c) - N(100)));
+      this.Pickupped.add(N(this.c) - 100);
+      // [18]
       yield* this.Pick_up_data__b_c("1", v_var);
       this.Pickupped.add(this.c);
+      // [19] +1
       yield* this.Pick_up_data__b_c("2", v_var);
-      this.Pickupped.add((N(this.c) + N(1)));
+      this.Pickupped.add(N(this.c) + 1);
+      // 被弾イベント ×6（9 文字: [被弾者 ID(4)][ダメージ+300(3)][種別(2)、"00"=キル]）。
+      // 既読は Players hit で管理する。g は攻撃者との距離で、初回の自分への被弾で
+      // 計算して以後使い回す（"-" が未計算の印）。
       this.d = "";
       this.g = "-";
-      const _cnt49 = Math.max(0, Math.floor(N(6)));
-      for (let _rep49 = 0; _rep49 < _cnt49; _rep49++) {
+      for (let s = 0; s < 6; s++) {
         yield* this.Pick_up_data__b_c("9", v_var);
-        if (B((!B(equals(this.c, "000000000"))))) {
-          if (B((!B(this.Players_hit.contains(this.c))))) {
+        if (!B(equals(this.c, "000000000"))) {
+          if (!B(this.Players_hit.contains(this.c))) {
             this.Players_hit.add(this.c);
             this.Players_hit.add("0");
-            this.e = (N((S(letterOf(this.c, 5)) + S((S(letterOf(this.c, 6)) + S(letterOf(this.c, 7)))))) - N(300));
-            if (B(equals(G.Character_2.item((N(this.Pickupped.item(15)) + N(1))), "Spiky Gobo"))) {
-              if (B((compare("9", this.e) < 0))) {
-                this.f = mod((S(letterOf(this.c, 8)) + S(letterOf(this.c, 9))), 3);
+            this.e = N(S(letterOf(this.c, 5)) + S(S(letterOf(this.c, 6)) + S(letterOf(this.c, 7)))) - 300;
+            // Spiky Gobo の棘反撃: 自分のキャラが Spiky Gobo でダメージ > 9 なら
+            // 種別下 2 桁 mod 3 で決まる向きから 72 度ずつ 5 方向へ棘を出す
+            if (B(equals(G.Character_2.item(N(this.Pickupped.item(15)) + 1), "Spiky Gobo"))) {
+              if (B(compare("9", this.e) < 0)) {
+                this.f = mod(S(letterOf(this.c, 8)) + S(letterOf(this.c, 9)), 3);
                 if (B(equals(this.f, "0"))) {
                   this.f = "0";
+                } else if (B(equals(this.f, "1"))) {
+                  this.f = "120";
                 } else {
-                  if (B(equals(this.f, "1"))) {
-                    this.f = "120";
-                  } else {
-                    this.f = "240";
-                  }
+                  this.f = "240";
                 }
-                const _cnt50 = Math.max(0, Math.floor(N(5)));
-                for (let _rep50 = 0; _rep50 < _cnt50; _rep50++) {
-                  G.Bullet_and_effect.add(this.Pickupped.item(1));
+                for (let k = 0; k < 5; k++) {
+                  G.Bullet_and_effect.add(senderId);
                   G.Bullet_and_effect.add("Gobo spike");
                   G.Bullet_and_effect.add(this.Pickupped.item(3));
                   G.Bullet_and_effect.add(this.Pickupped.item(4));
@@ -3869,30 +3922,33 @@ export class Pen_All extends Sprite {
                   G.Bullet_and_effect.add("0");
                   G.Bullet_and_effect.add("0");
                   G.Bullet_and_effect.add("0");
-                  this.f = N(this.f) + N(72);
+                  this.f = N(this.f) + 72;
                   if (!this.rt.warpActive) yield;
                 }
               }
             }
-            if (B(equals((S(letterOf(this.c, 1)) + S((S(letterOf(this.c, 2)) + S((S(letterOf(this.c, 3)) + S(letterOf(this.c, 4))))))), G.ID))) {
+            if (B(equals(S(letterOf(this.c, 1)) + S(S(letterOf(this.c, 2)) + S(S(letterOf(this.c, 3)) + S(letterOf(this.c, 4)))), G.ID))) {
+              // 被弾したのは自分
               if (B(equals(this.g, "-"))) {
-                this.g = mathop("sqrt", (N((N((N(this.Pickupped.item(3)) - N(G.X))) * N((N(this.Pickupped.item(3)) - N(G.X))))) + N((N((N(this.Pickupped.item(4)) - N(G.Y))) * N((N(this.Pickupped.item(4)) - N(G.Y)))))));
+                this.g = mathop("sqrt", (N(this.Pickupped.item(3)) - N(G.X)) * (N(this.Pickupped.item(3)) - N(G.X)) + (N(this.Pickupped.item(4)) - N(G.Y)) * (N(this.Pickupped.item(4)) - N(G.Y)));
               }
-              if (B(equals((S(letterOf(this.c, 8)) + S(letterOf(this.c, 9))), "00"))) {
-                if (B((!B(equals(this.rt.username, this.IDX))))) {
+              if (B(equals(S(letterOf(this.c, 8)) + S(letterOf(this.c, 9)), "00"))) {
+                // キルされた。ただし IDX（送信者の名前フィールド）と自分のユーザー名が
+                // 一致する場合はブロック全体が無効（原作の判定のまま）
+                if (!B(equals(this.rt.username, this.IDX))) {
                   this.rt.soundPlay("39f57240772a731b293252916f63c4b2.wav");
                   if (B(equals(G.TEAMMODE_2.item(5), "1"))) {
                     G.MVPpoint.add(G.ID);
                     G.MVPpoint.add(G.TEAMMODE_2.item(21));
                     if (B(equals(letterOf(G.Team_ID, 1), "1"))) {
-                      G.TEAMMODE_2.replace(3, (N(G.TEAMMODE_2.item(3)) + N(G.TEAMMODE_2.item(15))));
-                      if (B((compare(this.Pickupped.item(3), "2400") < 0))) {
+                      G.TEAMMODE_2.replace(3, N(G.TEAMMODE_2.item(3)) + N(G.TEAMMODE_2.item(15)));
+                      if (B(compare(this.Pickupped.item(3), "2400") < 0)) {
                         G.MVPpoint.add(G.ID);
                         G.MVPpoint.add(G.TEAMMODE_2.item(20));
                       }
                     } else {
-                      G.TEAMMODE_2.replace(4, (N(G.TEAMMODE_2.item(4)) + N(G.TEAMMODE_2.item(15))));
-                      if (B((compare("4000", this.Pickupped.item(3)) < 0))) {
+                      G.TEAMMODE_2.replace(4, N(G.TEAMMODE_2.item(4)) + N(G.TEAMMODE_2.item(15)));
+                      if (B(compare("4000", this.Pickupped.item(3)) < 0)) {
                         G.MVPpoint.add(G.ID);
                         G.MVPpoint.add(G.TEAMMODE_2.item(20));
                       }
@@ -3901,30 +3957,31 @@ export class Pen_All extends Sprite {
                   yield* this.Get_mission_point("Kill", "1");
                   this.Match_damage = N(this.Match_damage) + N(this.e);
                   yield* this.Get_mission_point("Damage", this.e);
-                  if (B((compare("1", this.Pickupped.item(19)) < 0))) {
+                  if (B(compare("1", this.Pickupped.item(19)) < 0)) {
                     yield* this.Get_mission_point("Surprise attack", this.g);
                   }
-                  if (B((compare("49", this.e) < 0))) {
+                  if (B(compare("49", this.e) < 0)) {
                     yield* this.Get_mission_point("Big damage", "1");
-                    if (B((compare("400", this.g) < 0))) {
+                    if (B(compare("400", this.g) < 0)) {
                       yield* this.Get_mission_point("Snipe", "1");
                     }
                   }
-                  if (B((compare("0", G.Hide_ghost) < 0))) {
+                  if (B(compare("0", G.Hide_ghost) < 0)) {
                     yield* this.Get_mission_point("Assassin kill", "1");
                   }
                   yield* this.Get_skill_point("1", "0");
-                  yield* this.Add_combat_data("Kill", this.e, this.Pickupped.item(1));
-                  G.Kill_counter = N(G.Kill_counter) + N(1);
-                  if (B((compare(G.Max_kill, G.Kill_counter) < 0))) {
+                  yield* this.Add_combat_data("Kill", this.e, senderId);
+                  G.Kill_counter = N(G.Kill_counter) + 1;
+                  if (B(compare(G.Max_kill, G.Kill_counter) < 0)) {
                     G.Max_kill = G.Kill_counter;
-                    if (B((compare("899", G.Max_kill) < 0))) {
+                    if (B(compare("899", G.Max_kill) < 0)) {
                       G.Max_kill = "899";
                     }
                   }
-                  if (B((compare(G.Health, G.Max_health) < 0))) {
-                    G.Health = N(G.Health) + N(10);
-                    if (B((compare(G.Max_health, G.Health) < 0))) {
+                  // キル報酬の回復（最大値を超えない）
+                  if (B(compare(G.Health, G.Max_health) < 0)) {
+                    G.Health = N(G.Health) + 10;
+                    if (B(compare(G.Max_health, G.Health) < 0)) {
                       G.Health = G.Max_health;
                     }
                   }
@@ -3939,7 +3996,8 @@ export class Pen_All extends Sprite {
                   G.Bullet_and_effect.add("0");
                   G.Bullet_and_effect.add("0");
                   G.Bullet_and_effect.add("0");
-                  if (B((B(equals(this.rt.current("MONTH"), "12")) && B((B((compare("3", G.Active_players) < 0)) && B(equals(random(1, 2), "1"))))))) {
+                  // 12 月限定: 在席 4 人以上で 1/2 の確率でプレゼントを落とす
+                  if (B(equals(this.rt.current("MONTH"), "12")) && B(compare("3", G.Active_players) < 0) && B(equals(random(1, 2), "1"))) {
                     G.Bullet_and_effect.add("0000");
                     G.Bullet_and_effect.add("Present");
                     G.Bullet_and_effect.add(this.Pickupped.item(3));
@@ -3951,8 +4009,9 @@ export class Pen_All extends Sprite {
                     G.Bullet_and_effect.add("0");
                     G.Bullet_and_effect.add("0");
                   }
-                  const _cnt51 = Math.max(0, Math.floor(N(mathop("ceiling", (N(random(6, 8)) / N(G.Menu.item(67)))))));
-                  for (let _rep51 = 0; _rep51 < _cnt51; _rep51++) {
+                  // お金ドロップ（Menu[67] はドロップ倍率の逆数）
+                  const moneyDrops = Math.max(0, Math.floor(N(mathop("ceiling", random(6, 8) / N(G.Menu.item(67))))));
+                  for (let k = 0; k < moneyDrops; k++) {
                     yield* this.Get_mission_point("Money", "1");
                     G.Bullet_and_effect.add("0000");
                     G.Bullet_and_effect.add("Money");
@@ -3966,11 +4025,12 @@ export class Pen_All extends Sprite {
                     G.Bullet_and_effect.add("0");
                     if (!this.rt.warpActive) yield;
                   }
-                  this.f = G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(this.Pickupped.item(1)))) + N(44)));
-                  if (B((B((B(equals(G.Special_weapon, "1")) && B(equals(random(1, 3), "1")))) || B(equals(this.f, "1"))))) {
+                  // 特殊武器キル、または相手の 45 番が "1" なら追加ドロップ + テクタイト
+                  this.f = G.CLOUD.item(senderBase + 44);
+                  if ((B(equals(G.Special_weapon, "1")) && B(equals(random(1, 3), "1"))) || B(equals(this.f, "1"))) {
                     if (B(equals(this.f, "1"))) {
-                      const _cnt52 = Math.max(0, Math.floor(N(random(2, 3))));
-                      for (let _rep52 = 0; _rep52 < _cnt52; _rep52++) {
+                      const bonusDrops = Math.max(0, Math.floor(N(random(2, 3))));
+                      for (let k = 0; k < bonusDrops; k++) {
                         yield* this.Get_mission_point("Money", "1");
                         G.Bullet_and_effect.add("0000");
                         G.Bullet_and_effect.add("Money");
@@ -4001,14 +4061,16 @@ export class Pen_All extends Sprite {
                   this.Screen_effect.add("0");
                   this.Screen_effect.add("0");
                   this.Screen_effect.add("90");
-                  this.Screen_effect.add(G.CLOUD.item((N((N(G.ID_num.item(G.IDs.itemNum(this.Pickupped.item(1)))) + N(G.Number_of_data))) - N(1))));
+                  this.Screen_effect.add(G.CLOUD.item(senderBase + N(G.Number_of_data) - 1));
                   this.Screen_effect.add("-315");
                   this.Screen_effect.add("-85");
                   this.Screen_effect.add("0");
                   this.Screen_effect.add("0");
                 }
               } else {
-                if (B((compare(this.e, "0") < 0))) {
+                // ダメージを受けただけの場合
+                if (B(compare(this.e, "0") < 0)) {
+                  // ダメージが負なら何もしない（音は if(false) で無効化済み）
                   if (B(false)) {
                     this.rt.soundPlay("c1a66603b7751884a0220e1cfec89054.wav");
                   }
@@ -4016,13 +4078,13 @@ export class Pen_All extends Sprite {
                   G.Menu.replace(99, "1");
                   this.Match_damage = N(this.Match_damage) + N(this.e);
                   yield* this.Get_mission_point("Damage", this.e);
-                  yield* this.Add_combat_data("Hit", this.e, this.Pickupped.item(1));
-                  if (B((compare("1", this.Pickupped.item(19)) < 0))) {
+                  yield* this.Add_combat_data("Hit", this.e, senderId);
+                  if (B(compare("1", this.Pickupped.item(19)) < 0)) {
                     yield* this.Get_mission_point("Surprise attack", this.g);
                   }
-                  if (B((compare("49", this.e) < 0))) {
+                  if (B(compare("49", this.e) < 0)) {
                     yield* this.Get_mission_point("Big damage", "1");
-                    if (B((compare("400", this.g) < 0))) {
+                    if (B(compare("400", this.g) < 0)) {
                       yield* this.Get_mission_point("Snipe", "1");
                     }
                     this.rt.soundPlay("d62555f0390e0fd6615da150e06d21bc.wav");
@@ -4036,26 +4098,28 @@ export class Pen_All extends Sprite {
                     G.Bullet_and_effect.add(this.Pickupped.item(4));
                     G.Bullet_and_effect.add("90");
                     G.Bullet_and_effect.add(this.e);
-                    G.Bullet_and_effect.add((N(70) + N((N(this.e) / N(10)))));
-                    G.Bullet_and_effect.add((N(random(80, 100)) / N(10)));
-                    G.Bullet_and_effect.add((N(random(-20, 20)) / N(10)));
+                    G.Bullet_and_effect.add(70 + N(this.e) / 10);
+                    G.Bullet_and_effect.add(random(80, 100) / 10);
+                    G.Bullet_and_effect.add(random(-20, 20) / 10);
                     G.Bullet_and_effect.add("0");
                   }
                 }
-                if (B((compare("1", G.Menu.item(67)) < 0))) {
-                  yield* this.Get_skill_point("0", (N((N(this.e) / N(G.Menu.item(67)))) * N(3)));
+                if (B(compare("1", G.Menu.item(67)) < 0)) {
+                  yield* this.Get_skill_point("0", N(this.e) / N(G.Menu.item(67)) * 3);
                 } else {
                   yield* this.Get_skill_point("0", this.e);
                 }
               }
             } else {
-              this.g = (S(letterOf(this.c, 1)) + S((S(letterOf(this.c, 2)) + S((S(letterOf(this.c, 3)) + S(letterOf(this.c, 4)))))));
-              this.f = G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(this.g))) + N(11)));
-              if (B((compare("1", G.Menu.item(67)) < 0))) {
+              // 他人同士の被弾。g は被弾者 ID、f は被弾者の Team_ID（12 番）
+              this.g = S(letterOf(this.c, 1)) + S(S(letterOf(this.c, 2)) + S(S(letterOf(this.c, 3)) + S(letterOf(this.c, 4))));
+              this.f = G.CLOUD.item(N(G.ID_num.item(G.IDs.itemNum(this.g))) + 11);
+              if (B(compare("1", G.Menu.item(67)) < 0)) {
                 if (B(equals(this.f, G.Team_ID))) {
-                  if (B(equals((S(letterOf(this.c, 8)) + S(letterOf(this.c, 9))), "00"))) {
-                    const _cnt53 = Math.max(0, Math.floor(N(mathop("ceiling", (N(random(4, 6)) / N(G.Menu.item(67)))))));
-                    for (let _rep53 = 0; _rep53 < _cnt53; _rep53++) {
+                  if (B(equals(S(letterOf(this.c, 8)) + S(letterOf(this.c, 9)), "00"))) {
+                    // 味方のキルへの報酬ドロップ
+                    const mateDrops = Math.max(0, Math.floor(N(mathop("ceiling", random(4, 6) / N(G.Menu.item(67))))));
+                    for (let k = 0; k < mateDrops; k++) {
                       yield* this.Get_mission_point("Money", "1");
                       G.Bullet_and_effect.add("0000");
                       G.Bullet_and_effect.add("Money");
@@ -4070,11 +4134,12 @@ export class Pen_All extends Sprite {
                       if (!this.rt.warpActive) yield;
                     }
                   } else {
-                    yield* this.Get_skill_point("0", (N((N(this.e) / N(G.Menu.item(67)))) * N(3)));
+                    yield* this.Get_skill_point("0", N(this.e) / N(G.Menu.item(67)) * 3);
                   }
                 }
               }
-              if (B(equals((S(letterOf(this.c, 8)) + S(letterOf(this.c, 9))), "00"))) {
+              if (B(equals(S(letterOf(this.c, 8)) + S(letterOf(this.c, 9)), "00"))) {
+                // キルフィード表示（Players hit へ二重に登録されるのは原作通り）
                 this.Players_hit.add(this.c);
                 this.Players_hit.add("0");
                 G.Bullet_and_effect.add("0000");
@@ -4095,14 +4160,14 @@ export class Pen_All extends Sprite {
                   G.MVPpoint.add(this.g);
                   G.MVPpoint.add(G.TEAMMODE_2.item(21));
                   if (B(equals(letterOf(this.f, 1), "1"))) {
-                    G.TEAMMODE_2.replace(3, (N(G.TEAMMODE_2.item(3)) + N(G.TEAMMODE_2.item(15))));
-                    if (B((compare(this.Pickupped.item(3), "2400") < 0))) {
+                    G.TEAMMODE_2.replace(3, N(G.TEAMMODE_2.item(3)) + N(G.TEAMMODE_2.item(15)));
+                    if (B(compare(this.Pickupped.item(3), "2400") < 0)) {
                       G.MVPpoint.add(this.g);
                       G.MVPpoint.add(G.TEAMMODE_2.item(20));
                     }
                   } else {
-                    G.TEAMMODE_2.replace(4, (N(G.TEAMMODE_2.item(4)) + N(G.TEAMMODE_2.item(15))));
-                    if (B((compare("4000", this.Pickupped.item(3)) < 0))) {
+                    G.TEAMMODE_2.replace(4, N(G.TEAMMODE_2.item(4)) + N(G.TEAMMODE_2.item(15)));
+                    if (B(compare("4000", this.Pickupped.item(3)) < 0)) {
                       G.MVPpoint.add(this.g);
                       G.MVPpoint.add(G.TEAMMODE_2.item(20));
                     }
@@ -4111,63 +4176,71 @@ export class Pen_All extends Sprite {
               }
             }
           }
-          this.d = (S(this.Pickupped.item(1)) + S(this.c));
         }
+        this.d = S(senderId) + S(this.c);
         if (!this.rt.warpActive) yield;
       }
-      this.Pickupped.add(this.c);
-      const _cnt54 = Math.max(0, Math.floor(N(2)));
-      for (let _rep54 = 0; _rep54 < _cnt54; _rep54++) {
+      this.Pickupped.add(this.c); // [20] 最後の被弾文字列
+      // [21][22]（-2000）。範囲チェック: 21 が 3000 を超える、または 22 < 21 なら棄却
+      for (let k = 0; k < 2; k++) {
         yield* this.Pick_up_data__b_c("4", v_var);
-        this.Pickupped.add((N(this.c) - N(2000)));
+        this.Pickupped.add(N(this.c) - 2000);
         if (!this.rt.warpActive) yield;
       }
-      if (B((B((compare("3000", this.Pickupped.item(21)) < 0)) || B((compare(this.Pickupped.item(22), this.Pickupped.item(21)) < 0))))) {
+      if (B(compare("3000", this.Pickupped.item(21)) < 0) || B(compare(this.Pickupped.item(22), this.Pickupped.item(21)) < 0)) {
         return;
       }
+      // [23] × Buff[10]
       yield* this.Pick_up_data__b_c("2", v_var);
-      this.Pickupped.add((N(this.c) * N(G.Buff_effect.item(10))));
+      this.Pickupped.add(N(this.c) * N(G.Buff_effect.item(10)));
+      // [24] (-100) / 100
       yield* this.Pick_up_data__b_c("3", v_var);
-      this.Pickupped.add((N((N(this.c) - N(100))) / N(100)));
-      const _cnt55 = Math.max(0, Math.floor(N(5)));
-      for (let _rep55 = 0; _rep55 < _cnt55; _rep55++) {
+      this.Pickupped.add((N(this.c) - 100) / 100);
+      // [25..29]
+      for (let k = 0; k < 5; k++) {
         yield* this.Pick_up_data__b_c("1", v_var);
         this.Pickupped.add(this.c);
         if (!this.rt.warpActive) yield;
       }
+      // [30] -100
       yield* this.Pick_up_data__b_c("3", v_var);
-      this.Pickupped.add((N(this.c) - N(100)));
+      this.Pickupped.add(N(this.c) - 100);
+      // [31]
       yield* this.Pick_up_data__b_c("4", v_var);
       this.Pickupped.add(this.c);
+      // [32]
       yield* this.Pick_up_data__b_c("7", v_var);
       this.Pickupped.add(this.c);
+      // [33]
       yield* this.Pick_up_data__b_c("1", v_var);
       this.Pickupped.add(this.c);
+      // [34] チャットコード。"00" 以外で初見の相手なら発言として処理し、
+      // 同じチームなら Team chat へ（英語定型文はフォント幅から表示幅を計算する）
       yield* this.Pick_up_data__b_c("2", v_var);
       this.Pickupped.add(this.c);
-      if (B((B((!B(equals(this.c, "00")))) && B((!B(this.Chat_user.contains(this.Pickupped.item(1)))))))) {
+      if (!B(equals(this.c, "00")) && !B(this.Chat_user.contains(senderId))) {
         this.f = "1";
         yield* this.Player_shot("Chat", "Chat", "Chat", "90");
-        this.Chat_user.add(this.Pickupped.item(1));
+        this.Chat_user.add(senderId);
         this.Chat_user.add("15");
         if (B(equals(G.Team_ID, this.Pickupped.item(12)))) {
-          this.Team_chat.add(this.Pickupped.item(1));
+          this.Team_chat.add(senderId);
           this.Team_chat.add(this.c);
           if (B(equals(G.Language, "1"))) {
             this.Team_chat.add("0");
           } else {
-            this.Temp1 = this.Chat_2.item((N(this.c) + N(100)));
+            this.Temp1 = this.Chat_2.item(N(this.c) + 100);
             this.Temp2 = "0";
             this.Temp3 = "-2";
-            const _cnt56 = Math.max(0, Math.floor(N(S(this.Temp1).length)));
-            for (let _rep56 = 0; _rep56 < _cnt56; _rep56++) {
-              this.Temp2 = N(this.Temp2) + N(1);
-              this.switchCostume((S("Font ") + S(letterOf(this.Temp1, this.Temp2))));
-              this.Temp3 = N(this.Temp3) + N((N((N(this.Font_size___Draw.item(this.costumeNumberName("number"))) * N(2))) + N(2)));
+            const textLen = Math.max(0, Math.floor(N(S(this.Temp1).length)));
+            for (let k = 0; k < textLen; k++) {
+              this.Temp2 = N(this.Temp2) + 1;
+              this.switchCostume(S("Font ") + S(letterOf(this.Temp1, this.Temp2)));
+              this.Temp3 = N(this.Temp3) + (N(this.Font_size___Draw.item(this.costumeNumberName("number"))) * 2 + 2);
               if (!this.rt.warpActive) yield;
             }
-            this.Temp1 = (N(100) * N((N(72) / N(this.Temp3))));
-            if (B((compare("75", this.Temp1) < 0))) {
+            this.Temp1 = 100 * (72 / N(this.Temp3));
+            if (B(compare("75", this.Temp1) < 0)) {
               this.Temp1 = "75";
             }
             this.Team_chat.add(this.Temp1);
@@ -4175,170 +4248,183 @@ export class Pen_All extends Sprite {
           this.Team_chat.add("120");
         }
       }
+      // スキル節: 種別 e（2 桁 - 10）と値（4 桁）から Pickupped[35..43] の 9 項目と
+      // Temp1_2 の 6 項目（保留値キュー）を組み立てる。"-" は「前回値を保持」の印。
       yield* this.Pick_up_data__b_c("2", v_var);
-      this.e = (N(this.c) - N(10));
+      this.e = N(this.c) - 10;
       yield* this.Pick_up_data__b_c("4", v_var);
       this.Temp1_2.deleteAll();
-      if (B((compare(this.e, "10") < 0))) {
-        this.c = (N(this.c) - N(1000));
+      if (B(compare(this.e, "10") < 0)) {
+        this.c = N(this.c) - 1000;
         if (B(equals(this.e, "9"))) {
-          if (B((!B(equals(this.Pickupped.item(17), "0"))))) {
-            this.d = G.Item_list.item((N(G.Weapon.item(this.Pickupped.item(17))) + N(2)));
-            if (B((compare(this.d, "900") < 0))) {
-              if (B((!B(equals(this.c, this.d))))) {
+          // 武器の真正性チェック: [17] の武器の性能値（×30 の場合あり）と一致しなければ
+          // 送信者を CSPID へ入れる（Menu[85] への記録は if(false) で無効化済み）
+          if (!B(equals(this.Pickupped.item(17), "0"))) {
+            this.d = G.Item_list.item(N(G.Weapon.item(this.Pickupped.item(17))) + 2);
+            if (B(compare(this.d, "900") < 0)) {
+              if (!B(equals(this.c, this.d))) {
                 G.CSPID.add(this.Pickupped.item(12));
                 G.CSPID.add(this.IDX);
               }
-            } else {
-              if (B((!B(equals((N(this.c) * N(30)), this.d))))) {
-                if (B((!B(equals(this.d, ""))))) {
-                  if (B(false)) {
-                    G.Menu.replace(85, this.Pickupped.item(12));
-                  }
+            } else if (!B(equals(N(this.c) * 30, this.d))) {
+              if (!B(equals(this.d, ""))) {
+                if (B(false)) {
+                  G.Menu.replace(85, this.Pickupped.item(12));
                 }
               }
             }
           }
-          const _cnt57 = Math.max(0, Math.floor(N(9)));
-          for (let _rep57 = 0; _rep57 < _cnt57; _rep57++) {
+          for (let k = 0; k < 9; k++) {
             this.Pickupped.add("-");
             if (!this.rt.warpActive) yield;
           }
         } else {
-          const _cnt58 = Math.max(0, Math.floor(N(this.e)));
-          for (let _rep58 = 0; _rep58 < _cnt58; _rep58++) {
+          const headCount = Math.max(0, Math.floor(N(this.e)));
+          for (let k = 0; k < headCount; k++) {
             this.Pickupped.add("-");
             if (!this.rt.warpActive) yield;
           }
           this.Pickupped.add(this.c);
           if (B(false)) {
-            if (B((B((compare("1", this.e) < 0)) && B((compare(this.e, "7") < 0))))) {
-              if (B(equals(letterOf(v_var, (N(this.b) + N(1))), "0"))) {
-                if (B((!B(equals(this.Pickupped.item("last"), "0"))))) {
+            // 無効化済みの特殊武器チェック（原作のまま保持）
+            if (B(compare("1", this.e) < 0) && B(compare(this.e, "7") < 0)) {
+              if (B(equals(letterOf(v_var, N(this.b) + 1), "0"))) {
+                if (!B(equals(this.Pickupped.item("last"), "0"))) {
                   if (B(G.Special_weapon_2.contains(G.Weapon_name.item(this.Pickupped.item("last"))))) {
-                    G.Menu.replace(85, this.Pickupped.item(1));
+                    G.Menu.replace(85, senderId);
                   }
                 }
               }
             }
           }
-          const _cnt59 = Math.max(0, Math.floor(N((N(8) - N(this.e)))));
-          for (let _rep59 = 0; _rep59 < _cnt59; _rep59++) {
+          const tailCount = Math.max(0, Math.floor(N(8) - N(this.e)));
+          for (let k = 0; k < tailCount; k++) {
             this.Pickupped.add("-");
             if (!this.rt.warpActive) yield;
           }
         }
-        const _cnt60 = Math.max(0, Math.floor(N(6)));
-        for (let _rep60 = 0; _rep60 < _cnt60; _rep60++) {
+        for (let k = 0; k < 6; k++) {
           this.Temp1_2.add("-");
           if (!this.rt.warpActive) yield;
         }
       } else {
-        const _cnt61 = Math.max(0, Math.floor(N(9)));
-        for (let _rep61 = 0; _rep61 < _cnt61; _rep61++) {
+        for (let k = 0; k < 9; k++) {
           this.Pickupped.add("-");
           if (!this.rt.warpActive) yield;
         }
-        if (B((!B((B(equals(this.e, "11")) || B(equals(this.e, "15"))))))) {
-          this.c = (N(this.c) - N(1000));
+        if (!B(equals(this.e, "11")) && !B(equals(this.e, "15"))) {
+          this.c = N(this.c) - 1000;
         }
-        const _cnt62 = Math.max(0, Math.floor(N((N(this.e) - N(10)))));
-        for (let _rep62 = 0; _rep62 < _cnt62; _rep62++) {
+        const headCount = Math.max(0, Math.floor(N(this.e) - 10));
+        for (let k = 0; k < headCount; k++) {
           this.Temp1_2.add("-");
           if (!this.rt.warpActive) yield;
         }
         this.Temp1_2.add(this.c);
-        const _cnt63 = Math.max(0, Math.floor(N((N(15) - N(this.e)))));
-        for (let _rep63 = 0; _rep63 < _cnt63; _rep63++) {
+        const tailCount = Math.max(0, Math.floor(N(15) - N(this.e)));
+        for (let k = 0; k < tailCount; k++) {
           this.Temp1_2.add("-");
           if (!this.rt.warpActive) yield;
         }
       }
-      const _cnt64 = Math.max(0, Math.floor(N(2)));
-      for (let _rep64 = 0; _rep64 < _cnt64; _rep64++) {
+      // [44][45]
+      for (let k = 0; k < 2; k++) {
         yield* this.Pick_up_data__b_c("1", v_var);
         this.Pickupped.add(this.c);
         if (!this.rt.warpActive) yield;
       }
-      yield* this.Static_data("-1");
-      const _cnt65 = Math.max(0, Math.floor(N(3)));
-      for (let _rep65 = 0; _rep65 < _cnt65; _rep65++) {
+      yield* this.Static_data("-1"); // [46] 保留キューの先頭（-1 修飾）
+      // [47..49] -500
+      for (let k = 0; k < 3; k++) {
         yield* this.Pick_up_data__b_c("3", v_var);
-        this.Pickupped.add((N(this.c) - N(500)));
+        this.Pickupped.add(N(this.c) - 500);
         if (!this.rt.warpActive) yield;
       }
+      // [50] -100
       yield* this.Pick_up_data__b_c("3", v_var);
-      this.Pickupped.add((N(this.c) - N(100)));
-      if (B((!B(equals(this.Temp1_2.item(1), "0000"))))) {
-        if (B((!B(S(this.IDX).toLowerCase().includes(S("!").toLowerCase()))))) {
-          if (B(G.Blocked_player.contains((S("#") + S(this.Temp1_2.item(1)))))) {
+      this.Pickupped.add(N(this.c) - 100);
+      // 通報の集計: Temp1_2 の先頭（保留値の 2 つ目）が "0000" でなく IDX に "!" が
+      // 無ければ、その相手への通報者として送信者を Blocked player へ記録する
+      if (!B(equals(this.Temp1_2.item(1), "0000"))) {
+        if (!B(S(this.IDX).toLowerCase().includes("!"))) {
+          if (B(G.Blocked_player.contains(S("#") + S(this.Temp1_2.item(1))))) {
             this.d = "0";
             this.e = "0";
-            this.f = G.Blocked_player.itemNum((S("#") + S(this.Temp1_2.item(1))));
-            const _cnt66 = Math.max(0, Math.floor(N((N(S(G.Blocked_player.item((N(this.f) + N(1)))).length) / N(4)))));
-            for (let _rep66 = 0; _rep66 < _cnt66; _rep66++) {
-              if (B(equals((S(letterOf(G.Blocked_player.item((N(this.f) + N(1))), (N(this.d) + N(1)))) + S((S(letterOf(G.Blocked_player.item((N(this.f) + N(1))), (N(this.d) + N(2)))) + S((S(letterOf(G.Blocked_player.item((N(this.f) + N(1))), (N(this.d) + N(3)))) + S(letterOf(G.Blocked_player.item((N(this.f) + N(1))), (N(this.d) + N(4))))))))), this.Pickupped.item(1)))) {
+            this.f = G.Blocked_player.itemNum(S("#") + S(this.Temp1_2.item(1)));
+            const voterChars = Math.max(0, Math.floor(N(S(G.Blocked_player.item(N(this.f) + 1)).length) / 4));
+            for (let k = 0; k < voterChars; k++) {
+              const voters = G.Blocked_player.item(N(this.f) + 1);
+              if (B(equals(
+                S(letterOf(voters, N(this.d) + 1)) +
+                S(S(letterOf(voters, N(this.d) + 2)) +
+                  S(S(letterOf(voters, N(this.d) + 3)) +
+                    S(letterOf(voters, N(this.d) + 4)))),
+                senderId))) {
                 this.e = "1";
               }
-              this.d = N(this.d) + N(4);
+              this.d = N(this.d) + 4;
               if (!this.rt.warpActive) yield;
             }
             if (B(equals(this.e, "0"))) {
-              G.Blocked_player.replace((N(this.f) + N(1)), (S(G.Blocked_player.item((N(this.f) + N(1)))) + S(this.Pickupped.item(1))));
+              G.Blocked_player.replace(N(this.f) + 1, S(G.Blocked_player.item(N(this.f) + 1)) + S(senderId));
             }
-            G.Blocked_player.replace((N(this.f) + N(2)), "0");
+            G.Blocked_player.replace(N(this.f) + 2, "0");
           } else {
-            G.Blocked_player.add((S("#") + S(this.Temp1_2.item(1))));
-            G.Blocked_player.add(this.Pickupped.item(1));
+            G.Blocked_player.add(S("#") + S(this.Temp1_2.item(1)));
+            G.Blocked_player.add(senderId);
             G.Blocked_player.add("0");
             if (B(false)) {
             }
           }
         }
       }
-      yield* this.Static_data("");
-      const _cnt67 = Math.max(0, Math.floor(N(2)));
-      for (let _rep67 = 0; _rep67 < _cnt67; _rep67++) {
+      yield* this.Static_data(""); // [51]
+      // [52][53]
+      for (let k = 0; k < 2; k++) {
         yield* this.Pick_up_data__b_c("1", v_var);
         this.Pickupped.add(this.c);
         if (!this.rt.warpActive) yield;
       }
-      const _cnt68 = Math.max(0, Math.floor(N(2)));
-      for (let _rep68 = 0; _rep68 < _cnt68; _rep68++) {
+      // [54][55] -50（マージ時の位置予測にも使う）
+      for (let k = 0; k < 2; k++) {
         yield* this.Pick_up_data__b_c("2", v_var);
-        this.Pickupped.add((N(this.c) - N(50)));
+        this.Pickupped.add(N(this.c) - 50);
         if (!this.rt.warpActive) yield;
       }
+      // [56] 自分へのチーム招待なら通知する
       yield* this.Pick_up_data__b_c("4", v_var);
       this.Pickupped.add(this.c);
       if (B(equals(this.c, G.ID))) {
-        if (B((compare("0", G.ID) < 0))) {
-          if (B((!B(G.Team.contains((S("2") + S(G.Team_ID))))))) {
-            if (B((!B(G.Ignored_invitation.contains(this.Pickupped.item(1)))))) {
-              if (B((!B(equals(G.Menu.item(112), this.Pickupped.item(1)))))) {
+        if (B(compare("0", G.ID) < 0)) {
+          if (!B(G.Team.contains(S("2") + S(G.Team_ID)))) {
+            if (!B(G.Ignored_invitation.contains(senderId))) {
+              if (!B(equals(G.Menu.item(112), senderId))) {
                 this.rt.soundPlay("0bf59908f1bb1b945feca0669f19dbb1.wav");
-                G.Menu.replace(112, this.Pickupped.item(1));
+                G.Menu.replace(112, senderId);
               }
             }
           }
         }
       }
-      const _cnt69 = Math.max(0, Math.floor(N(3)));
-      for (let _rep69 = 0; _rep69 < _cnt69; _rep69++) {
+      // [57..59][60] 保留値キューの残りを移す
+      for (let k = 0; k < 3; k++) {
         yield* this.Static_data("0");
         if (!this.rt.warpActive) yield;
       }
       yield* this.Static_data("");
+      // [61] -550
       yield* this.Pick_up_data__b_c("3", v_var);
-      this.Pickupped.add((N(this.c) - N(550)));
+      this.Pickupped.add(N(this.c) - 550);
+      // [62] 表示名（カーソル継続で復号）
       yield* this.Pick_up_user_name__b_c("b", v_var);
       this.Pickupped.add(this.c);
+      // 配置: 既存レコードがあればそこへ、無ければ空きスロットか末尾へ
       yield* this.Find_player__a();
       if (B(equals(this.a, "-1"))) {
         this.a = "1";
         this.b = "0";
-        const _cnt70 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
-        for (let _rep70 = 0; _rep70 < _cnt70; _rep70++) {
+        const slotCount = Math.max(0, Math.floor(N(G.CLOUD.length) / N(G.Number_of_data)));
+        for (let k = 0; k < slotCount; k++) {
           if (B(equals(G.CLOUD.item(this.a), ""))) {
             this.b = this.a;
           }
@@ -4346,97 +4432,101 @@ export class Pen_All extends Sprite {
           if (!this.rt.warpActive) yield;
         }
         if (B(equals(this.b, "0"))) {
+          // 末尾に追加: 1..58 は Pickupped そのまま、59 は名前パック
+          // （3 文字目が前置する "!!" の個数、残りは後置して 20 文字に揃える）
           this.a = "0";
-          const _cnt71 = Math.max(0, Math.floor(N((N(G.Number_of_data) - N(1)))));
-          for (let _rep71 = 0; _rep71 < _cnt71; _rep71++) {
-            this.a = N(this.a) + N(1);
+          const preCount = Math.max(0, Math.floor(N(G.Number_of_data) - 1));
+          for (let k = 0; k < preCount; k++) {
+            this.a = N(this.a) + 1;
             G.CLOUD.add(this.Pickupped.item(this.a));
             if (!this.rt.warpActive) yield;
           }
-          this.a = N(this.a) + N(1);
+          this.a = N(this.a) + 1;
           this.b = letterOf(this.Pickupped.item(this.a), 3);
-          this.c = (S(letterOf(this.Pickupped.item(this.a), 1)) + S(letterOf(this.Pickupped.item(this.a), 2)));
-          const _cnt72 = Math.max(0, Math.floor(N(this.b)));
-          for (let _rep72 = 0; _rep72 < _cnt72; _rep72++) {
-            this.c = (S("!!") + S(this.c));
+          this.c = S(letterOf(this.Pickupped.item(this.a), 1)) + S(letterOf(this.Pickupped.item(this.a), 2));
+          const preBang = Math.max(0, Math.floor(N(this.b)));
+          for (let k = 0; k < preBang; k++) {
+            this.c = S("!!") + S(this.c);
             if (!this.rt.warpActive) yield;
           }
-          const _cnt73 = Math.max(0, Math.floor(N((N(9) - N(this.b)))));
-          for (let _rep73 = 0; _rep73 < _cnt73; _rep73++) {
-            this.c = (S(this.c) + S("!!"));
+          const postBang = Math.max(0, Math.floor(N(9) - N(this.b)));
+          for (let k = 0; k < postBang; k++) {
+            this.c = S(this.c) + "!!";
             if (!this.rt.warpActive) yield;
           }
           G.CLOUD.add(this.c);
           this.Cloud_check.add("0");
           return;
         } else {
-          this.a = (N(this.b) - N(1));
-          this.Cloud_check.replace((N((N(this.a) / N(G.Number_of_data))) + N(1)), "0");
-          G.CLOUD.replace((N(this.a) + N(G.Number_of_data)), "!!!!!!!!!!!!!!!!!!!!");
-          if (B((compare("400", this.Pickupped.item(3)) < 0))) {
-            G.Respawned_player.add(this.Pickupped.item(1));
+          // 空きスロットを再利用: 名前フィールドを "!" 埋めにしてマージへ合流する
+          this.a = N(this.b) - 1;
+          this.Cloud_check.replace(N(this.a) / N(G.Number_of_data) + 1, "0");
+          G.CLOUD.replace(N(this.a) + N(G.Number_of_data), "!!!!!!!!!!!!!!!!!!!!");
+          if (B(compare("400", this.Pickupped.item(3)) < 0)) {
+            G.Respawned_player.add(senderId);
           }
         }
       } else {
-        this.Cloud_check.replace((N((N(this.a) / N(G.Number_of_data))) + N(1)), "0");
+        this.Cloud_check.replace(N(this.a) / N(G.Number_of_data) + 1, "0");
       }
+      // マージ: Pickupped の全項目をレコードへ反映する。
+      //   3..11（位置・モーション）: 差が 500 を超えたら即反映、それ以外は補間キューへ。
+      //     自分のレコードの 5..11 は対象外（自分のモーションは入力側が正）。
+      //     3・4 には位置予測の補正（[54]/[55] × 経過 × 予測機能%）がかかる。
+      //   59（名前）: 現在値が "!" を含む場合はパック形式のまま部分更新する。
+      //   それ以外: "-" の項目は前回値を保持し、他はそのまま差し替える。
       this.b = "0";
-      const _cnt74 = Math.max(0, Math.floor(N(this.Pickupped.length)));
-      for (let _rep74 = 0; _rep74 < _cnt74; _rep74++) {
-        this.b = N(this.b) + N(1);
-        this.f = G.CLOUD.item((N(this.a) + N(this.b)));
-        if (B((B((compare("2", this.b) < 0)) && B((compare(this.b, "12") < 0))))) {
-          if (B((!B((B(equals(this.Pickupped.item(1), G.ID)) && B((compare("4", this.b) < 0))))))) {
-            if (B((compare("500", mathop("abs", (N(this.f) - N(this.Pickupped.item(this.b))))) < 0))) {
-              G.CLOUD.replace((N(this.a) + N(this.b)), this.Pickupped.item(this.b));
+      const totalFields = Math.max(0, Math.floor(N(this.Pickupped.length)));
+      for (let k = 0; k < totalFields; k++) {
+        this.b = N(this.b) + 1;
+        this.f = G.CLOUD.item(N(this.a) + N(this.b));
+        if (B(compare("2", this.b) < 0) && B(compare(this.b, "12") < 0)) {
+          if (!B(B(equals(senderId, G.ID)) && B(compare("4", this.b) < 0))) {
+            if (B(compare("500", mathop("abs", N(this.f) - N(this.Pickupped.item(this.b)))) < 0)) {
+              G.CLOUD.replace(N(this.a) + N(this.b), this.Pickupped.item(this.b));
             } else {
               this.c = this.Pickupped.item(this.b);
-              if (B((B(equals(this.b, "3")) || B(equals(this.b, "4"))))) {
-                this.c = N(this.c) + N((N((N(this.Pickupped.item((N(this.b) + N(51)))) * N((N(mod((N((N(G.World_timer) - N(this.Pickupped.item(2)))) + N(45000)), 89999)) - N(45000))))) * N((N(G.プレイヤー位置予測機能) / N(100)))));
+              if (B(equals(this.b, "3")) || B(equals(this.b, "4"))) {
+                this.c = N(this.c) + N(this.Pickupped.item(N(this.b) + 51)) *
+                  (mod(N(G.World_timer) - N(this.Pickupped.item(2)) + 45000, 89999) - 45000) *
+                  (N(G.プレイヤー位置予測機能) / 100);
               }
-              yield* this.Add_player_movement((S("@") + S((N(this.a) + N(this.b)))));
+              yield* this.Add_player_movement(S("@") + S(N(this.a) + N(this.b)));
             }
           }
-        } else {
-          if (B(equals(this.b, G.Number_of_data))) {
-            if (B(S(this.f).toLowerCase().includes(S("!").toLowerCase()))) {
+        } else if (B(equals(this.b, G.Number_of_data))) {
+          if (B(S(this.f).toLowerCase().includes("!"))) {
+            this.c = "0";
+            this.d = "";
+            for (let j = 0; j < 10; j++) {
+              if (B(equals(this.c, letterOf(this.Pickupped.item(this.b), 3)))) {
+                this.d = S(this.d) + S(S(letterOf(this.Pickupped.item(this.b), 1)) + S(letterOf(this.Pickupped.item(this.b), 2)));
+              } else if (B(equals(letterOf(this.f, N(this.c) * 2), "="))) {
+                this.d = S(this.d) + "==";
+              } else {
+                this.d = S(this.d) + S(S(letterOf(this.f, N(this.c) * 2 + 1)) + S(letterOf(this.f, N(this.c) * 2 + 2)));
+              }
+              this.c = N(this.c) + 1;
+              if (!this.rt.warpActive) yield;
+            }
+            if (B(S(this.d).toLowerCase().includes("!"))) {
+              G.CLOUD.replace(N(this.a) + N(this.b), this.d);
+            } else {
+              // "!" が消えたら "=" を除いた実名だけを残す
               this.c = "0";
-              this.d = "";
-              const _cnt75 = Math.max(0, Math.floor(N(10)));
-              for (let _rep75 = 0; _rep75 < _cnt75; _rep75++) {
-                if (B(equals(this.c, letterOf(this.Pickupped.item(this.b), 3)))) {
-                  this.d = (S(this.d) + S((S(letterOf(this.Pickupped.item(this.b), 1)) + S(letterOf(this.Pickupped.item(this.b), 2)))));
-                } else {
-                  if (B(equals(letterOf(this.f, (N(this.c) * N(2))), "="))) {
-                    this.d = (S(this.d) + S("=="));
-                  } else {
-                    this.d = (S(this.d) + S((S(letterOf(this.f, (N((N(this.c) * N(2))) + N(1)))) + S(letterOf(this.f, (N((N(this.c) * N(2))) + N(2)))))));
-                  }
+              this.e = "";
+              for (let j = 0; j < 20; j++) {
+                this.c = N(this.c) + 1;
+                if (!B(equals(letterOf(this.d, this.c), "="))) {
+                  this.e = S(this.e) + S(letterOf(this.d, this.c));
                 }
-                this.c = N(this.c) + N(1);
                 if (!this.rt.warpActive) yield;
               }
-              if (B(S(this.d).toLowerCase().includes(S("!").toLowerCase()))) {
-                G.CLOUD.replace((N(this.a) + N(this.b)), this.d);
-              } else {
-                this.c = "0";
-                this.e = "";
-                const _cnt76 = Math.max(0, Math.floor(N(20)));
-                for (let _rep76 = 0; _rep76 < _cnt76; _rep76++) {
-                  this.c = N(this.c) + N(1);
-                  if (B((!B(equals(letterOf(this.d, this.c), "="))))) {
-                    this.e = (S(this.e) + S(letterOf(this.d, this.c)));
-                  }
-                  if (!this.rt.warpActive) yield;
-                }
-                G.CLOUD.replace((N(this.a) + N(this.b)), this.e);
-              }
-            }
-          } else {
-            if (B((!B(equals(this.Pickupped.item(this.b), "-"))))) {
-              G.CLOUD.replace((N(this.a) + N(this.b)), this.Pickupped.item(this.b));
+              G.CLOUD.replace(N(this.a) + N(this.b), this.e);
             }
           }
+        } else if (!B(equals(this.Pickupped.item(this.b), "-"))) {
+          G.CLOUD.replace(N(this.a) + N(this.b), this.Pickupped.item(this.b));
         }
         if (!this.rt.warpActive) yield;
       }
