@@ -7,6 +7,9 @@
 //     Pick up user name / Find player / Add player movement / Static data / Create user ID
 //   チャンク2（初期化・共通）: Set val / Set size / Search first / Data cut 3 to 2 /
 //     ID check / Set pet position / Reset val / Add combat data
+//   チャンク3a（戦闘・弾の前半）: Shot / Reload inventory / Damage / Delete / Create /
+//     Distance to bullet / Player shot / Damage effect / Set bullet val / Weapon motion /
+//     Direction to bullet / Laser sight / Set weapon / Reset dummy damage / Create guard
 //
 // 共有フィールドの方針（このスプライト特有）:
 //   a〜i 等の 1 文字フィールドは手順間の受け渡しインターフェースそのもの
@@ -5619,141 +5622,132 @@ export class Pen_All extends Sprite {
 
   // procedure: "Shot [c] %s %b"
   *Shot__c(number: any, Full: any): ScriptGen {
+      // 発射。number はインベントリのスロット位置（0始まりのオフセット）。
+      // c は「音を鳴らしたか」のフラグ（Weapon motion が読む）。
+      // My_shot へ [武器番号+100][連番2桁][チャージ2桁] を記録し、
+      // クラウド経由で他プレイヤーへ伝わる。
       if (B(equals(G.Block_num, "0"))) {
         G.Shooting = "1";
         this.c = "0";
-        if (B((B(Full) || B((B((compare("0", G.Menu.item(35)) < 0)) && B((compare(G.Menu.item(36), "1") < 0))))))) {
+        const burstReady = B(Full) || (compare("0", G.Menu.item(35)) < 0 && compare(G.Menu.item(36), "1") < 0);
+        if (burstReady) {
           G.Menu.replace(56, "0");
-          if (B((compare(number, "800") < 0))) {
-            yield* this.Sound(G.Item_list.item((N(G.Item_list.itemNum(G.Inventory_2.item((N(number) + N(1))))) + N(9))));
+          if (B(compare(number, "800") < 0)) {
+            yield* this.Sound(G.Item_list.item(N(G.Item_list.itemNum(G.Inventory_2.item(N(number) + 1))) + 9));
             this.c = "1";
           }
-          G.Shot = N(G.Shot) + N(1);
-          if (B((compare("99", G.Shot) < 0))) {
-            G.Shot = "0";
-          }
-          if (B(equals(S(G.Shot).length, "1"))) {
-            G.Shot = (S("0") + S(G.Shot));
-          }
-          if (B((compare(number, "800") < 0))) {
+          // 連番は 00..99 で循環し、常に2桁
+          G.Shot = N(G.Shot) + 1;
+          if (B(compare("99", G.Shot) < 0)) G.Shot = "0";
+          if (B(equals(S(G.Shot).length, "1"))) G.Shot = S("0") + S(G.Shot);
+          if (B(compare(number, "800") < 0)) {
+            // チャージ: 蓄積が2以上なら floor(蓄積)-1 を消費して確定する
             if (B(equals(G.Charge, "00"))) {
-              if (B((compare(G.Inventory_2.item((N(number) + N(5))), "2") < 0))) {
+              if (B(compare(G.Inventory_2.item(N(number) + 5), "2") < 0)) {
                 G.Charge = "00";
               } else {
-                G.Charge = (N(mathop("floor", G.Inventory_2.item((N(number) + N(5))))) - N(1));
-                if (B((compare(S(G.Charge).length, "2") < 0))) {
-                  G.Charge = (S("0") + S(G.Charge));
-                }
+                G.Charge = N(mathop("floor", G.Inventory_2.item(N(number) + 5))) - 1;
+                if (B(compare(S(G.Charge).length, "2") < 0)) G.Charge = S("0") + S(G.Charge);
               }
             }
-            if (B((!B(equals(G.Inventory_2.item((N(number) + N(1))), ""))))) {
-              G.My_shot.add((S((N(G.Weapon_name.itemNum(G.Inventory_2.item((N(number) + N(1))))) + N(100))) + S((S(G.Shot) + S(G.Charge)))));
+            if (B(!B(equals(G.Inventory_2.item(N(number) + 1), "")))) {
+              G.My_shot.add(S(N(G.Weapon_name.itemNum(G.Inventory_2.item(N(number) + 1))) + 100) + S(S(G.Shot) + S(G.Charge)));
             }
+            // 残弾消費: オーバーヒート武器は末尾2桁-10 を消費し -1 まで下がる
             if (B(S(this.a).toLowerCase().includes(S("オーバーヒート").toLowerCase()))) {
-              G.Inventory_2.replace((N(number) + N(3)), (N(G.Inventory_2.item((N(number) + N(3)))) - N((N((S(letterOf(this.a, (N(S(this.a).length) - N(1)))) + S(letterOf(this.a, S(this.a).length)))) - N(10)))));
-              if (B((compare(G.Inventory_2.item((N(number) + N(3))), "1") < 0))) {
-                G.Inventory_2.replace((N(number) + N(3)), "-1");
-              }
+              const heatCost = N(S(letterOf(this.a, N(S(this.a).length) - 1)) + S(letterOf(this.a, S(this.a).length))) - 10;
+              G.Inventory_2.replace(N(number) + 3, N(G.Inventory_2.item(N(number) + 3)) - heatCost);
+              if (B(compare(G.Inventory_2.item(N(number) + 3), "1") < 0)) G.Inventory_2.replace(N(number) + 3, "-1");
             } else {
-              G.Inventory_2.replace((N(number) + N(3)), (N(G.Inventory_2.item((N(number) + N(3)))) - N(G.Inventory_2.item((N(number) + N(4))))));
-              if (B((compare(G.Inventory_2.item((N(number) + N(3))), "1") < 0))) {
-                G.Inventory_2.replace((N(number) + N(3)), "0");
-              }
+              G.Inventory_2.replace(N(number) + 3, N(G.Inventory_2.item(N(number) + 3)) - N(G.Inventory_2.item(N(number) + 4)));
+              if (B(compare(G.Inventory_2.item(N(number) + 3), "1") < 0)) G.Inventory_2.replace(N(number) + 3, "0");
             }
-            G.Inventory_2.replace((N(number) + N(5)), "0");
+            G.Inventory_2.replace(N(number) + 5, "0");
           } else {
-            G.My_shot.add((S(number) + S((S(G.Shot) + S("00")))));
+            // 800以上は投擲系: 番号そのまま + 連番 + "00"
+            G.My_shot.add(S(number) + S(S(G.Shot) + S("00")));
           }
         }
       }
   }
-
   // procedure: "Reload inventory %s"
   *Reload_inventory(number: any): ScriptGen {
-      if (B(S(G.Inventory_2.item((N(number) + N(2)))).toLowerCase().includes(S("オーバーヒート").toLowerCase()))) {
-        if (B((compare(G.Inventory_2.item((N(number) + N(3))), "0") < 0))) {
-          G.Inventory_2.replace((N(number) + N(3)), (N(G.Inventory_2.item((N(number) + N(3)))) - N(G.FPS_temp)));
-          if (B((compare(G.Inventory_2.item((N(number) + N(4))), mathop("abs", G.Inventory_2.item((N(number) + N(3))))) < 0))) {
-            G.Inventory_2.replace((N(number) + N(3)), G.Inventory_2.item((N(number) + N(4))));
+      // 残弾の回復とチャージ蓄積（毎フレーム呼ばれる）。
+      // スロットレイアウトは Set weapon と同じ [+1]=名前 [+2]=種別 [+3]=残弾
+      // [+4]=容量（発射時は消費量も兼ねる） [+5]=チャージ蓄積。
+      const type = S(G.Inventory_2.item(N(number) + 2));
+      const ammoIdx = N(number) + 3, capIdx = N(number) + 4, chargeIdx = N(number) + 5;
+      if (type.toLowerCase().includes(S("オーバーヒート").toLowerCase())) {
+        // オーバーヒート: 負値が蓄熱中。冷え切るまで負方向へ進み、
+        // 正値のまま非選択なら符号を反転して冷却を始める
+        if (B(compare(G.Inventory_2.item(ammoIdx), "0") < 0)) {
+          G.Inventory_2.replace(ammoIdx, N(G.Inventory_2.item(ammoIdx)) - N(G.FPS_temp));
+          if (B(compare(G.Inventory_2.item(capIdx), mathop("abs", G.Inventory_2.item(ammoIdx))) < 0)) {
+            G.Inventory_2.replace(ammoIdx, G.Inventory_2.item(capIdx));
           }
-        } else {
-          if (B((B((!B(equals(number, G.Inventory)))) && B((!B(equals(G.Inventory_2.item((N(number) + N(3))), G.Inventory_2.item((N(number) + N(4)))))))))) {
-            G.Inventory_2.replace((N(number) + N(3)), (N(0) - N(G.Inventory_2.item((N(number) + N(3))))));
-          }
+        } else if (B(!B(equals(number, G.Inventory))) && B(!B(equals(G.Inventory_2.item(ammoIdx), G.Inventory_2.item(capIdx))))) {
+          G.Inventory_2.replace(ammoIdx, 0 - N(G.Inventory_2.item(ammoIdx)));
         }
+        return;
+      }
+      // 実効容量: サブ武器は Item_list の倍率（名前インデックス+4）が掛かる
+      if (type.toLowerCase().includes(S("サブ").toLowerCase())) {
+        this.b = G.Item_list.item(N(G.Weapon.item(G.Weapon_name.itemNum(G.Inventory_2.item(N(number) + 1)))) + 4);
+        this.b = B(compare("1", this.b) < 0) ? N(G.Inventory_2.item(capIdx)) * N(this.b) : G.Inventory_2.item(capIdx);
       } else {
-        if (B(S(G.Inventory_2.item((N(number) + N(2)))).toLowerCase().includes(S("サブ").toLowerCase()))) {
-          this.b = G.Item_list.item((N(G.Weapon.item(G.Weapon_name.itemNum(G.Inventory_2.item((N(number) + N(1)))))) + N(4)));
-          if (B((compare("1", this.b) < 0))) {
-            this.b = (N(G.Inventory_2.item((N(number) + N(4)))) * N(this.b));
+        this.b = G.Inventory_2.item(capIdx);
+      }
+      if (B(compare(G.Inventory_2.item(ammoIdx), G.Inventory_2.item(capIdx)) < 0)) {
+        this.a = "0"; // 満タンでない
+      } else {
+        this.a = "1"; // 満タン: チャージ蓄積フェーズ
+        if (type.toLowerCase().includes(S("チャージ").toLowerCase())) {
+          this.d = G.Inventory_2.item(N(number) + 2);
+          this.c = S(this.d).length;
+          this.e = "0";
+          if (type.toLowerCase().includes(S("サブ").toLowerCase())) {
+            this.e = "1";
+          } else if (B(equals(G.Scoping, "0"))) {
+            G.Inventory_2.replace(chargeIdx, "0");
           } else {
-            this.b = G.Inventory_2.item((N(number) + N(4)));
+            this.e = "1";
           }
-        } else {
-          this.b = G.Inventory_2.item((N(number) + N(4)));
-        }
-        if (B((compare(G.Inventory_2.item((N(number) + N(3))), G.Inventory_2.item((N(number) + N(4)))) < 0))) {
-          this.a = "0";
-        } else {
-          this.a = "1";
-          if (B(S(G.Inventory_2.item((N(number) + N(2)))).toLowerCase().includes(S("チャージ").toLowerCase()))) {
-            this.d = G.Inventory_2.item((N(number) + N(2)));
-            this.c = S(this.d).length;
-            this.e = "0";
-            if (B(S(G.Inventory_2.item((N(number) + N(2)))).toLowerCase().includes(S("サブ").toLowerCase()))) {
-              this.e = "1";
-            } else {
-              if (B(equals(G.Scoping, "0"))) {
-                G.Inventory_2.replace((N(number) + N(5)), "0");
-              } else {
-                this.e = "1";
+          if (B(equals(this.e, "1"))) {
+            // チャージ速度は種別名の末尾4桁-1000 で決まる
+            this.f = G.Inventory_2.item(chargeIdx);
+            this.g = this.f;
+            const tail4 = S(letterOf(this.d, N(this.c) - 3)) + S(S(letterOf(this.d, N(this.c) - 2)) + S(S(letterOf(this.d, N(this.c) - 1)) + S(letterOf(this.d, this.c))));
+            this.f = N(this.f) + N(100) / (N(tail4) - 1000) * N(G.FPS_temp);
+            if (B(compare("100", this.f) < 0)) this.f = "100";
+            G.Inventory_2.replace(chargeIdx, this.f);
+            // 33 ごとの区切りを跨いだらチャージ音
+            if (B(!type.toLowerCase().includes(S("サブ").toLowerCase()))) {
+              if (B(compare(mod(this.f, 33), mod(this.g, 33)) < 0)) {
+                this.rt.soundPlay(B(compare("99", this.f) < 0) ? "a6e6fc72f8ae8041291a30933682b661.wav" : "37613abfa9192f6928021ff88984b2c1.wav");
               }
             }
-            if (B(equals(this.e, "1"))) {
-              this.f = G.Inventory_2.item((N(number) + N(5)));
-              this.g = this.f;
-              this.f = N(this.f) + N((N((N(100) / N((N((S(letterOf(this.d, (N(this.c) - N(3)))) + S((S(letterOf(this.d, (N(this.c) - N(2)))) + S((S(letterOf(this.d, (N(this.c) - N(1)))) + S(letterOf(this.d, this.c)))))))) - N(1000))))) * N(G.FPS_temp)));
-              if (B((compare("100", this.f) < 0))) {
-                this.f = "100";
-              }
-              G.Inventory_2.replace((N(number) + N(5)), this.f);
-              if (B((!B(S(G.Inventory_2.item((N(number) + N(2)))).toLowerCase().includes(S("サブ").toLowerCase()))))) {
-                if (B((compare(mod(this.f, 33), mod(this.g, 33)) < 0))) {
-                  if (B((compare("99", this.f) < 0))) {
-                    this.rt.soundPlay("a6e6fc72f8ae8041291a30933682b661.wav");
-                  } else {
-                    this.rt.soundPlay("37613abfa9192f6928021ff88984b2c1.wav");
-                  }
-                }
-              }
-            }
-          } else {
-            G.Inventory_2.replace((N(number) + N(5)), "0");
-          }
-        }
-        if (B((B(S(G.Inventory_2.item((N(number) + N(2)))).toLowerCase().includes(S("サブ").toLowerCase())) || B((B((!B(S(G.Inventory_2.item((N(number) + N(2)))).toLowerCase().includes(S("サブ").toLowerCase())))) && B(equals(number, G.Inventory))))))) {
-          if (B((B(S(G.Inventory_2.item((N(number) + N(2)))).toLowerCase().includes(S("二丁拳銃").toLowerCase())) && B(equals(G.Scoping, "1"))))) {
-            G.Inventory_2.replace((N(number) + N(3)), (N(G.Inventory_2.item((N(number) + N(3)))) + N((N(1.5) * N(G.FPS_temp)))));
-          } else {
-            G.Inventory_2.replace((N(number) + N(3)), (N(G.Inventory_2.item((N(number) + N(3)))) + N(G.FPS_temp)));
           }
         } else {
-          if (B((!B(S(G.Inventory_2.item((N(number) + N(2)))).toLowerCase().includes(S("呪い").toLowerCase()))))) {
-            G.Inventory_2.replace((N(number) + N(3)), (N(G.Inventory_2.item((N(number) + N(3)))) + N((N(7) / N(G.FPS)))));
-            if (B((!B(S(G.Inventory_2.item((N(number) + N(2)))).toLowerCase().includes(S("サブ").toLowerCase()))))) {
-              G.Inventory_2.replace((N(number) + N(5)), "0");
-            }
-          }
+          G.Inventory_2.replace(chargeIdx, "0");
         }
-        if (B((compare(this.b, G.Inventory_2.item((N(number) + N(3)))) < 0))) {
-          G.Inventory_2.replace((N(number) + N(3)), this.b);
-          if (B((B(equals(this.a, "0")) && B(S(G.Inventory_2.item((N(number) + N(2)))).toLowerCase().includes(S("サブ").toLowerCase()))))) {
-            this.rt.soundPlay("f177de53591bce5e0f43d3c66eb3b2c9.wav");
-          }
+      }
+      // 回復: サブ武器か選択中スロットは FPS_temp ずつ、それ以外は 7/FPS ずつ
+      const fastRecovery = type.toLowerCase().includes(S("サブ").toLowerCase()) || B(equals(number, G.Inventory));
+      if (fastRecovery) {
+        const rate = type.toLowerCase().includes(S("二丁拳銃").toLowerCase()) && B(equals(G.Scoping, "1")) ? 1.5 * N(G.FPS_temp) : N(G.FPS_temp);
+        G.Inventory_2.replace(ammoIdx, N(G.Inventory_2.item(ammoIdx)) + rate);
+      } else if (B(!type.toLowerCase().includes(S("呪い").toLowerCase()))) {
+        G.Inventory_2.replace(ammoIdx, N(G.Inventory_2.item(ammoIdx)) + 7 / N(G.FPS));
+        if (B(!type.toLowerCase().includes(S("サブ").toLowerCase()))) G.Inventory_2.replace(chargeIdx, "0");
+      }
+      // 実効容量でクランプ。サブ武器が空から満タンになったら音
+      if (B(compare(this.b, G.Inventory_2.item(ammoIdx)) < 0)) {
+        G.Inventory_2.replace(ammoIdx, this.b);
+        if (B(equals(this.a, "0")) && type.toLowerCase().includes(S("サブ").toLowerCase())) {
+          this.rt.soundPlay("f177de53591bce5e0f43d3c66eb3b2c9.wav");
         }
       }
   }
-
   // procedure: "Set val" (warp)
   *Set_val(): ScriptGen {
     this.rt.pushWarp();
@@ -6665,321 +6659,233 @@ export class Pen_All extends Sprite {
 
   // procedure: "Damage %s %s %s %s %s %s %s %s %s"
   *Damage(damage: any, distance: any, all_attack: any, create_type: any, val1: any, val2: any, val3: any, val4: any, val5: any): ScriptGen {
+      // 弾・爆発が自分に当たったかの判定とダメージ蓄積。
+      // Temp1_2 は呼び出し側（Bullet action）が入れた弾レコードで、
+      // [1]=所有者ID [3..4]=弾の位置。distance 0 は密着（判定なしで所有者を見て加算）、
+      // all_attack 1 は範囲攻撃（Distance to bullet で測る）。
+      // create_type "ND" は毎フレーム加算型（damage × FPS_temp）、"ON"/"ND" は
+      // 末尾の Delete（＝生成物への変換）を呼ばない。
       if (B(equals(this.IF_ACT, "1"))) {
-        if (B((compare(damage, "0") < 0))) {
+        if (B(compare(damage, "0") < 0)) {
           yield* this.Search_first__b("T", "-1");
         } else {
           yield* this.Search_first__b("E", "-1");
         }
         if (B(equals(distance, "0"))) {
           if (B(equals(this.Temp1_2.item(1), G.ID))) {
-            if (B((B(equals(G.Not_hit, "0")) || B((B(equals(G.Not_hit, "1")) && B(equals(G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(this.Temp1_2.item(1)))) + N(15))), "1"))))))) {
+            const hittable = B(equals(G.Not_hit, "0")) ||
+              (B(equals(G.Not_hit, "1")) && B(equals(G.CLOUD.item(N(G.ID_num.item(G.IDs.itemNum(this.Temp1_2.item(1)))) + 15), "1")));
+            if (hittable) {
               if (B(equals(create_type, "ND"))) {
-                this.Bullet_damage = N(this.Bullet_damage) + N((N(damage) * N(G.FPS_temp)));
+                this.Bullet_damage = N(this.Bullet_damage) + N(damage) * N(G.FPS_temp);
               } else {
                 this.Bullet_damage = N(this.Bullet_damage) + N(damage);
               }
               this.Hit = "1";
             }
           }
-        } else {
-          if (B(equals(all_attack, "1"))) {
-            yield* this.Distance_to_bullet__e();
-            if (B((compare(this.e, distance) < 0))) {
-              if (B((B((B(equals(this.First_number, G.ID)) && B(equals(G.Not_hit, "1")))) || B((B((B((compare("0", damage) < 0)) && B((!B(equals(G.Team_ID, this.Bullet_team_ID)))))) || B((B((compare(damage, "0") < 0)) && B(equals(G.Team_ID, this.Bullet_team_ID))))))))) {
-                if (B(equals(create_type, "ND"))) {
-                  this.Bomb_damage = N(this.Bomb_damage) + N((N(damage) * N(G.FPS_temp)));
-                } else {
-                  this.Bomb_damage = N(this.Bomb_damage) + N(damage);
-                }
-                this.Hit = "1";
-                this.Hit_ID = this.Temp1_2.item(1);
+        } else if (B(equals(all_attack, "1"))) {
+          yield* this.Distance_to_bullet__e();
+          if (B(compare(this.e, distance) < 0)) {
+            const teamOk = (B(equals(this.First_number, G.ID)) && B(equals(G.Not_hit, "1"))) ||
+              (compare("0", damage) < 0 && !B(equals(G.Team_ID, this.Bullet_team_ID))) ||
+              (B(compare(damage, "0") < 0) && B(equals(G.Team_ID, this.Bullet_team_ID)));
+            if (teamOk) {
+              if (B(equals(create_type, "ND"))) {
+                this.Bomb_damage = N(this.Bomb_damage) + N(damage) * N(G.FPS_temp);
+              } else {
+                this.Bomb_damage = N(this.Bomb_damage) + N(damage);
               }
+              this.Hit = "1";
+              this.Hit_ID = this.Temp1_2.item(1);
             }
-          } else {
-            if (B((compare(this.First_distance, distance) < 0))) {
-              if (B((B(equals(this.First_number, G.ID)) && B((B(equals(G.Not_hit, "1")) || B((B((B((compare("0", damage) < 0)) && B((!B(equals(G.Team_ID, this.Bullet_team_ID)))))) || B((B((compare(damage, "0") < 0)) && B(equals(G.Team_ID, this.Bullet_team_ID))))))))))) {
-                if (B(equals(create_type, "ND"))) {
-                  this.Bullet_damage = N(this.Bullet_damage) + N((N(damage) * N(G.FPS_temp)));
-                } else {
-                  this.Bullet_damage = N(this.Bullet_damage) + N(damage);
-                }
-                this.Hit = "1";
-                this.Hit_ID = this.Temp1_2.item(1);
+          }
+        } else {
+          if (B(compare(this.First_distance, distance) < 0)) {
+            const teamOk = B(equals(this.First_number, G.ID)) &&
+              (B(equals(G.Not_hit, "1")) ||
+                (compare("0", damage) < 0 && !B(equals(G.Team_ID, this.Bullet_team_ID))) ||
+                (B(compare(damage, "0") < 0) && B(equals(G.Team_ID, this.Bullet_team_ID))));
+            if (teamOk) {
+              if (B(equals(create_type, "ND"))) {
+                this.Bullet_damage = N(this.Bullet_damage) + N(damage) * N(G.FPS_temp);
+              } else {
+                this.Bullet_damage = N(this.Bullet_damage) + N(damage);
               }
+              this.Hit = "1";
+              this.Hit_ID = this.Temp1_2.item(1);
             }
           }
         }
-        if (B((compare(this.First_distance, distance) < 0))) {
-          if (B(equals(G.Not_hit, "1"))) {
-            G.Menu.replace(1, "5");
-          }
-          if (B((!B((B(equals(create_type, "ND")) || B(equals(create_type, "ON"))))))) {
+        // 最寄りプレイヤーが範囲内なら被弾マーカーを立て、生成物へ変換する
+        if (B(compare(this.First_distance, distance) < 0)) {
+          if (B(equals(G.Not_hit, "1"))) G.Menu.replace(1, "5");
+          if (B(!B(B(equals(create_type, "ND")) || B(equals(create_type, "ON"))))) {
             yield* this.Delete(create_type, val1, val2, val3, val4, val5);
           }
         }
       }
   }
-
   // procedure: "Delete %s %s %s %s %s %s"
   *Delete(create_type: any, val1: any, val2: any, val3: any, val4: any, val5: any): ScriptGen {
+      // 弾を削除予約（a = 弾レコードの位置。呼び出し側が入れる）し、
+      // 代わりの生成物（爆発・アイテム等）を Create で置く。
       if (B(equals(this.IF_ACT, "1"))) {
-        if (B((!B(this.Delete_bullet.contains(this.a))))) {
+        if (B(!this.Delete_bullet.contains(this.a))) {
           this.Delete_bullet.add(this.a);
         }
         yield* this.Create(create_type, val1, val2, val3, val4, val5);
       }
   }
-
   // procedure: "Create %s %s %s %s %s %s"
   *Create(create_type: any, temp1: any, temp2: any, temp3: any, temp4: any, temp5: any): ScriptGen {
+      // 弾の消滅・命中時に生成物（爆発、ガード、ドロップ等）を Bullet_and_effect へ追加する。
+      // レコードは10フィールド固定: [所有者, 種別, X, Y, 向き, 値1..値5]。
+      // Temp1_2 は元の弾レコード（[1]=所有者 [3..4]=位置 [5]=向き）。
+      // 特殊種別はここで分岐し、どれにも当たらなければ素通しで追加する。
       if (B(equals(this.IF_ACT, "1"))) {
-        if (B((!B((B(equals(create_type, "")) || B(equals(create_type, "-"))))))) {
-          if (B(S(create_type).toLowerCase().includes(S("爆発").toLowerCase()))) {
+        if (B(!B(B(equals(create_type, "")) || B(equals(create_type, "-"))))) {
+          if (S(create_type).toLowerCase().includes(S("爆発").toLowerCase())) {
             yield* this.Make_sound(this.Temp1_2.item(3), this.Temp1_2.item(4), "爆発");
           }
-          if (B(S(create_type).toLowerCase().includes(S("ガス").toLowerCase()))) {
+          if (S(create_type).toLowerCase().includes(S("ガス").toLowerCase())) {
             yield* this.Make_sound(this.Temp1_2.item(3), this.Temp1_2.item(4), "噴霧");
           }
+          const addRecord = (owner: any, type: any, x: any, y: any, dir: any, v1: any, v2: any, v3: any, v4: any, v5: any) => {
+            G.Bullet_and_effect.add(owner); G.Bullet_and_effect.add(type);
+            G.Bullet_and_effect.add(x); G.Bullet_and_effect.add(y); G.Bullet_and_effect.add(dir);
+            G.Bullet_and_effect.add(v1); G.Bullet_and_effect.add(v2); G.Bullet_and_effect.add(v3);
+            G.Bullet_and_effect.add(v4); G.Bullet_and_effect.add(v5);
+          };
+          const ox = this.Temp1_2.item(3), oy = this.Temp1_2.item(4), odir = this.Temp1_2.item(5), owner = this.Temp1_2.item(1);
           if (B(equals(create_type, "BSガード"))) {
-            yield* this.Make_sound(this.Temp1_2.item(3), this.Temp1_2.item(4), "BSガード");
+            yield* this.Make_sound(ox, oy, "BSガード");
             this.Temp1 = "A";
-            this.Temp2 = Math.round(N((N((N(this.Temp1_2.item(3)) - N((N(mathop("sin", this.Temp1_2.item(5))) * N(20))))) / N(50))));
-            this.Temp3 = Math.round(N((N((N(this.Temp1_2.item(4)) - N((N(mathop("cos", this.Temp1_2.item(5))) * N(20))))) / N(50))));
-            G.Bullet_and_effect.add(this.Temp1_2.item(1));
+            // 50グリッドへスナップしたマスにガードを置く
+            this.Temp2 = Math.round(N((N(ox) - N(mathop("sin", odir)) * 20) / 50));
+            this.Temp3 = Math.round(N((N(oy) - N(mathop("cos", odir)) * 20) / 50));
+            // ここは9フィールドだけ追加し、10番目は Create guard がガード番号を入れる
+            G.Bullet_and_effect.add(owner);
             G.Bullet_and_effect.add("BSガード");
-            G.Bullet_and_effect.add((N(this.Temp2) * N(50)));
-            G.Bullet_and_effect.add((N(this.Temp3) * N(50)));
+            G.Bullet_and_effect.add(N(this.Temp2) * 50);
+            G.Bullet_and_effect.add(N(this.Temp3) * 50);
             G.Bullet_and_effect.add("90");
             G.Bullet_and_effect.add("0");
             G.Bullet_and_effect.add("0");
             G.Bullet_and_effect.add("0");
             G.Bullet_and_effect.add("0");
-            yield* this.Create_guard((S(this.Temp2) + S((S("/") + S(this.Temp3)))));
+            yield* this.Create_guard(S(this.Temp2) + S(S("/") + S(this.Temp3)));
             return;
           }
           if (B(equals(create_type, "シールドファンネル"))) {
-            yield* this.Make_sound(this.Temp1_2.item(3), this.Temp1_2.item(4), "シールドファンネル");
-            this.Temp1 = (N(Math.round(N((N(this.Temp1_2.item(5)) / N(45))))) * N(45));
-            const _cnt144 = Math.max(0, Math.floor(N(2)));
-            for (let _rep144 = 0; _rep144 < _cnt144; _rep144++) {
-              G.Bullet_and_effect.add(this.Temp1_2.item(1));
-              G.Bullet_and_effect.add("シールドファンネル");
-              G.Bullet_and_effect.add((N(this.Temp1_2.item(3)) + N((N(mathop("sin", this.Temp1)) * N(36)))));
-              G.Bullet_and_effect.add((N(this.Temp1_2.item(4)) + N((N(mathop("cos", this.Temp1)) * N(36)))));
-              G.Bullet_and_effect.add(this.Temp1);
-              G.Bullet_and_effect.add(this.Temp1);
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
-              this.Temp1 = N(this.Temp1) + N(180);
+            yield* this.Make_sound(ox, oy, "シールドファンネル");
+            this.Temp1 = N(Math.round(N(N(odir) / 45))) * 45;
+            for (let i = 0; i < 2; i++) {
+              addRecord(owner, "シールドファンネル",
+                N(ox) + N(mathop("sin", this.Temp1)) * 36, N(oy) + N(mathop("cos", this.Temp1)) * 36,
+                this.Temp1, this.Temp1, "0", "0", "0", "0");
+              this.Temp1 = N(this.Temp1) + 180;
               if (!this.rt.warpActive) yield;
             }
             return;
           }
           if (B(equals(create_type, "ガード破壊"))) {
             if (B(equals(G.Lag_cutter, "0"))) {
-              const _cnt145 = Math.max(0, Math.floor(N(5)));
-              for (let _rep145 = 0; _rep145 < _cnt145; _rep145++) {
-                G.Bullet_and_effect.add(this.Temp1_2.item(1));
-                G.Bullet_and_effect.add("ガード欠片");
-                G.Bullet_and_effect.add((N(this.Temp1_2.item(3)) + N((N((N(mathop("sin", this.Temp1_2.item(5))) * N(15))) + N(random(-8, 8))))));
-                G.Bullet_and_effect.add((N(this.Temp1_2.item(4)) + N((N((N(mathop("cos", this.Temp1_2.item(5))) * N(15))) + N(random(-8, 8))))));
-                G.Bullet_and_effect.add(random(0, 360));
-                G.Bullet_and_effect.add(random(0, 360));
-                G.Bullet_and_effect.add(random(8, 12));
-                G.Bullet_and_effect.add("0");
-                G.Bullet_and_effect.add(random(90, 110));
-                G.Bullet_and_effect.add(this.Temp2_2.item(8));
+              for (let i = 0; i < 5; i++) {
+                addRecord(owner, "ガード欠片",
+                  N(ox) + N(N(mathop("sin", odir)) * 15 + N(random(-8, 8))),
+                  N(oy) + N(N(mathop("cos", odir)) * 15 + N(random(-8, 8))),
+                  random(0, 360), random(0, 360), random(8, 12), "0", random(90, 110), this.Temp2_2.item(8));
                 if (!this.rt.warpActive) yield;
               }
             }
             return;
           }
           if (B(equals(create_type, "ガードレーザー"))) {
-            yield* this.Make_sound(this.Temp1_2.item(3), this.Temp1_2.item(4), "反撃レーザー");
-            G.Bullet_and_effect.add(this.Temp1_2.item(1));
-            G.Bullet_and_effect.add("ガードレーザー");
-            G.Bullet_and_effect.add((N(this.Temp1_2.item(3)) + N((N(mathop("sin", this.Temp1_2.item(5))) * N(36)))));
-            G.Bullet_and_effect.add((N(this.Temp1_2.item(4)) + N((N(mathop("cos", this.Temp1_2.item(5))) * N(36)))));
-            G.Bullet_and_effect.add((N(this.Temp1_2.item(5)) + N(random(-15, 15))));
-            G.Bullet_and_effect.add("15");
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
+            yield* this.Make_sound(ox, oy, "反撃レーザー");
+            addRecord(owner, "ガードレーザー",
+              N(ox) + N(mathop("sin", odir)) * 36, N(oy) + N(mathop("cos", odir)) * 36,
+              N(odir) + N(random(-15, 15)), "15", "0", "0", "0", "0");
             return;
           }
           if (B(equals(create_type, "BPレーザー"))) {
-            G.Bullet_and_effect.add(this.Temp1_2.item(1));
-            G.Bullet_and_effect.add("BPレーザー");
-            G.Bullet_and_effect.add((N(this.Temp1_2.item(3)) + N((N(mathop("sin", this.Temp1_2.item(5))) * N(36)))));
-            G.Bullet_and_effect.add((N(this.Temp1_2.item(4)) + N((N(mathop("cos", this.Temp1_2.item(5))) * N(36)))));
-            G.Bullet_and_effect.add(this.Temp1_2.item(5));
-            G.Bullet_and_effect.add(temp1);
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
+            addRecord(owner, "BPレーザー",
+              N(ox) + N(mathop("sin", odir)) * 36, N(oy) + N(mathop("cos", odir)) * 36,
+              odir, temp1, "0", "0", "0", "0");
             return;
           }
           if (B(equals(create_type, "トリック"))) {
-            yield* this.Make_sound(this.Temp1_2.item(3), this.Temp1_2.item(4), "爆発");
-            G.Bullet_and_effect.add(this.Temp1_2.item(1));
-            G.Bullet_and_effect.add("フラッシュ爆発");
-            G.Bullet_and_effect.add((N(this.Temp1_2.item(3)) + N(random(-100, 100))));
-            G.Bullet_and_effect.add((N(this.Temp1_2.item(4)) + N(random(-100, 100))));
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add(temp1);
-            G.Bullet_and_effect.add(temp2);
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
+            yield* this.Make_sound(ox, oy, "爆発");
+            addRecord(owner, "フラッシュ爆発",
+              N(ox) + N(random(-100, 100)), N(oy) + N(random(-100, 100)),
+              "0", temp1, temp2, "0", "0", "0");
             return;
           }
           if (B(equals(create_type, "Money"))) {
-            G.Bullet_and_effect.add("0000");
-            G.Bullet_and_effect.add("Money");
-            G.Bullet_and_effect.add(this.Temp1_2.item(3));
-            G.Bullet_and_effect.add(this.Temp1_2.item(4));
-            G.Bullet_and_effect.add(random(0, 360));
-            G.Bullet_and_effect.add(random(5, 10));
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
+            addRecord("0000", "Money", ox, oy, random(0, 360), random(5, 10), "0", "0", "0", "0");
             return;
           }
           if (B(equals(create_type, "拡散爆発"))) {
-            this.Temp1 = this.Temp1_2.item(5);
-            const _cnt146 = Math.max(0, Math.floor(N(temp2)));
-            for (let _rep146 = 0; _rep146 < _cnt146; _rep146++) {
-              G.Bullet_and_effect.add(this.Temp1_2.item(1));
-              G.Bullet_and_effect.add(temp1);
-              G.Bullet_and_effect.add((N(this.Temp1_2.item(3)) + N((N(mathop("sin", this.Temp1)) * N(20)))));
-              G.Bullet_and_effect.add((N(this.Temp1_2.item(4)) + N((N(mathop("cos", this.Temp1)) * N(20)))));
-              G.Bullet_and_effect.add(this.Temp1);
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
-              this.Temp1 = N(this.Temp1) + N((N(360) / N(temp2)));
+            this.Temp1 = odir;
+            const cnt = Math.max(0, Math.floor(N(temp2)));
+            for (let i = 0; i < cnt; i++) {
+              addRecord(owner, temp1,
+                N(ox) + N(mathop("sin", this.Temp1)) * 20, N(oy) + N(mathop("cos", this.Temp1)) * 20,
+                this.Temp1, "0", "0", "0", "0", "0");
+              this.Temp1 = N(this.Temp1) + 360 / N(temp2);
               if (!this.rt.warpActive) yield;
             }
             return;
           }
           if (B(equals(create_type, "スパイク爆発"))) {
-            this.Temp1 = this.Temp1_2.item(5);
-            const _cnt147 = Math.max(0, Math.floor(N(5)));
-            for (let _rep147 = 0; _rep147 < _cnt147; _rep147++) {
-              G.Bullet_and_effect.add(this.Temp1_2.item(1));
-              G.Bullet_and_effect.add("Gobo spike");
-              G.Bullet_and_effect.add(this.Temp1_2.item(3));
-              G.Bullet_and_effect.add(this.Temp1_2.item(4));
-              G.Bullet_and_effect.add(this.Temp1);
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
-              this.Temp1 = N(this.Temp1) + N(72);
+            this.Temp1 = odir;
+            for (let i = 0; i < 5; i++) {
+              addRecord(owner, "Gobo spike", ox, oy, this.Temp1, "0", "0", "0", "0", "0");
+              this.Temp1 = N(this.Temp1) + 72;
               if (!this.rt.warpActive) yield;
             }
             return;
           }
           if (B(equals(create_type, "クレイモア爆発"))) {
-            const _cnt148 = Math.max(0, Math.floor(N(10)));
-            for (let _rep148 = 0; _rep148 < _cnt148; _rep148++) {
-              this.Temp1 = (N(this.Temp1_2.item(5)) + N(random(-30, 30)));
-              G.Bullet_and_effect.add(this.Temp1_2.item(1));
-              G.Bullet_and_effect.add("鉄球");
-              G.Bullet_and_effect.add(this.Temp1_2.item(3));
-              G.Bullet_and_effect.add(this.Temp1_2.item(4));
-              G.Bullet_and_effect.add(this.Temp1);
-              G.Bullet_and_effect.add(temp1);
-              G.Bullet_and_effect.add(temp2);
-              G.Bullet_and_effect.add((N(temp3) + N((N(random(-20, 20)) / N(10)))));
-              G.Bullet_and_effect.add(temp4);
-              G.Bullet_and_effect.add("0");
+            for (let i = 0; i < 10; i++) {
+              this.Temp1 = N(odir) + N(random(-30, 30));
+              addRecord(owner, "鉄球", ox, oy, this.Temp1, temp1, temp2,
+                N(temp3) + N(random(-20, 20)) / 10, temp4, "0");
               if (!this.rt.warpActive) yield;
             }
             return;
           }
           if (B(equals(create_type, "鉄球爆発"))) {
-            const _cnt149 = Math.max(0, Math.floor(N(temp5)));
-            for (let _rep149 = 0; _rep149 < _cnt149; _rep149++) {
+            const cnt = Math.max(0, Math.floor(N(temp5)));
+            for (let i = 0; i < cnt; i++) {
               this.Temp1 = random(1, 360);
-              G.Bullet_and_effect.add(this.Temp1_2.item(1));
-              G.Bullet_and_effect.add("鉄球");
-              G.Bullet_and_effect.add(this.Temp1_2.item(3));
-              G.Bullet_and_effect.add(this.Temp1_2.item(4));
-              G.Bullet_and_effect.add(this.Temp1);
-              G.Bullet_and_effect.add(temp1);
-              G.Bullet_and_effect.add(temp2);
-              G.Bullet_and_effect.add((N(temp3) + N((N(random(-20, 20)) / N(10)))));
-              G.Bullet_and_effect.add(temp4);
-              G.Bullet_and_effect.add("0");
+              addRecord(owner, "鉄球", ox, oy, this.Temp1, temp1, temp2,
+                N(temp3) + N(random(-20, 20)) / 10, temp4, "0");
               if (!this.rt.warpActive) yield;
             }
             return;
           }
           if (B(equals(create_type, "飛び散り爆発"))) {
-            G.Bullet_and_effect.add(this.Temp1_2.item(1));
-            G.Bullet_and_effect.add("爆発");
-            G.Bullet_and_effect.add(this.Temp1_2.item(3));
-            G.Bullet_and_effect.add(this.Temp1_2.item(4));
-            G.Bullet_and_effect.add(this.Temp1_2.item(5));
-            G.Bullet_and_effect.add(temp1);
-            G.Bullet_and_effect.add(temp2);
-            G.Bullet_and_effect.add(temp3);
-            G.Bullet_and_effect.add(temp4);
-            G.Bullet_and_effect.add(temp5);
-            const _cnt150 = Math.max(0, Math.floor(N(6)));
-            for (let _rep150 = 0; _rep150 < _cnt150; _rep150++) {
+            addRecord(owner, "爆発", ox, oy, odir, temp1, temp2, temp3, temp4, temp5);
+            for (let i = 0; i < 6; i++) {
               this.Temp1 = random(1, 360);
-              G.Bullet_and_effect.add(this.Temp1_2.item(1));
-              G.Bullet_and_effect.add("飛び散りボム");
-              G.Bullet_and_effect.add(this.Temp1_2.item(3));
-              G.Bullet_and_effect.add(this.Temp1_2.item(4));
-              G.Bullet_and_effect.add(this.Temp1);
-              G.Bullet_and_effect.add(this.Temp1);
-              G.Bullet_and_effect.add("2");
-              G.Bullet_and_effect.add("8");
-              G.Bullet_and_effect.add("10");
-              G.Bullet_and_effect.add("0");
+              addRecord(owner, "飛び散りボム", ox, oy, this.Temp1, this.Temp1, "2", "8", "10", "0");
               if (!this.rt.warpActive) yield;
             }
             return;
           }
           if (B(equals(create_type, "ラピッドレーザーの光"))) {
-            G.Bullet_and_effect.add(this.Temp1_2.item(1));
-            G.Bullet_and_effect.add("ラピッドレーザーの光");
-            G.Bullet_and_effect.add((N(this.Temp1_2.item(3)) + N((N(mathop("sin", (N(this.Temp1_2.item(5)) + N(random(-120, 120))))) * N(random(-75, -10))))));
-            G.Bullet_and_effect.add((N(this.Temp1_2.item(4)) + N((N(mathop("cos", (N(this.Temp1_2.item(5)) + N(random(-120, 120))))) * N(random(-75, -10))))));
-            G.Bullet_and_effect.add(this.Temp1_2.item(5));
-            G.Bullet_and_effect.add(temp1);
-            G.Bullet_and_effect.add(temp2);
-            G.Bullet_and_effect.add(temp3);
-            G.Bullet_and_effect.add(temp4);
-            G.Bullet_and_effect.add(temp5);
+            // X と Y で別々に乱数を振る（原作通り）
+            addRecord(owner, "ラピッドレーザーの光",
+              N(ox) + N(mathop("sin", N(odir) + N(random(-120, 120)))) * N(random(-75, -10)),
+              N(oy) + N(mathop("cos", N(odir) + N(random(-120, 120)))) * N(random(-75, -10)),
+              odir, temp1, temp2, temp3, temp4, temp5);
             return;
           }
-          G.Bullet_and_effect.add(this.Temp1_2.item(1));
-          G.Bullet_and_effect.add(create_type);
-          G.Bullet_and_effect.add(this.Temp1_2.item(3));
-          G.Bullet_and_effect.add(this.Temp1_2.item(4));
-          G.Bullet_and_effect.add(this.Temp1_2.item(5));
-          G.Bullet_and_effect.add(temp1);
-          G.Bullet_and_effect.add(temp2);
-          G.Bullet_and_effect.add(temp3);
-          G.Bullet_and_effect.add(temp4);
-          G.Bullet_and_effect.add(temp5);
+          addRecord(owner, create_type, ox, oy, odir, temp1, temp2, temp3, temp4, temp5);
         }
       }
   }
-
   // procedure: "CS val %s %s %s"
   *CS_val(number: any, degree: any, type: any): ScriptGen {
       if (B(equals(this.IF_ACT, "1"))) {
@@ -7013,266 +6919,218 @@ export class Pen_All extends Sprite {
 
   // procedure: "Distance to bullet [e]"
   *Distance_to_bullet__e(): ScriptGen {
-      if (B((B(equals(G.Not_hit, "0")) && B(equals(G.Buff_effect.item(12), "0"))))) {
-        this.e = mathop("sqrt", (N((N((N(G.X) - N(this.Temp1_2.item(3)))) * N((N(G.X) - N(this.Temp1_2.item(3)))))) + N((N((N(G.Y) - N(this.Temp1_2.item(4)))) * N((N(G.Y) - N(this.Temp1_2.item(4))))))));
+      // 自分（またはダミー）から弾（Temp1_2[3..4]）までの距離を e へ返す。
+      if (B(equals(G.Not_hit, "0")) && B(equals(G.Buff_effect.item(12), "0"))) {
+        this.e = mathop("sqrt", N(N(G.X) - N(this.Temp1_2.item(3))) * N(N(G.X) - N(this.Temp1_2.item(3))) + N(N(G.Y) - N(this.Temp1_2.item(4))) * N(N(G.Y) - N(this.Temp1_2.item(4))));
       } else {
-        this.e = mathop("sqrt", (N((N((N(this.Dummy_X) - N(this.Temp1_2.item(3)))) * N((N(this.Dummy_X) - N(this.Temp1_2.item(3)))))) + N((N((N(this.Dummy_Y) - N(this.Temp1_2.item(4)))) * N((N(this.Dummy_Y) - N(this.Temp1_2.item(4))))))));
+        this.e = mathop("sqrt", N(N(this.Dummy_X) - N(this.Temp1_2.item(3))) * N(N(this.Dummy_X) - N(this.Temp1_2.item(3))) + N(N(this.Dummy_Y) - N(this.Temp1_2.item(4))) * N(N(this.Dummy_Y) - N(this.Temp1_2.item(4))));
       }
   }
-
   // procedure: "Player shot %s %s %s %s"
   *Player_shot(weapon: any, create_type: any, sound: any, direction: any): ScriptGen {
+      // 他プレイヤー（またはスキル・ギミック）の発射を再現する。
+      // モードは f で切り替わる: "0" はスキル/ギミック（c が種別番号）、
+      // "2" はチャージ弾の後始末、"1" は通常発射（Load cloud data が使う）。
+      // Pickupped は発射者のレコード（62フィールド）。
       if (B(equals(this.f, "0"))) {
-        if (B((compare("899", this.c) < 0))) {
-          if (B(this.Skill_counter.contains(this.Pickupped.item(1)))) {
+        if (B(compare("899", this.c) < 0)) {
+          // ---- スキル発動（c = 900 + スキル番号） ----
+          if (this.Skill_counter.contains(this.Pickupped.item(1))) {
             this.Temp1 = this.Skill_counter.itemNum(this.Pickupped.item(1));
-            this.Skill_counter.replace((N(this.Temp1) + N(1)), (N(this.Skill_counter.item((N(this.Temp1) + N(1)))) + N(1)));
-            this.Temp2 = this.Skill_counter.item((N(this.Temp1) + N(1)));
-            if (B((compare(this.Temp2, "10") < 0))) {
-              this.Skill_counter.replace((N(this.Temp1) + N(2)), "90");
-            } else {
-              this.Skill_counter.replace((N(this.Temp1) + N(2)), "9000");
-            }
+            this.Skill_counter.replace(N(this.Temp1) + 1, N(this.Skill_counter.item(N(this.Temp1) + 1)) + 1);
+            this.Temp2 = this.Skill_counter.item(N(this.Temp1) + 1);
+            // 10回目以降はクールダウンが 90 → 9000 に伸びる
+            this.Skill_counter.replace(N(this.Temp1) + 2, B(compare(this.Temp2, "10") < 0) ? "90" : "9000");
           } else {
             this.Skill_counter.add(this.Pickupped.item(1));
             this.Skill_counter.add("1");
             this.Skill_counter.add("300");
             this.Temp2 = "1";
           }
-          if (B((compare(this.Temp2, "10") < 0))) {
+          if (B(compare(this.Temp2, "10") < 0)) {
             yield* this.Make_sound(this.Pickupped.item(3), this.Pickupped.item(4), "スキル使用");
             G.Bullet_and_effect.add(this.Pickupped.item(1));
             G.Bullet_and_effect.add("スキル発動");
-            G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N(random(-20, 20))));
-            G.Bullet_and_effect.add((N(this.Pickupped.item(4)) + N(random(-20, 20))));
+            G.Bullet_and_effect.add(N(this.Pickupped.item(3)) + N(random(-20, 20)));
+            G.Bullet_and_effect.add(N(this.Pickupped.item(4)) + N(random(-20, 20)));
             G.Bullet_and_effect.add(random(1, 360));
             G.Bullet_and_effect.add("100");
             G.Bullet_and_effect.add("0");
             G.Bullet_and_effect.add("0");
             G.Bullet_and_effect.add("0");
             G.Bullet_and_effect.add("0");
-            this.c = (N((N(this.c) - N(900))) * N(15));
+            // Skill_2 は1スキル15フィールド。偶数オフセットに効果名、奇数に値
+            this.c = N(N(this.c) - 900) * 15;
             this.Temp2 = "2";
-            const _cnt151 = Math.max(0, Math.floor(N(3)));
-            for (let _rep151 = 0; _rep151 < _cnt151; _rep151++) {
-              this.Temp2 = N(this.Temp2) + N(2);
-              this.Temp1 = G.Skill_2.item((N(this.c) + N(this.Temp2)));
-              if (B((!B(equals(this.Temp1, ""))))) {
+            for (let i = 0; i < 3; i++) {
+              this.Temp2 = N(this.Temp2) + 2;
+              this.Temp1 = G.Skill_2.item(N(this.c) + N(this.Temp2));
+              if (B(!B(equals(this.Temp1, "")))) {
                 if (B(equals(this.Temp1, "狙撃ワープ"))) {
                   yield* this.Make_sound(this.Pickupped.item(3), this.Pickupped.item(4), "ワープ");
-                  if (B(equals(this.Pickupped.item(1), G.ID))) {
-                    if (B((!B(equals(G.Sniping_player, "0000"))))) {
-                      this.Temp3 = G.ID_num.item(G.IDs.itemNum(G.Sniping_player));
-                      if (B((compare("400", G.CLOUD.item((N(this.Temp3) + N(2)))) < 0))) {
-                        G.X = G.CLOUD.item((N(this.Temp3) + N(2)));
-                        G.Y = G.CLOUD.item((N(this.Temp3) + N(3)));
-                      }
+                  if (B(equals(this.Pickupped.item(1), G.ID)) && B(!B(equals(G.Sniping_player, "0000")))) {
+                    this.Temp3 = G.ID_num.item(G.IDs.itemNum(G.Sniping_player));
+                    if (B(compare("400", G.CLOUD.item(N(this.Temp3) + 2)) < 0)) {
+                      G.X = G.CLOUD.item(N(this.Temp3) + 2);
+                      G.Y = G.CLOUD.item(N(this.Temp3) + 3);
                     }
                   }
-                } else {
-                  if (B(this.Bullet_name.contains(this.Temp1))) {
-                    this.Temp3 = "";
-                    if (B(equals(this.Temp1, "スモーク"))) {
-                      this.Temp3 = "爆発";
-                    }
-                    if (B(equals(this.Temp1, "スーパーバリア"))) {
-                      this.Temp3 = "バリア";
-                    }
-                    if (B((B(equals(this.Temp1, "マキビシ")) || B((B(equals(this.Temp1, "スパイクボール")) || B(equals(this.Temp1, "ゴ棒"))))))) {
-                      this.Temp3 = "投げる";
-                    }
-                    if (B((B(equals(this.Temp1, "ヒーリングゾーン")) || B((B(equals(this.Temp1, "神秘のトーテム")) || B(equals(this.Temp1, "デストロイヤー"))))))) {
-                      this.Temp3 = "設置";
-                    }
-                    this.f = "1";
-                    yield* this.Player_shot(this.Temp1, G.Skill_2.item((N(this.c) + N((N(this.Temp2) + N(1))))), this.Temp3, this.Pickupped.item(5));
-                  } else {
-                    if (B(equals(G.ID, this.Pickupped.item(1)))) {
-                      yield* this.Put_buff(this.Temp1, G.Skill_2.item((N(this.c) + N((N(this.Temp2) + N(1))))));
-                    }
-                  }
+                } else if (this.Bullet_name.contains(this.Temp1)) {
+                  // 弾として撃てる効果は Player shot を再帰して撃つ
+                  this.Temp3 = "";
+                  if (B(equals(this.Temp1, "スモーク"))) this.Temp3 = "爆発";
+                  if (B(equals(this.Temp1, "スーパーバリア"))) this.Temp3 = "バリア";
+                  if (B(equals(this.Temp1, "マキビシ")) || B(equals(this.Temp1, "スパイクボール")) || B(equals(this.Temp1, "ゴ棒"))) this.Temp3 = "投げる";
+                  if (B(equals(this.Temp1, "ヒーリングゾーン")) || B(equals(this.Temp1, "神秘のトーテム")) || B(equals(this.Temp1, "デストロイヤー"))) this.Temp3 = "設置";
+                  this.f = "1";
+                  yield* this.Player_shot(this.Temp1, G.Skill_2.item(N(this.c) + N(N(this.Temp2) + 1)), this.Temp3, this.Pickupped.item(5));
+                } else if (B(equals(G.ID, this.Pickupped.item(1)))) {
+                  yield* this.Put_buff(this.Temp1, G.Skill_2.item(N(this.c) + N(N(this.Temp2) + 1)));
                 }
               }
               if (!this.rt.warpActive) yield;
             }
           }
         } else {
-          this.c = G.Wall___object.itemNum(this.Gimmick_wall.item((N(this.c) - N(800))));
-          if (B((compare(G.Wall___object.item((N(this.c) + N(5))), "0") < 0))) {
-            this.Temp1 = G.Wall___object.item((N(this.c) + N(1)));
-            this.g = (N(G.Wall___object.item((N(this.c) + N(2)))) * N(50));
-            this.h = (N(G.Wall___object.item((N(this.c) + N(3)))) * N(50));
-            if (B(equals(this.Temp1, "20"))) {
-              this.Temp2 = "450";
-              this.Temp3 = "爆発";
-              this.Temp4 = "フラッシュ爆発";
-            }
-            if (B(equals(this.Temp1, "21"))) {
-              this.Temp2 = "600";
-              this.Temp3 = "爆発";
-              this.Temp4 = "回復フラッシュ爆発";
-            }
-            if (B(equals(this.Temp1, "22"))) {
-              this.Temp2 = "210";
-              this.Temp3 = "レーザーキャノン";
-              this.Temp4 = "レーザーギミック";
-            }
-            if (B(equals(this.Temp1, "24"))) {
-              this.Temp2 = "600";
-              this.Temp3 = "起動";
-              this.Temp4 = "エネルギーボール";
-            }
+          // ---- マップギミック（c = 800 + ギミック番号） ----
+          this.c = G.Wall___object.itemNum(this.Gimmick_wall.item(N(this.c) - 800));
+          if (B(compare(G.Wall___object.item(N(this.c) + 5), "0") < 0)) {
+            this.Temp1 = G.Wall___object.item(N(this.c) + 1);
+            this.g = N(G.Wall___object.item(N(this.c) + 2)) * 50;
+            this.h = N(G.Wall___object.item(N(this.c) + 3)) * 50;
+            if (B(equals(this.Temp1, "20"))) { this.Temp2 = "450"; this.Temp3 = "爆発"; this.Temp4 = "フラッシュ爆発"; }
+            if (B(equals(this.Temp1, "21"))) { this.Temp2 = "600"; this.Temp3 = "爆発"; this.Temp4 = "回復フラッシュ爆発"; }
+            if (B(equals(this.Temp1, "22"))) { this.Temp2 = "210"; this.Temp3 = "レーザーキャノン"; this.Temp4 = "レーザーギミック"; }
+            if (B(equals(this.Temp1, "24"))) { this.Temp2 = "600"; this.Temp3 = "起動"; this.Temp4 = "エネルギーボール"; }
             if (B(equals(this.Temp1, "28"))) {
-              this.Temp2 = "1200";
-              this.Temp3 = "ジェム破壊";
-              this.Temp4 = "ジェムエネルギー";
-              if (B((B((B(equals(letterOf(this.Pickupped.item(12), 1), "1")) && B((compare(this.g, "3200") < 0)))) || B((B(equals(letterOf(this.Pickupped.item(12), 1), "2")) && B((compare("3200", this.g) < 0))))))) {
-                return;
-              }
+              this.Temp2 = "1200"; this.Temp3 = "ジェム破壊"; this.Temp4 = "ジェムエネルギー";
+              // ジェムは自陣側では壊せない（R は左半分 x<3200、B は右半分が自陣）
+              const ownSide = (B(equals(letterOf(this.Pickupped.item(12), 1), "1")) && B(compare(this.g, "3200") < 0)) ||
+                (B(equals(letterOf(this.Pickupped.item(12), 1), "2")) && B(compare("3200", this.g) < 0));
+              if (ownSide) return;
               G.MVPpoint.add(this.Pickupped.item(1));
               G.MVPpoint.add(G.TEAMMODE_2.item(16));
               if (B(equals(letterOf(this.Pickupped.item(12), 1), "1"))) {
-                G.TEAMMODE_2.replace(3, (N(G.TEAMMODE_2.item(3)) + N(G.TEAMMODE_2.item(16))));
+                G.TEAMMODE_2.replace(3, N(G.TEAMMODE_2.item(3)) + N(G.TEAMMODE_2.item(16)));
               } else {
-                G.TEAMMODE_2.replace(4, (N(G.TEAMMODE_2.item(4)) + N(G.TEAMMODE_2.item(16))));
+                G.TEAMMODE_2.replace(4, N(G.TEAMMODE_2.item(4)) + N(G.TEAMMODE_2.item(16)));
               }
             }
             yield* this.Make_sound(this.g, this.h, this.Temp3);
-            G.Wall___object.replace((N(this.c) + N(5)), this.Temp2);
-            if (B((B((B(equals(this.Temp1, "24")) && B(equals(this.Pickupped.item(1), G.ID)))) || B((!B(equals(this.Temp1, "24"))))))) {
+            G.Wall___object.replace(N(this.c) + 5, this.Temp2);
+            if ((B(equals(this.Temp1, "24")) && B(equals(this.Pickupped.item(1), G.ID))) || B(!B(equals(this.Temp1, "24")))) {
               if (B(equals(this.Pickupped.item(1), G.ID))) {
                 yield* this.Get_mission_point("Gimmick", "1");
               }
               G.Bullet_and_effect.add(this.Pickupped.item(1));
               G.Bullet_and_effect.add(this.Temp4);
               if (B(equals(this.Temp1, "22"))) {
-                G.Bullet_and_effect.add((N(this.g) + N((N(mathop("sin", G.Wall___object.item((N(this.c) + N(4))))) * N(36)))));
-                G.Bullet_and_effect.add((N(this.h) + N((N(mathop("cos", G.Wall___object.item((N(this.c) + N(4))))) * N(36)))));
+                G.Bullet_and_effect.add(N(this.g) + N(mathop("sin", G.Wall___object.item(N(this.c) + 4))) * 36);
+                G.Bullet_and_effect.add(N(this.h) + N(mathop("cos", G.Wall___object.item(N(this.c) + 4))) * 36);
               } else {
                 G.Bullet_and_effect.add(this.g);
                 G.Bullet_and_effect.add(this.h);
               }
-              G.Bullet_and_effect.add(G.Wall___object.item((N(this.c) + N(4))));
-              if (B(equals(this.Temp1, "20"))) {
-                G.Bullet_and_effect.add("25");
-                G.Bullet_and_effect.add("170");
-              }
-              if (B(equals(this.Temp1, "21"))) {
-                G.Bullet_and_effect.add("-10");
-                G.Bullet_and_effect.add("140");
-              }
-              if (B(equals(this.Temp1, "22"))) {
-                G.Bullet_and_effect.add("30");
-                G.Bullet_and_effect.add("0");
-              }
-              if (B(equals(this.Temp1, "24"))) {
-                G.Bullet_and_effect.add("0");
-                G.Bullet_and_effect.add("0");
-              }
-              if (B(equals(this.Temp1, "28"))) {
-                G.Bullet_and_effect.add("0");
-                G.Bullet_and_effect.add("0");
-              }
+              G.Bullet_and_effect.add(G.Wall___object.item(N(this.c) + 4));
+              if (B(equals(this.Temp1, "20"))) { G.Bullet_and_effect.add("25"); G.Bullet_and_effect.add("170"); }
+              if (B(equals(this.Temp1, "21"))) { G.Bullet_and_effect.add("-10"); G.Bullet_and_effect.add("140"); }
+              if (B(equals(this.Temp1, "22"))) { G.Bullet_and_effect.add("30"); G.Bullet_and_effect.add("0"); }
+              if (B(equals(this.Temp1, "24"))) { G.Bullet_and_effect.add("0"); G.Bullet_and_effect.add("0"); }
+              if (B(equals(this.Temp1, "28"))) { G.Bullet_and_effect.add("0"); G.Bullet_and_effect.add("0"); }
               G.Bullet_and_effect.add("0");
               G.Bullet_and_effect.add("0");
               G.Bullet_and_effect.add("0");
             }
           }
         }
-      } else {
-        if (B(equals(this.f, "2"))) {
-          if (B(equals(this.c, "899"))) {
-            this.f = "0";
-            const _cnt152 = Math.max(0, Math.floor(N((N(G.Bullet_and_effect.length) / N(10)))));
-            for (let _rep152 = 0; _rep152 < _cnt152; _rep152++) {
-              if (B(equals(G.Bullet_and_effect.item((N(this.f) + N(6))), G.Charge))) {
-                const _cnt153 = Math.max(0, Math.floor(N(10)));
-                for (let _rep153 = 0; _rep153 < _cnt153; _rep153++) {
-                  G.Bullet_and_effect.delete((N(this.f) + N(1)));
-                  if (!this.rt.warpActive) yield;
-                }
-                return;
+      } else if (B(equals(this.f, "2"))) {
+        if (B(equals(this.c, "899"))) {
+          // チャージ弾の消去: Charge が一致するレコードを1件削除する
+          this.f = "0";
+          const records = Math.max(0, Math.floor(N(G.Bullet_and_effect.length) / 10));
+          for (let i = 0; i < records; i++) {
+            if (B(equals(G.Bullet_and_effect.item(N(this.f) + 6), G.Charge))) {
+              for (let j = 0; j < 10; j++) {
+                G.Bullet_and_effect.delete(N(this.f) + 1);
+                if (!this.rt.warpActive) yield;
               }
-              this.f = N(this.f) + N(10);
-              if (!this.rt.warpActive) yield;
+              return;
             }
-          } else {
-            G.Bullet_and_effect.add(this.Pickupped.item(1));
-            G.Bullet_and_effect.add("Drop item");
-            G.Bullet_and_effect.add(this.Pickupped.item(3));
-            G.Bullet_and_effect.add(this.Pickupped.item(4));
-            G.Bullet_and_effect.add((N(360) / N((N(100) / N((S(letterOf(G.Charge, 2)) + S(letterOf(G.Charge, 3))))))));
-            G.Bullet_and_effect.add(G.Charge);
-            G.Bullet_and_effect.add(this.c);
-            G.Bullet_and_effect.add((N((N(7) / N((N(9) / N(letterOf(G.Charge, 1)))))) + N(3)));
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
+            this.f = N(this.f) + 10;
+            if (!this.rt.warpActive) yield;
           }
         } else {
-          if (B(G.Remaining_bullet.contains(weapon))) {
+          // アイテムドロップ
+          G.Bullet_and_effect.add(this.Pickupped.item(1));
+          G.Bullet_and_effect.add("Drop item");
+          G.Bullet_and_effect.add(this.Pickupped.item(3));
+          G.Bullet_and_effect.add(this.Pickupped.item(4));
+          G.Bullet_and_effect.add(360 / (100 / N(S(letterOf(G.Charge, 2)) + S(letterOf(G.Charge, 3)))));
+          G.Bullet_and_effect.add(G.Charge);
+          G.Bullet_and_effect.add(this.c);
+          G.Bullet_and_effect.add(7 / (9 / N(letterOf(G.Charge, 1))) + 3);
+          G.Bullet_and_effect.add("0");
+          G.Bullet_and_effect.add("0");
+        }
+      } else {
+        // ---- 通常発射: 音が届く/見える範囲か（g）で生成を間引く ----
+        if (G.Remaining_bullet.contains(weapon)) {
+          this.g = "1";
+        } else if (B(equals(weapon, "Chat"))) {
+          this.g = B(equals(N(compare(G.X, "400") < 0) - 0, N(compare(this.Pickupped.item(3), "400") < 0) - 0)) ? "1" : "0";
+        } else {
+          this.f = N(G.X) - N(this.Pickupped.item(3));
+          this.h = N(G.Y) - N(this.Pickupped.item(4));
+          if (B(compare(mathop("sqrt", N(this.f) * N(this.f) + N(this.h) * N(this.h)), "500") < 0)) {
+            this.g = "1";
+          } else if (B(compare(mathop("abs", N(mod(N(N(mathop("atan", N(this.f) / N(this.h))) + N(compare(this.h, "0") < 0) * 180 - N(direction)) + 180, 360)) - 180), "60") < 0)) {
             this.g = "1";
           } else {
-            if (B(equals(weapon, "Chat"))) {
-              if (B(equals((N((compare(G.X, "400") < 0)) - N(0)), (N((compare(this.Pickupped.item(3), "400") < 0)) - N(0))))) {
-                this.g = "1";
-              } else {
-                this.g = "0";
-              }
-            } else {
-              this.f = (N(G.X) - N(this.Pickupped.item(3)));
-              this.h = (N(G.Y) - N(this.Pickupped.item(4)));
-              if (B((compare(mathop("sqrt", (N((N(this.f) * N(this.f))) + N((N(this.h) * N(this.h))))), "500") < 0))) {
-                this.g = "1";
-              } else {
-                if (B((compare(mathop("abs", (N(mod((N((N((N(mathop("atan", (N(this.f) / N(this.h)))) + N((N((compare(this.h, "0") < 0)) * N(180))))) - N(direction))) + N(180)), 360)) - N(180))), "60") < 0))) {
-                  this.g = "1";
-                } else {
-                  this.g = "0";
-                  if (B((compare(G.X, "400") < 0))) {
-                    if (B(G.Bullet_damage.contains(weapon))) {
-                      this.a = "0";
-                      const _cnt154 = Math.max(0, Math.floor(N((N(G.Bullet_and_effect.length) / N(10)))));
-                      for (let _rep154 = 0; _rep154 < _cnt154; _rep154++) {
-                        if (B(equals(G.Bullet_and_effect.item((N(this.a) + N(2))), "Gライフクリスタル"))) {
-                          if (B((B((compare(mathop("abs", (N(this.Pickupped.item(3)) - N(G.Bullet_and_effect.item((N(this.a) + N(3)))))), "350") < 0)) && B((compare(mathop("abs", (N(this.Pickupped.item(4)) - N(G.Bullet_and_effect.item((N(this.a) + N(4)))))), "350") < 0))))) {
-                            this.g = "1";
-                          }
-                        }
-                        this.a = N(this.a) + N(10);
-                        if (!this.rt.warpActive) yield;
-                      }
-                    }
-                  } else {
-                    if (B(equals(G.Lag_cutter, "0"))) {
-                      if (B((compare("800", (N(mathop("abs", G.Camera_x)) + N(mathop("abs", G.Camera_y)))) < 0))) {
-                        this.f = (N(G.Camera_x) - N(this.Pickupped.item(3)));
-                        this.h = (N(G.Camera_y) - N(this.Pickupped.item(4)));
-                        if (B((compare(mathop("sqrt", (N((N(this.f) * N(this.f))) + N((N(this.h) * N(this.h))))), "500") < 0))) {
-                          this.g = "1";
-                        }
-                      }
+            this.g = "0";
+            if (B(compare(G.X, "400") < 0)) {
+              // Gライフクリスタルの近くで撃たれた弾は例外的に生成する
+              if (G.Bullet_damage.contains(weapon)) {
+                this.a = "0";
+                const records = Math.max(0, Math.floor(N(G.Bullet_and_effect.length) / 10));
+                for (let i = 0; i < records; i++) {
+                  if (B(equals(G.Bullet_and_effect.item(N(this.a) + 2), "Gライフクリスタル"))) {
+                    if (B(compare(mathop("abs", N(this.Pickupped.item(3)) - N(G.Bullet_and_effect.item(N(this.a) + 3))), "350") < 0) &&
+                        B(compare(mathop("abs", N(this.Pickupped.item(4)) - N(G.Bullet_and_effect.item(N(this.a) + 4))), "350") < 0)) {
+                      this.g = "1";
                     }
                   }
+                  this.a = N(this.a) + 10;
+                  if (!this.rt.warpActive) yield;
+                }
+              }
+            } else if (B(equals(G.Lag_cutter, "0"))) {
+              if (B(compare("800", N(mathop("abs", G.Camera_x)) + N(mathop("abs", G.Camera_y))) < 0)) {
+                this.f = N(G.Camera_x) - N(this.Pickupped.item(3));
+                this.h = N(G.Camera_y) - N(this.Pickupped.item(4));
+                if (B(compare(mathop("sqrt", N(this.f) * N(this.f) + N(this.h) * N(this.h)), "500") < 0)) {
+                  this.g = "1";
                 }
               }
             }
           }
-          if (B(equals(G.Not_attack, "0"))) {
-            yield* this.Make_sound(this.Pickupped.item(3), this.Pickupped.item(4), sound);
-          }
-          if (B(equals(this.g, "1"))) {
-            this.f = G.Bullet_and_effect.length;
-            yield* this.Shot_create(weapon, create_type, direction);
-            if (B(S(create_type).toLowerCase().includes(S("チャージ").toLowerCase()))) {
-              this.Temp1 = G.Item_list.item((N(G.Weapon.item(G.Weapon_name.itemNum(weapon))) + N(1)));
-              this.Temp2 = S(this.Temp1).length;
-              G.Bullet_and_effect.replace((N(this.f) + N(letterOf(create_type, 5))), (N((N((S(letterOf(create_type, 6)) + S((S(letterOf(create_type, 7)) + S(letterOf(create_type, 8)))))) - N(100))) + N((N((N(G.Charge) * N((N((S(letterOf(this.Temp1, (N(this.Temp2) - N(6)))) + S((S(letterOf(this.Temp1, (N(this.Temp2) - N(5)))) + S(letterOf(this.Temp1, (N(this.Temp2) - N(4)))))))) - N(100))))) / N(100)))));
-            }
+        }
+        if (B(equals(G.Not_attack, "0"))) {
+          yield* this.Make_sound(this.Pickupped.item(3), this.Pickupped.item(4), sound);
+        }
+        if (B(equals(this.g, "1"))) {
+          this.f = G.Bullet_and_effect.length;
+          yield* this.Shot_create(weapon, create_type, direction);
+          if (S(create_type).toLowerCase().includes(S("チャージ").toLowerCase())) {
+            // チャージ弾は生成後に威力フィールドへチャージ量を織り込む
+            this.Temp1 = G.Item_list.item(N(G.Weapon.item(G.Weapon_name.itemNum(weapon))) + 1);
+            this.Temp2 = S(this.Temp1).length;
+            const powerTail = S(letterOf(this.Temp1, N(this.Temp2) - 6)) + S(S(letterOf(this.Temp1, N(this.Temp2) - 5)) + S(letterOf(this.Temp1, N(this.Temp2) - 4)));
+            const baseVal = N(S(letterOf(create_type, 6)) + S(S(letterOf(create_type, 7)) + S(letterOf(create_type, 8)))) - 100;
+            G.Bullet_and_effect.replace(N(this.f) + N(letterOf(create_type, 5)), baseVal + N(G.Charge) * (N(powerTail) - 100) / 100);
           }
         }
       }
   }
-
   // procedure: "Break wall [b] %s %s %s %s %s %s"
   *Break_wall__b(create_type: any, val1: any, val2: any, val3: any, val4: any, val5: any): ScriptGen {
       if (B(equals(this.IF_ACT, "1"))) {
@@ -10257,21 +10115,17 @@ export class Pen_All extends Sprite {
 
   // procedure: "Damage effect"
   *Damage_effect(): ScriptGen {
-      if (B((compare("0", G.Menu.item(7)) < 0))) {
+      // 被弾時の画面エフェクト。Menu[7] が強さ（0 で無効）、Menu[6] が色、
+      // Menu[8] が 49 超なら画面枠、それ以下なら全面の点で描く。
+      if (B(compare("0", G.Menu.item(7)) < 0)) {
         yield* this.Pen_mode();
-        if (B(equals(G.Menu.item(6), "1"))) {
-          this.setPenColor("#ff0000");
-        }
-        if (B(equals(G.Menu.item(6), "2"))) {
-          this.setPenColor("#2aff00");
-        }
-        if (B(equals(G.Menu.item(6), "3"))) {
-          this.setPenColor("#00f2ff");
-        }
-        if (B((compare("49", G.Menu.item(8)) < 0))) {
+        if (B(equals(G.Menu.item(6), "1"))) this.setPenColor("#ff0000");
+        if (B(equals(G.Menu.item(6), "2"))) this.setPenColor("#2aff00");
+        if (B(equals(G.Menu.item(6), "3"))) this.setPenColor("#00f2ff");
+        if (B(compare("49", G.Menu.item(8)) < 0)) {
           this.gotoXY(0, 0);
           this.setPenSize(800);
-          this.setPenParam(S("transparency"), (N(100) - N(G.Menu.item(7))));
+          this.setPenParam(S("transparency"), 100 - N(G.Menu.item(7)));
           this.penDown();
           this.penUp();
         } else {
@@ -10279,7 +10133,7 @@ export class Pen_All extends Sprite {
           this.setPenSize(100);
           this.setPenParam(S("transparency"), 100);
           this.penDown();
-          this.setPenParam(S("transparency"), (N(100) - N(G.Menu.item(7))));
+          this.setPenParam(S("transparency"), 100 - N(G.Menu.item(7)));
           this.changeXBy(480);
           this.changeYBy(-360);
           this.changeXBy(-480);
@@ -10288,7 +10142,6 @@ export class Pen_All extends Sprite {
         }
       }
   }
-
   // procedure: "Sound %s"
   *Sound(volume: any): ScriptGen {
       if (B(equals(G.Bush, "0"))) {
@@ -10307,14 +10160,17 @@ export class Pen_All extends Sprite {
 
   // procedure: "Set bullet val %s"
   *Set_bullet_val(v_length: any): ScriptGen {
+      // Bullet_list の現在位置（d）から v_length 件を読み、Temp2_2 へ展開する。
+      // "[nn" で始まる項目は Temp1_2 の nn 番への参照として解決する。
+      // 読み終わると c（消費カウンタ）が v_length 進む。
       this.Temp2_2.deleteAll();
       this.e = "0";
-      const _cnt211 = Math.max(0, Math.floor(N(v_length)));
-      for (let _rep211 = 0; _rep211 < _cnt211; _rep211++) {
-        this.e = N(this.e) + N(1);
-        this.f = G.Bullet_list.item((N(this.d) + N(this.e)));
+      const cnt = Math.max(0, Math.floor(N(v_length)));
+      for (let i = 0; i < cnt; i++) {
+        this.e = N(this.e) + 1;
+        this.f = G.Bullet_list.item(N(this.d) + N(this.e));
         if (B(equals(letterOf(this.f, 1), "["))) {
-          this.Temp2_2.add(this.Temp1_2.item((S(letterOf(this.f, 2)) + S(letterOf(this.f, 3)))));
+          this.Temp2_2.add(this.Temp1_2.item(S(letterOf(this.f, 2)) + S(letterOf(this.f, 3))));
         } else {
           this.Temp2_2.add(this.f);
         }
@@ -10322,7 +10178,6 @@ export class Pen_All extends Sprite {
       }
       this.c = N(this.c) + N(v_length);
   }
-
   // procedure: "Data cut 3 to 2 %s"
   *Data_cut_3_to_2(data: any): ScriptGen {
       // 数値を round(data - 1) して [0, 99] に丸め、1 桁なら 0 埋めして
@@ -10343,255 +10198,226 @@ export class Pen_All extends Sprite {
 
   // procedure: "Weapon motion %b %b %b %b"
   *Weapon_motion(Attack_ok: any, Full: any, Scoping: any, Click: any): ScriptGen {
+      // 武器の構え・発射・切替の状態機械（毎フレーム呼ばれる）。
+      // a は現在の武器種別文字列（呼び出し側が入れる）、Motion は
+      // [1]=構え位置 [2]=モーション種別 [3]=向き [10]=反動。
+      // 発射可否は Shot の c フラグで受け取る。末尾で常に Menu[36]（バースト間隔）を進める。
       this.c = "0";
       if (B(equals(G.Menu.item(17), "1"))) {
+        // ---- 武器切替中: Motion[1] が -62 に達したら Shot して持ち替える ----
         if (B(equals(this.a, "サブ"))) {
           G.Motion.replace(2, "5");
-        } else {
-          if (B(equals(this.a, "戦車サブ"))) {
-            G.Motion.replace(1, "-62");
-            G.Motion.replace(2, "8");
-          } else {
-            if (B(equals(this.a, "シールドキャノンサブ"))) {
-              G.Motion.replace(1, "-62");
-              G.Motion.replace(2, "7");
-            } else {
-            }
-          }
+        } else if (B(equals(this.a, "戦車サブ"))) {
+          G.Motion.replace(1, "-62");
+          G.Motion.replace(2, "8");
+        } else if (B(equals(this.a, "シールドキャノンサブ"))) {
+          G.Motion.replace(1, "-62");
+          G.Motion.replace(2, "7");
         }
-        if (B((compare("-62", G.Motion.item(1)) < 0))) {
-          G.Motion.replace(1, (N(G.Motion.item(1)) - N((N(510) / N(G.FPS)))));
+        if (B(compare("-62", G.Motion.item(1)) < 0)) {
+          G.Motion.replace(1, N(G.Motion.item(1)) - 510 / N(G.FPS));
         } else {
           G.Motion.replace(1, "-62");
           yield* this.Shot__c(G.Inventory, Full);
           G.Menu.replace(17, "0");
           G.Inventory_2.replace(31, G.Menu.item(18));
-          G.Inventory = (N((N(G.Inventory_2.item(31)) - N(1))) * N(6));
+          G.Inventory = N(N(G.Inventory_2.item(31)) - 1) * 6;
         }
       } else {
-        if (B((B(S(this.a).toLowerCase().includes(S("サブ").toLowerCase())) && B((B(Attack_ok) && B((B(Full) && B(Click)))))))) {
+        if (S(this.a).toLowerCase().includes(S("サブ").toLowerCase()) && B(Attack_ok) && B(Full) && B(Click)) {
+          // ---- サブ武器の連射: Menu[75] の間隔で撃つ ----
           if (B(equals(this.a, "戦車サブ"))) {
             G.Motion.replace(1, "-62");
             G.Motion.replace(2, "8");
+          } else if (B(equals(this.a, "シールドキャノンサブ"))) {
+            G.Motion.replace(1, "0");
+            G.Motion.replace(2, "7");
           } else {
-            if (B(equals(this.a, "シールドキャノンサブ"))) {
-              G.Motion.replace(1, "0");
-              G.Motion.replace(2, "7");
-            } else {
-              if (B((!B(equals(G.Motion.item(2), "5"))))) {
-                G.Motion.replace(1, "0");
-              }
-              G.Motion.replace(2, "5");
-            }
+            if (B(!B(equals(G.Motion.item(2), "5")))) G.Motion.replace(1, "0");
+            G.Motion.replace(2, "5");
           }
-          G.Menu.replace(75, (N(G.Menu.item(75)) - N(G.FPS_temp)));
-          if (B((compare(G.Menu.item(75), "0") < 0))) {
-            if (B((compare("-62", G.Motion.item(1)) < 0))) {
-              G.Motion.replace(1, (N(G.Motion.item(1)) - N((N(510) / N(G.FPS)))));
+          G.Menu.replace(75, N(G.Menu.item(75)) - N(G.FPS_temp));
+          if (B(compare(G.Menu.item(75), "0") < 0)) {
+            if (B(compare("-62", G.Motion.item(1)) < 0)) {
+              G.Motion.replace(1, N(G.Motion.item(1)) - 510 / N(G.FPS));
             } else {
               G.Menu.replace(75, "3");
               G.Motion.replace(1, "0");
               yield* this.Shot__c(G.Inventory, Full);
             }
           }
-        } else {
-          if (B((B((!B(S(this.a).toLowerCase().includes(S("サブ").toLowerCase())))) && B((B((compare("0", this.Hold_click) < 0)) || B((B(equals(this.Hold_click, "0")) && B((B(Scoping) || B((B(equals(G.Menu.item(66), "1")) || B(Click)))))))))))) {
-            if (B((B((compare("0", G.Menu.item(53)) < 0)) || B((B((B((B((B(Attack_ok) || B((B((!B(Attack_ok))) && B(equals(this.a, "パーティー")))))) && B(Click))) || B(Scoping))) || B((compare("0", G.Menu.item(35)) < 0))))))) {
-              this.Hold_click = N(this.Hold_click) + N(1);
-              if (B((compare((N(0.118) * N(G.FPS)), this.Hold_click) < 0))) {
-                this.b = G.Motion.item(2);
-                if (B(equals(S(this.b).length, "1"))) {
-                  this.b = (S("0") + S(this.b));
-                }
-                if (B((!B(S("01 02 05 06 13 14 15").toLowerCase().includes(S(this.b).toLowerCase()))))) {
-                  G.Motion.replace(1, "0");
-                }
-                if (B((B(S(this.a).toLowerCase().includes(S("剣").toLowerCase())) || B(S(this.a).toLowerCase().includes(S("近接").toLowerCase()))))) {
-                  if (B((compare("0", G.Menu.item(53)) < 0))) {
-                    yield* this.CSM_menu("53", "-1", "C", "0");
-                    G.Motion.replace(1, (N(G.Motion.item(1)) - N((N(1500) / N(G.FPS)))));
+        } else if (B(!S(this.a).toLowerCase().includes(S("サブ").toLowerCase())) &&
+            (compare("0", this.Hold_click) < 0 || (B(equals(this.Hold_click, "0")) && (B(Scoping) || B(equals(G.Menu.item(66), "1")) || B(Click))))) {
+          // ---- メイン武器: 長押しで構えが進み、閾値を超えたら発射可能になる ----
+          const gateOpen = compare("0", G.Menu.item(53)) < 0 ||
+            (((B(Attack_ok) || (B(!B(Attack_ok)) && B(equals(this.a, "パーティー")))) && B(Click)) || B(Scoping)) ||
+            compare("0", G.Menu.item(35)) < 0;
+          if (gateOpen) {
+            this.Hold_click = N(this.Hold_click) + 1;
+            if (B(compare(N(0.118) * N(G.FPS), this.Hold_click) < 0)) {
+              this.b = G.Motion.item(2);
+              if (B(equals(S(this.b).length, "1"))) this.b = S("0") + S(this.b);
+              if (B(!S("01 02 05 06 13 14 15").toLowerCase().includes(S(this.b).toLowerCase()))) {
+                G.Motion.replace(1, "0");
+              }
+              if (S(this.a).toLowerCase().includes(S("剣").toLowerCase()) || S(this.a).toLowerCase().includes(S("近接").toLowerCase())) {
+                // 近接: Menu[53]（溜め）が残っていれば振り、無ければ構える
+                if (B(compare("0", G.Menu.item(53)) < 0)) {
+                  yield* this.CSM_menu("53", "-1", "C", "0");
+                  G.Motion.replace(1, N(G.Motion.item(1)) - 1500 / N(G.FPS));
+                  G.Motion.replace(2, "5");
+                  if (B(compare(G.Motion.item(1), "-124") < 0)) G.Motion.replace(1, "-124");
+                } else {
+                  if (B(Scoping)) {
+                    yield* this.Put_buff("耐弾", "5");
+                    G.Motion.replace(2, "12");
+                  } else {
                     G.Motion.replace(2, "5");
-                    if (B((compare(G.Motion.item(1), "-124") < 0))) {
-                      G.Motion.replace(1, "-124");
-                    }
-                  } else {
-                    if (B(Scoping)) {
-                      yield* this.Put_buff("耐弾", "5");
-                      G.Motion.replace(2, "12");
-                    } else {
-                      G.Motion.replace(2, "5");
-                    }
-                    G.Motion.replace(1, "0");
                   }
-                  if (B((B(Click) && B(Attack_ok)))) {
-                    yield* this.Shot__c(G.Inventory, Full);
-                  }
-                  if (B(equals(this.c, "1"))) {
-                    G.Menu.replace(53, "8");
-                    yield* this.Put_buff("疲労", G.Inventory_2.item((N(G.Inventory) + N(4))));
-                  }
-                } else {
-                  if (B(S(this.a).toLowerCase().includes(S("片手銃").toLowerCase()))) {
-                    G.Motion.replace(2, "1");
-                  }
-                  if (B(S(this.a).toLowerCase().includes(S("ライフル").toLowerCase()))) {
-                    G.Motion.replace(2, "2");
-                  }
-                  if (B(S(this.a).toLowerCase().includes(S("ランチャー").toLowerCase()))) {
-                    G.Motion.replace(2, "6");
-                  }
-                  if (B(S(this.a).toLowerCase().includes(S("二丁拳銃").toLowerCase()))) {
-                    G.Charge = "01";
-                    if (B(equals(G.Motion.item(10), "0"))) {
-                      G.Motion.replace(2, "15");
-                    } else {
-                      if (B(equals(G.Menu.item(35), "1"))) {
-                        G.Charge = "02";
-                        G.Motion.replace(2, "13");
-                      } else {
-                        G.Motion.replace(2, "14");
-                      }
-                    }
-                  }
-                  if (B(S(this.a).toLowerCase().includes(S("シールドキャノン").toLowerCase()))) {
-                    G.Motion.replace(1, "-62");
-                    G.Motion.replace(2, "7");
-                  }
-                  if (B(S(this.a).toLowerCase().includes(S("戦車").toLowerCase()))) {
-                    G.Motion.replace(1, "-62");
-                    G.Motion.replace(2, "8");
-                  }
-                  if (B((compare("-62", G.Motion.item(1)) < 0))) {
-                    G.Motion.replace(1, (N(G.Motion.item(1)) - N((N(782) / N(G.FPS)))));
-                  } else {
-                    G.Motion.replace(1, "-62");
-                    if (B((B((B(Click) && B((B(Attack_ok) && B((B(equals(G.Mobile_2.item(23), "0")) || B((B(equals(G.Mobile_2.item(23), "1")) && B((compare("100", G.Mobile_2.item(24)) < 0)))))))))) || B((B((compare("0", G.Menu.item(35)) < 0)) && B((compare(G.Menu.item(36), "1") < 0))))))) {
-                      if (B(S(this.a).toLowerCase().includes(S("オーバーヒート").toLowerCase()))) {
-                        if (B((compare(G.Menu.item(36), "1") < 0))) {
-                          G.Menu.replace(36, (N((S(letterOf(this.a, (N(S(this.a).length) - N(3)))) + S(letterOf(this.a, (N(S(this.a).length) - N(2)))))) - N(10)));
-                          yield* this.Shot__c(G.Inventory, (compare("0", G.Inventory_2.item((N(G.Inventory) + N(3)))) < 0));
-                        }
-                      } else {
-                        yield* this.Shot__c(G.Inventory, Full);
-                        if (B((B(S(this.a).toLowerCase().includes(S("バースト").toLowerCase())) || B(S(this.a).toLowerCase().includes(S("二丁拳銃").toLowerCase()))))) {
-                          if (B(Full)) {
-                            if (B(S(this.a).toLowerCase().includes(S("二丁拳銃").toLowerCase()))) {
-                              G.Menu.replace(35, "2");
-                            } else {
-                              G.Menu.replace(35, letterOf(this.a, (N(S(this.a).length) - N(1))));
-                            }
-                          }
-                          if (B((B((compare("0", G.Menu.item(35)) < 0)) && B((compare(G.Menu.item(36), "1") < 0))))) {
-                            G.Menu.replace(35, (N(G.Menu.item(35)) - N(1)));
-                            G.Menu.replace(36, letterOf(this.a, S(this.a).length));
-                          }
-                        }
-                      }
-                      if (B(equals(this.c, "1"))) {
-                        if (B((!B(equals(G.Inventory_2.item((N(G.Inventory) + N(1))), "戦車重機関銃"))))) {
-                          G.Motion.replace(10, "-10");
-                        }
-                      }
-                    } else {
-                      if (B(S(this.a).toLowerCase().includes(S("オーバーヒート").toLowerCase()))) {
-                        if (B((B((!B(Full))) && B((compare("0", G.Inventory_2.item((N(G.Inventory) + N(3)))) < 0))))) {
-                          G.Inventory_2.replace((N(G.Inventory) + N(3)), (N(0) - N(G.Inventory_2.item((N(G.Inventory) + N(3))))));
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            } else {
-              if (B((B((!B((B(equals(G.Menu.item(6), "3")) && B((compare("0", G.Menu.item(7)) < 0)))))) && B((B((compare("0", this.Hold_click) < 0)) && B((compare(this.Hold_click, (N(0.176) * N(G.FPS))) < 0))))))) {
-                if (B(equals(this.Mouse_touch, "Shot"))) {
-                  if (B((!B(this.rt.keyIsPressed(S("space")))))) {
-                    if (B((B(equals(G.Mobile_2.item(23), "0")) || B((B(equals(G.Mobile_2.item(23), "1")) && B((compare(G.Mobile_2.item(24), "100") < 0))))))) {
-                      this.c = "5";
-                      this.d = "-1";
-                      const _cnt212 = Math.max(0, Math.floor(N(5)));
-                      for (let _rep212 = 0; _rep212 < _cnt212; _rep212++) {
-                        this.c = N(this.c) + N(-1);
-                        if (B((B(S(G.Inventory_2.item((N((N(this.c) * N(6))) + N(2)))).toLowerCase().includes(S("サブ").toLowerCase())) && B((!B((compare(G.Inventory_2.item((N((N(this.c) * N(6))) + N(3))), G.Inventory_2.item((N((N(this.c) * N(6))) + N(4)))) < 0))))))) {
-                          this.d = this.c;
-                        }
-                        if (!this.rt.warpActive) yield;
-                      }
-                      this.d = N(this.d) + N(1);
-                      if (B((!B(equals(this.d, "0"))))) {
-                        this.b = (N((N(this.d) - N(1))) * N(6));
-                        this.a = G.Inventory_2.item((N(this.b) + N(2)));
-                        if (B((!B(equals(G.Motion.item(2), "5"))))) {
-                          G.Motion.replace(1, "0");
-                        }
-                        G.Menu.replace(17, "1");
-                        G.Menu.replace(18, G.Inventory_2.item(31));
-                        G.Inventory_2.replace(31, this.d);
-                      }
-                    }
-                  }
-                }
-              }
-              this.Hold_click = "0";
-            }
-          }
-          if (B((B(equals(this.a, "")) || B((B((!B(Scoping))) && B((B((B((B((!B(Click))) || B((B(Click) && B((B(equals(G.Special_weapon, "0")) && B((compare("0", G.Menu.item(64)) < 0)))))))) || B((!B(Attack_ok))))) && B((compare(G.Menu.item(36), "1") < 0))))))))) {
-            if (B((B(equals(G.Special_weapon, "0")) && B((compare("0", G.Menu.item(64)) < 0))))) {
-              if (B(equals(G.Menu.item(64), "1"))) {
-                G.Motion.replace(1, "62");
-                G.Motion.replace(2, "9");
-              }
-              if (B(equals(G.Menu.item(64), "2"))) {
-                G.Motion.replace(1, "0");
-                G.Motion.replace(2, "10");
-              }
-              if (B(equals(G.Menu.item(64), "3"))) {
-                G.Motion.replace(1, "90");
-                G.Motion.replace(2, "11");
-              }
-              if (B(equals(G.Menu.item(64), "4"))) {
-                G.Motion.replace(1, "0");
-                G.Motion.replace(2, "16");
-              }
-              if (B(equals(G.Menu.item(64), "5"))) {
-                G.Motion.replace(1, "0");
-                G.Motion.replace(2, "17");
-              }
-              G.Menu.replace(46, "1");
-              G.Menu.replace(64, "0");
-            } else {
-              if (B(S(this.a).toLowerCase().includes(S("オーバーヒート").toLowerCase()))) {
-                if (B((B((!B(Full))) && B((compare("0", G.Inventory_2.item((N(G.Inventory) + N(3)))) < 0))))) {
-                  G.Inventory_2.replace((N(G.Inventory) + N(3)), (N(0) - N(G.Inventory_2.item((N(G.Inventory) + N(3))))));
-                }
-              }
-              if (B((B((B(S(this.a).toLowerCase().includes(S("ライフル").toLowerCase())) || B(S(this.a).toLowerCase().includes(S("ランチャー").toLowerCase())))) && B((B((compare("0.5", mathop("abs", (N(G.X) - N(G.Menu.item(10))))) < 0)) || B((compare("0.5", mathop("abs", (N(G.Y) - N(G.Menu.item(11))))) < 0))))))) {
-                G.Motion.replace(1, (N(G.Motion.item(1)) + N((N(442) / N(G.FPS)))));
-                G.Motion.replace(2, "3");
-              } else {
-                if (B((!B((B(equals(G.Motion.item(2), "0")) || B(equals(G.Motion.item(2), "4"))))))) {
                   G.Motion.replace(1, "0");
                 }
-                if (B((B(S(this.a).toLowerCase().includes(S("ライフル").toLowerCase())) || B(S(this.a).toLowerCase().includes(S("ランチャー").toLowerCase()))))) {
-                  G.Motion.replace(1, (N(G.Motion.item(1)) + N(G.FPS_temp)));
-                  G.Motion.replace(2, "4");
-                } else {
-                  if (B(S(this.a).toLowerCase().includes(S("シールドキャノン").toLowerCase()))) {
-                    G.Motion.replace(2, "7");
+                if (B(Click) && B(Attack_ok)) {
+                  yield* this.Shot__c(G.Inventory, Full);
+                }
+                if (B(equals(this.c, "1"))) {
+                  G.Menu.replace(53, "8");
+                  yield* this.Put_buff("疲労", G.Inventory_2.item(N(G.Inventory) + 4));
+                }
+              } else {
+                // 種別ごとの構えモーション
+                if (S(this.a).toLowerCase().includes(S("片手銃").toLowerCase())) G.Motion.replace(2, "1");
+                if (S(this.a).toLowerCase().includes(S("ライフル").toLowerCase())) G.Motion.replace(2, "2");
+                if (S(this.a).toLowerCase().includes(S("ランチャー").toLowerCase())) G.Motion.replace(2, "6");
+                if (S(this.a).toLowerCase().includes(S("二丁拳銃").toLowerCase())) {
+                  G.Charge = "01";
+                  if (B(equals(G.Motion.item(10), "0"))) {
+                    G.Motion.replace(2, "15");
+                  } else if (B(equals(G.Menu.item(35), "1"))) {
+                    G.Charge = "02";
+                    G.Motion.replace(2, "13");
                   } else {
-                    if (B(S(this.a).toLowerCase().includes(S("戦車").toLowerCase()))) {
-                      if (B(equals(this.a, "戦車サブ"))) {
-                        G.Motion.replace(1, "-62");
-                        G.Motion.replace(2, "8");
-                      } else {
-                        G.Motion.replace(2, "8");
+                    G.Motion.replace(2, "14");
+                  }
+                }
+                if (S(this.a).toLowerCase().includes(S("シールドキャノン").toLowerCase())) {
+                  G.Motion.replace(1, "-62");
+                  G.Motion.replace(2, "7");
+                }
+                if (S(this.a).toLowerCase().includes(S("戦車").toLowerCase())) {
+                  G.Motion.replace(1, "-62");
+                  G.Motion.replace(2, "8");
+                }
+                if (B(compare("-62", G.Motion.item(1)) < 0)) {
+                  G.Motion.replace(1, N(G.Motion.item(1)) - 782 / N(G.FPS));
+                } else {
+                  G.Motion.replace(1, "-62");
+                  const canFire = (B(Click) && B(Attack_ok) &&
+                      (B(equals(G.Mobile_2.item(23), "0")) || (B(equals(G.Mobile_2.item(23), "1")) && B(compare("100", G.Mobile_2.item(24)) < 0)))) ||
+                    (compare("0", G.Menu.item(35)) < 0 && compare(G.Menu.item(36), "1") < 0);
+                  if (canFire) {
+                    if (S(this.a).toLowerCase().includes(S("オーバーヒート").toLowerCase())) {
+                      if (B(compare(G.Menu.item(36), "1") < 0)) {
+                        G.Menu.replace(36, N(S(letterOf(this.a, N(S(this.a).length) - 3)) + S(letterOf(this.a, N(S(this.a).length) - 2))) - 10);
+                        yield* this.Shot__c(G.Inventory, compare("0", G.Inventory_2.item(N(G.Inventory) + 3)) < 0);
                       }
                     } else {
-                      G.Motion.replace(1, (N(G.Motion.item(1)) + N((N(136) / N(G.FPS)))));
-                      G.Motion.replace(2, "0");
+                      yield* this.Shot__c(G.Inventory, Full);
+                      // バースト/二丁拳銃は Menu[35] の残弾数で連射を管理する
+                      if (S(this.a).toLowerCase().includes(S("バースト").toLowerCase()) || S(this.a).toLowerCase().includes(S("二丁拳銃").toLowerCase())) {
+                        if (B(Full)) {
+                          G.Menu.replace(35, S(this.a).toLowerCase().includes(S("二丁拳銃").toLowerCase()) ? "2" : letterOf(this.a, N(S(this.a).length) - 1));
+                        }
+                        if (compare("0", G.Menu.item(35)) < 0 && compare(G.Menu.item(36), "1") < 0) {
+                          G.Menu.replace(35, N(G.Menu.item(35)) - 1);
+                          G.Menu.replace(36, letterOf(this.a, S(this.a).length));
+                        }
+                      }
+                    }
+                    if (B(equals(this.c, "1")) && B(!B(equals(G.Inventory_2.item(N(G.Inventory) + 1), "戦車重機関銃")))) {
+                      G.Motion.replace(10, "-10");
+                    }
+                  } else if (S(this.a).toLowerCase().includes(S("オーバーヒート").toLowerCase())) {
+                    if (B(!B(Full)) && compare("0", G.Inventory_2.item(N(G.Inventory) + 3)) < 0) {
+                      G.Inventory_2.replace(N(G.Inventory) + 3, 0 - N(G.Inventory_2.item(N(G.Inventory) + 3)));
                     }
                   }
                 }
+              }
+            }
+          } else {
+            // 短いタップで満タンのサブ武器へ切り替える
+            if (B(!B(B(equals(G.Menu.item(6), "3")) && compare("0", G.Menu.item(7)) < 0)) &&
+                compare("0", this.Hold_click) < 0 && compare(this.Hold_click, N(0.176) * N(G.FPS)) < 0) {
+              if (B(equals(this.Mouse_touch, "Shot")) && B(!this.rt.keyIsPressed(S("space")))) {
+                if (B(equals(G.Mobile_2.item(23), "0")) || (B(equals(G.Mobile_2.item(23), "1")) && B(compare(G.Mobile_2.item(24), "100") < 0))) {
+                  this.c = "5";
+                  this.d = "-1";
+                  for (let i = 0; i < 5; i++) {
+                    this.c = N(this.c) - 1;
+                    const slotBase = N(this.c) * 6;
+                    if (S(G.Inventory_2.item(slotBase + 2)).toLowerCase().includes(S("サブ").toLowerCase()) &&
+                        B(!B(compare(G.Inventory_2.item(slotBase + 3), G.Inventory_2.item(slotBase + 4)) < 0))) {
+                      this.d = this.c;
+                    }
+                    if (!this.rt.warpActive) yield;
+                  }
+                  this.d = N(this.d) + 1;
+                  if (B(!B(equals(this.d, "0")))) {
+                    this.b = N(N(this.d) - 1) * 6;
+                    this.a = G.Inventory_2.item(N(this.b) + 2);
+                    if (B(!B(equals(G.Motion.item(2), "5")))) G.Motion.replace(1, "0");
+                    G.Menu.replace(17, "1");
+                    G.Menu.replace(18, G.Inventory_2.item(31));
+                    G.Inventory_2.replace(31, this.d);
+                  }
+                }
+              }
+            }
+            this.Hold_click = "0";
+          }
+        }
+        // ---- 待機・特殊武器モーション ----
+        const idleGate = B(equals(this.a, "")) ||
+          (B(!B(Scoping)) && (((B(!B(Click)) || (B(Click) && B(equals(G.Special_weapon, "0")) && compare("0", G.Menu.item(64)) < 0)) || B(!B(Attack_ok))) && compare(G.Menu.item(36), "1") < 0));
+        if (idleGate) {
+          if (B(equals(G.Special_weapon, "0")) && compare("0", G.Menu.item(64)) < 0) {
+            // 特殊武器の使用モーション（Menu[64] が種別）
+            if (B(equals(G.Menu.item(64), "1"))) { G.Motion.replace(1, "62"); G.Motion.replace(2, "9"); }
+            if (B(equals(G.Menu.item(64), "2"))) { G.Motion.replace(1, "0"); G.Motion.replace(2, "10"); }
+            if (B(equals(G.Menu.item(64), "3"))) { G.Motion.replace(1, "90"); G.Motion.replace(2, "11"); }
+            if (B(equals(G.Menu.item(64), "4"))) { G.Motion.replace(1, "0"); G.Motion.replace(2, "16"); }
+            if (B(equals(G.Menu.item(64), "5"))) { G.Motion.replace(1, "0"); G.Motion.replace(2, "17"); }
+            G.Menu.replace(46, "1");
+            G.Menu.replace(64, "0");
+          } else {
+            if (S(this.a).toLowerCase().includes(S("オーバーヒート").toLowerCase())) {
+              if (B(!B(Full)) && compare("0", G.Inventory_2.item(N(G.Inventory) + 3)) < 0) {
+                G.Inventory_2.replace(N(G.Inventory) + 3, 0 - N(G.Inventory_2.item(N(G.Inventory) + 3)));
+              }
+            }
+            const rifleLike = S(this.a).toLowerCase().includes(S("ライフル").toLowerCase()) || S(this.a).toLowerCase().includes(S("ランチャー").toLowerCase());
+            if (rifleLike && (compare("0.5", mathop("abs", N(G.X) - N(G.Menu.item(10)))) < 0 || compare("0.5", mathop("abs", N(G.Y) - N(G.Menu.item(11)))) < 0)) {
+              G.Motion.replace(1, N(G.Motion.item(1)) + 442 / N(G.FPS));
+              G.Motion.replace(2, "3");
+            } else {
+              if (B(!B(B(equals(G.Motion.item(2), "0")) || B(equals(G.Motion.item(2), "4"))))) {
+                G.Motion.replace(1, "0");
+              }
+              if (rifleLike) {
+                G.Motion.replace(1, N(G.Motion.item(1)) + N(G.FPS_temp));
+                G.Motion.replace(2, "4");
+              } else if (S(this.a).toLowerCase().includes(S("シールドキャノン").toLowerCase())) {
+                G.Motion.replace(2, "7");
+              } else if (S(this.a).toLowerCase().includes(S("戦車").toLowerCase())) {
+                if (B(equals(this.a, "戦車サブ"))) {
+                  G.Motion.replace(1, "-62");
+                  G.Motion.replace(2, "8");
+                } else {
+                  G.Motion.replace(2, "8");
+                }
+              } else {
+                G.Motion.replace(1, N(G.Motion.item(1)) + 136 / N(G.FPS));
+                G.Motion.replace(2, "0");
               }
             }
           }
@@ -10599,7 +10425,6 @@ export class Pen_All extends Sprite {
       }
       yield* this.CSM_menu("36", "-1", "C", "0");
   }
-
   // procedure: "Draw screen effect"
   *Draw_screen_effect(): ScriptGen {
       if (B((B((compare("225", this.rt.mouse.x) < 0)) && B((compare("165", this.rt.mouse.y) < 0))))) {
@@ -10807,42 +10632,43 @@ export class Pen_All extends Sprite {
 
   // procedure: "Direction to bullet [e, f]"
   *Direction_to_bullet__e__f(): ScriptGen {
-      if (B((B(equals(G.Not_hit, "0")) && B(equals(G.Buff_effect.item(12), "0"))))) {
-        this.e = G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(this.First_number))) + N(2)));
-        this.f = G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(this.First_number))) + N(3)));
-        this.e = (N(mathop("atan", (N((N(this.e) - N(this.Temp1_2.item(3)))) / N((N(this.f) - N(this.Temp1_2.item(4))))))) + N((N((compare(this.f, this.Temp1_2.item(4)) < 0)) * N(180))));
+      // 最寄りプレイヤー（First number）の方向を e へ返す（f は相手の Y）。
+      // atan の象限補正つき。ダミーモードではダミーから測る。
+      if (B(equals(G.Not_hit, "0")) && B(equals(G.Buff_effect.item(12), "0"))) {
+        this.e = G.CLOUD.item(N(G.ID_num.item(G.IDs.itemNum(this.First_number))) + 2);
+        this.f = G.CLOUD.item(N(G.ID_num.item(G.IDs.itemNum(this.First_number))) + 3);
+        this.e = N(mathop("atan", N(N(this.e) - N(this.Temp1_2.item(3))) / N(N(this.f) - N(this.Temp1_2.item(4))))) + N(compare(this.f, this.Temp1_2.item(4)) < 0) * 180;
       } else {
-        this.e = (N(mathop("atan", (N((N(this.Dummy_X) - N(this.Temp1_2.item(3)))) / N((N(this.Dummy_Y) - N(this.Temp1_2.item(4))))))) + N((N((compare(this.Dummy_Y, this.Temp1_2.item(4)) < 0)) * N(180))));
+        this.e = N(mathop("atan", N(N(this.Dummy_X) - N(this.Temp1_2.item(3))) / N(N(this.Dummy_Y) - N(this.Temp1_2.item(4))))) + N(compare(this.Dummy_Y, this.Temp1_2.item(4)) < 0) * 180;
       }
   }
-
   // procedure: "Laser sight"
   *Laser_sight_2(): ScriptGen {
+      // レーザーサイト装着時、照準方向へ50グリッド単位で40点を Laser_sight へ置く
+      // （Draw 系がこの点を辿って線を引く）。ランチャーは照準が横に15ずれる。
       this.Laser_sight.deleteAll();
-      if (B((B(equals(G.Not_attack, "0")) && B(equals(G.Scoping, "1"))))) {
-        if (B(S(G.Inventory_2.item((N(G.Inventory) + N(2)))).toLowerCase().includes(S("レーザーサイト").toLowerCase()))) {
+      if (B(equals(G.Not_attack, "0")) && B(equals(G.Scoping, "1"))) {
+        if (S(G.Inventory_2.item(N(G.Inventory) + 2)).toLowerCase().includes(S("レーザーサイト").toLowerCase())) {
           if (B(equals(G.Motion.item(1), "-62"))) {
-            if (B(S(G.Inventory_2.item((N(G.Inventory) + N(2)))).toLowerCase().includes(S("ランチャー").toLowerCase()))) {
-              this.c = (N(mathop("sin", (N(G.Motion.item(3)) + N(90)))) * N(15));
-              this.d = (N(mathop("cos", (N(G.Motion.item(3)) + N(90)))) * N(15));
+            if (S(G.Inventory_2.item(N(G.Inventory) + 2)).toLowerCase().includes(S("ランチャー").toLowerCase())) {
+              this.c = N(mathop("sin", N(G.Motion.item(3)) + 90)) * 15;
+              this.d = N(mathop("cos", N(G.Motion.item(3)) + 90)) * 15;
             } else {
               this.c = "0";
               this.d = "0";
             }
-            this.a = Math.round(N((N((N(G.X) + N(this.c))) / N(50))));
-            this.b = Math.round(N((N((N(G.Y) + N(this.d))) / N(50))));
-            const _cnt219 = Math.max(0, Math.floor(N(40)));
-            for (let _rep219 = 0; _rep219 < _cnt219; _rep219++) {
-              this.a = N(this.a) + N((N(mathop("sin", G.Motion.item(3))) * N(1)));
-              this.b = N(this.b) + N((N(mathop("cos", G.Motion.item(3))) * N(1)));
-              this.Laser_sight.add((S(Math.round(N(this.a))) + S((S("/") + S(Math.round(N(this.b)))))));
+            this.a = Math.round(N(N(N(G.X) + N(this.c)) / 50));
+            this.b = Math.round(N(N(N(G.Y) + N(this.d)) / 50));
+            for (let i = 0; i < 40; i++) {
+              this.a = N(this.a) + N(mathop("sin", G.Motion.item(3)));
+              this.b = N(this.b) + N(mathop("cos", G.Motion.item(3)));
+              this.Laser_sight.add(S(Math.round(N(this.a))) + S(S("/") + S(Math.round(N(this.b)))));
               if (!this.rt.warpActive) yield;
             }
           }
         }
       }
   }
-
   // procedure: "Stamp %s %s %s %s"
   *Stamp(X: any, Y: any, size: any, costume: any): ScriptGen {
       yield* this.Pen_mode();
@@ -10949,33 +10775,35 @@ export class Pen_All extends Sprite {
 
   // procedure: "Set weapon"
   *Set_weapon(): ScriptGen {
+      // c に入れた武器名を、インベントリの最初の空きスロットへ Item_list から構築する。
+      // スロットは [+1]=名前 [+2]=種別 [+3]=残弾 [+4]=容量 [+5..6]=0。
+      // サブ武器は残弾が 容量×倍率（Item_list の名前+4）になる。
+      // 注意: c は種別文字列で上書きされる（呼び出し側は毎回入れ直す）。
       this.a = "0";
       this.b = "";
-      const _cnt222 = Math.max(0, Math.floor(N(5)));
-      for (let _rep222 = 0; _rep222 < _cnt222; _rep222++) {
-        if (B((B(equals(this.b, "")) && B(equals(G.Inventory_2.item((N(this.a) + N(1))), ""))))) {
+      for (let i = 0; i < 5; i++) {
+        if (B(equals(this.b, "")) && B(equals(G.Inventory_2.item(N(this.a) + 1), ""))) {
           this.b = this.a;
         }
-        this.a = N(this.a) + N(6);
+        this.a = N(this.a) + 6;
         if (!this.rt.warpActive) yield;
       }
-      if (B((!B(equals(this.b, ""))))) {
+      if (B(!B(equals(this.b, "")))) {
         this.a = G.Weapon.item(G.Weapon_name.itemNum(this.c));
-        G.Inventory_2.replace((N(this.b) + N(1)), this.c);
-        this.c = G.Item_list.item((N(this.a) + N(1)));
-        G.Inventory_2.replace((N(this.b) + N(2)), this.c);
-        if (B(S(this.c).toLowerCase().includes(S("サブ").toLowerCase()))) {
-          G.Inventory_2.replace((N(this.b) + N(3)), (N(G.Item_list.item((N(this.a) + N(2)))) * N(G.Item_list.item((N(this.a) + N(4))))));
-          G.Inventory_2.replace((N(this.b) + N(4)), G.Item_list.item((N(this.a) + N(2))));
+        G.Inventory_2.replace(N(this.b) + 1, this.c);
+        this.c = G.Item_list.item(N(this.a) + 1);
+        G.Inventory_2.replace(N(this.b) + 2, this.c);
+        if (S(this.c).toLowerCase().includes(S("サブ").toLowerCase())) {
+          G.Inventory_2.replace(N(this.b) + 3, N(G.Item_list.item(N(this.a) + 2)) * N(G.Item_list.item(N(this.a) + 4)));
+          G.Inventory_2.replace(N(this.b) + 4, G.Item_list.item(N(this.a) + 2));
         } else {
-          G.Inventory_2.replace((N(this.b) + N(3)), G.Item_list.item((N(this.a) + N(2))));
-          G.Inventory_2.replace((N(this.b) + N(4)), G.Item_list.item((N(this.a) + N(2))));
+          G.Inventory_2.replace(N(this.b) + 3, G.Item_list.item(N(this.a) + 2));
+          G.Inventory_2.replace(N(this.b) + 4, G.Item_list.item(N(this.a) + 2));
         }
-        G.Inventory_2.replace((N(this.b) + N(5)), "0");
-        G.Inventory_2.replace((N(this.b) + N(6)), "0");
+        G.Inventory_2.replace(N(this.b) + 5, "0");
+        G.Inventory_2.replace(N(this.b) + 6, "0");
       }
   }
-
   // procedure: "Put buff %s %s"
   *Put_buff(buff_name: any, frame: any): ScriptGen {
       if (B(G.Buff_Debuff.contains(buff_name))) {
@@ -11845,12 +11673,12 @@ export class Pen_All extends Sprite {
 
   // procedure: "Reset dummy damage %s"
   *Reset_dummy_damage(damage: any): ScriptGen {
+      // 2秒後に、ダミーダメージ表示がそのままなら 0 へ戻す。
       yield { waitSeconds: N(2) };
       if (B(equals(damage, G.Dummy_damage))) {
         G.Dummy_damage = "0";
       }
   }
-
   // procedure: "Hand position %s %s %s %s %s %s"
   *Hand_position(X: any, Y: any, direction: any, distance: any, hand_direction: any, num: any): ScriptGen {
       G.Motion.replace(num, (N(X) + N((N(mathop("sin", (N(G.Motion.item(3)) + N(direction)))) * N(distance)))));
@@ -13471,14 +13299,17 @@ export class Pen_All extends Sprite {
 
   // procedure: "Create guard %s"
   *Create_guard(position: any): ScriptGen {
-      if (B(G.Guard.contains(""))) {
-        G.Bullet_and_effect.add((N(G.Guard.itemNum("")) - N(1)));
+      // ガード設置マス（Guard リストは [位置, 向き, 状態] の3つ組）を登録する。
+      // 空き（"" の位置）があれば再利用し、Bullet_and_effect へはガード番号を積む。
+      // Temp1 が "A" なら向きは "A"（BSガード）、それ以外は Temp1+180。
+      if (G.Guard.contains("")) {
+        G.Bullet_and_effect.add(N(G.Guard.itemNum("")) - 1);
         if (B(equals(this.Temp1, "A"))) {
-          G.Guard.replace((N(G.Guard.itemNum("")) + N(1)), "A");
+          G.Guard.replace(N(G.Guard.itemNum("")) + 1, "A");
         } else {
-          G.Guard.replace((N(G.Guard.itemNum("")) + N(1)), (N(this.Temp1) + N(180)));
+          G.Guard.replace(N(G.Guard.itemNum("")) + 1, N(this.Temp1) + 180);
         }
-        G.Guard.replace((N(G.Guard.itemNum("")) + N(2)), "0");
+        G.Guard.replace(N(G.Guard.itemNum("")) + 2, "0");
         G.Guard.replace(G.Guard.itemNum(""), position);
       } else {
         G.Bullet_and_effect.add(G.Guard.length);
@@ -13486,12 +13317,11 @@ export class Pen_All extends Sprite {
         if (B(equals(this.Temp1, "A"))) {
           G.Guard.add("A");
         } else {
-          G.Guard.add((N(this.Temp1) + N(180)));
+          G.Guard.add(N(this.Temp1) + 180);
         }
         G.Guard.add("0");
       }
   }
-
   // procedure: "Bullet wall %s %s"
   *Bullet_wall_2(position: any, damage: any): ScriptGen {
       if (B(G.Bullet_wall.contains(position))) {
