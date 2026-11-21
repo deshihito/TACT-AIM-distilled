@@ -11,6 +11,8 @@
 //     Distance to bullet / Player shot / Damage effect / Set bullet val / Weapon motion /
 //     Direction to bullet / Laser sight / Set weapon / Reset dummy damage / Create guard
 //   チャンク3b（戦闘・弾の後半）: Bullet action（Bullet_list の命令解釈系）/ Shot create
+//   チャンク4（描画コア）: Draw players / Draw wall & object / Hit wall /
+//     Draw bullet / Draw map object
 //
 // 共有フィールドの方針（このスプライト特有）:
 //   a〜i 等の 1 文字フィールドは手順間の受け渡しインターフェースそのもの
@@ -4570,6 +4572,17 @@ export class Pen_All extends Sprite {
 
   // procedure: "Draw players %b"
   *Draw_players(UI_closed: any): ScriptGen {
+      // 全プレイヤーの走査と描画。CLOUD の 62 フィールドレコードを 1 件ずつ
+      // Temp1_2 へ読み（Set player data temp)、次を処理する:
+      //   - OtherCP 集計（距離 300 以内の敵の戦闘力。59 番が "0" なら 10000 で数える）
+      //   - タレット操作（45 番 = "1" の位置を Menu[73]/[74] へ、32 番の操作文字列で遠隔照準）
+      //   - ブロック集計（51 番 = 自分の ID が 5 件超で Block_num が立つ）
+      //   - チーム名簿（Team リスト: "2"+リーダーID の見出し + メンバー 4 枠 = 5 件組）
+      //   - UI_closed のとき各プレイヤーの本体・武器・ペット・名前を描画し、
+      //     狙撃検知（IDY / Menu[90]）と最近接の敵（First number / distance）、
+      //     ロックオン候補（IDX）を更新する
+      // フィールド番号は Pickupped と同じ 62 項目（3=X, 4=Y, 12=Team, 21=Health,
+      // 32=タレット操作， 51=ブロック元， 59=戦闘力， 62=名前）。
       this.rotationStyle = "all around";
       this.a = "0";
       this.First_distance = "99999";
@@ -4582,108 +4595,109 @@ export class Pen_All extends Sprite {
       G.Menu.replace(90, "0");
       G.Menu.replace(93, "0");
       G.Team.deleteAll();
-      const _cnt79 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
-      for (let _rep79 = 0; _rep79 < _cnt79; _rep79++) {
-        if (B((!B(equals(G.CLOUD.item((N(this.a) + N(1))), ""))))) {
+      const records = Math.max(0, Math.floor(N(G.CLOUD.length) / N(G.Number_of_data)));
+      for (let r = 0; r < records; r++) {
+        if (B(!B(equals(G.CLOUD.item((N(this.a) + N(1))), "")))) {
           yield* this.Set_player_data_temp__b();
-          if (B((compare((N((N((N(this.Temp1_2.item(3)) - N(G.X))) * N((N(this.Temp1_2.item(3)) - N(G.X))))) + N((N((N(this.Temp1_2.item(4)) - N(G.Y))) * N((N(this.Temp1_2.item(4)) - N(G.Y)))))), "90000") < 0))) {
-            if (B((!B(equals(G.Team_ID, this.Temp1_2.item(12)))))) {
-              if (B(equals(this.Temp1_2.item(59), "0"))) {
+          const T = this.Temp1_2;
+          const dx = (N(T.item(3)) - N(G.X));
+          const dy = (N(T.item(4)) - N(G.Y));
+          if (B(compare((N((N(dx) * N(dx))) + N((N(dy) * N(dy)))), "90000") < 0)) {
+            if (B(!B(equals(G.Team_ID, T.item(12))))) {
+              if (B(equals(T.item(59), "0"))) {
                 this.OtherCP = N(this.OtherCP) + N(10000);
               } else {
-                this.OtherCP = N(this.OtherCP) + N(this.Temp1_2.item(59));
+                this.OtherCP = N(this.OtherCP) + N(T.item(59));
               }
             }
           }
-          if (B((compare("400", this.Temp1_2.item(3)) < 0))) {
-            if (B(equals(this.Temp1_2.item(45), "1"))) {
-              G.Menu.replace(73, this.Temp1_2.item(3));
-              G.Menu.replace(74, this.Temp1_2.item(4));
+          if (B(compare("400", T.item(3)) < 0)) {
+            if (B(equals(T.item(45), "1"))) {
+              G.Menu.replace(73, T.item(3));
+              G.Menu.replace(74, T.item(4));
             }
-            if (B((!B(equals(this.Temp1_2.item(32), "0000000"))))) {
-              this.b = letterOf(this.Temp1_2.item(32), 1);
-              this.c = (N(this.b) * N(15));
-              G.Turrets.replace((N(this.c) + N(7)), "0");
-              if (B(equals(this.b, "0"))) {
-                G.Turrets.replace((N(this.c) + N(5)), "0");
+            if (B(!B(equals(T.item(32), "0000000")))) {
+              // タレット遠隔操作: 32 番 = [番号][目標X 3桁][目標Y 3桁]（−500 オフセット、×50 でワールド座標）
+              const tBase = (N(letterOf(T.item(32), 1)) * N(15));
+              G.Turrets.replace((N(tBase) + N(7)), "0");
+              if (B(equals(letterOf(T.item(32), 1), "0"))) {
+                G.Turrets.replace((N(tBase) + N(5)), "0");
               } else {
-                G.Turrets.replace((N(this.c) + N(4)), this.Temp1_2.item(1));
-                this.d = (N((N((S(letterOf(this.Temp1_2.item(32), 2)) + S((S(letterOf(this.Temp1_2.item(32), 3)) + S(letterOf(this.Temp1_2.item(32), 4)))))) - N(500))) * N(50));
-                this.e = (N((N((S(letterOf(this.Temp1_2.item(32), 5)) + S((S(letterOf(this.Temp1_2.item(32), 6)) + S(letterOf(this.Temp1_2.item(32), 7)))))) - N(500))) * N(50));
-                G.Turrets.replace((N(this.c) + N(12)), this.d);
-                G.Turrets.replace((N(this.c) + N(13)), this.e);
-                this.d = (N(this.d) - N(G.Turrets.item((N(this.c) + N(1)))));
-                this.e = (N(this.e) - N(G.Turrets.item((N(this.c) + N(2)))));
-                G.Turrets.replace((N(this.c) + N(8)), (N(mathop("atan", (N(this.d) / N(this.e)))) + N((N((compare(this.e, "0") < 0)) * N(180)))));
-                G.Turrets.replace((N(this.c) + N(10)), "0");
-                this.d = mathop("sqrt", (N((N(this.d) * N(this.d))) + N((N(this.e) * N(this.e)))));
-                if (B(equals(Math.round(N(this.d)), "0"))) {
-                  G.Turrets.replace((N(this.c) + N(8)), G.Turrets.item((N(this.c) + N(3))));
+                G.Turrets.replace((N(tBase) + N(4)), T.item(1));
+                let tx = (N((N((S(letterOf(T.item(32), 2)) + S((S(letterOf(T.item(32), 3)) + S(letterOf(T.item(32), 4)))))) - N(500))) * N(50));
+                let ty = (N((N((S(letterOf(T.item(32), 5)) + S((S(letterOf(T.item(32), 6)) + S(letterOf(T.item(32), 7)))))) - N(500))) * N(50));
+                G.Turrets.replace((N(tBase) + N(12)), tx);
+                G.Turrets.replace((N(tBase) + N(13)), ty);
+                tx = (N(tx) - N(G.Turrets.item((N(tBase) + N(1)))));
+                ty = (N(ty) - N(G.Turrets.item((N(tBase) + N(2)))));
+                G.Turrets.replace((N(tBase) + N(8)), (N(mathop("atan", (N(tx) / N(ty)))) + N((N((compare(ty, "0") < 0)) * N(180)))));
+                G.Turrets.replace((N(tBase) + N(10)), "0");
+                const tDist = mathop("sqrt", (N((N(tx) * N(tx))) + N((N(ty) * N(ty)))));
+                if (B(equals(Math.round(N(tDist)), "0"))) {
+                  G.Turrets.replace((N(tBase) + N(8)), G.Turrets.item((N(tBase) + N(3))));
                 }
-                if (B(equals(G.Turrets.item((N(this.c) + N(11))), "Cannon"))) {
-                  this.e = "0";
-                  this.f = (N(30) + N((N(mathop("floor", (N(this.d) / N(500)))) * N(30))));
-                  G.Turrets.replace((N(this.c) + N(9)), this.f);
-                  if (B(equals(Math.round(N(this.d)), "0"))) {
-                    G.Turrets.replace((N(this.c) + N(10)), "0");
+                if (B(equals(G.Turrets.item((N(tBase) + N(11))), "Cannon"))) {
+                  // 仰角は射程（30 + 距離500 ごとに 30）から弾道の2段計算で解く
+                  let range = (N(30) + N((N(mathop("floor", (N(tDist) / N(500)))) * N(30))));
+                  G.Turrets.replace((N(tBase) + N(9)), range);
+                  if (B(equals(Math.round(N(tDist)), "0"))) {
+                    G.Turrets.replace((N(tBase) + N(10)), "0");
                   } else {
-                    this.f = (N((N(-1) * N((N(this.d) * N(this.d))))) / N((N(2) * N((N(this.f) * N(this.f))))));
-                    G.Turrets.replace((N(this.c) + N(10)), (N(90) - N(mathop("atan", (N(mathop("sqrt", (N((N((N(this.d) * N(this.d))) / N((N(4) * N((N(this.f) * N(this.f))))))) + N((N((N(this.e) / N(this.f))) - N(1)))))) - N((N(this.d) / N((N(2) * N(this.f))))))))));
+                    range = (N((N(-1) * N((N(tDist) * N(tDist))))) / N((N(2) * N((N(range) * N(range))))));
+                    G.Turrets.replace((N(tBase) + N(10)), (N(90) - N(mathop("atan", (N(mathop("sqrt", (N((N((N(tDist) * N(tDist))) / N((N(4) * N((N(range) * N(range))))))) + N(-1)))) - N((N(tDist) / N((N(2) * N(range))))))))));
                   }
                 }
               }
             }
           }
-          if (B(equals(this.Temp1_2.item(51), G.ID))) {
+          if (B(equals(T.item(51), G.ID))) {
             G.Menu.replace(93, (N(G.Menu.item(93)) + N(1)));
-            if (B((compare("4", G.Menu.item(93)) < 0))) {
+            if (B(compare("4", G.Menu.item(93)) < 0)) {
               G.Block_num = "1";
             }
           }
-          if (B((!B(equals(this.Temp1_2.item(28), "0"))))) {
-            if (B(G.Team.contains((S("1") + S(this.Temp1_2.item(12)))))) {
-              this.c = G.Team.itemNum((S("1") + S(this.Temp1_2.item(12))));
-              if (B(equals(this.Temp1_2.item(1), this.Temp1_2.item(12)))) {
-                G.Team.replace(this.c, (S("2") + S(this.Temp1_2.item(1))));
+          if (B(!B(equals(T.item(28), "0")))) {
+            // チーム名簿: 見出し "1"+チームID（未確定）/ "2"+リーダーID（確定）+ 4 枠
+            if (B(G.Team.contains((S("1") + S(T.item(12)))))) {
+              let slot = G.Team.itemNum((S("1") + S(T.item(12))));
+              if (B(equals(T.item(1), T.item(12)))) {
+                G.Team.replace(slot, (S("2") + S(T.item(1))));
               } else {
-                this.b = "0";
-                const _cnt80 = Math.max(0, Math.floor(N(4)));
-                for (let _rep80 = 0; _rep80 < _cnt80; _rep80++) {
-                  this.c = N(this.c) + N(1);
-                  if (B(equals(this.b, "0"))) {
-                    if (B(equals(G.Team.item(this.c), ""))) {
-                      this.b = "1";
-                      G.Team.replace(this.c, this.Temp1_2.item(1));
+                let placed = "0";
+                for (let k = 0; k < 4; k++) {
+                  slot = N(slot) + N(1);
+                  if (B(equals(placed, "0"))) {
+                    if (B(equals(G.Team.item(slot), ""))) {
+                      placed = "1";
+                      G.Team.replace(slot, T.item(1));
                     }
                   }
                   if (!this.rt.warpActive) yield;
                 }
               }
             } else {
-              if (B(G.Team.contains((S("2") + S(this.Temp1_2.item(12)))))) {
-                this.c = G.Team.itemNum((S("2") + S(this.Temp1_2.item(12))));
-                this.b = "0";
-                const _cnt81 = Math.max(0, Math.floor(N(4)));
-                for (let _rep81 = 0; _rep81 < _cnt81; _rep81++) {
-                  this.c = N(this.c) + N(1);
-                  if (B(equals(this.b, "0"))) {
-                    if (B(equals(G.Team.item(this.c), ""))) {
-                      this.b = "1";
-                      G.Team.replace(this.c, this.Temp1_2.item(1));
+              if (B(G.Team.contains((S("2") + S(T.item(12)))))) {
+                let slot = G.Team.itemNum((S("2") + S(T.item(12))));
+                let placed = "0";
+                for (let k = 0; k < 4; k++) {
+                  slot = N(slot) + N(1);
+                  if (B(equals(placed, "0"))) {
+                    if (B(equals(G.Team.item(slot), ""))) {
+                      placed = "1";
+                      G.Team.replace(slot, T.item(1));
                     }
                   }
                   if (!this.rt.warpActive) yield;
                 }
               } else {
-                if (B(equals(this.Temp1_2.item(1), this.Temp1_2.item(12)))) {
-                  G.Team.add((S("2") + S(this.Temp1_2.item(1))));
+                if (B(equals(T.item(1), T.item(12)))) {
+                  G.Team.add((S("2") + S(T.item(1))));
                   G.Team.add("");
                 } else {
-                  G.Team.add((S("1") + S(this.Temp1_2.item(12))));
-                  G.Team.add(this.Temp1_2.item(1));
+                  G.Team.add((S("1") + S(T.item(12))));
+                  G.Team.add(T.item(1));
                 }
-                const _cnt82 = Math.max(0, Math.floor(N(3)));
-                for (let _rep82 = 0; _rep82 < _cnt82; _rep82++) {
+                for (let k = 0; k < 3; k++) {
                   G.Team.add("");
                   if (!this.rt.warpActive) yield;
                 }
@@ -4691,106 +4705,112 @@ export class Pen_All extends Sprite {
             }
           }
           if (B(UI_closed)) {
-            if (B(equals(this.Temp1_2.item(1), G.ID))) {
-              this.Temp1_2.replace(3, G.X);
-              this.Temp1_2.replace(4, G.Y);
+            if (B(equals(T.item(1), G.ID))) {
+              T.replace(3, G.X);
+              T.replace(4, G.Y);
             }
-            if (B((compare("0", this.Temp1_2.item(21)) < 0))) {
-              if (B((B((compare("400", G.X) < 0)) && B((!B(equals(this.Temp1_2.item(12), G.Team_ID))))))) {
-                this.b = mathop("sqrt", (N((N((N(this.Temp1_2.item(3)) - N(G.X))) * N((N(this.Temp1_2.item(3)) - N(G.X))))) + N((N((N(this.Temp1_2.item(4)) - N(G.Y))) * N((N(this.Temp1_2.item(4)) - N(G.Y)))))));
-                if (B(equals(this.Temp1_2.item(31), G.ID))) {
-                  if (B((B(equals(this.Temp1_2.item(44), "1")) || B((B((B(equals(this.Temp1_2.item(18), "1")) || B(equals(this.Temp1_2.item(26), "1")))) && B((compare(this.b, this.IDY) < 0))))))) {
-                    if (B(equals(this.Temp1_2.item(44), "1"))) {
+            if (B(compare("0", T.item(21)) < 0)) {
+              if (B(compare("400", G.X) < 0) && B(!B(equals(T.item(12), G.Team_ID)))) {
+                // 狙撃検知と最近接の敵（自分が対戦側 X > 400 のときだけ）
+                this.b = mathop("sqrt", (N((N((N(T.item(3)) - N(G.X))) * N((N(T.item(3)) - N(G.X))))) + N((N((N(T.item(4)) - N(G.Y))) * N((N(T.item(4)) - N(G.Y)))))));
+                if (B(equals(T.item(31), G.ID))) {
+                  if (B(equals(T.item(44), "1")) || B((B((B(equals(T.item(18), "1")) || B(equals(T.item(26), "1")))) && B(compare(this.b, this.IDY) < 0)))) {
+                    if (B(equals(T.item(44), "1"))) {
                       this.IDY = "0";
                     } else {
                       this.IDY = this.b;
                     }
                     G.Menu.replace(90, "1");
-                    G.Sniping_player = this.Temp1_2.item(1);
+                    G.Sniping_player = T.item(1);
                   }
                 }
-                if (B((compare(this.b, this.First_distance) < 0))) {
+                if (B(compare(this.b, this.First_distance) < 0)) {
                   this.First_distance = this.b;
-                  this.First_number = this.Temp1_2.item(1);
+                  this.First_number = T.item(1);
                 }
               }
               this.b = (N(100) * N(G.Zoom_temp));
               yield* this.Pen_mode();
-              if (B((compare("0", this.Temp1_2.item(13)) < 0))) {
+              if (B(compare("0", T.item(13)) < 0)) {
+                // レーザーサイトの線（US-144 は緑、それ以外は赤。ランチャーは手元オフセット 9）
                 this.setPenSize(4);
-                if (B(equals(G.Weapon_name.item(this.Temp1_2.item(17)), "US-144"))) {
+                if (B(equals(G.Weapon_name.item(T.item(17)), "US-144"))) {
                   this.setPenColor("#00ff6a");
                   this.setPenParam(S("transparency"), 100);
-                  this.gotoXY((N((N(this.Temp1_2.item(3)) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(this.Temp1_2.item(4)) - N(G.All_camera_y))) * N(G.Zoom_temp)));
+                  this.gotoXY((N((N(T.item(3)) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(T.item(4)) - N(G.All_camera_y))) * N(G.Zoom_temp)));
                 } else {
                   this.setPenColor("#ff0000");
                   this.setPenParam(S("transparency"), 100);
-                  if (B(S(G.Item_list.item((N(G.Weapon.item(this.Temp1_2.item(17))) + N(1)))).toLowerCase().includes(S("ランチャー").toLowerCase()))) {
+                  if (B(S(G.Item_list.item((N(G.Weapon.item(T.item(17))) + N(1)))).toLowerCase().includes(S("ランチャー")))) {
                     this.c = "9";
                   } else {
                     this.c = "7";
                   }
-                  this.gotoXY((N((N((N(this.Temp1_2.item(3)) + N((N(mathop("sin", (N(this.Temp1_2.item(5)) + N(90)))) * N(this.c))))) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N((N(this.Temp1_2.item(4)) + N((N(mathop("cos", (N(this.Temp1_2.item(5)) + N(90)))) * N(this.c))))) - N(G.All_camera_y))) * N(G.Zoom_temp)));
+                  this.gotoXY((N((N((N(T.item(3)) + N((N(mathop("sin", (N(T.item(5)) + N(90)))) * N(this.c))))) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N((N(T.item(4)) + N((N(mathop("cos", (N(T.item(5)) + N(90)))) * N(this.c))))) - N(G.All_camera_y))) * N(G.Zoom_temp)));
                 }
-                this.pointInDirection(this.Temp1_2.item(5));
+                this.pointInDirection(T.item(5));
                 this.moveSteps(35);
                 this.penDown();
                 this.setPenParam(S("transparency"), 40);
-                this.moveSteps((N(this.Temp1_2.item(13)) * N(G.Zoom_temp)));
+                this.moveSteps((N(T.item(13)) * N(G.Zoom_temp)));
                 this.penUp();
               }
-              this.gotoXY((N((N(this.Temp1_2.item(3)) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(this.Temp1_2.item(4)) - N(G.All_camera_y))) * N(G.Zoom_temp)));
-              if (B((B((compare(mathop("abs", this.x), "280") < 0)) && B((compare(mathop("abs", this.y), "200") < 0))))) {
-                this.c = mathop("sqrt", (N((N((N(this.Temp1_2.item(3)) - N(G.X))) * N((N(this.Temp1_2.item(3)) - N(G.X))))) + N((N((N(this.Temp1_2.item(4)) - N(G.Y))) * N((N(this.Temp1_2.item(4)) - N(G.Y)))))));
-                if (B((B((compare("400", this.Temp1_2.item(3)) < 0)) && B(equals(this.Temp1_2.item(16), "1"))))) {
+              this.gotoXY((N((N(T.item(3)) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(T.item(4)) - N(G.All_camera_y))) * N(G.Zoom_temp)));
+              if (B(compare(mathop("abs", this.x), "280") < 0) && B(compare(mathop("abs", this.y), "200") < 0)) {
+                this.c = mathop("sqrt", (N((N((N(T.item(3)) - N(G.X))) * N((N(T.item(3)) - N(G.X))))) + N((N((N(T.item(4)) - N(G.Y))) * N((N(T.item(4)) - N(G.Y)))))));
+                if (B(compare("400", T.item(3)) < 0) && B(equals(T.item(16), "1"))) {
+                  // 対戦中で行動中: 水色のオーラ
                   this.setPenColor("#00f2ff");
                   this.setPenSize((N(75) * N(G.Zoom_temp)));
                   this.setPenParam(S("transparency"), 50);
                   this.penDown();
                   this.penUp();
                 } else {
-                  if (B(equals(this.Temp1_2.item(1), G.ID))) {
+                  if (B(equals(T.item(1), G.ID))) {
                     this.setPenColor("#0f4d00");
                     this.setPenSize((N(90) * N(G.Zoom_temp)));
                     this.setPenParam(S("transparency"), (N(100) / N((N(180) / N((N(180) - N(G.Bush_buff)))))));
                     this.penDown();
                     this.penUp();
                   }
-                  if (B(equals(this.Temp1_2.item(18), "1"))) {
+                  if (B(equals(T.item(18), "1"))) {
                     this.setPenColor("#ff00dc");
                     this.setPenSize((N(75) * N(G.Zoom_temp)));
-                    this.setPenParam(S("transparency"), (N((N(100) - N(this.Temp1_2.item(23)))) + N((N(100) / N((N((N(G.Character_2.item((N(G.Character) + N(7)))) * N(G.Buff_effect.item(9)))) / N(this.c)))))));
+                    this.setPenParam(S("transparency"), (N((N(100) - N(T.item(23)))) + N((N(100) / N((N((N(G.Character_2.item((N(G.Character) + N(7)))) * N(G.Buff_effect.item(9)))) / N(this.c)))))));
                     this.penDown();
                     this.penUp();
                   }
                 }
-                if (B((B(equals(this.Temp1_2.item(12), G.Team_ID)) || B((compare(G.X, "400") < 0))))) {
-                  this.e = (N(this.Temp1_2.item(19)) * N(0.7));
+                // 透明度: 味方かロビー側なら 19 番 × 0.7、敵は距離で隠蔽が解ける式
+                if (B(equals(T.item(12), G.Team_ID)) || B(compare(G.X, "400") < 0)) {
+                  this.e = (N(T.item(19)) * N(0.7));
                 } else {
-                  if (B((compare("75", this.c) < 0))) {
+                  if (B(compare("75", this.c) < 0)) {
                     this.c = "75";
                   }
-                  this.e = (N((N(this.Temp1_2.item(19)) + N(1))) - N((N(G.Hide_ghost) * N((N(0.3) / N((N(75) / N((N(75) - N(this.c))))))))));
+                  this.e = (N((N(T.item(19)) + N(1))) - N((N(G.Hide_ghost) * N((N(0.3) / N((N(75) / N((N(75) - N(this.c))))))))));
                 }
                 this.setEffect("GHOST", this.e);
-                this.d = G.Character_2.item((N(this.Temp1_2.item(15)) + N(1)));
-                if (B((!B(equals(this.Temp1_2.item(46), "-1"))))) {
+                this.d = G.Character_2.item((N(T.item(15)) + N(1)));
+                if (B(!B(equals(T.item(46), "-1")))) {
+                  // ペット: リード線 + コスチュームの存在確認でアニメフレームを探す
+                  // （"~名前" が無ければ "~名前1", "2"... と連番を探す原作の方式）
                   this.c = "-";
-                  this.gotoXY((N((N(this.Temp1_2.item(3)) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(this.Temp1_2.item(4)) - N(G.All_camera_y))) * N(G.Zoom_temp)));
+                  this.gotoXY((N((N(T.item(3)) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(T.item(4)) - N(G.All_camera_y))) * N(G.Zoom_temp)));
                   this.setPenColor("#000000");
                   this.setPenSize(5);
                   this.setPenParam(S("transparency"), 100);
                   this.penDown();
                   this.setPenParam(S("transparency"), (N(70) + N((N(30) / N((N(100) / N(this.e)))))));
-                  if (B(equals(this.Temp1_2.item(1), G.ID))) {
+                  if (B(equals(T.item(1), G.ID))) {
                     this.gotoXY((N((N(G.Pet_x) - N(G.Camera_x))) * N(G.Zoom_temp)), (N((N(G.Pet_y) - N(G.Camera_y))) * N(G.Zoom_temp)));
                   } else {
-                    this.gotoXY((N((N((N(this.Temp1_2.item(3)) + N(this.Temp1_2.item(47)))) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N((N(this.Temp1_2.item(4)) + N(this.Temp1_2.item(48)))) - N(G.All_camera_y))) * N(G.Zoom_temp)));
+                    this.gotoXY((N((N((N(T.item(3)) + N(T.item(47)))) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N((N(T.item(4)) + N(T.item(48)))) - N(G.All_camera_y))) * N(G.Zoom_temp)));
                   }
                   this.penUp();
-                  this.pointInDirection(this.Temp1_2.item(49));
+                  this.pointInDirection(T.item(49));
                   while (!B(equals(this.c, "0"))) {
-                    this.f = G.Pet_data.item((N((N(this.Temp1_2.item(46)) * N(10))) + N(1)));
+                    this.f = G.Pet_data.item((N((N(T.item(46)) * N(10))) + N(1)));
                     if (B(equals(this.c, "1"))) {
                       this.g = N(this.g) + N(1);
                       this.switchCostume("Pen");
@@ -4815,28 +4835,29 @@ export class Pen_All extends Sprite {
                         this.c = "0";
                       }
                     }
-                    if (B((!B(equals(this.costumeNumberName("name"), "Pen"))))) {
+                    if (B(!B(equals(this.costumeNumberName("name"), "Pen")))) {
                       yield* this.Stamp(this.x, this.y, this.b, this.costumeNumberName("name"));
                     }
                     if (!this.rt.warpActive) yield;
                   }
                 }
-                this.gotoXY((N((N(this.Temp1_2.item(3)) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(this.Temp1_2.item(4)) - N(G.All_camera_y))) * N(G.Zoom_temp)));
-                if (B((!B(equals(this.Temp1_2.item(1), G.ID))))) {
-                  if (B((compare("400", this.Temp1_2.item(3)) < 0))) {
+                this.gotoXY((N((N(T.item(3)) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(T.item(4)) - N(G.All_camera_y))) * N(G.Zoom_temp)));
+                if (B(!B(equals(T.item(1), G.ID)))) {
+                  if (B(compare("400", T.item(3)) < 0)) {
+                    // バフ/デバフの個数だけアイコンを回して置く
                     this.pointInDirection((N(this.rt.timer()) * N(80)));
-                    if (B((compare("0", this.Temp1_2.item(52)) < 0))) {
-                      const _cnt83 = Math.max(0, Math.floor(N(this.Temp1_2.item(52))));
-                      for (let _rep83 = 0; _rep83 < _cnt83; _rep83++) {
+                    if (B(compare("0", T.item(52)) < 0)) {
+                      const buffs = Math.max(0, Math.floor(N(T.item(52))));
+                      for (let k = 0; k < buffs; k++) {
                         yield* this.Stamp(this.x, this.y, this.b, "Buff");
                         this.turnRight(90);
                         if (!this.rt.warpActive) yield;
                       }
                     }
                     this.pointInDirection((N((N(this.rt.timer()) * N(80))) + N(45)));
-                    if (B((compare("0", this.Temp1_2.item(53)) < 0))) {
-                      const _cnt84 = Math.max(0, Math.floor(N(this.Temp1_2.item(53))));
-                      for (let _rep84 = 0; _rep84 < _cnt84; _rep84++) {
+                    if (B(compare("0", T.item(53)) < 0)) {
+                      const debuffs = Math.max(0, Math.floor(N(T.item(53))));
+                      for (let k = 0; k < debuffs; k++) {
                         yield* this.Stamp(this.x, this.y, this.b, "Debuff");
                         this.turnRight(90);
                         if (!this.rt.warpActive) yield;
@@ -4844,35 +4865,37 @@ export class Pen_All extends Sprite {
                     }
                   }
                 }
-                this.c = G.Weapon_name.item(this.Temp1_2.item(17));
-                this.pointInDirection(this.Temp1_2.item(11));
-                if (B(equals(this.Temp1_2.item(45), "1"))) {
-                  if (B((B(equals(this.c, "戦車主砲")) || B((B(equals(this.c, "戦車重機関銃")) || B(equals(this.c, "戦車発火弾"))))))) {
-                    yield* this.Stamp((N((N((N(this.Temp1_2.item(3)) + N(this.Temp1_2.item(9)))) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N((N(this.Temp1_2.item(4)) + N(this.Temp1_2.item(10)))) - N(G.All_camera_y))) * N(G.Zoom_temp)), this.b, "Tank hand2");
-                    this.pointInDirection(this.Temp1_2.item(8));
-                    yield* this.Stamp((N((N((N(this.Temp1_2.item(3)) + N(this.Temp1_2.item(6)))) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N((N(this.Temp1_2.item(4)) + N(this.Temp1_2.item(7)))) - N(G.All_camera_y))) * N(G.Zoom_temp)), this.b, "Tank hand1");
-                    this.pointInDirection(this.Temp1_2.item(5));
-                    yield* this.Stamp((N((N(this.Temp1_2.item(3)) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(this.Temp1_2.item(4)) - N(G.All_camera_y))) * N(G.Zoom_temp)), this.b, "Tank body");
+                this.c = G.Weapon_name.item(T.item(17));
+                this.pointInDirection(T.item(11));
+                if (B(equals(T.item(45), "1"))) {
+                  // 特殊武器（車両・ガーディアン・シールドキャノン）は専用スプライトで描く
+                  if (B(equals(this.c, "戦車主砲")) || B((B(equals(this.c, "戦車重機関銃")) || B(equals(this.c, "戦車発火弾"))))) {
+                    yield* this.Stamp((N((N((N(T.item(3)) + N(T.item(9)))) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N((N(T.item(4)) + N(T.item(10)))) - N(G.All_camera_y))) * N(G.Zoom_temp)), this.b, "Tank hand2");
+                    this.pointInDirection(T.item(8));
+                    yield* this.Stamp((N((N((N(T.item(3)) + N(T.item(6)))) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N((N(T.item(4)) + N(T.item(7)))) - N(G.All_camera_y))) * N(G.Zoom_temp)), this.b, "Tank hand1");
+                    this.pointInDirection(T.item(5));
+                    yield* this.Stamp((N((N(T.item(3)) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(T.item(4)) - N(G.All_camera_y))) * N(G.Zoom_temp)), this.b, "Tank body");
                   } else {
-                    if (B((B(equals(this.c, "ガーディアンスラッシュ")) || B((B(equals(this.c, "ガーディアンクイック")) || B(equals(this.c, "ガーディアンバースト"))))))) {
-                      yield* this.Stamp((N((N((N(this.Temp1_2.item(3)) + N((N(this.Temp1_2.item(9)) * N(2))))) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N((N(this.Temp1_2.item(4)) + N((N(this.Temp1_2.item(10)) * N(2))))) - N(G.All_camera_y))) * N(G.Zoom_temp)), this.b, "Guardian hand2");
-                      this.pointInDirection(this.Temp1_2.item(8));
-                      yield* this.Stamp((N((N((N(this.Temp1_2.item(3)) + N((N(this.Temp1_2.item(6)) * N(2))))) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N((N(this.Temp1_2.item(4)) + N((N(this.Temp1_2.item(7)) * N(2))))) - N(G.All_camera_y))) * N(G.Zoom_temp)), this.b, "Guardian hand1");
-                      this.pointInDirection(this.Temp1_2.item(5));
-                      yield* this.Stamp((N((N(this.Temp1_2.item(3)) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(this.Temp1_2.item(4)) - N(G.All_camera_y))) * N(G.Zoom_temp)), this.b, "Guardian body");
+                    if (B(equals(this.c, "ガーディアンスラッシュ")) || B((B(equals(this.c, "ガーディアンクイック")) || B(equals(this.c, "ガーディアンバースト"))))) {
+                      yield* this.Stamp((N((N((N(T.item(3)) + N((N(T.item(9)) * N(2))))) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N((N(T.item(4)) + N((N(T.item(10)) * N(2))))) - N(G.All_camera_y))) * N(G.Zoom_temp)), this.b, "Guardian hand2");
+                      this.pointInDirection(T.item(8));
+                      yield* this.Stamp((N((N((N(T.item(3)) + N((N(T.item(6)) * N(2))))) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N((N(T.item(4)) + N((N(T.item(7)) * N(2))))) - N(G.All_camera_y))) * N(G.Zoom_temp)), this.b, "Guardian hand1");
+                      this.pointInDirection(T.item(5));
+                      yield* this.Stamp((N((N(T.item(3)) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(T.item(4)) - N(G.All_camera_y))) * N(G.Zoom_temp)), this.b, "Guardian body");
                     } else {
-                      if (B((B(equals(this.c, "シールドキャノン")) || B((B(equals(this.c, "シールドバッシュ")) || B(equals(this.c, "シールドファンネル"))))))) {
-                        this.pointInDirection(this.Temp1_2.item(8));
-                        yield* this.Stamp((N((N((N(this.Temp1_2.item(3)) + N(this.Temp1_2.item(6)))) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N((N(this.Temp1_2.item(4)) + N(this.Temp1_2.item(7)))) - N(G.All_camera_y))) * N(G.Zoom_temp)), this.b, "Shield Cannon");
-                        this.pointInDirection(this.Temp1_2.item(5));
-                        yield* this.Stamp((N((N(this.Temp1_2.item(3)) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(this.Temp1_2.item(4)) - N(G.All_camera_y))) * N(G.Zoom_temp)), this.b, "Shield Cannon body");
+                      if (B(equals(this.c, "シールドキャノン")) || B((B(equals(this.c, "シールドバッシュ")) || B(equals(this.c, "シールドファンネル"))))) {
+                        this.pointInDirection(T.item(8));
+                        yield* this.Stamp((N((N((N(T.item(3)) + N(T.item(6)))) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N((N(T.item(4)) + N(T.item(7)))) - N(G.All_camera_y))) * N(G.Zoom_temp)), this.b, "Shield Cannon");
+                        this.pointInDirection(T.item(5));
+                        yield* this.Stamp((N((N(T.item(3)) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(T.item(4)) - N(G.All_camera_y))) * N(G.Zoom_temp)), this.b, "Shield Cannon body");
                       } else {
                       }
                     }
                   }
                 } else {
+                  // 通常: 手（25 番で + 版）→ 武器 → 体の順に重ねる
                   this.switchCostume("Pen");
-                  if (B(equals(this.Temp1_2.item(25), "1"))) {
+                  if (B(equals(T.item(25), "1"))) {
                     this.switchCostume((S(this.d) + S(" hand+")));
                   }
                   if (B(equals(this.costumeNumberName("name"), "Pen"))) {
@@ -4880,17 +4903,17 @@ export class Pen_All extends Sprite {
                   } else {
                     this.f = "+";
                   }
-                  yield* this.Stamp((N((N((N(this.Temp1_2.item(3)) + N(this.Temp1_2.item(9)))) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N((N(this.Temp1_2.item(4)) + N(this.Temp1_2.item(10)))) - N(G.All_camera_y))) * N(G.Zoom_temp)), this.b, (S(this.d) + S((S(" hand") + S(this.f)))));
-                  if (B((!B(equals(this.d, "The Player"))))) {
+                  yield* this.Stamp((N((N((N(T.item(3)) + N(T.item(9)))) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N((N(T.item(4)) + N(T.item(10)))) - N(G.All_camera_y))) * N(G.Zoom_temp)), this.b, (S(this.d) + S((S(" hand") + S(this.f)))));
+                  if (B(!B(equals(this.d, "The Player")))) {
                     yield* this.Stamp(this.x, this.y, this.b, (S("<") + S(this.c)));
                   }
-                  this.gotoXY((N((N((N(this.Temp1_2.item(3)) + N(this.Temp1_2.item(6)))) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N((N(this.Temp1_2.item(4)) + N(this.Temp1_2.item(7)))) - N(G.All_camera_y))) * N(G.Zoom_temp)));
-                  this.pointInDirection(this.Temp1_2.item(8));
+                  this.gotoXY((N((N((N(T.item(3)) + N(T.item(6)))) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N((N(T.item(4)) + N(T.item(7)))) - N(G.All_camera_y))) * N(G.Zoom_temp)));
+                  this.pointInDirection(T.item(8));
                   yield* this.Stamp(this.x, this.y, this.b, (S(this.d) + S((S(" hand") + S(this.f)))));
-                  if (B((!B(equals(this.d, "The Player"))))) {
+                  if (B(!B(equals(this.d, "The Player")))) {
                     this.h = G.Item_list.item((N(G.Weapon.item(G.Weapon_name.itemNum(this.c))) + N(1)));
-                    if (B(S(this.h).toLowerCase().includes(S("物理").toLowerCase()))) {
-                      if (B(equals(this.Temp1_2.item(27), "1"))) {
+                    if (B(S(this.h).toLowerCase().includes(S("物理")))) {
+                      if (B(equals(T.item(27), "1"))) {
                         this.moveSteps((N(35) * N(G.Zoom_temp)));
                         this.switchCostume((S(":") + S(this.c)));
                         this.size = N(this.b);
@@ -4899,8 +4922,8 @@ export class Pen_All extends Sprite {
                         this.moveSteps((N(-35) * N(G.Zoom_temp)));
                       }
                     }
-                    if (B(S(this.h).toLowerCase().includes(S("オーバーヒート").toLowerCase()))) {
-                      if (B(equals(this.Temp1_2.item(27), "0"))) {
+                    if (B(S(this.h).toLowerCase().includes(S("オーバーヒート")))) {
+                      if (B(equals(T.item(27), "0"))) {
                         this.switchCostume((S("×") + S(this.c)));
                       } else {
                         this.switchCostume(this.c);
@@ -4912,21 +4935,22 @@ export class Pen_All extends Sprite {
                     this.stamp();
                     yield* this.Pen_mode();
                   }
-                  this.pointInDirection(this.Temp1_2.item(5));
-                  if (B(equals(this.Temp1_2.item(25), "1"))) {
-                    yield* this.Stamp((N((N(this.Temp1_2.item(3)) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(this.Temp1_2.item(4)) - N(G.All_camera_y))) * N(G.Zoom_temp)), this.b, (S(this.d) + S(" body+")));
+                  this.pointInDirection(T.item(5));
+                  if (B(equals(T.item(25), "1"))) {
+                    yield* this.Stamp((N((N(T.item(3)) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(T.item(4)) - N(G.All_camera_y))) * N(G.Zoom_temp)), this.b, (S(this.d) + S(" body+")));
                   } else {
-                    yield* this.Stamp((N((N(this.Temp1_2.item(3)) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(this.Temp1_2.item(4)) - N(G.All_camera_y))) * N(G.Zoom_temp)), this.b, (S(this.d) + S(" body")));
+                    yield* this.Stamp((N((N(T.item(3)) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(T.item(4)) - N(G.All_camera_y))) * N(G.Zoom_temp)), this.b, (S(this.d) + S(" body")));
                   }
                 }
                 if (B(equals(Math.round(N(G.Menu.item(69))), "520"))) {
+                  // ロックオン候補: マウスに一番近い敵
                   this.h = this.distanceToMouse();
-                  if (B((!B(equals(this.Temp1_2.item(12), G.Team_ID))))) {
-                    if (B((compare(this.h, (N(130) * N(G.Zoom_temp))) < 0))) {
-                      if (B((compare("0", G.Health) < 0))) {
-                        if (B((compare(this.h, this.IDX) < 0))) {
+                  if (B(!B(equals(T.item(12), G.Team_ID)))) {
+                    if (B(compare(this.h, (N(130) * N(G.Zoom_temp))) < 0)) {
+                      if (B(compare("0", G.Health) < 0)) {
+                        if (B(compare(this.h, this.IDX) < 0)) {
                           this.IDX = this.h;
-                          G.Lock_on_player = this.Temp1_2.item(1);
+                          G.Lock_on_player = T.item(1);
                         }
                       }
                     }
@@ -4934,21 +4958,23 @@ export class Pen_All extends Sprite {
                 }
                 this.changeYBy((N(35) * N(G.Zoom_temp)));
                 this.setEffect("BRIGHTNESS", -100);
+                // 名前の描画幅をフォント実測で積算（最小 94）
                 this.c = "0";
                 this.d = "0";
-                const _cnt85 = Math.max(0, Math.floor(N(S(this.Temp1_2.item(G.Number_of_data)).length)));
-                for (let _rep85 = 0; _rep85 < _cnt85; _rep85++) {
+                const nameLen = Math.max(0, Math.floor(N(S(T.item(G.Number_of_data)).length)));
+                for (let k = 0; k < nameLen; k++) {
                   this.c = N(this.c) + N(1);
-                  this.switchCostume((S("Font ") + S(letterOf(this.Temp1_2.item(G.Number_of_data), this.c))));
+                  this.switchCostume((S("Font ") + S(letterOf(T.item(G.Number_of_data), this.c))));
                   this.d = N(this.d) + N((N((N(this.Font_size___Draw.item(this.costumeNumberName("number"))) * N(2))) + N(2)));
                   if (!this.rt.warpActive) yield;
                 }
-                if (B((compare(this.d, "94") < 0))) {
+                if (B(compare(this.d, "94") < 0)) {
                   this.d = "94";
                 }
                 this.e = N(this.e) + N(2);
-                if (B((B((compare("400", this.Temp1_2.item(3)) < 0)) && B((B((!B(equals(this.Temp1_2.item(1), G.ID)))) && B((B(equals(this.Temp1_2.item(12), G.Team_ID)) || B((B(equals(G.Character_name, "Cat Bot")) && B(equals(G.Scoping, "1"))))))))))) {
-                  if (B(equals(this.Temp1_2.item(12), G.Team_ID))) {
+                if (B(compare("400", T.item(3)) < 0) && B((B(!B(equals(T.item(1), G.ID))) && B((B(equals(T.item(12), G.Team_ID)) || B((B(equals(G.Character_name, "Cat Bot")) && B(equals(G.Scoping, "1"))))))))) {
+                  // 味方（または Cat Bot でスコープ中）の体力バー
+                  if (B(equals(T.item(12), G.Team_ID))) {
                     this.f = "0";
                     this.g = "0";
                   } else {
@@ -4973,27 +4999,27 @@ export class Pen_All extends Sprite {
                   this.setPenParam(S("transparency"), 100);
                   this.penDown();
                   this.setPenParam(S("transparency"), this.e);
-                  this.changeXBy((N((N(52) / N((N(this.Temp1_2.item(22)) / N(this.Temp1_2.item(21)))))) * N(G.Zoom_temp)));
+                  this.changeXBy((N((N(52) / N((N(T.item(22)) / N(T.item(21)))))) * N(G.Zoom_temp)));
                   this.penUp();
-                  this.changeXBy((N((N(26) + N((N(-52) / N((N(this.Temp1_2.item(22)) / N(this.Temp1_2.item(21)))))))) * N(G.Zoom_temp)));
+                  this.changeXBy((N((N(26) + N((N(-52) / N((N(T.item(22)) / N(T.item(21)))))))) * N(G.Zoom_temp)));
                   this.changeXBy(this.f);
                   this.changeYBy(this.g);
                   this.changeYBy((N(13) * N(G.Zoom_temp)));
                 }
-                if (B(equals(this.Temp1_2.item(34), "00"))) {
-                  if (B(this.Chat_user.contains(this.Temp1_2.item(1)))) {
-                    this.f = this.Chat_user.itemNum(this.Temp1_2.item(1));
+                if (B(equals(T.item(34), "00"))) {
+                  // チャット表示タイマーの減算と掃除（Chat_user は [ID, 残り] の組）
+                  if (B(this.Chat_user.contains(T.item(1)))) {
+                    this.f = this.Chat_user.itemNum(T.item(1));
                     this.Chat_user.replace((N(this.f) + N(1)), (N(this.Chat_user.item((N(this.f) + N(1)))) - N(G.FPS_temp)));
-                    if (B((compare(this.Chat_user.item((N(this.f) + N(1))), "1") < 0))) {
-                      const _cnt86 = Math.max(0, Math.floor(N(2)));
-                      for (let _rep86 = 0; _rep86 < _cnt86; _rep86++) {
+                    if (B(compare(this.Chat_user.item((N(this.f) + N(1))), "1") < 0)) {
+                      for (let k = 0; k < 2; k++) {
                         this.Chat_user.delete(this.f);
                         if (!this.rt.warpActive) yield;
                       }
                     }
                   }
                 }
-                if (B(equals(this.Temp1_2.item(33), "1"))) {
+                if (B(equals(T.item(33), "1"))) {
                   this.setPenColor("#ffffff");
                   this.setPenSize((N(18) * N(G.Zoom_temp)));
                   this.setPenParam(S("transparency"), 100);
@@ -5004,24 +5030,25 @@ export class Pen_All extends Sprite {
                   this.penUp();
                   this.changeXBy((N(-36) * N(G.Zoom_temp)));
                 }
-                if (B((!B(S(this.Temp1_2.item(G.Number_of_data)).toLowerCase().includes(S("!").toLowerCase()))))) {
-                  if (B((B((compare(this.h, "15") < 0)) && B(equals(G.Not_hit, "1"))))) {
+                if (B(!B(S(T.item(G.Number_of_data)).toLowerCase().includes(S("!"))))) {
+                  if (B(compare(this.h, "15") < 0) && B(equals(G.Not_hit, "1"))) {
+                    // マウスが近いダミーモード時: ランクプレート + クリックでプロフィール
                     this.setEffect("BRIGHTNESS", 0);
                     this.pointInDirection(90);
-                    yield* this.Stamp(this.x, this.y, (N(55) * N(G.Zoom_temp)), (S("Rank plate") + S(this.Temp1_2.item(35))));
-                    if (B((compare(this.Temp1_2.item(3), "400") < 0))) {
+                    yield* this.Stamp(this.x, this.y, (N(55) * N(G.Zoom_temp)), (S("Rank plate") + S(T.item(35))));
+                    if (B(compare(T.item(3), "400") < 0)) {
                       if (B(equals(this.Clicking, "1"))) {
-                        this.Touch = this.Temp1_2.item(1);
+                        this.Touch = T.item(1);
                         this.Mouse_touch = "Player profile";
                       }
                     }
                   } else {
-                    if (B((!B(equals(this.Temp1_2.item(28), "0"))))) {
+                    if (B(!B(equals(T.item(28), "0")))) {
                       this.setEffect("BRIGHTNESS", 0);
-                      this.setEffect("COLOR", (N(G.Team_color_2.item(this.Temp1_2.item(28))) * N(2)));
+                      this.setEffect("COLOR", (N(G.Team_color_2.item(T.item(28))) * N(2)));
                     }
-                    if (B((B(equals(G.Lag_cutter, "0")) || B((B(equals(G.Lag_cutter, "1")) && B(equals(this.Temp1_2.item(12), G.Team_ID))))))) {
-                      yield* this.Draw_text(this.Temp1_2.item(G.Number_of_data), (N((N((N(65.8) / N(this.d))) * N(100))) * N(G.Zoom_temp)), "C", this.x);
+                    if (B(equals(G.Lag_cutter, "0")) || B((B(equals(G.Lag_cutter, "1")) && B(equals(T.item(12), G.Team_ID))))) {
+                      yield* this.Draw_text(T.item(G.Number_of_data), (N((N((N(65.8) / N(this.d))) * N(100))) * N(G.Zoom_temp)), "C", this.x);
                     }
                   }
                 }
@@ -5036,11 +5063,12 @@ export class Pen_All extends Sprite {
         this.a = N(this.a) + N(G.Number_of_data);
         if (!this.rt.warpActive) yield;
       }
-      if (B((B((!B(equals(G.Team_color, "0")))) && B(equals(G.ID, G.Team_ID))))) {
+      // チームカラーの解散判定: リーダーの自分にメンバーが居なければ時間切れで解散
+      if (B(!B(equals(G.Team_color, "0"))) && B(equals(G.ID, G.Team_ID))) {
         if (B(equals(G.Team.item((N(G.Team.itemNum((S("2") + S(G.ID)))) + N(1))), ""))) {
           if (B(equals(G.TEAMMODE, "0"))) {
             yield* this.CSM_menu("43", "-1", "C", "0");
-            if (B((compare(G.Menu.item(43), "1") < 0))) {
+            if (B(compare(G.Menu.item(43), "1") < 0)) {
               G.Team_color = "0";
               G.Team_ID = G.ID;
             }
@@ -5051,7 +5079,6 @@ export class Pen_All extends Sprite {
       }
       yield* this.Pen_mode();
   }
-
   // procedure: "Set player data temp [b]"
   *Set_player_data_temp__b(): ScriptGen {
       this.Temp1_2.deleteAll();
@@ -5097,203 +5124,169 @@ export class Pen_All extends Sprite {
 
   // procedure: "Draw wall & object %s %s %s %s %s %s"
   *Draw_wall___object(size: any, Max_X: any, Max_Y: any, X: any, Y: any, Zoom_temp: any): ScriptGen {
+      // 壁・オブジェクトの描画。Wall___object は 7 フィールドレコード
+      // [キー "gridX/gridY", 種別， gridX, gridY, f5（角度・タイマー）, f6（状態）, f7（予備）]。
+      // 引数 X/Y はカメラ中心のグリッド座標で、|grid − 中心| が Max_X/Max_Y 内のものだけ描く。
+      // a はレコード先頭のオフセット（7 刻み）。ドアとワープは f5〜f7 が状態を持ち、
+      // 描画のたびに更新されてレコードへ書き戻される。
       this.a = "0";
       yield* this.Pen_mode();
-      const _cnt90 = Math.max(0, Math.floor(N((N(G.Wall___object.length) / N(7)))));
-      for (let _rep90 = 0; _rep90 < _cnt90; _rep90++) {
-        this.IDX = (N(G.Wall___object.item((N(this.a) + N(3)))) - N(X));
-        this.IDY = (N(G.Wall___object.item((N(this.a) + N(4)))) - N(Y));
-        if (B((B((compare(mathop("abs", this.IDX), Max_X) < 0)) && B((compare(mathop("abs", this.IDY), Max_Y) < 0))))) {
+      const records = Math.max(0, Math.floor(N(G.Wall___object.length) / N(7)));
+      for (let r = 0; r < records; r++) {
+        const base = N(this.a);
+        this.IDX = (N(G.Wall___object.item(base + 3)) - N(X));
+        this.IDY = (N(G.Wall___object.item(base + 4)) - N(Y));
+        if (B(compare(mathop("abs", this.IDX), Max_X) < 0) && B(compare(mathop("abs", this.IDY), Max_Y) < 0)) {
           this.gotoXY((N(this.IDX) * N(Zoom_temp)), (N(this.IDY) * N(Zoom_temp)));
           this.pointInDirection(90);
-          this.b = G.Wall___object.item((N(this.a) + N(2)));
-          if (B(equals(S(this.b).length, "1"))) {
-            this.b = (S("0") + S(this.b));
+          let type = S(G.Wall___object.item(base + 2));
+          if (B(equals(S(type).length, "1"))) {
+            type = (S("0") + S(type));
           }
-          if (B(equals(this.b, "07"))) {
+          if (B(equals(type, "07"))) {
+            // ワープ: 本体 + Lag_cutter 0 のとき残像（GHOST は f5 で揺れる）。f5 は進み続ける
             this.switchCostume("Warp1");
             yield* this.Set_size(size, this.costumeNumberName("name"));
             this.stamp();
             if (B(equals(G.Lag_cutter, "0"))) {
               this.switchCostume("Warp2");
-              this.setEffect("GHOST", (N((N(mathop("sin", G.Wall___object.item((N(this.a) + N(5))))) * N(20))) + N(20)));
+              this.setEffect("GHOST", (N((N(mathop("sin", G.Wall___object.item(base + 5))) * N(20))) + N(20)));
               this.stamp();
               this.setEffect("GHOST", 0);
-              G.Wall___object.replace((N(this.a) + N(5)), (N(G.Wall___object.item((N(this.a) + N(5)))) + N(5)));
+              G.Wall___object.replace(base + 5, (N(G.Wall___object.item(base + 5)) + N(5)));
+            }
+          } else if (B(equals(type, "02"))) {
+            if (B(equals(G.Lag_cutter, "0"))) {
+              // ドア: 最寄りのプレイヤー（CLOUD 16 番 = "1"）が 130 未満なら開く側へ、
+              // 居なければ閉じる側へ f5（角度）/ f6（透明度）/ f7（サイズ）を動かす
+              this.Temp1_2.deleteAll();
+              for (let k = 1; k <= 7; k++) {
+                this.Temp1_2.add(G.Wall___object.item(base + k));
+                if (!this.rt.warpActive) yield;
+              }
+              this.IDX = (N((N(this.Temp1_2.item(3)) * N(50))) - N(G.X));
+              this.IDY = (N((N(this.Temp1_2.item(4)) * N(50))) - N(G.Y));
+              let scan: any = "0";
+              this.First_distance = "99999";
+              const players = Math.max(0, Math.floor(N(G.CLOUD.length) / N(G.Number_of_data)));
+              for (let p = 0; p < players; p++) {
+                const pbase = N(scan);
+                if (B(equals(G.CLOUD.item(pbase + 16), "1"))) {
+                  const dx = (N(G.CLOUD.item(pbase + 3)) - N((N(this.Temp1_2.item(3)) * N(50))));
+                  const dy = (N(G.CLOUD.item(pbase + 4)) - N((N(this.Temp1_2.item(4)) * N(50))));
+                  const dist = mathop("sqrt", (N((N(dx) * N(dx))) + N((N(dy) * N(dy)))));
+                  if (B(compare(dist, this.First_distance) < 0)) {
+                    this.First_distance = dist;
+                  }
+                }
+                scan = N(scan) + N(G.Number_of_data);
+                if (!this.rt.warpActive) yield;
+              }
+              if (B(compare(this.First_distance, "130") < 0)) {
+                if (B(compare(this.Temp1_2.item(6), "100") < 0)) {
+                  this.Temp1_2.replace(5, (N(this.Temp1_2.item(5)) + N((N(810) / N(G.FPS)))));
+                  this.Temp1_2.replace(6, (N(this.Temp1_2.item(6)) + N((N(300) / N(G.FPS)))));
+                  this.Temp1_2.replace(7, (N(this.Temp1_2.item(7)) + N((N(-300) / N(G.FPS)))));
+                } else {
+                  this.Temp1_2.replace(5, "270");
+                  this.Temp1_2.replace(6, "100");
+                  this.Temp1_2.replace(7, "0");
+                }
+              } else {
+                if (B(compare("0", this.Temp1_2.item(6)) < 0)) {
+                  this.Temp1_2.replace(5, (N(this.Temp1_2.item(5)) + N((N(810) / N(G.FPS)))));
+                  this.Temp1_2.replace(6, (N(this.Temp1_2.item(6)) + N((N(-300) / N(G.FPS)))));
+                  this.Temp1_2.replace(7, (N(this.Temp1_2.item(7)) + N((N(300) / N(G.FPS)))));
+                } else {
+                  this.Temp1_2.replace(5, "0");
+                  this.Temp1_2.replace(6, "0");
+                  this.Temp1_2.replace(7, "100");
+                }
+              }
+              this.pointInDirection(this.Temp1_2.item(5));
+              this.setEffect("GHOST", this.Temp1_2.item(6));
+              this.switchCostume("Door");
+              yield* this.Set_size((N((N(this.Temp1_2.item(7)) + N(3))) * N(G.Zoom_temp)), this.costumeNumberName("name"));
+              this.stamp();
+              this.setEffect("GHOST", 0);
+              for (let k = 1; k <= 7; k++) {
+                G.Wall___object.replace(base + k, this.Temp1_2.item(k));
+                if (!this.rt.warpActive) yield;
+              }
             }
           } else {
-            if (B(equals(this.b, "02"))) {
-              if (B(equals(G.Lag_cutter, "0"))) {
-                this.b = "0";
-                this.Temp1_2.deleteAll();
-                const _cnt91 = Math.max(0, Math.floor(N(7)));
-                for (let _rep91 = 0; _rep91 < _cnt91; _rep91++) {
-                  this.b = N(this.b) + N(1);
-                  this.Temp1_2.add(G.Wall___object.item((N(this.a) + N(this.b))));
-                  if (!this.rt.warpActive) yield;
-                }
-                this.IDX = (N((N(this.Temp1_2.item(3)) * N(50))) - N(G.X));
-                this.IDY = (N((N(this.Temp1_2.item(4)) * N(50))) - N(G.Y));
-                this.b = "0";
-                this.First_distance = "99999";
-                const _cnt92 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
-                for (let _rep92 = 0; _rep92 < _cnt92; _rep92++) {
-                  if (B(equals(G.CLOUD.item((N(this.b) + N(16))), "1"))) {
-                    this.c = mathop("sqrt", (N((N((N(G.CLOUD.item((N(this.b) + N(3)))) - N((N(this.Temp1_2.item(3)) * N(50))))) * N((N(G.CLOUD.item((N(this.b) + N(3)))) - N((N(this.Temp1_2.item(3)) * N(50))))))) + N((N((N(G.CLOUD.item((N(this.b) + N(4)))) - N((N(this.Temp1_2.item(4)) * N(50))))) * N((N(G.CLOUD.item((N(this.b) + N(4)))) - N((N(this.Temp1_2.item(4)) * N(50)))))))));
-                    if (B((compare(this.c, this.First_distance) < 0))) {
-                      this.First_distance = this.c;
-                    }
-                  }
-                  this.b = N(this.b) + N(G.Number_of_data);
-                  if (!this.rt.warpActive) yield;
-                }
-                if (B((compare(this.First_distance, "130") < 0))) {
-                  if (B((compare(this.Temp1_2.item(6), "100") < 0))) {
-                    this.Temp1_2.replace(5, (N(this.Temp1_2.item(5)) + N((N(810) / N(G.FPS)))));
-                    this.Temp1_2.replace(6, (N(this.Temp1_2.item(6)) + N((N(300) / N(G.FPS)))));
-                    this.Temp1_2.replace(7, (N(this.Temp1_2.item(7)) + N((N(-300) / N(G.FPS)))));
-                  } else {
-                    this.Temp1_2.replace(5, "270");
-                    this.Temp1_2.replace(6, "100");
-                    this.Temp1_2.replace(7, "0");
-                  }
-                } else {
-                  if (B((compare("0", this.Temp1_2.item(6)) < 0))) {
-                    this.Temp1_2.replace(5, (N(this.Temp1_2.item(5)) + N((N(810) / N(G.FPS)))));
-                    this.Temp1_2.replace(6, (N(this.Temp1_2.item(6)) + N((N(-300) / N(G.FPS)))));
-                    this.Temp1_2.replace(7, (N(this.Temp1_2.item(7)) + N((N(300) / N(G.FPS)))));
-                  } else {
-                    this.Temp1_2.replace(5, "0");
-                    this.Temp1_2.replace(6, "0");
-                    this.Temp1_2.replace(7, "100");
-                  }
-                }
-                this.pointInDirection(this.Temp1_2.item(5));
-                this.setEffect("GHOST", this.Temp1_2.item(6));
-                this.switchCostume("Door");
-                yield* this.Set_size((N((N(this.Temp1_2.item(7)) + N(3))) * N(G.Zoom_temp)), this.costumeNumberName("name"));
-                this.stamp();
-                this.setEffect("GHOST", 0);
-                this.b = "0";
-                const _cnt93 = Math.max(0, Math.floor(N(7)));
-                for (let _rep93 = 0; _rep93 < _cnt93; _rep93++) {
-                  this.b = N(this.b) + N(1);
-                  G.Wall___object.replace((N(this.a) + N(this.b)), this.Temp1_2.item(this.b));
-                  if (!this.rt.warpActive) yield;
-                }
-              }
-            } else {
-              if (B(equals(this.b, "01"))) {
-                this.switchCostume("Wall");
-              }
-              if (B(equals(this.b, "03"))) {
-                this.switchCostume("Bush");
-              }
-              if (B(equals(this.b, "04"))) {
-                this.switchCostume("Map pointer");
-              }
-              if (B(equals(this.b, "05"))) {
-                this.switchCostume("PVP manager");
-              }
-              if (B(equals(this.b, "06"))) {
-                this.switchCostume("Spike wall");
-              }
-              if (B(equals(this.b, "08"))) {
-                this.switchCostume("Auto buffer");
-              }
-              if (B(equals(this.b, "09"))) {
-                this.switchCostume("Teaming machine");
-              }
-              if (B(equals(this.b, "10"))) {
-                this.switchCostume("Information base");
-              }
-              if (B(equals(this.b, "11"))) {
-                this.switchCostume("Locker");
-              }
-              if (B(equals(this.b, "12"))) {
-                this.switchCostume("Minigame hub1");
-              }
-              if (B(equals(this.b, "13"))) {
-                this.switchCostume("Minigame hub2");
-              }
-              if (B(equals(this.b, "14"))) {
-                this.switchCostume("Telescope");
-              }
-              if (B(equals(this.b, "15"))) {
-                if (B((compare("0", G.Wall___object.item((N(this.a) + N(5)))) < 0))) {
-                  this.switchCostume("Skill spot0");
-                  G.Wall___object.replace((N(this.a) + N(5)), (N(G.Wall___object.item((N(this.a) + N(5)))) - N(G.FPS_temp)));
-                } else {
-                  this.switchCostume("Skill spot1");
-                  if (B((B((compare(mathop("abs", (N((N(G.Wall___object.item((N(this.a) + N(3)))) * N(50))) - N(G.X))), "25") < 0)) && B((compare(mathop("abs", (N((N(G.Wall___object.item((N(this.a) + N(4)))) * N(50))) - N(G.Y))), "25") < 0))))) {
-                    G.Skill_point = G.Max_skill_point;
-                    G.Wall___object.replace((N(this.a) + N(5)), "300");
-                  }
-                }
-              }
-              if (B(equals(this.b, "16"))) {
-                this.switchCostume("Reporter");
-              }
-              if (B(equals(this.b, "17"))) {
-                this.switchCostume("Computer");
-              }
-              if (B(equals(this.b, "18"))) {
-                this.switchCostume("Grid wall");
-              }
-              if (B(equals(this.b, "19"))) {
-                this.pointInDirection(G.Wall___object.item((N(this.a) + N(5))));
-                this.switchCostume("Booster");
-              }
-              if (B(equals(this.b, "25"))) {
-                this.switchCostume("Shield");
-              }
-              if (B(equals(this.b, "26"))) {
-                this.switchCostume("Record player");
-              }
-              if (B(equals(this.b, "27"))) {
-                this.switchCostume("Mud");
-              }
-              if (B(S("20 21 22 23 24 28").toLowerCase().includes(S(this.b).toLowerCase()))) {
-                this.c = (N((compare(G.Wall___object.item((N(this.a) + N(6))), "0") < 0)) + N(0));
-                if (B(equals(this.b, "20"))) {
-                  this.switchCostume((S("Flash wall") + S(this.c)));
-                }
-                if (B(equals(this.b, "21"))) {
-                  this.switchCostume((S("Heal wall") + S(this.c)));
-                }
-                if (B(equals(this.b, "22"))) {
-                  this.pointInDirection(G.Wall___object.item((N(this.a) + N(5))));
-                  if (B(equals(mod(this.direction, 90), "0"))) {
-                    yield* this.Set_size(size, "Wall");
-                  } else {
-                    yield* this.Set_size(size, "Laser wall");
-                  }
-                  this.stamp();
-                  this.switchCostume((S("Laser wall") + S(this.c)));
-                }
-                if (B(equals(this.b, "23"))) {
-                  this.switchCostume((S("Warp floor") + S(this.c)));
-                  yield* this.Set_size(size, this.costumeNumberName("name"));
-                  this.stamp();
-                  this.pointInDirection(G.Wall___object.item((N(this.a) + N(5))));
-                  this.switchCostume("Warp light");
-                  this.setEffect("GHOST", (N(100) - N((N(100) / N((N(2250) / N(G.Wall___object.item((N(this.a) + N(5))))))))));
-                }
-                if (B(equals(this.b, "24"))) {
-                  this.switchCostume((S("Energy wall") + S(this.c)));
-                }
-                if (B(equals(this.b, "28"))) {
-                  yield* this.Set_size(size, "Wall");
-                  this.stamp();
-                  this.switchCostume((S("Team gem") + S(this.c)));
-                  this.setEffect("COLOR", (N(G.Team_color_2.item(G.TEAMMODE_2.item((N(8) + N((compare("64", G.Wall___object.item((N(this.a) + N(3)))) < 0)))))) * N(2)));
-                }
-              }
-              yield* this.Set_size(size, this.costumeNumberName("name"));
-              this.stamp();
-              this.setEffect("COLOR", 0);
-              this.setEffect("GHOST", 0);
+            // 静物はコスチューム表で切り替えるだけ
+            const costumeByType: Record<string, string> = {
+              "01": "Wall", "03": "Bush", "04": "Map pointer", "05": "PVP manager",
+              "06": "Spike wall", "08": "Auto buffer", "09": "Teaming machine",
+              "10": "Information base", "11": "Locker", "12": "Minigame hub1",
+              "13": "Minigame hub2", "14": "Telescope", "16": "Reporter",
+              "17": "Computer", "18": "Grid wall", "25": "Shield",
+              "26": "Record player", "27": "Mud",
+            };
+            if (costumeByType[type]) {
+              this.switchCostume(costumeByType[type]);
             }
+            if (B(equals(type, "15"))) {
+              // スキルスポット: クールダウン中は spot0 で減らし、満ちたら spot1。
+              // プレイヤーが同マス（±25）に居ればスキルポイント全回復 + 300 のクールダウン
+              if (B(compare("0", G.Wall___object.item(base + 5)) < 0)) {
+                this.switchCostume("Skill spot0");
+                G.Wall___object.replace(base + 5, (N(G.Wall___object.item(base + 5)) - N(G.FPS_temp)));
+              } else {
+                this.switchCostume("Skill spot1");
+                if (B(compare(mathop("abs", (N((N(G.Wall___object.item(base + 3)) * N(50))) - N(G.X))), "25") < 0)
+                    && B(compare(mathop("abs", (N((N(G.Wall___object.item(base + 4)) * N(50))) - N(G.Y))), "25") < 0)) {
+                  G.Skill_point = G.Max_skill_point;
+                  G.Wall___object.replace(base + 5, "300");
+                }
+              }
+            }
+            if (B(equals(type, "19"))) {
+              this.pointInDirection(G.Wall___object.item(base + 5));
+              this.switchCostume("Booster");
+            }
+            if (B(S("20 21 22 23 24 28").includes(S(type)))) {
+              // ギミック壁: 接尾辞は f6 の符号（負なら 1 = 作動側の見た目）
+              const suffix = (N((compare(G.Wall___object.item(base + 6), "0") < 0)) + N(0));
+              if (B(equals(type, "20"))) {
+                this.switchCostume((S("Flash wall") + S(suffix)));
+              }
+              if (B(equals(type, "21"))) {
+                this.switchCostume((S("Heal wall") + S(suffix)));
+              }
+              if (B(equals(type, "22"))) {
+                this.pointInDirection(G.Wall___object.item(base + 5));
+                if (B(equals(mod(this.direction, 90), "0"))) {
+                  yield* this.Set_size(size, "Wall");
+                } else {
+                  yield* this.Set_size(size, "Laser wall");
+                }
+                this.stamp();
+                this.switchCostume((S("Laser wall") + S(suffix)));
+              }
+              if (B(equals(type, "23"))) {
+                this.switchCostume((S("Warp floor") + S(suffix)));
+                yield* this.Set_size(size, this.costumeNumberName("name"));
+                this.stamp();
+                this.pointInDirection(G.Wall___object.item(base + 5));
+                this.switchCostume("Warp light");
+                this.setEffect("GHOST", (N(100) - N((N(100) / N((N(2250) / N(G.Wall___object.item(base + 5))))))));
+              }
+              if (B(equals(type, "24"))) {
+                this.switchCostume((S("Energy wall") + S(suffix)));
+              }
+              if (B(equals(type, "28"))) {
+                yield* this.Set_size(size, "Wall");
+                this.stamp();
+                this.switchCostume((S("Team gem") + S(suffix)));
+                this.setEffect("COLOR", (N(G.Team_color_2.item(G.TEAMMODE_2.item((N(8) + N((compare("64", G.Wall___object.item(base + 3)) < 0)))))) * N(2)));
+              }
+            }
+            yield* this.Set_size(size, this.costumeNumberName("name"));
+            this.stamp();
+            this.setEffect("COLOR", 0);
+            this.setEffect("GHOST", 0);
           }
           yield* this.Pen_mode();
         }
@@ -5301,66 +5294,78 @@ export class Pen_All extends Sprite {
         if (!this.rt.warpActive) yield;
       }
   }
-
   // procedure: "Hit wall"
   *Hit_wall(): ScriptGen {
+      // 壁との相互作用と移動補正を毎フレーム行う。
+      // 前半: Wall___object を走査し、当たり判定キー（Wall_position）と
+      //   近接オブジェクトの効果（茂み・トゲ・ブースター・泥・ジェム・ワープ床・
+      //   ロッカー、施設メニューの接近アニメーション）を処理する。
+      //   対象ゾーンは (X < 450 かつ gridX < 9) || (X > 400 かつ gridX > 8)
+      //   （ロビー側と対戦側で見るグリッド範囲が切り替わる）。
+      // 後半: 前フレーム位置（Menu[10]/[11]）からの移動量を小刻みに再現し、
+      //   Fix position で壁へめり込まない位置まで進める。f/g は Fix position が
+      //   読む共有フィールド（1 ステップの移動量）なので this.f / this.g のまま渡す。
+      // ギミック壁（20〜24, 28）の f6 はゾーン外でも毎フレーム減衰する。
       this.Wall_position.deleteAll();
       this.a = "0";
-      const _cnt94 = Math.max(0, Math.floor(N((N(G.Wall___object.length) / N(7)))));
-      for (let _rep94 = 0; _rep94 < _cnt94; _rep94++) {
-        this.b = G.Wall___object.item((N(this.a) + N(3)));
-        this.c = G.Wall___object.item((N(this.a) + N(2)));
-        if (B(equals(S(this.c).length, "1"))) {
-          this.c = (S("0") + S(this.c));
+      const records = Math.max(0, Math.floor(N(G.Wall___object.length) / N(7)));
+      for (let r = 0; r < records; r++) {
+        const base = N(this.a);
+        const gridX = G.Wall___object.item(base + 3);
+        let type = S(G.Wall___object.item(base + 2));
+        if (B(equals(S(type).length, "1"))) {
+          type = (S("0") + S(type));
         }
-        if (B((B((B((compare(G.X, "450") < 0)) && B((compare(this.b, "9") < 0)))) || B((B((compare("400", G.X) < 0)) && B((compare("8", this.b) < 0))))))) {
-          this.IDX = (N((N(this.b) * N(50))) - N(G.X));
-          this.IDY = (N((N(G.Wall___object.item((N(this.a) + N(4)))) * N(50))) - N(G.Y));
-          if (B(S("01 04 05 06 08 09 10 11 12 13 16 17 18 20 21 22 24 26 28").toLowerCase().includes(S(this.c).toLowerCase()))) {
-            this.d = G.Wall___object.item((N(this.a) + N(1)));
-            if (B(S("01 06 20 21 22 24 28").toLowerCase().includes(S(this.c).toLowerCase()))) {
-              if (B(this.Laser_sight.contains(this.d))) {
-                this.b = this.Laser_sight.itemNum(this.d);
-                const _cnt95 = Math.max(0, Math.floor(N((N((N(this.Laser_sight.length) - N(this.b))) + N(1)))));
-                for (let _rep95 = 0; _rep95 < _cnt95; _rep95++) {
-                  this.Laser_sight.delete(this.b);
+        const inZone = (B(compare(G.X, "450") < 0) && B(compare(gridX, "9") < 0))
+          || (B(compare("400", G.X) < 0) && B(compare("8", gridX) < 0));
+        if (inZone) {
+          this.IDX = (N((N(gridX) * N(50))) - N(G.X));
+          this.IDY = (N((N(G.Wall___object.item(base + 4)) * N(50))) - N(G.Y));
+          if (B(S("01 04 05 06 08 09 10 11 12 13 16 17 18 20 21 22 24 26 28").includes(S(type)))) {
+            const key = G.Wall___object.item(base + 1);
+            if (B(S("01 06 20 21 22 24 28").includes(S(type)))) {
+              // レーザーで切断できる壁は、照準線（Laser_sight）に入った時点で
+              // そのキー以降の照準を全部打ち切る
+              if (B(this.Laser_sight.contains(key))) {
+                const cut = this.Laser_sight.itemNum(key);
+                const tail = Math.max(0, Math.floor(N((N(this.Laser_sight.length) - N(cut)) + N(1))));
+                for (let k = 0; k < tail; k++) {
+                  this.Laser_sight.delete(cut);
                   if (!this.rt.warpActive) yield;
                 }
               }
             }
-            if (B((B((compare(mathop("abs", this.IDX), "100") < 0)) && B((compare(mathop("abs", this.IDY), "100") < 0))))) {
-              this.Wall_position.add(this.d);
+            if (B(compare(mathop("abs", this.IDX), "100") < 0) && B(compare(mathop("abs", this.IDY), "100") < 0)) {
+              this.Wall_position.add(key);
             }
           }
-          if (B(equals(this.c, "28"))) {
-            if (B((B((compare(mathop("abs", this.IDX), "500") < 0)) && B((compare(mathop("abs", this.IDY), "500") < 0))))) {
-              if (B((B((B(equals(letterOf(G.Team_ID, 1), "1")) && B((compare("3200", G.X) < 0)))) || B((B(equals(letterOf(G.Team_ID, 1), "2")) && B((compare(G.X, "3200") < 0))))))) {
+          if (B(equals(type, "28"))) {
+            // 敵陣ジェム: 相手側の陣地に居ると負のジェムエネルギーが溜まる
+            if (B(compare(mathop("abs", this.IDX), "500") < 0) && B(compare(mathop("abs", this.IDY), "500") < 0)) {
+              if (B((B(equals(letterOf(G.Team_ID, 1), "1")) && B(compare("3200", G.X) < 0))
+                  || (B(equals(letterOf(G.Team_ID, 1), "2")) && B(compare(G.X, "3200") < 0)))) {
                 yield* this.Put_buff("負のジェムエネルギー", "5");
               }
             }
           }
-          if (B((B((compare(mathop("abs", this.IDX), "150") < 0)) && B((compare(mathop("abs", this.IDY), "150") < 0))))) {
-            if (B(equals(this.c, "03"))) {
-              this.d = (N(26) + N((N(equals(G.Character_name, "Military Pico")) * N(75))));
-              if (B((B((compare(mathop("abs", this.IDX), this.d) < 0)) && B((compare(mathop("abs", this.IDY), this.d) < 0))))) {
+          if (B(compare(mathop("abs", this.IDX), "150") < 0) && B(compare(mathop("abs", this.IDY), "150") < 0)) {
+            if (B(equals(type, "03"))) {
+              // 茂み: 半径内（Military Pico は広い）で隠れる
+              const radius = (N(26) + N((N(equals(G.Character_name, "Military Pico")) * N(75))));
+              if (B(compare(mathop("abs", this.IDX), radius) < 0) && B(compare(mathop("abs", this.IDY), radius) < 0)) {
                 G.Bush = "1";
                 G.Hiding = "1";
               }
             }
-            if (B(equals(this.c, "06"))) {
-              if (B((B((B((compare(mathop("abs", this.IDX), "60") < 0)) && B((compare(mathop("abs", this.IDY), "25") < 0)))) || B((B((compare(mathop("abs", this.IDX), "25") < 0)) && B((compare(mathop("abs", this.IDY), "60") < 0))))))) {
-                if (B((compare(G.Health, "1") < 0))) {
-                  this.b = "1";
-                } else {
-                  this.b = "0";
-                }
+            if (B(equals(type, "06"))) {
+              // トゲ: 十字（60×25 / 25×60）内で毎フレーム 1 ダメージ。
+              // 1 未満から減ったときだけ 0 になり、1 からは 1 に戻る（トゲでは死なない）
+              if (B((B(compare(mathop("abs", this.IDX), "60") < 0) && B(compare(mathop("abs", this.IDY), "25") < 0))
+                  || (B(compare(mathop("abs", this.IDX), "25") < 0) && B(compare(mathop("abs", this.IDY), "60") < 0)))) {
+                const wasBelow1 = B(compare(G.Health, "1") < 0) ? "1" : "0";
                 G.Health = N(G.Health) + N((N(-1) * N(G.FPS_temp)));
-                if (B((compare(G.Health, "1") < 0))) {
-                  if (B(equals(this.b, "1"))) {
-                    G.Health = "0";
-                  } else {
-                    G.Health = "1";
-                  }
+                if (B(compare(G.Health, "1") < 0)) {
+                  G.Health = B(equals(wasBelow1, "1")) ? "0" : "1";
                 }
                 this.rt.soundPlay("93d6d2b73d6779247a2eb6a5011deb8a.wav");
                 G.Menu.replace(6, "1");
@@ -5368,71 +5373,71 @@ export class Pen_All extends Sprite {
                 G.Menu.replace(8, "1");
               }
             }
-            if (B(equals(this.c, "19"))) {
-              if (B((B((compare(mathop("abs", this.IDX), "25") < 0)) && B((compare(mathop("abs", this.IDY), "25") < 0))))) {
+            if (B(equals(type, "19"))) {
+              // ブースター: f5 の向きへ加速
+              if (B(compare(mathop("abs", this.IDX), "25") < 0) && B(compare(mathop("abs", this.IDY), "25") < 0)) {
                 this.rt.soundPlay("2fb648a0cd07fbef0a8819d8e3bae0d9.wav");
-                G.Speed_x = N(G.Speed_x) + N((N(mathop("sin", G.Wall___object.item((N(this.a) + N(5))))) * N((N(10) * N(G.FPS_temp)))));
-                G.Speed_y = N(G.Speed_y) + N((N(mathop("cos", G.Wall___object.item((N(this.a) + N(5))))) * N((N(10) * N(G.FPS_temp)))));
+                G.Speed_x = N(G.Speed_x) + N((N(mathop("sin", G.Wall___object.item(base + 5))) * N((N(10) * N(G.FPS_temp)))));
+                G.Speed_y = N(G.Speed_y) + N((N(mathop("cos", G.Wall___object.item(base + 5))) * N((N(10) * N(G.FPS_temp)))));
               }
             }
-            if (B(equals(this.c, "27"))) {
-              if (B((B((compare(mathop("abs", this.IDX), "26") < 0)) && B((compare(mathop("abs", this.IDY), "26") < 0))))) {
+            if (B(equals(type, "27"))) {
+              if (B(compare(mathop("abs", this.IDX), "26") < 0) && B(compare(mathop("abs", this.IDY), "26") < 0)) {
                 this.Mud = "1";
               }
             }
           }
-          if (B(equals(this.c, "23"))) {
-            if (B((B((compare(mathop("abs", this.IDX), "25") < 0)) && B((compare(mathop("abs", this.IDY), "25") < 0))))) {
-              if (B((compare(G.Wall___object.item((N(this.a) + N(6))), "0") < 0))) {
+          if (B(equals(type, "23"))) {
+            // ワープ床: f6 が負のあいだ踏み続けると f5 が溜まり、2250 超で
+            // f7 の 6 桁（行き先グリッド×2、−500 オフセット）へ転送される
+            if (B(compare(mathop("abs", this.IDX), "25") < 0) && B(compare(mathop("abs", this.IDY), "25") < 0)) {
+              if (B(compare(G.Wall___object.item(base + 6), "0") < 0)) {
                 if (B(equals(G.Special_weapon, "0"))) {
-                  G.Wall___object.replace((N(this.a) + N(5)), (N(G.Wall___object.item((N(this.a) + N(5)))) + N((N(15) * N(G.FPS_temp)))));
-                  if (B((compare("2250", G.Wall___object.item((N(this.a) + N(5)))) < 0))) {
+                  G.Wall___object.replace(base + 5, (N(G.Wall___object.item(base + 5)) + N((N(15) * N(G.FPS_temp)))));
+                  if (B(compare("2250", G.Wall___object.item(base + 5)) < 0)) {
                     this.rt.soundPlay("ca59bd66b9a2dd04c17bd3658227b194.wav");
                     yield* this.Put_buff("平和", "60");
-                    this.d = G.Wall___object.item((N(this.a) + N(7)));
-                    G.X = (N((N((S(letterOf(this.d, 1)) + S((S(letterOf(this.d, 2)) + S(letterOf(this.d, 3)))))) - N(500))) * N(50));
-                    G.Y = (N((N((S(letterOf(this.d, 4)) + S((S(letterOf(this.d, 5)) + S(letterOf(this.d, 6)))))) - N(500))) * N(50));
-                    G.Wall___object.replace((N(this.a) + N(5)), "0");
-                    G.Wall___object.replace((N(this.a) + N(6)), "300");
-                    G.Wall___object.replace((N(G.Wall___object.itemNum((S((N((S(letterOf(this.d, 1)) + S((S(letterOf(this.d, 2)) + S(letterOf(this.d, 3)))))) - N(500))) + S((S("/") + S((N((S(letterOf(this.d, 4)) + S((S(letterOf(this.d, 5)) + S(letterOf(this.d, 6)))))) - N(500)))))))) + N(5)), "300");
+                    const dest = G.Wall___object.item(base + 7);
+                    const destX = (N((S(letterOf(dest, 1)) + S((S(letterOf(dest, 2)) + S(letterOf(dest, 3)))))) - N(500));
+                    const destY = (N((S(letterOf(dest, 4)) + S((S(letterOf(dest, 5)) + S(letterOf(dest, 6)))))) - N(500));
+                    G.X = (N(destX) * N(50));
+                    G.Y = (N(destY) * N(50));
+                    G.Wall___object.replace(base + 5, "0");
+                    G.Wall___object.replace(base + 6, "300");
+                    G.Wall___object.replace((N(G.Wall___object.itemNum((S(destX) + S((S("/") + S(destY)))))) + N(5)), "300");
                   }
                 }
               }
             } else {
-              G.Wall___object.replace((N(this.a) + N(5)), "0");
+              G.Wall___object.replace(base + 5, "0");
             }
           }
-          if (B(equals(this.c, "04"))) {
-            if (B((B((compare(mathop("abs", this.IDX), "75") < 0)) && B((compare(mathop("abs", this.IDY), "75") < 0))))) {
-              yield* this.CSM_menu("2", "160", "M", "5");
-            } else {
-              yield* this.CSM_menu("2", "520", "M", "5");
-            }
+          if (B(equals(type, "04"))) {
+            const near = B(compare(mathop("abs", this.IDX), "75") < 0) && B(compare(mathop("abs", this.IDY), "75") < 0);
+            yield* this.CSM_menu("2", near ? "160" : "520", "M", "5");
           }
-          if (B(equals(this.c, "05"))) {
-            if (B((B((compare(mathop("abs", this.IDX), "25") < 0)) && B((compare(mathop("abs", this.IDY), "75") < 0))))) {
-              yield* this.CSM_menu("95", "160", "M", "4");
-            } else {
-              yield* this.CSM_menu("95", "520", "M", "4");
-            }
+          if (B(equals(type, "05"))) {
+            const near = B(compare(mathop("abs", this.IDX), "25") < 0) && B(compare(mathop("abs", this.IDY), "75") < 0);
+            yield* this.CSM_menu("95", near ? "160" : "520", "M", "4");
           }
-          if (B(equals(this.c, "11"))) {
-            if (B((B((compare(mathop("abs", this.IDX), "75") < 0)) && B((compare(mathop("abs", this.IDY), "75") < 0))))) {
+          if (B(equals(type, "11"))) {
+            // ロッカー: 近づいたら所持武器をサブ武器が前へ来るよう並べ替える（1 回だけ）
+            if (B(compare(mathop("abs", this.IDX), "75") < 0) && B(compare(mathop("abs", this.IDY), "75") < 0)) {
               if (B(equals(G.Menu.item(19), "0"))) {
-                this.d = G.Got_weapon.length;
-                this.f = "0";
-                const _cnt96 = Math.max(0, Math.floor(N(G.Got_weapon.length)));
-                for (let _rep96 = 0; _rep96 < _cnt96; _rep96++) {
-                  this.e = (N(S(G.Item_list.item((N(G.Weapon.item(G.Weapon_name.itemNum(G.Got_weapon.item(this.d)))) + N(1)))).toLowerCase().includes(S("サブ").toLowerCase())) + N(0));
-                  if (B(equals(this.e, "1"))) {
-                    G.Got_weapon.insert(G.Got_weapon.item(this.d), (N((N(G.Got_weapon.length) - N(this.f))) + N(1)));
-                    G.Got_weapon.delete(this.d);
-                    this.f = N(this.f) + N(1);
+                let d = G.Got_weapon.length;
+                let moved: any = "0";
+                const count = Math.max(0, Math.floor(N(G.Got_weapon.length)));
+                for (let k = 0; k < count; k++) {
+                  const isSub = (N(S(G.Item_list.item((N(G.Weapon.item(G.Weapon_name.itemNum(G.Got_weapon.item(d)))) + N(1)))).toLowerCase().includes(S("サブ"))) + N(0));
+                  if (B(equals(isSub, "1"))) {
+                    G.Got_weapon.insert(G.Got_weapon.item(d), (N((N(G.Got_weapon.length) - N(moved))) + N(1)));
+                    G.Got_weapon.delete(d);
+                    moved = N(moved) + N(1);
                   }
-                  this.d = N(this.d) + N(-1);
+                  d = N(d) + N(-1);
                   if (!this.rt.warpActive) yield;
                 }
-                G.Menu.replace(25, (N(G.Got_weapon.length) - N(this.f)));
+                G.Menu.replace(25, (N(G.Got_weapon.length) - N(moved)));
                 G.Menu.replace(26, "0");
                 G.Menu.replace(27, "0");
                 G.Menu.replace(19, "5");
@@ -5443,61 +5448,59 @@ export class Pen_All extends Sprite {
               }
             }
           }
-          if (B(equals(this.c, "16"))) {
-            if (B((B((compare(mathop("abs", this.IDX), "75") < 0)) && B((compare(mathop("abs", this.IDY), "75") < 0))))) {
-              yield* this.CSM_menu("86", "160", "M", "4");
-            } else {
-              yield* this.CSM_menu("86", "520", "M", "4");
-            }
+          if (B(equals(type, "16"))) {
+            const near = B(compare(mathop("abs", this.IDX), "75") < 0) && B(compare(mathop("abs", this.IDY), "75") < 0);
+            yield* this.CSM_menu("86", near ? "160" : "520", "M", "4");
           }
-          if (B(equals(this.c, "17"))) {
-            if (B((B((compare(mathop("abs", this.IDX), "75") < 0)) && B((compare(mathop("abs", this.IDY), "25") < 0))))) {
-              yield* this.CSM_menu("94", "160", "M", "4");
-            } else {
-              yield* this.CSM_menu("94", "520", "M", "4");
-            }
+          if (B(equals(type, "17"))) {
+            const near = B(compare(mathop("abs", this.IDX), "75") < 0) && B(compare(mathop("abs", this.IDY), "25") < 0);
+            yield* this.CSM_menu("94", near ? "160" : "520", "M", "4");
           }
         }
-        if (B(S("20 21 22 23 24 28").toLowerCase().includes(S(this.c).toLowerCase()))) {
-          G.Wall___object.replace((N(this.a) + N(6)), (N(G.Wall___object.item((N(this.a) + N(6)))) - N(G.FPS_temp)));
+        if (B(S("20 21 22 23 24 28").includes(S(type)))) {
+          G.Wall___object.replace(base + 6, (N(G.Wall___object.item(base + 6)) - N(G.FPS_temp)));
         }
         this.a = N(this.a) + N(7);
         if (!this.rt.warpActive) yield;
       }
-      this.c = (N(G.X) - N(G.Menu.item(10)));
-      this.d = (N(G.Y) - N(G.Menu.item(11)));
-      this.b = (N(mathop("abs", this.c)) + N(mathop("abs", this.d)));
-      if (B((B((B((compare(G.FPS, "15") < 0)) || B((compare("1.5", (N(mathop("abs", G.Speed_x)) + N(mathop("abs", G.Speed_y)))) < 0)))) || B((compare(this.b, "100") < 0))))) {
-        if (B((B((compare("10", (N(mathop("abs", G.Speed_x)) + N(mathop("abs", G.Speed_y)))) < 0)) && B((compare("100", this.b) < 0))))) {
+      // 移動補正: 前フレーム位置からの差分を 1 ずつ刻んで Fix position に通す
+      let dx = (N(G.X) - N(G.Menu.item(10)));
+      let dy = (N(G.Y) - N(G.Menu.item(11)));
+      const total = (N(mathop("abs", dx)) + N(mathop("abs", dy)));
+      const speedSum = (N(mathop("abs", G.Speed_x)) + N(mathop("abs", G.Speed_y)));
+      if (B(compare(G.FPS, "15") < 0) || B(compare("1.5", speedSum) < 0) || B(compare(total, "100") < 0)) {
+        if (B(compare("10", speedSum) < 0) && B(compare("100", total) < 0)) {
+          // 速すぎる移動は前位置へ戻す（壁抜け・テレポート対策）
           G.X = G.Menu.item(10);
           G.Y = G.Menu.item(11);
         } else {
-          if (B((B((compare("7", (N(mathop("abs", this.c)) / N(G.FPS_temp))) < 0)) || B((compare("7", (N(mathop("abs", this.d)) / N(G.FPS_temp))) < 0))))) {
-            if (B((compare("15", this.b) < 0))) {
+          if (B(compare("7", (N(mathop("abs", dx)) / N(G.FPS_temp))) < 0) || B(compare("7", (N(mathop("abs", dy)) / N(G.FPS_temp))) < 0)) {
+            if (B(compare("15", total) < 0)) {
               yield* this.Get_mission_point("Dash", "15");
             } else {
-              yield* this.Get_mission_point("Dash", this.b);
+              yield* this.Get_mission_point("Dash", total);
             }
           }
-          this.b = mathop("ceiling", (N(this.b) / N(1)));
-          this.f = (N(this.c) / N(this.b));
-          this.g = (N(this.d) / N(this.b));
-          if (B(equals(this.c, "0"))) {
-            this.c = (N((N((compare(mod(G.X, 50), "25") < 0)) * N(2))) - N(1));
+          const steps = mathop("ceiling", (N(total) / N(1)));
+          this.f = (N(dx) / N(steps));
+          this.g = (N(dy) / N(steps));
+          if (B(equals(dx, "0"))) {
+            dx = (N((N((compare(mod(G.X, 50), "25") < 0)) * N(2))) - N(1));
           } else {
-            this.c = (N(this.c) / N(mathop("abs", this.c)));
+            dx = (N(dx) / N(mathop("abs", dx)));
           }
-          if (B(equals(this.d, "0"))) {
-            this.d = (N((N((compare(mod(G.Y, 50), "25") < 0)) * N(2))) - N(1));
+          if (B(equals(dy, "0"))) {
+            dy = (N((N((compare(mod(G.Y, 50), "25") < 0)) * N(2))) - N(1));
           } else {
-            this.d = (N(this.d) / N(mathop("abs", this.d)));
+            dy = (N(dy) / N(mathop("abs", dy)));
           }
           G.X = G.Menu.item(10);
           G.Y = G.Menu.item(11);
-          yield* this.Fix_position(this.b, (N(this.Temp1_2.item(3)) * N(50)), (N(this.Temp1_2.item(4)) * N(50)), (N((N((compare("0", this.c) < 0)) * N(30))) - N(15)), (N((N((compare("0", this.d) < 0)) * N(30))) - N(15)));
+          yield* this.Fix_position(steps, (N(this.Temp1_2.item(3)) * N(50)), (N(this.Temp1_2.item(4)) * N(50)), (N((N((compare("0", dx) < 0)) * N(30))) - N(15)), (N((N((compare("0", dy) < 0)) * N(30))) - N(15)));
         }
       }
-      if (B((compare("0", G.Menu.item(14)) < 0))) {
+      // カメラ: シェイク中（Menu[14] > 0）は乱数を足してカウンタを減らす
+      if (B(compare("0", G.Menu.item(14)) < 0)) {
         G.All_camera_x = (N(G.X) + N((N(G.Camera_x) + N(random(-3, 3)))));
         G.All_camera_y = (N(G.Y) + N((N(G.Camera_y) + N(random(-3, 3)))));
         yield* this.CSM_menu("14", "-1", "C", "0");
@@ -5505,13 +5508,12 @@ export class Pen_All extends Sprite {
         G.All_camera_x = (N(G.X) + N(G.Camera_x));
         G.All_camera_y = (N(G.Y) + N(G.Camera_y));
       }
-      if (B((compare("0", this.Laser_sight.length) < 0))) {
+      if (B(compare("0", this.Laser_sight.length) < 0)) {
         G.Laser_sight_length = (N((N(this.Laser_sight.length) * N(50))) - N(5));
       } else {
         G.Laser_sight_length = "0";
       }
   }
-
   // procedure: "Draw inventory [a,b,c] %s %s"
   *Draw_inventory__a_b_c(number: any, v_length: any): ScriptGen {
       this.c = (N(S(G.Inventory_2.item((N(number) + N(2)))).toLowerCase().includes(S("呪い").toLowerCase())) - N(0));
@@ -6206,40 +6208,50 @@ export class Pen_All extends Sprite {
 
   // procedure: "Draw bullet %s %b"
   *Draw_bullet(size: any, Golden_Bot: any): ScriptGen {
+      // 弾・エフェクトの描画と解釈、それに被弾の決済までを担う中核手順。
+      // Bullet_and_effect は 10 フィールドレコード [所有者， 種別， X, Y, 向き， 値1..5]。
+      // 所有者が "0000"（地形・ギミック）か IDs に居る弾だけを処理する:
+      //   コスチューム ":" + 種別 をスタンプし、Bullet_list の振る舞いスクリプトを
+      //   Bullet action で 1 命令ずつ実行する（IF / IF_T_F / IF_ACT が実行ゲート）。
+      // 画面外（|x| か |y| が 5000 超）か所有者不明の弾は解釈せず、
+      //   スクリプトに "Guard" が含まれるか走査だけする（削除ブロックは
+      //   equals("", "0") という常に偽の条件で、原作でも死んでいる）。
+      // 後半は Delete_bullet の削除予約処理と、Bullet_damage / Bomb_damage の決済。
       this.rotationStyle = "all around";
       this.a = "0";
-      const _cnt135 = Math.max(0, Math.floor(N((N(G.Bullet_and_effect.length) / N(10)))));
-      for (let _rep135 = 0; _rep135 < _cnt135; _rep135++) {
-        this.b = "0";
+      const records = Math.max(0, Math.floor(N(G.Bullet_and_effect.length) / N(10)));
+      for (let r = 0; r < records; r++) {
+        const base = N(this.a);
         this.Temp1_2.deleteAll();
-        const _cnt136 = Math.max(0, Math.floor(N(10)));
-        for (let _rep136 = 0; _rep136 < _cnt136; _rep136++) {
-          this.b = N(this.b) + N(1);
-          this.Temp1_2.add(G.Bullet_and_effect.item((N(this.a) + N(this.b))));
+        for (let k = 1; k <= 10; k++) {
+          this.Temp1_2.add(G.Bullet_and_effect.item(base + k));
           if (!this.rt.warpActive) yield;
         }
-        if (B((B(equals(this.Temp1_2.item(1), "0000")) || B(G.IDs.contains(this.Temp1_2.item(1)))))) {
+        const T = this.Temp1_2;
+        if (B(equals(T.item(1), "0000")) || B(G.IDs.contains(T.item(1)))) {
           yield* this.Pen_mode();
-          this.IDX = (N((N(this.Temp1_2.item(3)) - N(G.All_camera_x))) * N(G.Zoom_temp));
-          this.IDY = (N((N(this.Temp1_2.item(4)) - N(G.All_camera_y))) * N(G.Zoom_temp));
-          this.pointInDirection(this.Temp1_2.item(5));
-          if (B((B(equals(this.Temp1_2.item(2), "Money")) && B(equals(this.rt.current("MONTH"), "12"))))) {
+          this.IDX = (N((N(T.item(3)) - N(G.All_camera_x))) * N(G.Zoom_temp));
+          this.IDY = (N((N(T.item(4)) - N(G.All_camera_y))) * N(G.Zoom_temp));
+          this.pointInDirection(T.item(5));
+          if (B(equals(T.item(2), "Money")) && B(equals(this.rt.current("MONTH"), "12"))) {
             this.switchCostume(":Money star");
           } else {
-            this.switchCostume((S(":") + S(this.Temp1_2.item(2))));
+            this.switchCostume((S(":") + S(T.item(2))));
           }
-          if (B((!B(equals(this.costumeNumberName("name"), "Pen"))))) {
+          if (B(!B(equals(this.costumeNumberName("name"), "Pen")))) {
             yield* this.Stamp(this.IDX, this.IDY, size, this.costumeNumberName("name"));
           }
           this.First_number = "-";
           this.First_type = "0";
-          this.b = this.Bullet.item(this.Bullet_name.itemNum(this.Temp1_2.item(2)));
+          this.b = this.Bullet.item(this.Bullet_name.itemNum(T.item(2)));
           this.c = "0";
           this.IF = "0";
           this.IF_ACT = "1";
-          this.Bullet_team_ID = G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(this.Temp1_2.item(1)))) + N(11)));
+          this.Bullet_team_ID = G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(T.item(1)))) + N(11)));
           this.Hit = "0";
-          if (B((B((B((!B(equals(this.Temp1_2.item(1), "0000")))) && B((!B(G.IDs.contains(this.Temp1_2.item(1))))))) || B((B((compare("5000", mathop("abs", this.Temp1_2.item(3))) < 0)) || B((compare("5000", mathop("abs", this.Temp1_2.item(4))) < 0))))))) {
+          const orphan = (B(!B(equals(T.item(1), "0000"))) && B(!B(G.IDs.contains(T.item(1)))))
+            || B(compare("5000", mathop("abs", T.item(3))) < 0) || B(compare("5000", mathop("abs", T.item(4))) < 0);
+          if (orphan) {
             this.d = "0";
             while (!B(equals(G.Bullet_list.item((N(this.b) + N((N(this.c) + N(1))))), ""))) {
               this.c = N(this.c) + N(1);
@@ -6262,22 +6274,19 @@ export class Pen_All extends Sprite {
           }
           this.IF_ACT = "1";
           this.clearEffects();
-          this.b = "0";
-          const _cnt137 = Math.max(0, Math.floor(N(10)));
-          for (let _rep137 = 0; _rep137 < _cnt137; _rep137++) {
-            this.b = N(this.b) + N(1);
-            G.Bullet_and_effect.replace((N(this.a) + N(this.b)), this.Temp1_2.item(this.b));
+          for (let k = 1; k <= 10; k++) {
+            G.Bullet_and_effect.replace(base + k, T.item(k));
             if (!this.rt.warpActive) yield;
           }
         }
         this.a = N(this.a) + N(10);
         if (!this.rt.warpActive) yield;
       }
+      // 削除予約を末尾から処理する（削除で位置がずれないように）
       this.a = this.Delete_bullet.length;
-      const _cnt138 = Math.max(0, Math.floor(N(this.Delete_bullet.length)));
-      for (let _rep138 = 0; _rep138 < _cnt138; _rep138++) {
-        const _cnt139 = Math.max(0, Math.floor(N(10)));
-        for (let _rep139 = 0; _rep139 < _cnt139; _rep139++) {
+      const reservations = Math.max(0, Math.floor(N(this.Delete_bullet.length)));
+      for (let r = 0; r < reservations; r++) {
+        for (let k = 0; k < 10; k++) {
           G.Bullet_and_effect.delete((N(this.Delete_bullet.item(this.a)) + N(1)));
           if (!this.rt.warpActive) yield;
         }
@@ -6285,76 +6294,82 @@ export class Pen_All extends Sprite {
         if (!this.rt.warpActive) yield;
       }
       this.Delete_bullet.deleteAll();
+      // ===== ダメージ決済 =====
+      // b = バフ前の合計、a = バフ後の合計。差分は Block damage ミッションへ
       G.Menu.replace(44, "0");
       this.b = (N(this.Bullet_damage) + N(this.Bomb_damage));
-      if (B((compare("0", this.Bullet_damage) < 0))) {
+      if (B(compare("0", this.Bullet_damage) < 0)) {
         this.Bullet_damage = (N(this.Bullet_damage) * N(G.Buff_effect.item(3)));
-        if (B((compare(this.Bullet_damage, "1") < 0))) {
+        if (B(compare(this.Bullet_damage, "1") < 0)) {
           this.Bullet_damage = "1";
         }
       }
-      if (B((compare("0", this.Bomb_damage) < 0))) {
+      if (B(compare("0", this.Bomb_damage) < 0)) {
         this.Bomb_damage = (N(this.Bomb_damage) * N(G.Buff_effect.item(4)));
-        if (B((compare(this.Bomb_damage, "0") < 0))) {
+        if (B(compare(this.Bomb_damage, "0") < 0)) {
           this.Bomb_damage = "0";
         }
       }
       this.a = (N(this.Bullet_damage) + N(this.Bomb_damage));
       yield* this.Get_mission_point("Block damage", Math.round(N((N(this.b) - N(this.a)))));
-      if (B((B(equals(G.Special_weapon, "1")) && B((compare(this.a, "0") < 0))))) {
+      if (B(equals(G.Special_weapon, "1")) && B(compare(this.a, "0") < 0)) {
         this.a = "0";
       }
-      if (B((!B(equals(this.a, "0"))))) {
-        if (B((B(equals(G.Not_hit, "0")) && B(equals(G.Buff_effect.item(12), "0"))))) {
-          if (B((compare("0", G.Health) < 0))) {
+      if (B(!B(equals(this.a, "0")))) {
+        if (B(equals(G.Not_hit, "0")) && B(equals(G.Buff_effect.item(12), "0"))) {
+          // 本人モード
+          if (B(compare("0", G.Health) < 0)) {
             this.b = G.Health;
-            if (B((compare("0", this.Bullet_damage) < 0))) {
+            if (B(compare("0", this.Bullet_damage) < 0)) {
               G.Menu.replace(44, "1");
               if (B(Golden_Bot)) {
                 yield* this.Put_buff("ブースト", "30");
               }
             }
-            if (B((B((compare("0", G.Shield) < 0)) && B((compare("0", this.a) < 0))))) {
+            if (B(compare("0", G.Shield) < 0) && B(compare("0", this.a) < 0)) {
+              // シールドが全量吸収する（体力は減らない）
               this.rt.soundPlay("2ac5bac411c5e9188ea18a37bc2cffca.wav");
               G.Menu.replace(98, "0");
               G.Shield = N(G.Shield) + N((N(0) - N(this.a)));
-              if (B((compare(G.Shield, "0") < 0))) {
+              if (B(compare(G.Shield, "0") < 0)) {
                 G.Shield = "0";
               }
               G.Health_timer = N(G.Health_timer) + N(this.a);
-              if (B((compare("0", G.Health_timer) < 0))) {
+              if (B(compare("0", G.Health_timer) < 0)) {
                 G.Health_timer = "450";
               }
             } else {
               G.Health = N(G.Health) + N((N(0) - N(this.Bullet_damage)));
               G.Health = N(G.Health) + N((N(0) - N(this.Bomb_damage)));
-              if (B((compare("0", this.a) < 0))) {
+              if (B(compare("0", this.a) < 0)) {
                 this.rt.soundPlay("93d6d2b73d6779247a2eb6a5011deb8a.wav");
                 G.Bush_buff = N(G.Bush_buff) + N((N(this.a) * N(-5)));
-                if (B((compare(G.Health, "0") < 0))) {
+                if (B(compare(G.Health, "0") < 0)) {
                   G.Health = "0";
                 } else {
                   yield* this.Add_combat_data("Damage", Math.round(N(this.a)), this.Hit_ID);
                 }
                 G.Health_timer = N(G.Health_timer) + N(this.a);
-                if (B((compare("0", G.Health_timer) < 0))) {
+                if (B(compare("0", G.Health_timer) < 0)) {
                   G.Health_timer = "450";
                 }
               } else {
+                // 回復側: Max_health で頭打ち
                 this.rt.soundPlay("88c767230588cfacd395d32a7f633994.wav");
-                if (B((compare(G.Max_health, G.Health) < 0))) {
+                if (B(compare(G.Max_health, G.Health) < 0)) {
                   G.Health = G.Max_health;
                 }
               }
             }
-            if (B((compare("699", this.a) < 0))) {
+            if (B(compare("699", this.a) < 0)) {
               this.a = "699";
             }
-            if (B((compare(this.a, "-200") < 0))) {
+            if (B(compare(this.a, "-200") < 0)) {
               this.a = "-200";
             }
-            if (B((compare(G.Health, "1") < 0))) {
-              if (B((compare(G.Menu.item(15), "100") < 0))) {
+            if (B(compare(G.Health, "1") < 0)) {
+              if (B(compare(G.Menu.item(15), "100") < 0)) {
+                // 死亡: 撃破記録・戦績・（SURVIVAL なら）武器ドロップ抽選
                 this.rt.soundPlay("bcd300c69fdc64936c3c55eb90bca3c0.wav");
                 G.My_hit.add((S(this.Hit_ID) + S((S((N(Math.round(N(this.a))) + N(300))) + S("00")))));
                 G.Menu.replace(15, "150");
@@ -6364,20 +6379,19 @@ export class Pen_All extends Sprite {
                 if (B(equals(G.SURVIVAL, "1"))) {
                   this.b = "1";
                   this.Temp1_2.deleteAll();
-                  const _cnt140 = Math.max(0, Math.floor(N(5)));
-                  for (let _rep140 = 0; _rep140 < _cnt140; _rep140++) {
-                    if (B((!B(equals(G.Inventory_2.item(this.b), ""))))) {
+                  for (let s = 0; s < 5; s++) {
+                    if (B(!B(equals(G.Inventory_2.item(this.b), "")))) {
                       this.Temp1_2.add(G.Inventory_2.item(this.b));
                     }
                     this.b = N(this.b) + N(6);
                     if (!this.rt.warpActive) yield;
                   }
                   this.c = random(0, this.Temp1_2.length);
-                  if (B((compare("3", this.c) < 0))) {
+                  if (B(compare("3", this.c) < 0)) {
                     this.c = "3";
                   }
-                  const _cnt141 = Math.max(0, Math.floor(N(this.c)));
-                  for (let _rep141 = 0; _rep141 < _cnt141; _rep141++) {
+                  const drops = Math.max(0, Math.floor(N(this.c)));
+                  for (let s = 0; s < drops; s++) {
                     this.b = random(1, this.Temp1_2.length);
                     G.My_shot.insert((S("7") + S((S(random(0, 9)) + S((S(random(0, 9)) + S((S(random(0, 9)) + S((N(G.Weapon_name.itemNum(this.Temp1_2.item(this.b))) + N(100)))))))))), (N(10) - N(this.c)));
                     this.Temp1_2.delete(this.b);
@@ -6386,7 +6400,10 @@ export class Pen_All extends Sprite {
                 }
               }
             } else {
-              if (B((compare("5", this.a) < 0))) {
+              if (B(compare("5", this.a) < 0)) {
+                // 被弾記録 + 攻撃者キャラ固有のデバフ抽選。
+                // ※この代入で b（体力）がキャラ名に上書きされるため、後段の
+                //   体力変化量は「0 − 被弾後体力」になる（原作のクセ）
                 G.My_hit.add((S(this.Hit_ID) + S((S((N(Math.round(N(this.a))) + N(300))) + S((S(random(0, 9)) + S(random(1, 9))))))));
                 G.Menu.replace(14, "5");
                 this.b = G.Character_2.item((N(G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(this.Hit_ID))) + N(14)))) + N(1)));
@@ -6403,8 +6420,8 @@ export class Pen_All extends Sprite {
               }
             }
             this.b = (N(this.b) - N(G.Health));
-            if (B((!B(equals(this.b, "0"))))) {
-              if (B((compare("0", this.a) < 0))) {
+            if (B(!B(equals(this.b, "0")))) {
+              if (B(compare("0", this.a) < 0)) {
                 G.Menu.replace(6, "1");
                 G.Skill_point = N(G.Skill_point) + N((N(mathop("abs", this.b)) / N(4)));
               } else {
@@ -6418,8 +6435,9 @@ export class Pen_All extends Sprite {
             yield* this.Sound("15");
           }
         } else {
-          if (B((compare("0", this.a) < 0))) {
-            if (B((compare("49", this.a) < 0))) {
+          // ダミーモード: ダミー人形への累積ダメージと数値表示レコード
+          if (B(compare("0", this.a) < 0)) {
+            if (B(compare("49", this.a) < 0)) {
               yield* this.Make_sound(this.Dummy_X, this.Dummy_Y, "重ヒット音");
             } else {
               yield* this.Make_sound(this.Dummy_X, this.Dummy_Y, "軽ヒット音");
@@ -6428,10 +6446,10 @@ export class Pen_All extends Sprite {
           this.a = Math.round(N(this.a));
           this.DPS_counter = N(this.DPS_counter) + N(this.a);
           G.Dummy_damage = N(G.Dummy_damage) + N(this.a);
-          if (B((compare("99999", G.Dummy_damage) < 0))) {
+          if (B(compare("99999", G.Dummy_damage) < 0)) {
             G.Dummy_damage = "99999";
           }
-          if (B((compare(G.Dummy_damage, "-99999") < 0))) {
+          if (B(compare(G.Dummy_damage, "-99999") < 0)) {
             G.Dummy_damage = "-99999";
           }
           G.Bullet_and_effect.add("0");
@@ -6439,7 +6457,7 @@ export class Pen_All extends Sprite {
           G.Bullet_and_effect.add(this.Dummy_X);
           G.Bullet_and_effect.add(this.Dummy_Y);
           G.Bullet_and_effect.add("90");
-          if (B((compare(this.a, "0") < 0))) {
+          if (B(compare(this.a, "0") < 0)) {
             G.Bullet_and_effect.add((S("+") + S(mathop("abs", this.a))));
           } else {
             G.Bullet_and_effect.add(mathop("abs", this.a));
@@ -6447,7 +6465,7 @@ export class Pen_All extends Sprite {
           G.Bullet_and_effect.add((N(70) + N((N(mathop("abs", this.a)) / N(10)))));
           G.Bullet_and_effect.add((N(random(80, 100)) / N(10)));
           G.Bullet_and_effect.add((N(random(-20, 20)) / N(10)));
-          if (B((compare(this.a, "0") < 0))) {
+          if (B(compare(this.a, "0") < 0)) {
             G.Bullet_and_effect.add("60");
           } else {
             G.Bullet_and_effect.add("0");
@@ -6457,9 +6475,10 @@ export class Pen_All extends Sprite {
       this.Bullet_damage = "0";
       this.Bomb_damage = "0";
       yield* this.Pen_mode();
-      if (B((compare(G.X, "400") < 0))) {
+      if (B(compare(G.X, "400") < 0)) {
+        // ロビー側: ダミー人形・バフ一覧・スケジュール（Menu[49] の 2 分周期で 3 巡）を描く
         this.a = (N(mod(mathop("floor", (N(G.Menu.item(49)) / N(120))), 3)) + N(1));
-        if (B((compare("0", G.Menu.item(1)) < 0))) {
+        if (B(compare("0", G.Menu.item(1)) < 0)) {
           this.gotoXY((N((N((N(this.Dummy_X) + N(random(-2, 2)))) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N((N(this.Dummy_Y) + N(random(-2, 2)))) - N(G.All_camera_y))) * N(G.Zoom_temp)));
         } else {
           this.gotoXY((N((N(this.Dummy_X) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(this.Dummy_Y) - N(G.All_camera_y))) * N(G.Zoom_temp)));
@@ -6471,38 +6490,28 @@ export class Pen_All extends Sprite {
         this.stamp();
         yield* this.Stamp((N((N(-650) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(400) - N(G.All_camera_y))) * N(G.Zoom_temp)), size, (S("Schedule") + S(this.a)));
         yield* this.Stamp((N((N(-755) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(480) - N(G.All_camera_y))) * N(G.Zoom_temp)), size, "Display buff");
+        // バフ表示の対応表: [Buff_effect の番号， 表示変換（2/4 は −1、3/4 は符号反転）]
         this.Temp1_2.deleteAll();
         this.Temp2_2.deleteAll();
-        this.Temp1_2.add("1");
-        this.Temp2_2.add("1");
-        this.Temp1_2.add("2");
-        this.Temp2_2.add("2");
-        this.Temp1_2.add("3");
-        this.Temp2_2.add("4");
-        this.Temp1_2.add("4");
-        this.Temp2_2.add("4");
-        this.Temp1_2.add("5");
-        this.Temp2_2.add("2");
-        this.Temp1_2.add("6");
-        this.Temp2_2.add("3");
-        this.Temp1_2.add("8");
-        this.Temp2_2.add("4");
-        this.Temp1_2.add("14");
-        this.Temp2_2.add("2");
+        const buffIdx = ["1", "2", "3", "4", "5", "6", "8", "14"];
+        const buffKind = ["1", "2", "4", "4", "2", "3", "4", "2"];
+        for (let k = 0; k < 8; k++) {
+          this.Temp1_2.add(buffIdx[k]);
+          this.Temp2_2.add(buffKind[k]);
+        }
         this.gotoXY((N((N(-740) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(480) - N(G.All_camera_y))) * N(G.Zoom_temp)));
         this.b = "0";
-        const _cnt142 = Math.max(0, Math.floor(N(8)));
-        for (let _rep142 = 0; _rep142 < _cnt142; _rep142++) {
+        for (let k = 0; k < 8; k++) {
           this.b = N(this.b) + N(1);
           this.c = G.Buff_effect.item(this.Temp1_2.item(this.b));
-          if (B((B(equals(this.Temp2_2.item(this.b), "2")) || B(equals(this.Temp2_2.item(this.b), "4"))))) {
+          if (B(equals(this.Temp2_2.item(this.b), "2")) || B(equals(this.Temp2_2.item(this.b), "4"))) {
             this.c = (N(this.c) - N(1));
           }
-          if (B((B(equals(this.Temp2_2.item(this.b), "3")) || B(equals(this.Temp2_2.item(this.b), "4"))))) {
+          if (B(equals(this.Temp2_2.item(this.b), "3")) || B(equals(this.Temp2_2.item(this.b), "4"))) {
             this.c = (N(0) - N(this.c));
           }
           this.c = Math.round(N((N(this.c) * N(100))));
-          if (B((!B((compare(this.c, "0") < 0))))) {
+          if (B(!B(compare(this.c, "0") < 0))) {
             this.setEffect("BRIGHTNESS", 25);
             this.setEffect("COLOR", 130);
             this.c = (S("+") + S(this.c));
@@ -6518,7 +6527,7 @@ export class Pen_All extends Sprite {
           if (!this.rt.warpActive) yield;
         }
         this.gotoXY((N((N(this.Dummy_X) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N((N(this.Dummy_Y) - N(45))) - N(G.All_camera_y))) * N(G.Zoom_temp)));
-        if (B((compare(G.Dummy_damage, "0") < 0))) {
+        if (B(compare(G.Dummy_damage, "0") < 0)) {
           this.setEffect("COLOR", 60);
           yield* this.Draw_text((S("+") + S(mathop("floor", mathop("abs", G.Dummy_damage)))), (N(80) * N(G.Zoom_temp)), "C", this.x);
           if (B(equals(this.a, "1"))) {
@@ -6533,24 +6542,25 @@ export class Pen_All extends Sprite {
             yield* this.Draw_text((S("DPS:") + S(G.DPS)), (N(80) * N(G.Zoom_temp)), "C", this.x);
           }
         }
+        // ダミーの移動パターン（スケジュール番号で切替。目標へ半分ずつ寄る）
         if (B(equals(this.a, "1"))) {
           this.Dummy_X = N(this.Dummy_X) + N((N((N(-550) - N(this.Dummy_X))) / N(2)));
           this.Dummy_Y = N(this.Dummy_Y) + N((N((N(400) - N(this.Dummy_Y))) / N(2)));
         }
         if (B(equals(this.a, "2"))) {
           this.b = mod((N(G.Menu.item(49)) * N(90)), 800);
-          if (B((compare("400", this.b) < 0))) {
+          if (B(compare("400", this.b) < 0)) {
             this.b = (N((N(0) - N(this.b))) + N(800));
           }
-          if (B((compare("200", this.b) < 0))) {
+          if (B(compare("200", this.b) < 0)) {
             this.Dummy_X = N(this.Dummy_X) + N((N((N((N((N(0) - N(this.b))) - N(150))) - N(this.Dummy_X))) / N(2)));
           } else {
             this.Dummy_X = N(this.Dummy_X) + N((N((N((N(this.b) - N(550))) - N(this.Dummy_X))) / N(2)));
           }
-          if (B((compare(this.b, "100") < 0))) {
+          if (B(compare(this.b, "100") < 0)) {
             this.Dummy_Y = N(this.Dummy_Y) + N((N((N((N(400) - N(this.b))) - N(this.Dummy_Y))) / N(2)));
           } else {
-            if (B((compare(this.b, "300") < 0))) {
+            if (B(compare(this.b, "300") < 0)) {
               this.Dummy_Y = N(this.Dummy_Y) + N((N((N((N(300) + N((N(this.b) - N(100))))) - N(this.Dummy_Y))) / N(2)));
             } else {
               this.Dummy_Y = N(this.Dummy_Y) + N((N((N((N(500) - N((N(this.b) - N(300))))) - N(this.Dummy_Y))) / N(2)));
@@ -6559,31 +6569,31 @@ export class Pen_All extends Sprite {
         }
         if (B(equals(this.a, "3"))) {
           this.b = mod((N(G.Menu.item(49)) * N(90)), 1600);
-          if (B((compare("800", this.b) < 0))) {
+          if (B(compare("800", this.b) < 0)) {
             this.b = (N((N(0) - N(this.b))) + N(1600));
           }
-          if (B((compare(this.b, "200") < 0))) {
+          if (B(compare(this.b, "200") < 0)) {
             this.Dummy_X = N(this.Dummy_X) + N((N((N((N(this.b) - N(550))) - N(this.Dummy_X))) / N(2)));
           } else {
-            if (B((compare("300", this.b) < 0))) {
-              if (B((compare(this.b, "400") < 0))) {
+            if (B(compare("300", this.b) < 0)) {
+              if (B(compare(this.b, "400") < 0)) {
                 this.Dummy_X = N(this.Dummy_X) + N((N((N((N(-50) - N(this.b))) - N(this.Dummy_X))) / N(2)));
               } else {
-                if (B((B((compare("600", this.b) < 0)) && B((compare(this.b, "700") < 0))))) {
+                if (B((compare("600", this.b) < 0)) && B(compare(this.b, "700") < 0)) {
                   this.Dummy_X = N(this.Dummy_X) + N((N((N((N(150) - N(this.b))) - N(this.Dummy_X))) / N(2)));
                 }
               }
             }
           }
-          if (B((compare("200", this.b) < 0))) {
-            if (B((compare(this.b, "300") < 0))) {
+          if (B(compare("200", this.b) < 0)) {
+            if (B(compare(this.b, "300") < 0)) {
               this.Dummy_Y = N(this.Dummy_Y) + N((N((N((N(this.b) + N(200))) - N(this.Dummy_Y))) / N(2)));
             } else {
-              if (B((compare("400", this.b) < 0))) {
-                if (B((compare(this.b, "600") < 0))) {
+              if (B(compare("400", this.b) < 0)) {
+                if (B(compare(this.b, "600") < 0)) {
                   this.Dummy_Y = N(this.Dummy_Y) + N((N((N((N(900) - N(this.b))) - N(this.Dummy_Y))) / N(2)));
                 } else {
-                  if (B((compare("700", this.b) < 0))) {
+                  if (B(compare("700", this.b) < 0)) {
                     this.Dummy_Y = N(this.Dummy_Y) + N((N((N((N(-400) + N(this.b))) - N(this.Dummy_Y))) / N(2)));
                   }
                 }
@@ -6596,7 +6606,6 @@ export class Pen_All extends Sprite {
       this.setEffect("COLOR", 0);
       this.setEffect("BRIGHTNESS", 0);
   }
-
   // procedure: "Step %s %s"
   *Step(speed: any, num: any): ScriptGen {
       if (B(equals(this.IF_ACT, "1"))) {
@@ -11151,151 +11160,160 @@ export class Pen_All extends Sprite {
 
   // procedure: "Draw map object %s %s %s"
   *Draw_map_object(X: any, Y: any, num: any): ScriptGen {
+      // タレット / 車両パッドの状態更新と描画。G.Turrets は 15 フィールドレコードで、
+      // num はその先頭オフセット（0 = 車両パッド、15 = 砲台）。
+      // レコード: [1]=x [2]=y [3]=砲身の現在回転 [4]=仰角（搭載時は所有者 ID が入ることもある）
+      //   [5]=透明度 [6]=車両名 or 仰角の現在値 [7]=タイマー（0..360 で 1 周）
+      //   [8]=目標回転（"-" はアイドル） [9]=射程 [10]=発射クールダウン
+      //   [11]=種別（Cannon / Missile） [12..13]=目標位置 [14]=リロード量
+      // Temp1_2 へコピーして処理し、最後に書き戻す。引数 X/Y は描画用の画面座標。
       this.Temp1_2.deleteAll();
-      this.a = "0";
-      const _cnt233 = Math.max(0, Math.floor(N(15)));
-      for (let _rep233 = 0; _rep233 < _cnt233; _rep233++) {
-        this.a = N(this.a) + N(1);
-        this.Temp1_2.add(G.Turrets.item((N(num) + N(this.a))));
+      for (let k = 1; k <= 15; k++) {
+        this.Temp1_2.add(G.Turrets.item((N(num) + N(k))));
         if (!this.rt.warpActive) yield;
       }
+      const T = this.Temp1_2;
       if (B(equals(this.rt.username, "uk-400"))) {
         if (B(this.rt.keyIsPressed(S("m")))) {
-          this.Temp1_2.replace(7, (N(this.Temp1_2.item(7)) + N((N(5) * N(G.FPS_temp)))));
+          T.replace(7, (N(T.item(7)) + N((N(5) * N(G.FPS_temp)))));
         }
       }
       if (B(equals(num, "0"))) {
-        if (B((B(equals(G.Menu.item(73), "-")) && B((B(equals(this.rt.username, "uk-400")) || B((compare("3", G.Active_players) < 0))))))) {
-          this.Temp1_2.replace(7, (N(this.Temp1_2.item(7)) + N((N(0.133) * N(G.FPS_temp)))));
+        // 車両パッド: 操作者（Menu[73]）が居ない間タイマーが進む
+        if (B(equals(G.Menu.item(73), "-")) && B((B(equals(this.rt.username, "uk-400")) || B(compare("3", G.Active_players) < 0)))) {
+          T.replace(7, (N(T.item(7)) + N((N(0.133) * N(G.FPS_temp)))));
         } else {
-          this.Temp1_2.replace(3, "90");
-          this.Temp1_2.replace(4, "83");
-          this.Temp1_2.replace(7, "0");
+          T.replace(3, "90");
+          T.replace(4, "83");
+          T.replace(7, "0");
         }
-        if (B((compare("360", this.Temp1_2.item(7)) < 0))) {
-          if (B((B(equals(Math.round(N((N(this.Temp1_2.item(1)) / N(50)))), Math.round(N((N(G.X) / N(50)))))) && B(equals(Math.round(N((N(this.Temp1_2.item(2)) / N(50)))), Math.round(N((N(G.Y) / N(50))))))))) {
-            if (B((compare("0", G.Health) < 0))) {
+        if (B(compare("360", T.item(7)) < 0)) {
+          // 搭乗: 同じグリッドセルに居て体力があれば車両の武器セットへ乗り換える
+          if (B(equals(Math.round(N((N(T.item(1)) / N(50)))), Math.round(N((N(G.X) / N(50))))))
+              && B(equals(Math.round(N((N(T.item(2)) / N(50)))), Math.round(N((N(G.Y) / N(50))))))) {
+            if (B(compare("0", G.Health) < 0)) {
               G.Object_trigger = (S((N(num) / N(10))) + S("100000"));
-              this.a = G.Special_weapon_2.itemNum(this.Temp1_2.item(6));
-              G.Max_health = Math.round(N((N(G.Character_2.item((N(G.Character) + N(4)))) * N(G.Special_weapon_2.item((N(this.a) + N(1)))))));
+              let sw = G.Special_weapon_2.itemNum(T.item(6));
+              G.Max_health = Math.round(N((N(G.Character_2.item((N(G.Character) + N(4)))) * N(G.Special_weapon_2.item((N(sw) + N(1)))))));
               G.Health = G.Max_health;
               G.Temp_inventory.deleteAll();
-              this.b = "0";
-              const _cnt234 = Math.max(0, Math.floor(N(31)));
-              for (let _rep234 = 0; _rep234 < _cnt234; _rep234++) {
-                this.b = N(this.b) + N(1);
-                G.Temp_inventory.add(G.Inventory_2.item(this.b));
+              for (let k = 1; k <= 31; k++) {
+                G.Temp_inventory.add(G.Inventory_2.item(k));
                 if (!this.rt.warpActive) yield;
               }
               G.Special_weapon = "1";
               G.Inventory_2.deleteAll();
-              const _cnt235 = Math.max(0, Math.floor(N(5)));
-              for (let _rep235 = 0; _rep235 < _cnt235; _rep235++) {
+              for (let s = 0; s < 5; s++) {
                 G.Inventory_2.add("");
                 G.Inventory_2.add("");
-                const _cnt236 = Math.max(0, Math.floor(N(4)));
-                for (let _rep236 = 0; _rep236 < _cnt236; _rep236++) {
+                for (let k = 0; k < 4; k++) {
                   G.Inventory_2.add("0");
                   if (!this.rt.warpActive) yield;
                 }
                 if (!this.rt.warpActive) yield;
               }
               G.Inventory_2.add("1");
-              this.a = N(this.a) + N(2);
-              this.b = "0";
-              const _cnt237 = Math.max(0, Math.floor(N(G.Special_weapon_2.item(this.a))));
-              for (let _rep237 = 0; _rep237 < _cnt237; _rep237++) {
-                this.a = N(this.a) + N(1);
-                G.Inventory_2.replace((N(this.b) + N(1)), G.Special_weapon_2.item(this.a));
-                this.c = G.Item_list.item((N(G.Weapon.item(G.Weapon_name.itemNum(G.Special_weapon_2.item(this.a)))) + N(1)));
-                G.Inventory_2.replace((N(this.b) + N(2)), this.c);
-                this.d = G.Item_list.item((N(G.Weapon.item(G.Weapon_name.itemNum(G.Special_weapon_2.item(this.a)))) + N(2)));
-                if (B(S(this.c).toLowerCase().includes(S("サブ").toLowerCase()))) {
-                  G.Inventory_2.replace((N(this.b) + N(3)), (N(this.d) * N(G.Item_list.item((N(G.Weapon.item(G.Weapon_name.itemNum(G.Special_weapon_2.item(this.a)))) + N(4))))));
+              sw = N(sw) + N(2);
+              let slot: any = "0";
+              const weapons = Math.max(0, Math.floor(N(G.Special_weapon_2.item(sw))));
+              for (let w = 0; w < weapons; w++) {
+                sw = N(sw) + N(1);
+                const wname = G.Special_weapon_2.item(sw);
+                G.Inventory_2.replace((N(slot) + N(1)), wname);
+                const wtype = G.Item_list.item((N(G.Weapon.item(G.Weapon_name.itemNum(wname))) + N(1)));
+                G.Inventory_2.replace((N(slot) + N(2)), wtype);
+                const capacity = G.Item_list.item((N(G.Weapon.item(G.Weapon_name.itemNum(wname))) + N(2)));
+                if (B(S(wtype).toLowerCase().includes(S("サブ")))) {
+                  G.Inventory_2.replace((N(slot) + N(3)), (N(capacity) * N(G.Item_list.item((N(G.Weapon.item(G.Weapon_name.itemNum(wname))) + N(4))))));
                 } else {
-                  G.Inventory_2.replace((N(this.b) + N(3)), this.d);
+                  G.Inventory_2.replace((N(slot) + N(3)), capacity);
                 }
-                G.Inventory_2.replace((N(this.b) + N(4)), this.d);
-                this.b = N(this.b) + N(6);
+                G.Inventory_2.replace((N(slot) + N(4)), capacity);
+                slot = N(slot) + N(6);
                 if (!this.rt.warpActive) yield;
               }
-              this.Temp1_2.replace(5, "0");
-              this.Temp1_2.replace(7, "0");
+              T.replace(5, "0");
+              T.replace(7, "0");
               G.Menu.replace(35, "0");
               G.Menu.replace(36, "0");
               yield* this.Put_buff("平和", "90");
             }
           }
-          if (B((compare(this.Temp1_2.item(4), "82") < 0))) {
-            this.Temp1_2.replace(4, (N(this.Temp1_2.item(4)) + N((N(2) * N(G.FPS_temp)))));
+          if (B(compare(T.item(4), "82") < 0)) {
+            T.replace(4, (N(T.item(4)) + N((N(2) * N(G.FPS_temp)))));
           } else {
-            this.Temp1_2.replace(4, "82");
+            T.replace(4, "82");
           }
         } else {
-          if (B((compare("348.933", this.Temp1_2.item(7)) < 0))) {
-            if (B((compare("17", this.Temp1_2.item(4)) < 0))) {
-              this.Temp1_2.replace(4, (N(this.Temp1_2.item(4)) + N((N(-2) * N(G.FPS_temp)))));
+          if (B(compare("348.933", T.item(7)) < 0)) {
+            // 搭乗直前: 仰角を 17 へ倒し、透明度を 100 へ
+            if (B(compare("17", T.item(4)) < 0)) {
+              T.replace(4, (N(T.item(4)) + N((N(-2) * N(G.FPS_temp)))));
             } else {
-              this.Temp1_2.replace(4, "17");
-              if (B((compare(this.Temp1_2.item(5), "100") < 0))) {
-                this.Temp1_2.replace(5, (N(this.Temp1_2.item(5)) + N((N(2) * N(G.FPS_temp)))));
+              T.replace(4, "17");
+              if (B(compare(T.item(5), "100") < 0)) {
+                T.replace(5, (N(T.item(5)) + N((N(2) * N(G.FPS_temp)))));
               } else {
-                this.Temp1_2.replace(5, "100");
+                T.replace(5, "100");
               }
             }
           } else {
-            if (B((compare(this.Temp1_2.item(7), "90") < 0))) {
-              if (B((compare(this.Temp1_2.item(4), "82") < 0))) {
-                this.Temp1_2.replace(4, (N(this.Temp1_2.item(4)) + N((N(2) * N(G.FPS_temp)))));
+            if (B(compare(T.item(7), "90") < 0)) {
+              if (B(compare(T.item(4), "82") < 0)) {
+                T.replace(4, (N(T.item(4)) + N((N(2) * N(G.FPS_temp)))));
               } else {
-                this.Temp1_2.replace(4, "82");
+                T.replace(4, "82");
               }
             }
           }
         }
       } else {
-        this.Temp1_2.replace(7, (N(this.Temp1_2.item(7)) + N((N(0.25) * N(G.FPS_temp)))));
+        T.replace(7, (N(T.item(7)) + N((N(0.25) * N(G.FPS_temp)))));
         this.c = "0";
-        if (B(equals(this.Temp1_2.item(8), "-"))) {
-          if (B((compare("360", this.Temp1_2.item(7)) < 0))) {
-            if (B((B(equals(Math.round(N((N(this.Temp1_2.item(1)) / N(50)))), Math.round(N((N(G.X) / N(50)))))) && B(equals(Math.round(N((N(this.Temp1_2.item(2)) / N(50)))), Math.round(N((N(G.Y) / N(50))))))))) {
+        if (B(equals(T.item(8), "-"))) {
+          // アイドル: 1 周したら同セルのプレイヤーを検知（c = "1" で接近表示）
+          if (B(compare("360", T.item(7)) < 0)) {
+            if (B(equals(Math.round(N((N(T.item(1)) / N(50)))), Math.round(N((N(G.X) / N(50))))))
+                && B(equals(Math.round(N((N(T.item(2)) / N(50)))), Math.round(N((N(G.Y) / N(50))))))) {
               this.c = "1";
             }
           } else {
-            if (B((compare("328", this.Temp1_2.item(7)) < 0))) {
-              if (B((compare("17", this.Temp1_2.item(4)) < 0))) {
-                this.Temp1_2.replace(4, (N(this.Temp1_2.item(4)) + N((N(-2) * N(G.FPS_temp)))));
+            if (B(compare("328", T.item(7)) < 0)) {
+              // 328..360: 仰角 17 → 透明度 100 → 回転 90 の順に段階リセット
+              if (B(compare("17", T.item(4)) < 0)) {
+                T.replace(4, (N(T.item(4)) + N((N(-2) * N(G.FPS_temp)))));
               } else {
-                this.Temp1_2.replace(4, "17");
-                if (B((compare(this.Temp1_2.item(5), "100") < 0))) {
-                  this.Temp1_2.replace(5, (N(this.Temp1_2.item(5)) + N((N(2) * N(G.FPS_temp)))));
+                T.replace(4, "17");
+                if (B(compare(T.item(5), "100") < 0)) {
+                  T.replace(5, (N(T.item(5)) + N((N(2) * N(G.FPS_temp)))));
                 } else {
-                  this.Temp1_2.replace(5, "100");
-                  if (B((compare(this.Temp1_2.item(6), "90") < 0))) {
-                    this.Temp1_2.replace(6, (N(this.Temp1_2.item(6)) + N((N(2) * N(G.FPS_temp)))));
+                  T.replace(5, "100");
+                  if (B(compare(T.item(6), "90") < 0)) {
+                    T.replace(6, (N(T.item(6)) + N((N(2) * N(G.FPS_temp)))));
                   } else {
-                    this.Temp1_2.replace(6, "90");
+                    T.replace(6, "90");
                   }
                 }
               }
             } else {
-              if (B((compare(this.Temp1_2.item(7), "120") < 0))) {
-                if (B((compare("0", this.Temp1_2.item(14)) < 0))) {
-                  this.Temp1_2.replace(14, (N(this.Temp1_2.item(14)) + N((N(-0.8) * N(G.FPS_temp)))));
+              if (B(compare(T.item(7), "120") < 0)) {
+                // ..120: リロード → 仰角 → 透明度 → 82 の順に段階リセット
+                if (B(compare("0", T.item(14)) < 0)) {
+                  T.replace(14, (N(T.item(14)) + N((N(-0.8) * N(G.FPS_temp)))));
                 } else {
-                  this.Temp1_2.replace(14, "0");
-                  if (B((compare("0", this.Temp1_2.item(6)) < 0))) {
-                    this.Temp1_2.replace(6, (N(this.Temp1_2.item(6)) + N((N(-2) * N(G.FPS_temp)))));
+                  T.replace(14, "0");
+                  if (B(compare("0", T.item(6)) < 0)) {
+                    T.replace(6, (N(T.item(6)) + N((N(-2) * N(G.FPS_temp)))));
                   } else {
-                    this.Temp1_2.replace(6, "0");
-                    if (B((compare("0", this.Temp1_2.item(5)) < 0))) {
-                      this.Temp1_2.replace(5, (N(this.Temp1_2.item(5)) + N((N(-2) * N(G.FPS_temp)))));
+                    T.replace(6, "0");
+                    if (B(compare("0", T.item(5)) < 0)) {
+                      T.replace(5, (N(T.item(5)) + N((N(-2) * N(G.FPS_temp)))));
                     } else {
-                      this.Temp1_2.replace(5, "0");
-                      if (B((compare(this.Temp1_2.item(4), "82") < 0))) {
-                        this.Temp1_2.replace(4, (N(this.Temp1_2.item(4)) + N((N(2) * N(G.FPS_temp)))));
+                      T.replace(5, "0");
+                      if (B(compare(T.item(4), "82") < 0)) {
+                        T.replace(4, (N(T.item(4)) + N((N(2) * N(G.FPS_temp)))));
                       } else {
-                        this.Temp1_2.replace(4, "82");
+                        T.replace(4, "82");
                       }
                     }
                   }
@@ -11304,87 +11322,90 @@ export class Pen_All extends Sprite {
             }
           }
         } else {
-          if (B((compare("-1", this.Temp1_2.item(10)) < 0))) {
-            this.b = "0";
-            this.a = mod((N((N(this.Temp1_2.item(8)) - N(this.Temp1_2.item(3)))) + N(180)), 360);
-            if (B((compare(mathop("abs", (N(this.a) - N(180))), mathop("ceiling", (N(2) * N(G.FPS_temp)))) < 0))) {
-              this.Temp1_2.replace(3, this.Temp1_2.item(8));
-              this.b = N(this.b) + N(1);
-              if (B(equals(this.Temp1_2.item(11), "Missile"))) {
-                this.Temp1_2.replace(14, (N(this.Temp1_2.item(14)) + N((N(0.8) * N(G.FPS_temp)))));
-                if (B((compare("60", this.Temp1_2.item(14)) < 0))) {
-                  this.Temp1_2.replace(14, "60");
-                  this.Temp1_2.replace(10, "-1");
+          if (B(compare("-1", T.item(10)) < 0)) {
+            // 照準中: 砲身（3）と仰角（6、Cannon のみ）を目標（8 / 10）へ回す
+            let aligned: any = "0";
+            let diff = mod((N((N(T.item(8)) - N(T.item(3)))) + N(180)), 360);
+            if (B(compare(mathop("abs", (N(diff) - N(180))), mathop("ceiling", (N(2) * N(G.FPS_temp)))) < 0)) {
+              T.replace(3, T.item(8));
+              aligned = N(aligned) + N(1);
+              if (B(equals(T.item(11), "Missile"))) {
+                T.replace(14, (N(T.item(14)) + N((N(0.8) * N(G.FPS_temp)))));
+                if (B(compare("60", T.item(14)) < 0)) {
+                  T.replace(14, "60");
+                  T.replace(10, "-1");
                 }
               }
             } else {
-              if (B((compare("180", this.a) < 0))) {
-                this.Temp1_2.replace(3, (N(this.Temp1_2.item(3)) + N((N(2) * N(G.FPS_temp)))));
+              if (B(compare("180", diff) < 0)) {
+                T.replace(3, (N(T.item(3)) + N((N(2) * N(G.FPS_temp)))));
               } else {
-                this.Temp1_2.replace(3, (N(this.Temp1_2.item(3)) - N((N(2) * N(G.FPS_temp)))));
+                T.replace(3, (N(T.item(3)) - N((N(2) * N(G.FPS_temp)))));
               }
             }
-            if (B(equals(this.Temp1_2.item(11), "Cannon"))) {
-              this.a = mod((N((N(this.Temp1_2.item(10)) - N(this.Temp1_2.item(6)))) + N(180)), 360);
-              if (B((compare(mathop("abs", (N(this.a) - N(180))), mathop("ceiling", (N(2) * N(G.FPS_temp)))) < 0))) {
-                this.Temp1_2.replace(6, this.Temp1_2.item(10));
-                this.b = N(this.b) + N(1);
+            if (B(equals(T.item(11), "Cannon"))) {
+              diff = mod((N((N(T.item(10)) - N(T.item(6)))) + N(180)), 360);
+              if (B(compare(mathop("abs", (N(diff) - N(180))), mathop("ceiling", (N(2) * N(G.FPS_temp)))) < 0)) {
+                T.replace(6, T.item(10));
+                aligned = N(aligned) + N(1);
               } else {
-                if (B((compare("180", this.a) < 0))) {
-                  this.Temp1_2.replace(6, (N(this.Temp1_2.item(6)) + N((N(2) * N(G.FPS_temp)))));
+                if (B(compare("180", diff) < 0)) {
+                  T.replace(6, (N(T.item(6)) + N((N(2) * N(G.FPS_temp)))));
                 } else {
-                  this.Temp1_2.replace(6, (N(this.Temp1_2.item(6)) - N((N(2) * N(G.FPS_temp)))));
+                  T.replace(6, (N(T.item(6)) - N((N(2) * N(G.FPS_temp)))));
                 }
               }
-              if (B(equals(this.b, "2"))) {
-                this.Temp1_2.replace(10, "-1");
+              if (B(equals(aligned, "2"))) {
+                T.replace(10, "-1");
               }
             }
           } else {
-            this.a = this.Temp1_2.item(10);
-            this.Temp1_2.replace(10, (N(this.Temp1_2.item(10)) - N(G.FPS_temp)));
-            if (B(equals(this.Temp1_2.item(11), "Cannon"))) {
-              if (B((compare(this.Temp1_2.item(10), "-60") < 0))) {
+            // 発射カウントダウン: item10 が下限を割ったら撃つ
+            const savedCd = T.item(10);
+            T.replace(10, (N(T.item(10)) - N(G.FPS_temp)));
+            if (B(equals(T.item(11), "Cannon"))) {
+              if (B(compare(T.item(10), "-60") < 0)) {
                 this.rt.soundPlay("e8c28ed5ac4a2e7c4a12bef8fffcfded.wav");
-                G.Bullet_and_effect.add(this.Temp1_2.item(4));
+                G.Bullet_and_effect.add(T.item(4));
                 G.Bullet_and_effect.add("迫撃砲弾");
-                G.Bullet_and_effect.add(this.Temp1_2.item(1));
-                G.Bullet_and_effect.add(this.Temp1_2.item(2));
-                G.Bullet_and_effect.add(this.Temp1_2.item(3));
-                G.Bullet_and_effect.add((N(mathop("sin", this.Temp1_2.item(6))) * N(this.Temp1_2.item(9))));
-                G.Bullet_and_effect.add((N((N(mathop("cos", this.Temp1_2.item(6))) * N(this.Temp1_2.item(9)))) / N(2)));
+                G.Bullet_and_effect.add(T.item(1));
+                G.Bullet_and_effect.add(T.item(2));
+                G.Bullet_and_effect.add(T.item(3));
+                G.Bullet_and_effect.add((N(mathop("sin", T.item(6))) * N(T.item(9))));
+                G.Bullet_and_effect.add((N((N(mathop("cos", T.item(6))) * N(T.item(9)))) / N(2)));
                 G.Bullet_and_effect.add("100");
                 G.Bullet_and_effect.add("0");
                 G.Bullet_and_effect.add("0");
-                this.Temp1_2.replace(4, "17");
-                this.Temp1_2.replace(8, "-");
+                T.replace(4, "17");
+                T.replace(8, "-");
               }
             } else {
-              if (B((compare(this.Temp1_2.item(10), "-15") < 0))) {
-                this.Temp1_2.replace(10, (N(this.Temp1_2.item(10)) - N(G.FPS_temp)));
-                this.b = (N((compare(mod((N(this.Temp1_2.item(10)) + N(5)), 10), mod((N(this.a) + N(5)), 10)) > 0)) + N(0));
-                this.a = (N((compare(mod(this.Temp1_2.item(10), 10), mod(this.a, 10)) > 0)) + N(0));
-                this.d = random(1, 360);
-                this.e = random(0, 400);
-                this.f = (N((N(this.Temp1_2.item(12)) + N((N(mathop("sin", this.d)) * N(this.e))))) - N(this.Temp1_2.item(1)));
-                this.g = (N((N(this.Temp1_2.item(13)) + N((N(mathop("cos", this.d)) * N(this.e))))) - N(this.Temp1_2.item(2)));
-                this.d = (N(mathop("sqrt", (N((N(this.f) * N(this.f))) + N((N(this.g) * N(this.g)))))) / N(20));
-                if (B((compare("0", (N(this.a) + N(this.b))) < 0))) {
+              if (B(compare(T.item(10), "-15") < 0)) {
+                // ミサイル: 10 フレーム周期の位相が進んだフレームだけ発射する
+                T.replace(10, (N(T.item(10)) - N(G.FPS_temp)));
+                const phaseB = (N((compare(mod((N(T.item(10)) + N(5)), 10), mod((N(savedCd) + N(5)), 10)) > 0)) + N(0));
+                const phaseA = (N((compare(mod(T.item(10), 10), mod(savedCd, 10)) > 0)) + N(0));
+                let ang = random(1, 360);
+                const spread = random(0, 400);
+                const fx = (N((N(T.item(12)) + N((N(mathop("sin", ang)) * N(spread))))) - N(T.item(1)));
+                const gy = (N((N(T.item(13)) + N((N(mathop("cos", ang)) * N(spread))))) - N(T.item(2)));
+                ang = (N(mathop("sqrt", (N((N(fx) * N(fx))) + N((N(gy) * N(gy)))))) / N(20));
+                if (B(compare("0", (N(phaseA) + N(phaseB))) < 0)) {
                   this.rt.soundPlay("8d2b27abe3dd60e5d71132e4ecbbbf20.wav");
-                  G.Bullet_and_effect.add(this.Temp1_2.item(4));
+                  G.Bullet_and_effect.add(T.item(4));
                   G.Bullet_and_effect.add("ミサイル");
-                  G.Bullet_and_effect.add((N((N(this.Temp1_2.item(1)) + N((N(mathop("sin", this.Temp1_2.item(3))) * N(15))))) + N((N(mathop("sin", (N(this.Temp1_2.item(3)) + N(90)))) * N((N(23) - N((N(this.b) * N(46)))))))));
-                  G.Bullet_and_effect.add((N((N(this.Temp1_2.item(2)) + N((N(mathop("cos", this.Temp1_2.item(3))) * N(15))))) + N((N(mathop("cos", (N(this.Temp1_2.item(3)) + N(90)))) * N((N(23) - N((N(this.b) * N(46)))))))));
-                  G.Bullet_and_effect.add(this.Temp1_2.item(3));
-                  G.Bullet_and_effect.add(this.d);
-                  G.Bullet_and_effect.add((N(this.d) / N(2)));
-                  G.Bullet_and_effect.add((N(mathop("atan", (N(this.f) / N(this.g)))) + N((N((compare(this.g, "0") < 0)) * N(180)))));
+                  G.Bullet_and_effect.add((N((N(T.item(1)) + N((N(mathop("sin", T.item(3))) * N(15))))) + N((N(mathop("sin", (N(T.item(3)) + N(90)))) * N((N(23) - N((N(phaseB) * N(46)))))))));
+                  G.Bullet_and_effect.add((N((N(T.item(2)) + N((N(mathop("cos", T.item(3))) * N(15))))) + N((N(mathop("cos", (N(T.item(3)) + N(90)))) * N((N(23) - N((N(phaseB) * N(46)))))))));
+                  G.Bullet_and_effect.add(T.item(3));
+                  G.Bullet_and_effect.add(ang);
+                  G.Bullet_and_effect.add((N(ang) / N(2)));
+                  G.Bullet_and_effect.add((N(mathop("atan", (N(fx) / N(gy)))) + N((N((compare(gy, "0") < 0)) * N(180)))));
                   G.Bullet_and_effect.add("0");
                   G.Bullet_and_effect.add("100");
                 }
-                if (B((compare(this.Temp1_2.item(10), "-165") < 0))) {
-                  this.Temp1_2.replace(4, "17");
-                  this.Temp1_2.replace(8, "-");
+                if (B(compare(T.item(10), "-165") < 0)) {
+                  T.replace(4, "17");
+                  T.replace(8, "-");
                 }
               }
             }
@@ -11396,9 +11417,10 @@ export class Pen_All extends Sprite {
           yield* this.CSM_menu("69", "520", "M", "4");
         }
       }
-      if (B((compare("360", this.Temp1_2.item(7)) < 0))) {
-        this.Temp1_2.replace(7, "360");
+      if (B(compare("360", T.item(7)) < 0)) {
+        T.replace(7, "360");
       }
+      // 描画: 土台の円とタイマーの弧、土台スタンプ、ゲージ
       this.gotoXY(X, Y);
       this.pointInDirection(90);
       this.setPenColor("#000000");
@@ -11407,17 +11429,16 @@ export class Pen_All extends Sprite {
       this.penUp();
       this.setPenColor("#737373");
       this.setPenSize((N(12.3) * N(G.Zoom_temp)));
-      if (B(equals(S(this.Temp1_2.item(4)).length, "4"))) {
+      if (B(equals(S(T.item(4)).length, "4"))) {
         this.b = "17";
       } else {
-        this.b = this.Temp1_2.item(4);
+        this.b = T.item(4);
       }
       this.a = this.b;
       this.c = mathop("floor", (N(this.a) / N(18)));
-      const _cnt238 = Math.max(0, Math.floor(N(2)));
-      for (let _rep238 = 0; _rep238 < _cnt238; _rep238++) {
-        const _cnt239 = Math.max(0, Math.floor(N(this.c)));
-        for (let _rep239 = 0; _rep239 < _cnt239; _rep239++) {
+      for (let side = 0; side < 2; side++) {
+        const ticks = Math.max(0, Math.floor(N(this.c)));
+        for (let k = 0; k < ticks; k++) {
           this.gotoXY((N(X) + N((N(mathop("sin", this.a)) * N((N(43) * N(G.Zoom_temp)))))), (N(Y) + N((N(mathop("cos", this.a)) * N((N(43) * N(G.Zoom_temp)))))));
           this.penDown();
           this.gotoXY((N(X) + N((N(mathop("sin", this.a)) * N((N(-43) * N(G.Zoom_temp)))))), (N(Y) + N((N(mathop("cos", this.a)) * N((N(43) * N(G.Zoom_temp)))))));
@@ -11430,99 +11451,98 @@ export class Pen_All extends Sprite {
       }
       this.penUp();
       yield* this.Stamp(X, Y, (N(100) * N(G.Zoom_temp)), "Turret base");
-      this.a = this.Temp1_2.item(7);
-      if (B((compare("180", this.a) < 0))) {
+      this.a = T.item(7);
+      if (B(compare("180", this.a) < 0)) {
         this.pointInDirection((N(this.a) - N(180)));
         yield* this.Stamp(X, Y, (N(100) * N(G.Zoom_temp)), "Turret gage1");
       } else {
         this.pointInDirection(this.a);
         yield* this.Stamp(X, Y, (N(100) * N(G.Zoom_temp)), "Turret gage2");
       }
-      this.a = (N((N(50) + N((N(this.Temp1_2.item(5)) / N(2))))) * N(G.Zoom_temp));
+      this.a = (N((N(50) + N((N(T.item(5)) / N(2))))) * N(G.Zoom_temp));
       if (B(equals(num, "0"))) {
-        if (B((compare("353.35", this.Temp1_2.item(7)) < 0))) {
+        if (B(compare("353.35", T.item(7)) < 0)) {
           this.rotationStyle = "don't rotate";
-          this.setEffect("GHOST", (N(100) - N(this.Temp1_2.item(5))));
-          if (B(equals(this.Temp1_2.item(6), "戦車"))) {
-            yield* this.Stamp(X, Y, this.a, (S("+") + S(this.Temp1_2.item(6))));
+          this.setEffect("GHOST", (N(100) - N(T.item(5))));
+          if (B(equals(T.item(6), "戦車"))) {
+            yield* this.Stamp(X, Y, this.a, (S("+") + S(T.item(6))));
           } else {
-            yield* this.Stamp(X, Y, (N(this.a) * N((N(1.3) + N((N(mathop("sin", (N(this.rt.timer()) * N(150)))) * N(0.05)))))), (S("+") + S(this.Temp1_2.item(6))));
+            yield* this.Stamp(X, Y, (N(this.a) * N((N(1.3) + N((N(mathop("sin", (N(this.rt.timer()) * N(150)))) * N(0.05)))))), (S("+") + S(T.item(6))));
           }
           this.setEffect("GHOST", 0);
           this.rotationStyle = "all around";
         }
       } else {
         if (B(equals(Math.round(N(this.b)), "17"))) {
-          this.c = (N(this.a) / N(100));
-          this.pointInDirection(this.Temp1_2.item(3));
-          if (B(equals(this.Temp1_2.item(11), "Missile"))) {
-            this.moveSteps((N(-17) * N(this.c)));
+          const scale = (N(this.a) / N(100));
+          this.c = scale;
+          this.pointInDirection(T.item(3));
+          if (B(equals(T.item(11), "Missile"))) {
+            this.moveSteps((N(-17) * N(scale)));
             this.turnLeft(90);
-            this.moveSteps((N((N(20) - N((N(14) / N((N(60) / N(this.Temp1_2.item(14)))))))) * N(this.c)));
+            this.moveSteps((N((N(20) - N((N(14) / N((N(60) / N(T.item(14)))))))) * N(scale)));
             this.turnRight(90);
             this.setPenColor("#5a5a5a");
-            this.setPenSize((N(18) * N(this.c)));
-            const _cnt240 = Math.max(0, Math.floor(N(2)));
-            for (let _rep240 = 0; _rep240 < _cnt240; _rep240++) {
+            this.setPenSize((N(18) * N(scale)));
+            for (let k = 0; k < 2; k++) {
               this.penDown();
-              this.moveSteps((N(34) * N(this.c)));
-              this.moveSteps((N(-34) * N(this.c)));
+              this.moveSteps((N(34) * N(scale)));
+              this.moveSteps((N(-34) * N(scale)));
               this.penUp();
               this.turnRight(90);
-              this.moveSteps((N((N(2) * N((N(20) - N((N(14) / N((N(60) / N(this.Temp1_2.item(14)))))))))) * N(this.c)));
+              this.moveSteps((N((N(2) * N((N(20) - N((N(14) / N((N(60) / N(T.item(14)))))))))) * N(scale)));
               this.turnLeft(90);
               if (!this.rt.warpActive) yield;
             }
             yield* this.Stamp(X, Y, this.a, "Turret2");
-            this.moveSteps((N(17) * N(this.c)));
-            if (B((compare("0", this.Temp1_2.item(14)) < 0))) {
-              this.d = (N(0) - N(this.Temp1_2.item(14)));
-              this.moveSteps((N(this.Temp1_2.item(14)) * N(this.c)));
-              if (B((compare("30", this.Temp1_2.item(14)) < 0))) {
-                if (B(equals(this.Temp1_2.item(14), "60"))) {
+            this.moveSteps((N(17) * N(scale)));
+            if (B(compare("0", T.item(14)) < 0)) {
+              this.d = (N(0) - N(T.item(14)));
+              this.moveSteps((N(T.item(14)) * N(scale)));
+              if (B(compare("30", T.item(14)) < 0)) {
+                if (B(equals(T.item(14), "60"))) {
+                  // 満タン時は目標へ赤い照準線を引く
                   this.setPenColor("#ff0000");
-                  this.setPenSize((N(15) * N(this.c)));
+                  this.setPenSize((N(15) * N(scale)));
                   this.setPenParam(S("transparency"), 100);
                   this.penDown();
                   this.d = this.x;
                   this.e = this.y;
-                  this.gotoXY((N((N(this.Temp1_2.item(12)) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(this.Temp1_2.item(13)) - N(G.All_camera_y))) * N(G.Zoom_temp)));
+                  this.gotoXY((N((N(T.item(12)) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(T.item(13)) - N(G.All_camera_y))) * N(G.Zoom_temp)));
                   this.setPenParam(S("transparency"), 50);
                   this.gotoXY(this.d, this.e);
                   this.penUp();
                 }
                 this.setPenColor("#404040");
-                this.setPenSize((N(10) * N(this.c)));
+                this.setPenSize((N(10) * N(scale)));
                 this.penDown();
-                this.moveSteps((N((N((N(0) - N(this.Temp1_2.item(14)))) + N(30))) * N(this.c)));
+                this.moveSteps((N((N((N(0) - N(T.item(14)))) + N(30))) * N(scale)));
                 this.penUp();
                 this.d = "-30";
               }
               this.setPenColor("#5a5a5a");
-              this.setPenSize((N(15) * N(this.c)));
+              this.setPenSize((N(15) * N(scale)));
               this.penDown();
-              this.moveSteps((N(this.d) * N(this.c)));
+              this.moveSteps((N(this.d) * N(scale)));
               this.penUp();
             }
-            this.moveSteps((N(-24) * N(this.c)));
+            this.moveSteps((N(-24) * N(scale)));
             this.setPenColor("#737373");
-            this.setPenSize((N(20) * N(this.c)));
+            this.setPenSize((N(20) * N(scale)));
             this.penDown();
-            const _cnt241 = Math.max(0, Math.floor(N(20)));
-            for (let _rep241 = 0; _rep241 < _cnt241; _rep241++) {
-              this.moveSteps((N(mathop("sin", this.Temp1_2.item(6))) * N((N(1.2) * N(this.c)))));
-              this.changePenParam(S("brightness"), (N(mathop("cos", this.Temp1_2.item(6))) * N(1.25)));
+            for (let k = 0; k < 20; k++) {
+              this.moveSteps((N(mathop("sin", T.item(6))) * N((N(1.2) * N(scale)))));
+              this.changePenParam(S("brightness"), (N(mathop("cos", T.item(6))) * N(1.25)));
               if (!this.rt.warpActive) yield;
             }
           } else {
             yield* this.Stamp(X, Y, this.a, "Turret1");
             this.setPenColor("#737373");
-            this.setPenSize((N(16) * N(this.c)));
+            this.setPenSize((N(16) * N(scale)));
             this.penDown();
-            const _cnt242 = Math.max(0, Math.floor(N(20)));
-            for (let _rep242 = 0; _rep242 < _cnt242; _rep242++) {
-              this.moveSteps((N(mathop("sin", this.Temp1_2.item(6))) * N((N(2) * N(this.c)))));
-              this.changePenParam(S("brightness"), (N(mathop("cos", this.Temp1_2.item(6))) * N(1.25)));
+            for (let k = 0; k < 20; k++) {
+              this.moveSteps((N(mathop("sin", T.item(6))) * N((N(2) * N(scale)))));
+              this.changePenParam(S("brightness"), (N(mathop("cos", T.item(6))) * N(1.25)));
               if (!this.rt.warpActive) yield;
             }
           }
@@ -11530,20 +11550,16 @@ export class Pen_All extends Sprite {
           this.gotoXY(X, Y);
           this.setPenColor("#000000");
           this.setPenSize((N(70.5) * N(G.Zoom_temp)));
-          this.setPenParam(S("transparency"), this.Temp1_2.item(5));
+          this.setPenParam(S("transparency"), T.item(5));
           this.penDown();
           this.penUp();
         }
       }
-      this.a = "0";
-      const _cnt243 = Math.max(0, Math.floor(N(15)));
-      for (let _rep243 = 0; _rep243 < _cnt243; _rep243++) {
-        this.a = N(this.a) + N(1);
-        G.Turrets.replace((N(num) + N(this.a)), this.Temp1_2.item(this.a));
+      for (let k = 1; k <= 15; k++) {
+        G.Turrets.replace((N(num) + N(k)), T.item(k));
         if (!this.rt.warpActive) yield;
       }
   }
-
   // procedure: "Draw arrow"
   *Draw_arrow(): ScriptGen {
       if (B((compare(G.Tutorial.item(2), "10") < 0))) {
