@@ -20,6 +20,7 @@ interface Thread {
   gen: ScriptGen;
   sprite: Sprite;
   hatKey: string;
+  hatId: number; // どのハット登録から起動したか（ブロードキャストの再起動判定は登録単位）
   done: boolean;
   wakeAt: number; // performance.now() ベース。これより前は再開しない
   waitUntil: (() => boolean) | null;
@@ -291,6 +292,7 @@ class SoundEngine {
 }
 
 interface HatRegistration {
+  id: number;
   sprite: Sprite;
   hatKey: string;
   factory: () => ScriptGen;
@@ -352,12 +354,12 @@ export class Runtime {
   }
 
   registerHat(sprite: Sprite, hatKey: string, factory: () => ScriptGen): void {
-    this.hats.push({ sprite, hatKey, factory });
+    this.hats.push({ id: this.hats.length, sprite, hatKey, factory });
   }
 
-  private startThread(sprite: Sprite, hatKey: string, factory: () => ScriptGen): void {
+  private startThread(hat: HatRegistration): void {
     this.threads.push({
-      gen: factory(), sprite, hatKey,
+      gen: hat.factory(), sprite: hat.sprite, hatKey: hat.hatKey, hatId: hat.id,
       done: false, wakeAt: 0, waitUntil: null, warpDepth: 0,
     });
   }
@@ -384,9 +386,9 @@ export class Runtime {
 
   greenFlag(): void {
     this.threads = [];
-    this.timerStart = performance.now();
+    this.timerStart = this.nowMs();
     for (const hat of this.hats) {
-      if (hat.hatKey === "flag") this.startThread(hat.sprite, hat.hatKey, hat.factory);
+      if (hat.hatKey === "flag") this.startThread(hat);
     }
   }
 
@@ -394,16 +396,17 @@ export class Runtime {
     const key = "broadcast:" + name;
     for (const hat of this.hats) {
       if (hat.hatKey !== key) continue;
-      // 実行中の同ハットは再起動しない（scratch-vm の挙動）
-      const running = this.threads.some((t) => !t.done && t.sprite === hat.sprite && t.hatKey === key);
-      if (!running) this.startThread(hat.sprite, hat.hatKey, hat.factory);
+      // 実行中の同スクリプトは再起動しない（scratch-vm の挙動）。
+      // 判定はハット登録単位: 同じ受け取りハットを持つ別スクリプトは別々に起動する。
+      const running = this.threads.some((t) => !t.done && t.hatId === hat.id);
+      if (!running) this.startThread(hat);
     }
   }
 
   keyPressedEvent(keyName: string): void {
     const key = "key:" + keyName;
     for (const hat of this.hats) {
-      if (hat.hatKey === key) this.startThread(hat.sprite, hat.hatKey, hat.factory);
+      if (hat.hatKey === key) this.startThread(hat);
     }
   }
 
