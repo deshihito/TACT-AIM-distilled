@@ -29,30 +29,33 @@ export function toBoolean(v: SVal): boolean {
   return v !== 0 && !Number.isNaN(v);
 }
 
-function isNumericLike(v: SVal): boolean {
-  if (typeof v === "number") return !Number.isNaN(v);
-  if (typeof v === "boolean") return true;
-  // Number('') === 0 など JS の Number 変換で NaN にならない文字列は数値扱い
-  return !Number.isNaN(Number(v));
-}
-
 /**
- * Scratch の compare: 両方とも数値として読める場合は数値比較、
- * そうでない場合は大文字小文字を無視した文字列比較。
- * 戻り値は a<b で負、a==b で 0、a>b で正。
+ * Scratch の compare（scratch-vm Cast.compare の正確な移植）。
+ * 両方とも数値として読める場合は数値比較、そうでない場合は
+ * 大文字小文字を無視した文字列比較。戻り値は a<b で負、a==b で 0、a>b で正。
+ *
+ * 重要: 空白だけの文字列は Number() で 0 になるが、scratch-vm はこれを
+ * NaN として扱い文字列比較に落とす。そのため "" と "0" は等しくない。
+ * この規則がないと、letter of の終端判定（"" との比較）が "0" の文字で
+ * 誤発し、"0" を含むフィールドのパース（Load map 等）が途中で止まる。
  */
 export function compare(a: SVal, b: SVal): number {
-  if (isNumericLike(a) && isNumericLike(b)) {
-    const na = toNumber(a);
-    const nb = toNumber(b);
-    if (na < nb) return -1;
-    if (na > nb) return 1;
+  let n1 = Number(a);
+  let n2 = Number(b);
+  if (n1 === 0 && String(a).trim().length === 0) {
+    n1 = NaN;
+  } else if (n2 === 0 && String(b).trim().length === 0) {
+    n2 = NaN;
+  }
+  if (Number.isNaN(n1) || Number.isNaN(n2)) {
+    const sa = String(a).toLowerCase();
+    const sb = String(b).toLowerCase();
+    if (sa < sb) return -1;
+    if (sa > sb) return 1;
     return 0;
   }
-  const sa = toString(a).toLowerCase();
-  const sb = toString(b).toLowerCase();
-  if (sa < sb) return -1;
-  if (sa > sb) return 1;
+  if (n1 < n2) return -1;
+  if (n1 > n2) return 1;
   return 0;
 }
 
