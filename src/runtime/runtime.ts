@@ -6,7 +6,7 @@
 // - 非 warp のループ境界では `yield` して次フレームへ回す
 // - warp 手順内ではループ境界で yield しない（画面更新なしで最後まで走る）
 // - wait 系は YieldCmd を返してスケジューラが再開条件を見る
-import { SVal, toNumber, toString } from "./cast.js";
+import { SVal, toNumber, toString, setRngSource } from "./cast.js";
 import { PenLayer, PenState, defaultPenState, setPenColorToColor, setPenParam, changePenParam } from "./pen.js";
 
 export type YieldCmd =
@@ -312,11 +312,34 @@ export class Runtime {
 
   private threads: Thread[] = [];
   private hats: HatRegistration[] = [];
-  private timerStart = performance.now();
+  private timerStart: number | null = null;
   private rafId = 0;
   private lastFrameAt = 0;
   /** 目標 FPS。TurboWarp の既定に合わせて 60（docs 参照、要オラクル実測で校正）。 */
   targetFps = 60;
+
+  // ---- 決定論モード（テスト用） ----
+  // 有効時は仮想時計（1フレーム = 1/60 秒で進行）とシード付き RNG を使い、
+  // 日時は固定エポック（2026-11-21 UTC）から仮想時刻で進む。同一入力列に対して
+  // 状態ダイジェストが完全一致することが Phase 2 の蒸留回帰の前提になる。
+  // greenFlag より前に enableDeterministic() を呼ぶこと。
+  deterministic = false;
+  private virtualNow = 0;
+  private static readonly VIRTUAL_EPOCH = Date.UTC(2026, 10, 21, 0, 0, 0);
+  enableDeterministic(seed = 12345): void {
+    this.deterministic = true;
+    let state = seed >>> 0;
+    setRngSource(() => {
+      state = (state + 0x6d2b79f5) >>> 0;
+      let t = state;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    });
+  }
+  private nowMs(): number {
+    return this.deterministic ? this.virtualNow : performance.now();
+  }
   private unimplementedWarned = new Set<string>();
   currentThread: Thread | null = null;
 
@@ -355,6 +378,7 @@ export class Runtime {
   }
   /** warp 中でも 100ms 以上連続実行したら 1 フレーム譲る（ブラウザ固着防止の安全弁）。 */
   warpBudgetExceeded(): boolean {
+    if (this.deterministic) return false; // 決定論モードでは実時計で譲らない
     return performance.now() - this.stepStartedAt > 100;
   }
 
@@ -399,28 +423,35 @@ export class Runtime {
   }
 
   timer(): number {
-    return (performance.now() - this.timerStart) / 1000;
+    if (this.timerStart === null) this.timerStart = this.nowMs();
+    return (this.nowMs() - this.timerStart) / 1000;
   }
   resetTimer(): void {
-    this.timerStart = performance.now();
+    this.timerStart = this.nowMs();
   }
 
   daysSince2000(): number {
+    if (this.deterministic) {
+      const epoch = Date.UTC(2000, 0, 1);
+      return (Runtime.VIRTUAL_EPOCH + this.virtualNow - epoch) / (24 * 60 * 60 * 1000);
+    }
     const now = new Date();
     const epoch = new Date(2000, 0, 1);
     return (now.getTime() - epoch.getTime()) / (24 * 60 * 60 * 1000);
   }
 
   current(field: string): number {
-    const d = new Date();
+    // 決定論モードでは UTC 基準（通常時はローカル時刻。テスト専用の差異として明示）
+    const d = this.deterministic ? new Date(Runtime.VIRTUAL_EPOCH + this.virtualNow) : new Date();
+    const get = (utc: () => number, local: () => number) => (this.deterministic ? utc() : local());
     switch (field) {
-      case "YEAR": return d.getFullYear();
-      case "MONTH": return d.getMonth() + 1;
-      case "DATE": return d.getDate();
-      case "DAYOFWEEK": return d.getDay() + 1; // 1=日曜
-      case "HOUR": return d.getHours();
-      case "MINUTE": return d.getMinutes();
-      case "SECOND": return d.getSeconds();
+      case "YEAR": return get(() => d.getUTCFullYear(), () => d.getFullYear());
+      case "MONTH": return get(() => d.getUTCMonth(), () => d.getMonth()) + 1;
+      case "DATE": return get(() => d.getUTCDate(), () => d.getDate());
+      case "DAYOFWEEK": return get(() => d.getUTCDay(), () => d.getDay()) + 1; // 1=日曜
+      case "HOUR": return get(() => d.getUTCHours(), () => d.getHours());
+      case "MINUTE": return get(() => d.getUTCMinutes(), () => d.getMinutes());
+      case "SECOND": return get(() => d.getUTCSeconds(), () => d.getSeconds());
       default: return 0;
     }
   }
@@ -451,7 +482,8 @@ export class Runtime {
 
   /** 1フレーム分スレッドを進める。 */
   stepThreads(): void {
-    const now = performance.now();
+    if (this.deterministic) this.virtualNow += 1000 / 60; // 仮想時計は 60fps 固定で進める
+    const now = this.nowMs();
     for (const t of this.threads) {
       if (t.done) continue;
       if (t.wakeAt > now) continue;

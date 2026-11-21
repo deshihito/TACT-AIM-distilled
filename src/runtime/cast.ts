@@ -68,15 +68,24 @@ export function mod(a: SVal, b: SVal): number {
 }
 
 /** Scratch の乱数: 両端とも整数なら整数（両端含む）、そうでなければ実数。 */
+/** 乱数源。ランタイムの決定論モードがシード付き RNG に差し替える。 */
+let rngSource: () => number = Math.random;
+export function setRngSource(fn: () => number): void {
+  rngSource = fn;
+}
+export function rng(): number {
+  return rngSource();
+}
+
 export function random(from: SVal, to: SVal): number {
   const nf = toNumber(from);
   const nt = toNumber(to);
   const lo = Math.min(nf, nt);
   const hi = Math.max(nf, nt);
   if (Number.isInteger(nf) && Number.isInteger(nt)) {
-    return lo + Math.floor(Math.random() * (hi - lo + 1));
+    return lo + Math.floor(rng() * (hi - lo + 1));
   }
-  return lo + Math.random() * (hi - lo);
+  return lo + rng() * (hi - lo);
 }
 
 const MATHOPS: Record<string, (n: number) => number> = {

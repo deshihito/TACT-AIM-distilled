@@ -1,6 +1,6 @@
 // Scratch のリスト（1始まり、特殊インデックス "all" / "last" / "random" 対応）。
 // 参照: scratch-vm のリスト操作セマンティクス。
-import { SVal, toNumber, toString, equals } from "./cast.js";
+import { SVal, toNumber, toString, equals, rng } from "./cast.js";
 
 export class SList {
   items: SVal[] = [];
@@ -16,7 +16,7 @@ export class SList {
       if (lower === "last") return this.items.length - 1;
       if (lower === "random") {
         if (this.items.length === 0) return -1;
-        return Math.floor(Math.random() * this.items.length);
+        return Math.floor(rng() * this.items.length);
       }
       if (lower === "all") return -2; // 呼び出し側で特別扱い
     }

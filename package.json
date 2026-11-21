@@ -6,7 +6,8 @@
   "scripts": {
     "transpile": "python3 tools/transpile.py",
     "build": "tsc",
-    "check": "tsc --noEmit"
+    "check": "tsc --noEmit",
+    "test": "tsc && node tests/boot.test.mjs"
   },
   "devDependencies": {
     "typescript": "^5.6.0"

@@ -1,0 +1,105 @@
+// 起動回帰テスト（Phase 2 の比較検証の土台）
+//
+// DOM スタブ上で生成プロジェクトを起動し、決め打ちの入力列（マウス移動）を与えながら
+// 15,000 フレーム回す。原作の無操作検出（マウス無移動で stop all）を避けるため
+// マウスは定期的に動かす。同一入力 → 同一状態ダイジェストになることを確認し、
+// 将来オラクル（TurboWarp 上の原作）へ同じ入力列を流してダイジェスト比較するための
+// 再現可能な土台にする。
+//
+// 実行: npm run build ののち `node tests/boot.test.mjs`（npm test でも可）
+
+// ---- 最小 DOM スタブ ----
+function makeCtx() {
+  const t = {};
+  return new Proxy(t, {
+    get(o, p) {
+      if (p === 'measureText') return () => ({ width: 10 });
+      if (p === 'createLinearGradient' || p === 'createRadialGradient') return () => ({ addColorStop() {} });
+      if (p === 'getImageData') return () => ({ data: [] });
+      if (typeof p === 'string' && !(p in o)) return () => {};
+      return o[p];
+    },
+    set(o, p, v) { o[p] = v; return true; },
+  });
+}
+function makeCanvas() { const ctx = makeCtx(); return { width: 0, height: 0, style: {}, getContext: () => ctx }; }
+globalThis.document = { createElement: () => makeCanvas() };
+globalThis.window = {};
+globalThis.Image = class {
+  constructor() { this.complete = true; this.naturalWidth = 100; this.naturalHeight = 100; }
+  set src(v) {} get src() { return ''; }
+};
+
+const base = new URL('../dist/src/', import.meta.url).pathname;
+const { Runtime } = await import(base + 'runtime/runtime.js');
+const { createProject } = await import(base + 'generated/project.js');
+const { G } = await import(base + 'generated/globals.js');
+const { SList } = await import(base + 'runtime/list.js');
+
+const rt = new Runtime();
+rt.username = 'boottest';
+rt.enableDeterministic(); // 仮想時計＋シード付き RNG: 同一入力列 → 同一ダイジェスト
+createProject(rt);
+const pen = rt.sprites.find(s => s.name === 'Pen/All');
+
+let penLines = 0, stamps = 0, stopAllCalls = 0;
+const pl = rt.penLayer;
+const od = pl.drawLine.bind(pl); pl.drawLine = (...a) => { penLines++; return od(...a); };
+const os = pl.stampImage.bind(pl); pl.stampImage = (...a) => { stamps++; return os(...a); };
+const origStop = rt.stopAll.bind(rt);
+rt.stopAll = () => { stopAllCalls++; origStop(); };
+let allEntered = 0;
+const origAll = pen.All;
+pen.All = function (...args) { allEntered++; const inner = origAll.apply(this, args); return (function* () { yield* inner; })(); };
+
+function digest() {
+  const parts = [];
+  for (const key of Object.keys(G).sort()) {
+    const v = G[key];
+    if (v instanceof SList) parts.push(`${key}=[${v.items.length}:${v.items.slice(0, 3).join(',')}]`);
+    else if (typeof v !== 'function') parts.push(`${key}=${String(v)}`);
+  }
+  const s = parts.join('|');
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+  return h.toString(16).padStart(8, '0');
+}
+
+rt.greenFlag();
+const FRAMES = 15000;
+const digests = {};
+let errors = 0;
+for (let f = 0; f < FRAMES; f++) {
+  // 決め打ち入力列: 90 フレームごとにマウスを往復させる（無操作検出の回避）
+  if (f % 90 === 0) {
+    const phase = (f / 90) % 2 === 0;
+    rt.mouse.x = phase ? -50 : 50;
+    rt.mouse.y = phase ? -30 : 30;
+  }
+  try { rt.stepThreads(); } catch (e) { errors++; if (errors <= 3) console.error('frame', f, e); }
+  if (f === 9000 || f === 12000 || f === 14999) digests[f] = digest();
+}
+
+const alive = rt.activeThreadCount;
+console.log(`frames=${FRAMES} errors=${errors} threads=${alive} All=${allEntered} penLines=${penLines} stamps=${stamps} stopAll=${stopAllCalls}`);
+console.log('digests:', JSON.stringify(digests));
+
+const failures = [];
+if (errors !== 0) failures.push(`script errors: ${errors}`);
+if (allEntered === 0) failures.push('main loop (All) never entered');
+if (penLines === 0) failures.push('no pen drawing');
+if (stopAllCalls !== 0) failures.push(`unexpected stopAll: ${stopAllCalls}`);
+if (alive === 0) failures.push('all threads finished before the end');
+// 決定論ダイジェストの固定値。蒸留で挙動が変わったらここが落ちる。
+// 意図的な挙動変更のときだけ、オラクル比較のうえで値を更新すること。
+const EXPECTED_DIGESTS = { 9000: '2dc83a44', 12000: '66140722', 14999: '89c2ff21' };
+for (const [frame, expected] of Object.entries(EXPECTED_DIGESTS)) {
+  if (digests[frame] !== expected) {
+    failures.push(`digest mismatch at frame ${frame}: got ${digests[frame]}, expected ${expected}`);
+  }
+}
+if (failures.length) {
+  console.error('BOOT TEST: FAIL —', failures.join('; '));
+  process.exit(1);
+}
+console.log('BOOT TEST: PASS');
