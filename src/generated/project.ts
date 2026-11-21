@@ -3,7 +3,7 @@ import { Runtime } from "../runtime/runtime.js";
 import { G } from "./globals.js";
 import { Idea } from "../distilled/Idea.js";
 import { Pen_All } from "./Pen_All.js";
-import { Tutorial_Others } from "./Tutorial_Others.js";
+import { Tutorial_Others } from "../distilled/Tutorial_Others.js";
 import { Title } from "../distilled/Title.js";
 import { Map } from "../distilled/Map.js";
 import { April } from "../distilled/April.js";
