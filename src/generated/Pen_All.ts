@@ -1473,7 +1473,8 @@ export class Pen_All extends Sprite {
       if (B((B((B(equals(this.rt.username, "uk-400")) || B(equals(this.rt.username, "kz-104")))) && B(this.rt.keyIsPressed(S("u")))))) {
         yield* this.rt.askGen(S("テストプレイモードにしました。"));
         this.a = "6";
-        for (let _rep1 = 0; _rep1 < N((N(G.Character_tree.length) / N(10))); _rep1++) {
+        const _cnt1 = Math.max(0, Math.floor(N((N(G.Character_tree.length) / N(10)))));
+        for (let _rep1 = 0; _rep1 < _cnt1; _rep1++) {
           G.Character_tree.replace(this.a, G.Character_tree.item((N(this.a) - N(1))));
           this.a = N(this.a) + N(10);
           if (!this.rt.warpActive) yield;
@@ -1487,13 +1488,15 @@ export class Pen_All extends Sprite {
         if (!this.rt.warpActive) yield;
       }
       this.a = "0";
-      for (let _rep2 = 0; _rep2 < N(G.Bullet_list.length); _rep2++) {
+      const _cnt2 = Math.max(0, Math.floor(N(G.Bullet_list.length)));
+      for (let _rep2 = 0; _rep2 < _cnt2; _rep2++) {
         this.a = N(this.a) + N(1);
         this.b = G.Bullet_list.item(this.a);
         if (!this.rt.warpActive) yield;
       }
       this.a = "0";
-      for (let _rep3 = 0; _rep3 < N(G.Item_list.length); _rep3++) {
+      const _cnt3 = Math.max(0, Math.floor(N(G.Item_list.length)));
+      for (let _rep3 = 0; _rep3 < _cnt3; _rep3++) {
         this.a = N(this.a) + N(1);
         this.b = G.Item_list.item(this.a);
         if (!this.rt.warpActive) yield;
@@ -1528,7 +1531,8 @@ export class Pen_All extends Sprite {
   // hat: event_whenflagclicked (flag)
   *script6(): ScriptGen {
       G.FPS = "30";
-      for (let _rep4 = 0; _rep4 < N(3); _rep4++) {
+      const _cnt4 = Math.max(0, Math.floor(N(3)));
+      for (let _rep4 = 0; _rep4 < _cnt4; _rep4++) {
         yield { waitUntil: () => B((compare("1", this.rt.timer()) < 0)) };
         this.rt.resetTimer();
         if (B((compare(this.FPS_counter, "15") < 0))) {
@@ -1680,7 +1684,8 @@ export class Pen_All extends Sprite {
           }
         }
         if (B((!B(equals(this.Chat, "00"))))) {
-          for (let _rep5 = 0; _rep5 < N((N(45) / N(G.FPS_temp))); _rep5++) {
+          const _cnt5 = Math.max(0, Math.floor(N((N(45) / N(G.FPS_temp)))));
+          for (let _rep5 = 0; _rep5 < _cnt5; _rep5++) {
             if (B((!B(this.Quick_chat.contains(this.Chat))))) {
               if (B((B(this.rt.keyIsPressed(S("z"))) || B(equals(G.Mobile_2.item(17), "1"))))) {
                 this.rt.soundPlay("d25a124ca8be7240b5133da60ce8962b.wav");
@@ -1746,7 +1751,8 @@ export class Pen_All extends Sprite {
       if (B((B(equals(position, "R")) || B(equals(position, "C"))))) {
         this.setX(-220);
         this.Font_size___Draw.replace(88, "0");
-        for (let _rep6 = 0; _rep6 < N(S(text).length); _rep6++) {
+        const _cnt6 = Math.max(0, Math.floor(N(S(text).length)));
+        for (let _rep6 = 0; _rep6 < _cnt6; _rep6++) {
           this.Font_size___Draw.replace(88, (N(this.Font_size___Draw.item(88)) + N(1)));
           if (B(equals(letterOf(text, this.Font_size___Draw.item(88)), "`"))) {
             yield* this.Pen_mode();
@@ -1776,7 +1782,8 @@ export class Pen_All extends Sprite {
         this.setX((N(X) - N((N((N(this.x) + N(220))) / N(2)))));
       }
       this.Font_size___Draw.replace(88, "0");
-      for (let _rep7 = 0; _rep7 < N(S(text).length); _rep7++) {
+      const _cnt7 = Math.max(0, Math.floor(N(S(text).length)));
+      for (let _rep7 = 0; _rep7 < _cnt7; _rep7++) {
         this.Font_size___Draw.replace(88, (N(this.Font_size___Draw.item(88)) + N(1)));
         if (B(equals(letterOf(text, this.Font_size___Draw.item(88)), "`"))) {
           yield* this.Pen_mode();
@@ -1825,7 +1832,8 @@ export class Pen_All extends Sprite {
           this.Player_wall.deleteAll();
           this.Gimmick_wall.deleteAll();
           this.a = "0";
-          for (let _rep8 = 0; _rep8 < N((N(G.Wall___object.length) / N(7))); _rep8++) {
+          const _cnt8 = Math.max(0, Math.floor(N((N(G.Wall___object.length) / N(7)))));
+          for (let _rep8 = 0; _rep8 < _cnt8; _rep8++) {
             this.b = G.Wall___object.item((N(this.a) + N(2)));
             if (B(equals(S(this.b).length, "1"))) {
               this.b = (S("0") + S(this.b));
@@ -2242,11 +2250,13 @@ export class Pen_All extends Sprite {
           }
         }
         this.a = this.Players_hit.length;
-        for (let _rep9 = 0; _rep9 < N((N(this.Players_hit.length) / N(2))); _rep9++) {
+        const _cnt9 = Math.max(0, Math.floor(N((N(this.Players_hit.length) / N(2)))));
+        for (let _rep9 = 0; _rep9 < _cnt9; _rep9++) {
           this.a = N(this.a) + N(-2);
           this.Players_hit.replace((N(this.a) + N(2)), (N(this.Players_hit.item((N(this.a) + N(2)))) + N(1)));
           if (B((compare("60", this.Players_hit.item((N(this.a) + N(2)))) < 0))) {
-            for (let _rep10 = 0; _rep10 < N(2); _rep10++) {
+            const _cnt10 = Math.max(0, Math.floor(N(2)));
+            for (let _rep10 = 0; _rep10 < _cnt10; _rep10++) {
               this.Players_hit.delete((N(this.a) + N(1)));
               if (!this.rt.warpActive) yield;
             }
@@ -2260,13 +2270,15 @@ export class Pen_All extends Sprite {
           G.Buff_effect.deleteAll();
           G.Buff_effect.add("0");
           G.Buff_effect.add((N(1) - N((N(this.Mud) * N(0.2)))));
-          for (let _rep11 = 0; _rep11 < N(3); _rep11++) {
+          const _cnt11 = Math.max(0, Math.floor(N(3)));
+          for (let _rep11 = 0; _rep11 < _cnt11; _rep11++) {
             G.Buff_effect.add("1");
             if (!this.rt.warpActive) yield;
           }
           G.Buff_effect.add("0");
           G.Buff_effect.add("0");
-          for (let _rep12 = 0; _rep12 < N(3); _rep12++) {
+          const _cnt12 = Math.max(0, Math.floor(N(3)));
+          for (let _rep12 = 0; _rep12 < _cnt12; _rep12++) {
             G.Buff_effect.add("1");
             if (!this.rt.warpActive) yield;
           }
@@ -2275,7 +2287,8 @@ export class Pen_All extends Sprite {
           } else {
             G.Buff_effect.add("0.15");
           }
-          for (let _rep13 = 0; _rep13 < N(2); _rep13++) {
+          const _cnt13 = Math.max(0, Math.floor(N(2)));
+          for (let _rep13 = 0; _rep13 < _cnt13; _rep13++) {
             G.Buff_effect.add("0");
             if (!this.rt.warpActive) yield;
           }
@@ -2328,7 +2341,8 @@ export class Pen_All extends Sprite {
           }
           if (B(equals(G.Not_attack, "0"))) {
             this.a = G.Buff_Debuff.length;
-            for (let _rep14 = 0; _rep14 < N((N(G.Buff_Debuff.length) / N(2))); _rep14++) {
+            const _cnt14 = Math.max(0, Math.floor(N((N(G.Buff_Debuff.length) / N(2)))));
+            for (let _rep14 = 0; _rep14 < _cnt14; _rep14++) {
               this.b = G.Buff_Debuff.item(this.a);
               G.Buff_Debuff.replace(this.a, (N(G.Buff_Debuff.item(this.a)) - N(G.FPS_temp)));
               this.c = G.Buff_Debuff.item((N(this.a) - N(1)));
@@ -2351,7 +2365,8 @@ export class Pen_All extends Sprite {
                   } else {
                     this.c = (N((N(this.Buff_name.itemNum(this.c)) - N(1))) * N(20));
                     this.d = "4";
-                    for (let _rep15 = 0; _rep15 < N(G.Buff_effect.length); _rep15++) {
+                    const _cnt15 = Math.max(0, Math.floor(N(G.Buff_effect.length)));
+                    for (let _rep15 = 0; _rep15 < _cnt15; _rep15++) {
                       this.d = N(this.d) + N(1);
                       if (B((B(equals(this.d, "11")) || B(equals(this.d, "16"))))) {
                         this.e = G.Buff.item((N(this.c) + N(this.d)));
@@ -2400,14 +2415,16 @@ export class Pen_All extends Sprite {
                 if (B((!B(equals(G.Buff.item((N(this.c) + N(3))), "0"))))) {
                   this.d = "0";
                   this.e = "";
-                  for (let _rep16 = 0; _rep16 < N((N(S(G.Buff.item((N(this.c) + N(1)))).length) - N(1))); _rep16++) {
+                  const _cnt16 = Math.max(0, Math.floor(N((N(S(G.Buff.item((N(this.c) + N(1)))).length) - N(1)))));
+                  for (let _rep16 = 0; _rep16 < _cnt16; _rep16++) {
                     this.d = N(this.d) + N(1);
                     this.e = (S(this.e) + S(letterOf(G.Buff.item((N(this.c) + N(1))), this.d)));
                     if (!this.rt.warpActive) yield;
                   }
                   yield* this.Put_buff((S(this.e) + S((N(letterOf(G.Buff.item((N(this.c) + N(1))), S(G.Buff.item((N(this.c) + N(1)))).length)) - N(1)))), G.Buff.item((N(this.c) + N(3))));
                 }
-                for (let _rep17 = 0; _rep17 < N(2); _rep17++) {
+                const _cnt17 = Math.max(0, Math.floor(N(2)));
+                for (let _rep17 = 0; _rep17 < _cnt17; _rep17++) {
                   G.Buff_Debuff.delete((N(this.a) - N(1)));
                   if (!this.rt.warpActive) yield;
                 }
@@ -2417,12 +2434,14 @@ export class Pen_All extends Sprite {
             }
           } else {
             this.a = G.Buff_Debuff.length;
-            for (let _rep18 = 0; _rep18 < N((N(G.Buff_Debuff.length) / N(2))); _rep18++) {
+            const _cnt18 = Math.max(0, Math.floor(N((N(G.Buff_Debuff.length) / N(2)))));
+            for (let _rep18 = 0; _rep18 < _cnt18; _rep18++) {
               this.b = G.Buff_Debuff.item(this.a);
               G.Buff_Debuff.replace(this.a, (N(G.Buff_Debuff.item(this.a)) - N(G.FPS_temp)));
               this.c = G.Buff_Debuff.item((N(this.a) - N(1)));
               if (B((compare(G.Buff_Debuff.item(this.a), "1") < 0))) {
-                for (let _rep19 = 0; _rep19 < N(2); _rep19++) {
+                const _cnt19 = Math.max(0, Math.floor(N(2)));
+                for (let _rep19 = 0; _rep19 < _cnt19; _rep19++) {
                   G.Buff_Debuff.delete((N(this.a) - N(1)));
                   if (!this.rt.warpActive) yield;
                 }
@@ -2444,7 +2463,8 @@ export class Pen_All extends Sprite {
         this.Temp1_2.deleteAll();
         this.a = "2";
         this.b = "";
-        for (let _rep20 = 0; _rep20 < N(7); _rep20++) {
+        const _cnt20 = Math.max(0, Math.floor(N(7)));
+        for (let _rep20 = 0; _rep20 < _cnt20; _rep20++) {
           this.a = N(this.a) + N(1);
           this.b = (S(this.b) + S((N(Math.round(N(G.Motion.item(this.a)))) + N(500))));
           if (!this.rt.warpActive) yield;
@@ -2452,7 +2472,8 @@ export class Pen_All extends Sprite {
         this.Temp1_2.add(this.b);
         this.a = "0";
         this.b = "";
-        for (let _rep21 = 0; _rep21 < N(9); _rep21++) {
+        const _cnt21 = Math.max(0, Math.floor(N(9)));
+        for (let _rep21 = 0; _rep21 < _cnt21; _rep21++) {
           this.a = N(this.a) + N(1);
           if (B(equals(G.Block_num, "0"))) {
             this.b = (S(this.b) + S(G.My_shot.item(this.a)));
@@ -2464,7 +2485,8 @@ export class Pen_All extends Sprite {
         this.Temp1_2.add(this.b);
         this.a = "0";
         this.b = "";
-        for (let _rep22 = 0; _rep22 < N(6); _rep22++) {
+        const _cnt22 = Math.max(0, Math.floor(N(6)));
+        for (let _rep22 = 0; _rep22 < _cnt22; _rep22++) {
           this.a = N(this.a) + N(1);
           this.b = (S(this.b) + S(G.My_hit.item(this.a)));
           if (!this.rt.warpActive) yield;
@@ -2503,7 +2525,8 @@ export class Pen_All extends Sprite {
         if (B(equals(this.a, "18"))) {
           this.c = "5";
           this.b = "0";
-          for (let _rep23 = 0; _rep23 < N((N(G.Character_tree.length) / N(10))); _rep23++) {
+          const _cnt23 = Math.max(0, Math.floor(N((N(G.Character_tree.length) / N(10)))));
+          for (let _rep23 = 0; _rep23 < _cnt23; _rep23++) {
             if (B((compare((N(G.Character_tree.item(this.c)) / N(10)), (N(G.Character_tree.item((N(this.c) + N(1)))) + N(1))) < 0))) {
               this.b = N(this.b) + N(1);
               if (B(equals(G.Character_tree.item(this.c), G.Character_tree.item((N(this.c) + N(1)))))) {
@@ -2691,7 +2714,8 @@ export class Pen_All extends Sprite {
           if (B(equals(G.Special_weapon, "1"))) {
             this.Temp1 = G.Special_weapon_2.item((N(G.Special_weapon_2.itemNum(G.Inventory_2.item(2))) + N(2)));
             this.Temp2 = "0";
-            for (let _rep24 = 0; _rep24 < N(5); _rep24++) {
+            const _cnt24 = Math.max(0, Math.floor(N(5)));
+            for (let _rep24 = 0; _rep24 < _cnt24; _rep24++) {
               if (B((compare(this.Temp2, (N(this.Temp1) * N(6))) < 0))) {
                 if (B(equals(this.Temp2, "0"))) {
                   yield* this.Draw_inventory__a_b_c(this.Temp2, (N(40) + N((N((N(5) - N(this.Temp1))) * N(48)))));
@@ -2843,7 +2867,8 @@ export class Pen_All extends Sprite {
         yield* this.Load_cloud_data("10", (S("=") + S(G.cloudGet("☁ CLOUD10"))));
         this.a = "0";
         this.c = "0";
-        for (let _rep25 = 0; _rep25 < N(this.Cloud_check.length); _rep25++) {
+        const _cnt25 = Math.max(0, Math.floor(N(this.Cloud_check.length)));
+        for (let _rep25 = 0; _rep25 < _cnt25; _rep25++) {
           this.a = N(this.a) + N(1);
           if (B(equals(this.Cloud_check.item(this.a), ""))) {
             if (B((!B(equals(G.CLOUD.item((N((N((N(this.a) - N(1))) * N(G.Number_of_data))) + N(1))), ""))))) {
@@ -2853,7 +2878,8 @@ export class Pen_All extends Sprite {
             this.Cloud_check.replace(this.a, (N(this.Cloud_check.item(this.a)) + N(G.FPS_temp)));
             if (B((compare("90", this.Cloud_check.item(this.a)) < 0))) {
               this.b = "0";
-              for (let _rep26 = 0; _rep26 < N(G.Number_of_data); _rep26++) {
+              const _cnt26 = Math.max(0, Math.floor(N(G.Number_of_data)));
+              for (let _rep26 = 0; _rep26 < _cnt26; _rep26++) {
                 this.b = N(this.b) + N(1);
                 G.CLOUD.replace((N((N((N(this.a) - N(1))) * N(G.Number_of_data))) + N(this.b)), "");
                 if (!this.rt.warpActive) yield;
@@ -2866,7 +2892,8 @@ export class Pen_All extends Sprite {
         this.a = "1";
         G.IDs.deleteAll();
         G.ID_num.deleteAll();
-        for (let _rep27 = 0; _rep27 < N((N(G.CLOUD.length) / N(G.Number_of_data))); _rep27++) {
+        const _cnt27 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
+        for (let _rep27 = 0; _rep27 < _cnt27; _rep27++) {
           if (B((!B(equals(G.CLOUD.item(this.a), ""))))) {
             G.IDs.add(G.CLOUD.item(this.a));
             G.ID_num.add(this.a);
@@ -2876,11 +2903,13 @@ export class Pen_All extends Sprite {
         }
         G.Active_players = G.IDs.length;
         this.a = "0";
-        for (let _rep28 = 0; _rep28 < N((N(this.Players_shot.length) / N(2))); _rep28++) {
+        const _cnt28 = Math.max(0, Math.floor(N((N(this.Players_shot.length) / N(2)))));
+        for (let _rep28 = 0; _rep28 < _cnt28; _rep28++) {
           this.a = N(this.a) + N(2);
           this.Players_shot.replace(this.a, (N(this.Players_shot.item(this.a)) + N(G.FPS_temp)));
           if (B((compare("150", this.Players_shot.item(this.a)) < 0))) {
-            for (let _rep29 = 0; _rep29 < N(2); _rep29++) {
+            const _cnt29 = Math.max(0, Math.floor(N(2)));
+            for (let _rep29 = 0; _rep29 < _cnt29; _rep29++) {
               this.Players_shot.delete((N(this.a) - N(1)));
               if (!this.rt.warpActive) yield;
             }
@@ -2890,11 +2919,13 @@ export class Pen_All extends Sprite {
         }
         if (B(equals(mod(G.Frame, 3), "0"))) {
           this.a = "0";
-          for (let _rep30 = 0; _rep30 < N((N(this.Team_chat.length) / N(4))); _rep30++) {
+          const _cnt30 = Math.max(0, Math.floor(N((N(this.Team_chat.length) / N(4)))));
+          for (let _rep30 = 0; _rep30 < _cnt30; _rep30++) {
             this.a = N(this.a) + N(4);
             this.Team_chat.replace(this.a, (N(this.Team_chat.item(this.a)) - N((N(3) * N(G.FPS_temp)))));
             if (B((compare(this.Team_chat.item(this.a), "0") < 0))) {
-              for (let _rep31 = 0; _rep31 < N(4); _rep31++) {
+              const _cnt31 = Math.max(0, Math.floor(N(4)));
+              for (let _rep31 = 0; _rep31 < _cnt31; _rep31++) {
                 this.Team_chat.delete((N(this.a) - N(3)));
                 if (!this.rt.warpActive) yield;
               }
@@ -2903,10 +2934,12 @@ export class Pen_All extends Sprite {
             if (!this.rt.warpActive) yield;
           }
           this.a = "0";
-          for (let _rep32 = 0; _rep32 < N((N(this.Skill_counter.length) / N(3))); _rep32++) {
+          const _cnt32 = Math.max(0, Math.floor(N((N(this.Skill_counter.length) / N(3)))));
+          for (let _rep32 = 0; _rep32 < _cnt32; _rep32++) {
             this.Skill_counter.replace((N(this.a) + N(3)), (N(this.Skill_counter.item((N(this.a) + N(3)))) - N((N(3) * N(G.FPS_temp)))));
             if (B((compare(this.Skill_counter.item((N(this.a) + N(3))), "0") < 0))) {
-              for (let _rep33 = 0; _rep33 < N(3); _rep33++) {
+              const _cnt33 = Math.max(0, Math.floor(N(3)));
+              for (let _rep33 = 0; _rep33 < _cnt33; _rep33++) {
                 this.Skill_counter.delete((N(this.a) + N(1)));
                 if (!this.rt.warpActive) yield;
               }
@@ -2918,7 +2951,8 @@ export class Pen_All extends Sprite {
         }
         this.a = "0";
         G.Menu.replace(87, "0");
-        for (let _rep34 = 0; _rep34 < N((N(G.Blocked_player.length) / N(3))); _rep34++) {
+        const _cnt34 = Math.max(0, Math.floor(N((N(G.Blocked_player.length) / N(3)))));
+        for (let _rep34 = 0; _rep34 < _cnt34; _rep34++) {
           G.Blocked_player.replace((N(this.a) + N(3)), (N(G.Blocked_player.item((N(this.a) + N(3)))) + N(G.FPS_temp)));
           if (B((B((compare("5", G.Active_players) < 0)) && B((compare((N((N(mathop("ceiling", (N((N(G.Active_players) / N(3))) * N(2)))) - N(1))) * N(2)), S(G.Blocked_player.item((N(this.a) + N(2)))).length) < 0))))) {
             if (B(equals((S("#") + S(G.Menu.item(85))), G.Blocked_player.item((N(this.a) + N(1)))))) {
@@ -2930,7 +2964,8 @@ export class Pen_All extends Sprite {
             }
           }
           if (B((compare("9000", G.Blocked_player.item((N(this.a) + N(3)))) < 0))) {
-            for (let _rep35 = 0; _rep35 < N(3); _rep35++) {
+            const _cnt35 = Math.max(0, Math.floor(N(3)));
+            for (let _rep35 = 0; _rep35 < _cnt35; _rep35++) {
               G.Blocked_player.delete((N(this.a) + N(1)));
               if (!this.rt.warpActive) yield;
             }
@@ -2941,14 +2976,16 @@ export class Pen_All extends Sprite {
         }
         this.a = "2";
         this.b = G.ID_num.item(G.IDs.itemNum(G.ID));
-        for (let _rep36 = 0; _rep36 < N((N(this.Player_movement.length) / N(4))); _rep36++) {
+        const _cnt36 = Math.max(0, Math.floor(N((N(this.Player_movement.length) / N(4)))));
+        for (let _rep36 = 0; _rep36 < _cnt36; _rep36++) {
           this.c = this.Player_movement.item((N(this.a) + N(1)));
           this.f = (N(this.Player_movement.item(this.a)) + N(this.c));
           this.e = G.CLOUD.item(this.f);
           this.d = (N(this.Player_movement.item((N(this.a) + N(2)))) - N(this.e));
           if (B((B((compare(mathop("abs", this.d), "2") < 0)) || B(equals((N(this.b) - N(1)), this.Player_movement.item(this.a)))))) {
             G.CLOUD.replace(this.f, (N(this.d) + N(this.e)));
-            for (let _rep37 = 0; _rep37 < N(4); _rep37++) {
+            const _cnt37 = Math.max(0, Math.floor(N(4)));
+            for (let _rep37 = 0; _rep37 < _cnt37; _rep37++) {
               this.Player_movement.delete((N(this.a) - N(1)));
               if (!this.rt.warpActive) yield;
             }
@@ -2971,7 +3008,8 @@ export class Pen_All extends Sprite {
         G.CLOUD.replace((N(this.b) + N(2)), G.X);
         G.CLOUD.replace((N(this.b) + N(3)), G.Y);
         this.a = "3";
-        for (let _rep38 = 0; _rep38 < N(7); _rep38++) {
+        const _cnt38 = Math.max(0, Math.floor(N(7)));
+        for (let _rep38 = 0; _rep38 < _cnt38; _rep38++) {
           this.a = N(this.a) + N(1);
           this.c = (N(this.b) + N(this.a));
           this.d = (N(G.Motion.item((N(this.a) - N(1)))) - N(G.CLOUD.item(this.c)));
@@ -3028,7 +3066,8 @@ export class Pen_All extends Sprite {
         this.b = number;
       }
       this.c = "";
-      for (let _rep39 = 0; _rep39 < N(2); _rep39++) {
+      const _cnt39 = Math.max(0, Math.floor(N(2)));
+      for (let _rep39 = 0; _rep39 < _cnt39; _rep39++) {
         if (B(equals((S(letterOf(data, (N(this.b) + N(1)))) + S(letterOf(data, (N(this.b) + N(2))))), "00"))) {
           this.c = (S(this.c) + S("="));
         } else {
@@ -3172,7 +3211,8 @@ export class Pen_All extends Sprite {
           this.b = Math.round(N((N((N(G.Y) + N((N(G.Camera_y) + N((N(this.rt.mouse.y) / N(G.Zoom_temp))))))) / N(50))));
           if (B(G.Wall___object.contains((S(this.a) + S((S("/") + S(this.b))))))) {
             this.a = G.Wall___object.itemNum((S(this.a) + S((S("/") + S(this.b)))));
-            for (let _rep40 = 0; _rep40 < N(7); _rep40++) {
+            const _cnt40 = Math.max(0, Math.floor(N(7)));
+            for (let _rep40 = 0; _rep40 < _cnt40; _rep40++) {
               G.Wall___object.delete(this.a);
               if (!this.rt.warpActive) yield;
             }
@@ -3226,7 +3266,8 @@ export class Pen_All extends Sprite {
               G.Special_skin = this.Inventory_mode.item((N(this.a) + N(4)));
               G.Inventory_2.deleteAll();
               this.b = (N(7) + N((N((N(this.a) - N(1))) * N(30))));
-              for (let _rep41 = 0; _rep41 < N(30); _rep41++) {
+              const _cnt41 = Math.max(0, Math.floor(N(30)));
+              for (let _rep41 = 0; _rep41 < _cnt41; _rep41++) {
                 this.b = N(this.b) + N(1);
                 G.Inventory_2.add(this.Inventory_mode.item(this.b));
                 if (!this.rt.warpActive) yield;
@@ -3457,7 +3498,8 @@ export class Pen_All extends Sprite {
             } else {
               this.a = (N(G.Shop_menu.itemNum("Bomb")) - N(1));
               this.b = "0";
-              for (let _rep42 = 0; _rep42 < N((N(G.Shop_menu.length) - N(this.a))); _rep42++) {
+              const _cnt42 = Math.max(0, Math.floor(N((N(G.Shop_menu.length) - N(this.a)))));
+              for (let _rep42 = 0; _rep42 < _cnt42; _rep42++) {
                 this.a = N(this.a) + N(1);
                 if (B(equals(G.Shop_menu.item((N(this.a) - N(1))), ""))) {
                   this.b = N(this.b) + N(1);
@@ -3513,7 +3555,8 @@ export class Pen_All extends Sprite {
               }
               this.a = (N(G.Shop_menu.itemNum("Bomb")) - N(1));
               this.b = "0";
-              for (let _rep43 = 0; _rep43 < N((N(G.Shop_menu.length) - N(this.a))); _rep43++) {
+              const _cnt43 = Math.max(0, Math.floor(N((N(G.Shop_menu.length) - N(this.a)))));
+              for (let _rep43 = 0; _rep43 < _cnt43; _rep43++) {
                 this.a = N(this.a) + N(1);
                 if (B(equals(G.Shop_menu.item((N(this.a) - N(1))), ""))) {
                   this.b = N(this.b) + N(1);
@@ -3636,12 +3679,14 @@ export class Pen_All extends Sprite {
           if (B(equals(this.Mouse_touch, "New team"))) {
             this.rt.soundPlay("6fcd835bc0a7b83947a54e7ce3392b04.wav");
             this.Temp1_2.deleteAll();
-            for (let _rep44 = 0; _rep44 < N(8); _rep44++) {
+            const _cnt44 = Math.max(0, Math.floor(N(8)));
+            for (let _rep44 = 0; _rep44 < _cnt44; _rep44++) {
               this.Temp1_2.add("0");
               if (!this.rt.warpActive) yield;
             }
             this.a = "1";
-            for (let _rep45 = 0; _rep45 < N(5); _rep45++) {
+            const _cnt45 = Math.max(0, Math.floor(N(5)));
+            for (let _rep45 = 0; _rep45 < _cnt45; _rep45++) {
               if (B(equals(letterOf(G.Team.item(this.a), 1), "2"))) {
                 this.Temp1_2.replace(G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum((N(G.Team.item(this.a)) - N(20000))))) + N(27))), "1");
               }
@@ -3710,12 +3755,14 @@ export class Pen_All extends Sprite {
       if (B((!B(equals(this.c, G.Version))))) {
         return;
       }
-      for (let _rep46 = 0; _rep46 < N(2); _rep46++) {
+      const _cnt46 = Math.max(0, Math.floor(N(2)));
+      for (let _rep46 = 0; _rep46 < _cnt46; _rep46++) {
         yield* this.Pick_up_data__b_c("4", v_var);
         this.Pickupped.add((N(this.c) - N(5000)));
         if (!this.rt.warpActive) yield;
       }
-      for (let _rep47 = 0; _rep47 < N(7); _rep47++) {
+      const _cnt47 = Math.max(0, Math.floor(N(7)));
+      for (let _rep47 = 0; _rep47 < _cnt47; _rep47++) {
         yield* this.Pick_up_data__b_c("3", v_var);
         this.Pickupped.add((N(this.c) - N(500)));
         if (!this.rt.warpActive) yield;
@@ -3730,7 +3777,8 @@ export class Pen_All extends Sprite {
       this.Pickupped.add((N(this.c) - N(1000)));
       this.d = "";
       this.i = (N((B(S(G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(this.Pickupped.item(1)))) + N((N(G.Number_of_data) - N(1)))))).toLowerCase().includes(S("!").toLowerCase())) || B((B(equals(this.Pickupped.item(1), G.Menu.item(85))) && B(equals(G.Menu.item(87), "1")))))) + N(0));
-      for (let _rep48 = 0; _rep48 < N(9); _rep48++) {
+      const _cnt48 = Math.max(0, Math.floor(N(9)));
+      for (let _rep48 = 0; _rep48 < _cnt48; _rep48++) {
         yield* this.Pick_up_data__b_c("7", v_var);
         if (B(equals(this.i, "0"))) {
           if (B((!B(equals(this.c, "0000000"))))) {
@@ -3782,7 +3830,8 @@ export class Pen_All extends Sprite {
       this.Pickupped.add((N(this.c) + N(1)));
       this.d = "";
       this.g = "-";
-      for (let _rep49 = 0; _rep49 < N(6); _rep49++) {
+      const _cnt49 = Math.max(0, Math.floor(N(6)));
+      for (let _rep49 = 0; _rep49 < _cnt49; _rep49++) {
         yield* this.Pick_up_data__b_c("9", v_var);
         if (B((!B(equals(this.c, "000000000"))))) {
           if (B((!B(this.Players_hit.contains(this.c))))) {
@@ -3801,7 +3850,8 @@ export class Pen_All extends Sprite {
                     this.f = "240";
                   }
                 }
-                for (let _rep50 = 0; _rep50 < N(5); _rep50++) {
+                const _cnt50 = Math.max(0, Math.floor(N(5)));
+                for (let _rep50 = 0; _rep50 < _cnt50; _rep50++) {
                   G.Bullet_and_effect.add(this.Pickupped.item(1));
                   G.Bullet_and_effect.add("Gobo spike");
                   G.Bullet_and_effect.add(this.Pickupped.item(3));
@@ -3894,7 +3944,8 @@ export class Pen_All extends Sprite {
                     G.Bullet_and_effect.add("0");
                     G.Bullet_and_effect.add("0");
                   }
-                  for (let _rep51 = 0; _rep51 < N(mathop("ceiling", (N(random(6, 8)) / N(G.Menu.item(67))))); _rep51++) {
+                  const _cnt51 = Math.max(0, Math.floor(N(mathop("ceiling", (N(random(6, 8)) / N(G.Menu.item(67)))))));
+                  for (let _rep51 = 0; _rep51 < _cnt51; _rep51++) {
                     yield* this.Get_mission_point("Money", "1");
                     G.Bullet_and_effect.add("0000");
                     G.Bullet_and_effect.add("Money");
@@ -3911,7 +3962,8 @@ export class Pen_All extends Sprite {
                   this.f = G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(this.Pickupped.item(1)))) + N(44)));
                   if (B((B((B(equals(G.Special_weapon, "1")) && B(equals(random(1, 3), "1")))) || B(equals(this.f, "1"))))) {
                     if (B(equals(this.f, "1"))) {
-                      for (let _rep52 = 0; _rep52 < N(random(2, 3)); _rep52++) {
+                      const _cnt52 = Math.max(0, Math.floor(N(random(2, 3))));
+                      for (let _rep52 = 0; _rep52 < _cnt52; _rep52++) {
                         yield* this.Get_mission_point("Money", "1");
                         G.Bullet_and_effect.add("0000");
                         G.Bullet_and_effect.add("Money");
@@ -3995,7 +4047,8 @@ export class Pen_All extends Sprite {
               if (B((compare("1", G.Menu.item(67)) < 0))) {
                 if (B(equals(this.f, G.Team_ID))) {
                   if (B(equals((S(letterOf(this.c, 8)) + S(letterOf(this.c, 9))), "00"))) {
-                    for (let _rep53 = 0; _rep53 < N(mathop("ceiling", (N(random(4, 6)) / N(G.Menu.item(67))))); _rep53++) {
+                    const _cnt53 = Math.max(0, Math.floor(N(mathop("ceiling", (N(random(4, 6)) / N(G.Menu.item(67)))))));
+                    for (let _rep53 = 0; _rep53 < _cnt53; _rep53++) {
                       yield* this.Get_mission_point("Money", "1");
                       G.Bullet_and_effect.add("0000");
                       G.Bullet_and_effect.add("Money");
@@ -4056,7 +4109,8 @@ export class Pen_All extends Sprite {
         if (!this.rt.warpActive) yield;
       }
       this.Pickupped.add(this.c);
-      for (let _rep54 = 0; _rep54 < N(2); _rep54++) {
+      const _cnt54 = Math.max(0, Math.floor(N(2)));
+      for (let _rep54 = 0; _rep54 < _cnt54; _rep54++) {
         yield* this.Pick_up_data__b_c("4", v_var);
         this.Pickupped.add((N(this.c) - N(2000)));
         if (!this.rt.warpActive) yield;
@@ -4068,7 +4122,8 @@ export class Pen_All extends Sprite {
       this.Pickupped.add((N(this.c) * N(G.Buff_effect.item(10))));
       yield* this.Pick_up_data__b_c("3", v_var);
       this.Pickupped.add((N((N(this.c) - N(100))) / N(100)));
-      for (let _rep55 = 0; _rep55 < N(5); _rep55++) {
+      const _cnt55 = Math.max(0, Math.floor(N(5)));
+      for (let _rep55 = 0; _rep55 < _cnt55; _rep55++) {
         yield* this.Pick_up_data__b_c("1", v_var);
         this.Pickupped.add(this.c);
         if (!this.rt.warpActive) yield;
@@ -4097,7 +4152,8 @@ export class Pen_All extends Sprite {
             this.Temp1 = this.Chat_2.item((N(this.c) + N(100)));
             this.Temp2 = "0";
             this.Temp3 = "-2";
-            for (let _rep56 = 0; _rep56 < N(S(this.Temp1).length); _rep56++) {
+            const _cnt56 = Math.max(0, Math.floor(N(S(this.Temp1).length)));
+            for (let _rep56 = 0; _rep56 < _cnt56; _rep56++) {
               this.Temp2 = N(this.Temp2) + N(1);
               this.switchCostume((S("Font ") + S(letterOf(this.Temp1, this.Temp2))));
               this.Temp3 = N(this.Temp3) + N((N((N(this.Font_size___Draw.item(this.costumeNumberName("number"))) * N(2))) + N(2)));
@@ -4136,12 +4192,14 @@ export class Pen_All extends Sprite {
               }
             }
           }
-          for (let _rep57 = 0; _rep57 < N(9); _rep57++) {
+          const _cnt57 = Math.max(0, Math.floor(N(9)));
+          for (let _rep57 = 0; _rep57 < _cnt57; _rep57++) {
             this.Pickupped.add("-");
             if (!this.rt.warpActive) yield;
           }
         } else {
-          for (let _rep58 = 0; _rep58 < N(this.e); _rep58++) {
+          const _cnt58 = Math.max(0, Math.floor(N(this.e)));
+          for (let _rep58 = 0; _rep58 < _cnt58; _rep58++) {
             this.Pickupped.add("-");
             if (!this.rt.warpActive) yield;
           }
@@ -4157,40 +4215,47 @@ export class Pen_All extends Sprite {
               }
             }
           }
-          for (let _rep59 = 0; _rep59 < N((N(8) - N(this.e))); _rep59++) {
+          const _cnt59 = Math.max(0, Math.floor(N((N(8) - N(this.e)))));
+          for (let _rep59 = 0; _rep59 < _cnt59; _rep59++) {
             this.Pickupped.add("-");
             if (!this.rt.warpActive) yield;
           }
         }
-        for (let _rep60 = 0; _rep60 < N(6); _rep60++) {
+        const _cnt60 = Math.max(0, Math.floor(N(6)));
+        for (let _rep60 = 0; _rep60 < _cnt60; _rep60++) {
           this.Temp1_2.add("-");
           if (!this.rt.warpActive) yield;
         }
       } else {
-        for (let _rep61 = 0; _rep61 < N(9); _rep61++) {
+        const _cnt61 = Math.max(0, Math.floor(N(9)));
+        for (let _rep61 = 0; _rep61 < _cnt61; _rep61++) {
           this.Pickupped.add("-");
           if (!this.rt.warpActive) yield;
         }
         if (B((!B((B(equals(this.e, "11")) || B(equals(this.e, "15"))))))) {
           this.c = (N(this.c) - N(1000));
         }
-        for (let _rep62 = 0; _rep62 < N((N(this.e) - N(10))); _rep62++) {
+        const _cnt62 = Math.max(0, Math.floor(N((N(this.e) - N(10)))));
+        for (let _rep62 = 0; _rep62 < _cnt62; _rep62++) {
           this.Temp1_2.add("-");
           if (!this.rt.warpActive) yield;
         }
         this.Temp1_2.add(this.c);
-        for (let _rep63 = 0; _rep63 < N((N(15) - N(this.e))); _rep63++) {
+        const _cnt63 = Math.max(0, Math.floor(N((N(15) - N(this.e)))));
+        for (let _rep63 = 0; _rep63 < _cnt63; _rep63++) {
           this.Temp1_2.add("-");
           if (!this.rt.warpActive) yield;
         }
       }
-      for (let _rep64 = 0; _rep64 < N(2); _rep64++) {
+      const _cnt64 = Math.max(0, Math.floor(N(2)));
+      for (let _rep64 = 0; _rep64 < _cnt64; _rep64++) {
         yield* this.Pick_up_data__b_c("1", v_var);
         this.Pickupped.add(this.c);
         if (!this.rt.warpActive) yield;
       }
       yield* this.Static_data("-1");
-      for (let _rep65 = 0; _rep65 < N(3); _rep65++) {
+      const _cnt65 = Math.max(0, Math.floor(N(3)));
+      for (let _rep65 = 0; _rep65 < _cnt65; _rep65++) {
         yield* this.Pick_up_data__b_c("3", v_var);
         this.Pickupped.add((N(this.c) - N(500)));
         if (!this.rt.warpActive) yield;
@@ -4203,7 +4268,8 @@ export class Pen_All extends Sprite {
             this.d = "0";
             this.e = "0";
             this.f = G.Blocked_player.itemNum((S("#") + S(this.Temp1_2.item(1))));
-            for (let _rep66 = 0; _rep66 < N((N(S(G.Blocked_player.item((N(this.f) + N(1)))).length) / N(4))); _rep66++) {
+            const _cnt66 = Math.max(0, Math.floor(N((N(S(G.Blocked_player.item((N(this.f) + N(1)))).length) / N(4)))));
+            for (let _rep66 = 0; _rep66 < _cnt66; _rep66++) {
               if (B(equals((S(letterOf(G.Blocked_player.item((N(this.f) + N(1))), (N(this.d) + N(1)))) + S((S(letterOf(G.Blocked_player.item((N(this.f) + N(1))), (N(this.d) + N(2)))) + S((S(letterOf(G.Blocked_player.item((N(this.f) + N(1))), (N(this.d) + N(3)))) + S(letterOf(G.Blocked_player.item((N(this.f) + N(1))), (N(this.d) + N(4))))))))), this.Pickupped.item(1)))) {
                 this.e = "1";
               }
@@ -4224,12 +4290,14 @@ export class Pen_All extends Sprite {
         }
       }
       yield* this.Static_data("");
-      for (let _rep67 = 0; _rep67 < N(2); _rep67++) {
+      const _cnt67 = Math.max(0, Math.floor(N(2)));
+      for (let _rep67 = 0; _rep67 < _cnt67; _rep67++) {
         yield* this.Pick_up_data__b_c("1", v_var);
         this.Pickupped.add(this.c);
         if (!this.rt.warpActive) yield;
       }
-      for (let _rep68 = 0; _rep68 < N(2); _rep68++) {
+      const _cnt68 = Math.max(0, Math.floor(N(2)));
+      for (let _rep68 = 0; _rep68 < _cnt68; _rep68++) {
         yield* this.Pick_up_data__b_c("2", v_var);
         this.Pickupped.add((N(this.c) - N(50)));
         if (!this.rt.warpActive) yield;
@@ -4248,7 +4316,8 @@ export class Pen_All extends Sprite {
           }
         }
       }
-      for (let _rep69 = 0; _rep69 < N(3); _rep69++) {
+      const _cnt69 = Math.max(0, Math.floor(N(3)));
+      for (let _rep69 = 0; _rep69 < _cnt69; _rep69++) {
         yield* this.Static_data("0");
         if (!this.rt.warpActive) yield;
       }
@@ -4261,7 +4330,8 @@ export class Pen_All extends Sprite {
       if (B(equals(this.a, "-1"))) {
         this.a = "1";
         this.b = "0";
-        for (let _rep70 = 0; _rep70 < N((N(G.CLOUD.length) / N(G.Number_of_data))); _rep70++) {
+        const _cnt70 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
+        for (let _rep70 = 0; _rep70 < _cnt70; _rep70++) {
           if (B(equals(G.CLOUD.item(this.a), ""))) {
             this.b = this.a;
           }
@@ -4270,7 +4340,8 @@ export class Pen_All extends Sprite {
         }
         if (B(equals(this.b, "0"))) {
           this.a = "0";
-          for (let _rep71 = 0; _rep71 < N((N(G.Number_of_data) - N(1))); _rep71++) {
+          const _cnt71 = Math.max(0, Math.floor(N((N(G.Number_of_data) - N(1)))));
+          for (let _rep71 = 0; _rep71 < _cnt71; _rep71++) {
             this.a = N(this.a) + N(1);
             G.CLOUD.add(this.Pickupped.item(this.a));
             if (!this.rt.warpActive) yield;
@@ -4278,11 +4349,13 @@ export class Pen_All extends Sprite {
           this.a = N(this.a) + N(1);
           this.b = letterOf(this.Pickupped.item(this.a), 3);
           this.c = (S(letterOf(this.Pickupped.item(this.a), 1)) + S(letterOf(this.Pickupped.item(this.a), 2)));
-          for (let _rep72 = 0; _rep72 < N(this.b); _rep72++) {
+          const _cnt72 = Math.max(0, Math.floor(N(this.b)));
+          for (let _rep72 = 0; _rep72 < _cnt72; _rep72++) {
             this.c = (S("!!") + S(this.c));
             if (!this.rt.warpActive) yield;
           }
-          for (let _rep73 = 0; _rep73 < N((N(9) - N(this.b))); _rep73++) {
+          const _cnt73 = Math.max(0, Math.floor(N((N(9) - N(this.b)))));
+          for (let _rep73 = 0; _rep73 < _cnt73; _rep73++) {
             this.c = (S(this.c) + S("!!"));
             if (!this.rt.warpActive) yield;
           }
@@ -4301,7 +4374,8 @@ export class Pen_All extends Sprite {
         this.Cloud_check.replace((N((N(this.a) / N(G.Number_of_data))) + N(1)), "0");
       }
       this.b = "0";
-      for (let _rep74 = 0; _rep74 < N(this.Pickupped.length); _rep74++) {
+      const _cnt74 = Math.max(0, Math.floor(N(this.Pickupped.length)));
+      for (let _rep74 = 0; _rep74 < _cnt74; _rep74++) {
         this.b = N(this.b) + N(1);
         this.f = G.CLOUD.item((N(this.a) + N(this.b)));
         if (B((B((compare("2", this.b) < 0)) && B((compare(this.b, "12") < 0))))) {
@@ -4321,7 +4395,8 @@ export class Pen_All extends Sprite {
             if (B(S(this.f).toLowerCase().includes(S("!").toLowerCase()))) {
               this.c = "0";
               this.d = "";
-              for (let _rep75 = 0; _rep75 < N(10); _rep75++) {
+              const _cnt75 = Math.max(0, Math.floor(N(10)));
+              for (let _rep75 = 0; _rep75 < _cnt75; _rep75++) {
                 if (B(equals(this.c, letterOf(this.Pickupped.item(this.b), 3)))) {
                   this.d = (S(this.d) + S((S(letterOf(this.Pickupped.item(this.b), 1)) + S(letterOf(this.Pickupped.item(this.b), 2)))));
                 } else {
@@ -4339,7 +4414,8 @@ export class Pen_All extends Sprite {
               } else {
                 this.c = "0";
                 this.e = "";
-                for (let _rep76 = 0; _rep76 < N(20); _rep76++) {
+                const _cnt76 = Math.max(0, Math.floor(N(20)));
+                for (let _rep76 = 0; _rep76 < _cnt76; _rep76++) {
                   this.c = N(this.c) + N(1);
                   if (B((!B(equals(letterOf(this.d, this.c), "="))))) {
                     this.e = (S(this.e) + S(letterOf(this.d, this.c)));
@@ -4362,7 +4438,8 @@ export class Pen_All extends Sprite {
   // procedure: "Pick up data [b,c] %s %s"
   *Pick_up_data__b_c(lange: any, data: any): ScriptGen {
       this.c = "";
-      for (let _rep77 = 0; _rep77 < N(lange); _rep77++) {
+      const _cnt77 = Math.max(0, Math.floor(N(lange)));
+      for (let _rep77 = 0; _rep77 < _cnt77; _rep77++) {
         this.c = (S(this.c) + S(letterOf(data, this.b)));
         this.b = N(this.b) + N(1);
         if (!this.rt.warpActive) yield;
@@ -4372,7 +4449,8 @@ export class Pen_All extends Sprite {
   // procedure: "Find player [a]"
   *Find_player__a(): ScriptGen {
       this.a = "0";
-      for (let _rep78 = 0; _rep78 < N((N(G.CLOUD.length) / N(G.Number_of_data))); _rep78++) {
+      const _cnt78 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
+      for (let _rep78 = 0; _rep78 < _cnt78; _rep78++) {
         if (B(equals(this.Pickupped.item(1), G.CLOUD.item((N(this.a) + N(1)))))) {
           return;
         }
@@ -4396,7 +4474,8 @@ export class Pen_All extends Sprite {
       G.Menu.replace(90, "0");
       G.Menu.replace(93, "0");
       G.Team.deleteAll();
-      for (let _rep79 = 0; _rep79 < N((N(G.CLOUD.length) / N(G.Number_of_data))); _rep79++) {
+      const _cnt79 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
+      for (let _rep79 = 0; _rep79 < _cnt79; _rep79++) {
         if (B((!B(equals(G.CLOUD.item((N(this.a) + N(1))), ""))))) {
           yield* this.Set_player_data_temp__b();
           if (B((compare((N((N((N(this.Temp1_2.item(3)) - N(G.X))) * N((N(this.Temp1_2.item(3)) - N(G.X))))) + N((N((N(this.Temp1_2.item(4)) - N(G.Y))) * N((N(this.Temp1_2.item(4)) - N(G.Y)))))), "90000") < 0))) {
@@ -4460,7 +4539,8 @@ export class Pen_All extends Sprite {
                 G.Team.replace(this.c, (S("2") + S(this.Temp1_2.item(1))));
               } else {
                 this.b = "0";
-                for (let _rep80 = 0; _rep80 < N(4); _rep80++) {
+                const _cnt80 = Math.max(0, Math.floor(N(4)));
+                for (let _rep80 = 0; _rep80 < _cnt80; _rep80++) {
                   this.c = N(this.c) + N(1);
                   if (B(equals(this.b, "0"))) {
                     if (B(equals(G.Team.item(this.c), ""))) {
@@ -4475,7 +4555,8 @@ export class Pen_All extends Sprite {
               if (B(G.Team.contains((S("2") + S(this.Temp1_2.item(12)))))) {
                 this.c = G.Team.itemNum((S("2") + S(this.Temp1_2.item(12))));
                 this.b = "0";
-                for (let _rep81 = 0; _rep81 < N(4); _rep81++) {
+                const _cnt81 = Math.max(0, Math.floor(N(4)));
+                for (let _rep81 = 0; _rep81 < _cnt81; _rep81++) {
                   this.c = N(this.c) + N(1);
                   if (B(equals(this.b, "0"))) {
                     if (B(equals(G.Team.item(this.c), ""))) {
@@ -4493,7 +4574,8 @@ export class Pen_All extends Sprite {
                   G.Team.add((S("1") + S(this.Temp1_2.item(12))));
                   G.Team.add(this.Temp1_2.item(1));
                 }
-                for (let _rep82 = 0; _rep82 < N(3); _rep82++) {
+                const _cnt82 = Math.max(0, Math.floor(N(3)));
+                for (let _rep82 = 0; _rep82 < _cnt82; _rep82++) {
                   G.Team.add("");
                   if (!this.rt.warpActive) yield;
                 }
@@ -4636,7 +4718,8 @@ export class Pen_All extends Sprite {
                   if (B((compare("400", this.Temp1_2.item(3)) < 0))) {
                     this.pointInDirection((N(this.rt.timer()) * N(80)));
                     if (B((compare("0", this.Temp1_2.item(52)) < 0))) {
-                      for (let _rep83 = 0; _rep83 < N(this.Temp1_2.item(52)); _rep83++) {
+                      const _cnt83 = Math.max(0, Math.floor(N(this.Temp1_2.item(52))));
+                      for (let _rep83 = 0; _rep83 < _cnt83; _rep83++) {
                         yield* this.Stamp(this.x, this.y, this.b, "Buff");
                         this.turnRight(90);
                         if (!this.rt.warpActive) yield;
@@ -4644,7 +4727,8 @@ export class Pen_All extends Sprite {
                     }
                     this.pointInDirection((N((N(this.rt.timer()) * N(80))) + N(45)));
                     if (B((compare("0", this.Temp1_2.item(53)) < 0))) {
-                      for (let _rep84 = 0; _rep84 < N(this.Temp1_2.item(53)); _rep84++) {
+                      const _cnt84 = Math.max(0, Math.floor(N(this.Temp1_2.item(53))));
+                      for (let _rep84 = 0; _rep84 < _cnt84; _rep84++) {
                         yield* this.Stamp(this.x, this.y, this.b, "Debuff");
                         this.turnRight(90);
                         if (!this.rt.warpActive) yield;
@@ -4744,7 +4828,8 @@ export class Pen_All extends Sprite {
                 this.setEffect("BRIGHTNESS", -100);
                 this.c = "0";
                 this.d = "0";
-                for (let _rep85 = 0; _rep85 < N(S(this.Temp1_2.item(G.Number_of_data)).length); _rep85++) {
+                const _cnt85 = Math.max(0, Math.floor(N(S(this.Temp1_2.item(G.Number_of_data)).length)));
+                for (let _rep85 = 0; _rep85 < _cnt85; _rep85++) {
                   this.c = N(this.c) + N(1);
                   this.switchCostume((S("Font ") + S(letterOf(this.Temp1_2.item(G.Number_of_data), this.c))));
                   this.d = N(this.d) + N((N((N(this.Font_size___Draw.item(this.costumeNumberName("number"))) * N(2))) + N(2)));
@@ -4792,7 +4877,8 @@ export class Pen_All extends Sprite {
                     this.f = this.Chat_user.itemNum(this.Temp1_2.item(1));
                     this.Chat_user.replace((N(this.f) + N(1)), (N(this.Chat_user.item((N(this.f) + N(1)))) - N(G.FPS_temp)));
                     if (B((compare(this.Chat_user.item((N(this.f) + N(1))), "1") < 0))) {
-                      for (let _rep86 = 0; _rep86 < N(2); _rep86++) {
+                      const _cnt86 = Math.max(0, Math.floor(N(2)));
+                      for (let _rep86 = 0; _rep86 < _cnt86; _rep86++) {
                         this.Chat_user.delete(this.f);
                         if (!this.rt.warpActive) yield;
                       }
@@ -4862,7 +4948,8 @@ export class Pen_All extends Sprite {
   *Set_player_data_temp__b(): ScriptGen {
       this.Temp1_2.deleteAll();
       this.b = "0";
-      for (let _rep87 = 0; _rep87 < N(G.Number_of_data); _rep87++) {
+      const _cnt87 = Math.max(0, Math.floor(N(G.Number_of_data)));
+      for (let _rep87 = 0; _rep87 < _cnt87; _rep87++) {
         this.b = N(this.b) + N(1);
         this.Temp1_2.add(G.CLOUD.item((N(this.a) + N(this.b))));
         if (!this.rt.warpActive) yield;
@@ -4876,7 +4963,8 @@ export class Pen_All extends Sprite {
         this.a = mathop("floor", (N((N((N(-240) / N(G.Zoom_temp))) + N(25))) / N(50)));
         this.setPenColor("#b5b5b5");
         this.setPenSize((N(2) * N(G.Zoom_temp)));
-        for (let _rep88 = 0; _rep88 < N((N((N(mathop("abs", this.a)) * N(2))) + N(1))); _rep88++) {
+        const _cnt88 = Math.max(0, Math.floor(N((N((N(mathop("abs", this.a)) * N(2))) + N(1)))));
+        for (let _rep88 = 0; _rep88 < _cnt88; _rep88++) {
           this.gotoXY((N((N((N((N(this.a) * N(50))) - N(25))) + N(mod((N(0) - N(G.All_camera_x)), 50)))) * N(G.Zoom_temp)), 180);
           this.penDown();
           this.gotoXY((N((N((N((N(this.a) * N(50))) - N(25))) + N(mod((N(0) - N(G.All_camera_x)), 50)))) * N(G.Zoom_temp)), -180);
@@ -4885,7 +4973,8 @@ export class Pen_All extends Sprite {
           if (!this.rt.warpActive) yield;
         }
         this.a = mathop("floor", (N((N((N(180) / N(G.Zoom_temp))) + N(25))) / N(50)));
-        for (let _rep89 = 0; _rep89 < N((N((N(this.a) * N(2))) + N(1))); _rep89++) {
+        const _cnt89 = Math.max(0, Math.floor(N((N((N(this.a) * N(2))) + N(1)))));
+        for (let _rep89 = 0; _rep89 < _cnt89; _rep89++) {
           this.gotoXY(-240, (N((N((N((N(this.a) * N(50))) - N(25))) + N(mod((N(0) - N(G.All_camera_y)), 50)))) * N(G.Zoom_temp)));
           this.penDown();
           this.gotoXY(240, (N((N((N((N(this.a) * N(50))) - N(25))) + N(mod((N(0) - N(G.All_camera_y)), 50)))) * N(G.Zoom_temp)));
@@ -4902,7 +4991,8 @@ export class Pen_All extends Sprite {
   *Draw_wall___object(size: any, Max_X: any, Max_Y: any, X: any, Y: any, Zoom_temp: any): ScriptGen {
       this.a = "0";
       yield* this.Pen_mode();
-      for (let _rep90 = 0; _rep90 < N((N(G.Wall___object.length) / N(7))); _rep90++) {
+      const _cnt90 = Math.max(0, Math.floor(N((N(G.Wall___object.length) / N(7)))));
+      for (let _rep90 = 0; _rep90 < _cnt90; _rep90++) {
         this.IDX = (N(G.Wall___object.item((N(this.a) + N(3)))) - N(X));
         this.IDY = (N(G.Wall___object.item((N(this.a) + N(4)))) - N(Y));
         if (B((B((compare(mathop("abs", this.IDX), Max_X) < 0)) && B((compare(mathop("abs", this.IDY), Max_Y) < 0))))) {
@@ -4928,7 +5018,8 @@ export class Pen_All extends Sprite {
               if (B(equals(G.Lag_cutter, "0"))) {
                 this.b = "0";
                 this.Temp1_2.deleteAll();
-                for (let _rep91 = 0; _rep91 < N(7); _rep91++) {
+                const _cnt91 = Math.max(0, Math.floor(N(7)));
+                for (let _rep91 = 0; _rep91 < _cnt91; _rep91++) {
                   this.b = N(this.b) + N(1);
                   this.Temp1_2.add(G.Wall___object.item((N(this.a) + N(this.b))));
                   if (!this.rt.warpActive) yield;
@@ -4937,7 +5028,8 @@ export class Pen_All extends Sprite {
                 this.IDY = (N((N(this.Temp1_2.item(4)) * N(50))) - N(G.Y));
                 this.b = "0";
                 this.First_distance = "99999";
-                for (let _rep92 = 0; _rep92 < N((N(G.CLOUD.length) / N(G.Number_of_data))); _rep92++) {
+                const _cnt92 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
+                for (let _rep92 = 0; _rep92 < _cnt92; _rep92++) {
                   if (B(equals(G.CLOUD.item((N(this.b) + N(16))), "1"))) {
                     this.c = mathop("sqrt", (N((N((N(G.CLOUD.item((N(this.b) + N(3)))) - N((N(this.Temp1_2.item(3)) * N(50))))) * N((N(G.CLOUD.item((N(this.b) + N(3)))) - N((N(this.Temp1_2.item(3)) * N(50))))))) + N((N((N(G.CLOUD.item((N(this.b) + N(4)))) - N((N(this.Temp1_2.item(4)) * N(50))))) * N((N(G.CLOUD.item((N(this.b) + N(4)))) - N((N(this.Temp1_2.item(4)) * N(50)))))))));
                     if (B((compare(this.c, this.First_distance) < 0))) {
@@ -4975,7 +5067,8 @@ export class Pen_All extends Sprite {
                 this.stamp();
                 this.setEffect("GHOST", 0);
                 this.b = "0";
-                for (let _rep93 = 0; _rep93 < N(7); _rep93++) {
+                const _cnt93 = Math.max(0, Math.floor(N(7)));
+                for (let _rep93 = 0; _rep93 < _cnt93; _rep93++) {
                   this.b = N(this.b) + N(1);
                   G.Wall___object.replace((N(this.a) + N(this.b)), this.Temp1_2.item(this.b));
                   if (!this.rt.warpActive) yield;
@@ -5105,7 +5198,8 @@ export class Pen_All extends Sprite {
   *Hit_wall(): ScriptGen {
       this.Wall_position.deleteAll();
       this.a = "0";
-      for (let _rep94 = 0; _rep94 < N((N(G.Wall___object.length) / N(7))); _rep94++) {
+      const _cnt94 = Math.max(0, Math.floor(N((N(G.Wall___object.length) / N(7)))));
+      for (let _rep94 = 0; _rep94 < _cnt94; _rep94++) {
         this.b = G.Wall___object.item((N(this.a) + N(3)));
         this.c = G.Wall___object.item((N(this.a) + N(2)));
         if (B(equals(S(this.c).length, "1"))) {
@@ -5119,7 +5213,8 @@ export class Pen_All extends Sprite {
             if (B(S("01 06 20 21 22 24 28").toLowerCase().includes(S(this.c).toLowerCase()))) {
               if (B(this.Laser_sight.contains(this.d))) {
                 this.b = this.Laser_sight.itemNum(this.d);
-                for (let _rep95 = 0; _rep95 < N((N((N(this.Laser_sight.length) - N(this.b))) + N(1))); _rep95++) {
+                const _cnt95 = Math.max(0, Math.floor(N((N((N(this.Laser_sight.length) - N(this.b))) + N(1)))));
+                for (let _rep95 = 0; _rep95 < _cnt95; _rep95++) {
                   this.Laser_sight.delete(this.b);
                   if (!this.rt.warpActive) yield;
                 }
@@ -5218,7 +5313,8 @@ export class Pen_All extends Sprite {
               if (B(equals(G.Menu.item(19), "0"))) {
                 this.d = G.Got_weapon.length;
                 this.f = "0";
-                for (let _rep96 = 0; _rep96 < N(G.Got_weapon.length); _rep96++) {
+                const _cnt96 = Math.max(0, Math.floor(N(G.Got_weapon.length)));
+                for (let _rep96 = 0; _rep96 < _cnt96; _rep96++) {
                   this.e = (N(S(G.Item_list.item((N(G.Weapon.item(G.Weapon_name.itemNum(G.Got_weapon.item(this.d)))) + N(1)))).toLowerCase().includes(S("サブ").toLowerCase())) + N(0));
                   if (B(equals(this.e, "1"))) {
                     G.Got_weapon.insert(G.Got_weapon.item(this.d), (N((N(G.Got_weapon.length) - N(this.f))) + N(1)));
@@ -5360,7 +5456,8 @@ export class Pen_All extends Sprite {
         }
       }
       this.setPenSize(3);
-      for (let _rep97 = 0; _rep97 < N(this.a); _rep97++) {
+      const _cnt97 = Math.max(0, Math.floor(N(this.a)));
+      for (let _rep97 = 0; _rep97 < _cnt97; _rep97++) {
         this.penDown();
         this.changeXBy((N(v_length) - N(9)));
         this.penUp();
@@ -5373,7 +5470,8 @@ export class Pen_All extends Sprite {
       } else {
         this.setPenColor("#9a9a9a");
       }
-      for (let _rep98 = 0; _rep98 < N((N(18) - N(this.a))); _rep98++) {
+      const _cnt98 = Math.max(0, Math.floor(N((N(18) - N(this.a)))));
+      for (let _rep98 = 0; _rep98 < _cnt98; _rep98++) {
         this.penDown();
         this.changeXBy((N(v_length) - N(9)));
         this.penUp();
@@ -5394,7 +5492,8 @@ export class Pen_All extends Sprite {
         if (B((compare("1", this.a) < 0))) {
           this.changeXBy((N((N(this.a) - N(1))) * N(-6)));
           this.b = "0";
-          for (let _rep99 = 0; _rep99 < N(this.a); _rep99++) {
+          const _cnt99 = Math.max(0, Math.floor(N(this.a)));
+          for (let _rep99 = 0; _rep99 < _cnt99; _rep99++) {
             this.b = N(this.b) + N(1);
             if (B((compare(this.b, (N(mathop("floor", (N(G.Inventory_2.item((N(number) + N(3)))) / N(G.Inventory_2.item((N(number) + N(4))))))) + N(1))) < 0))) {
               this.setPenColor("#ffb700");
@@ -5578,66 +5677,78 @@ export class Pen_All extends Sprite {
         G.Menu.deleteAll();
         G.Menu.add("0");
         G.Menu.add("520");
-        for (let _rep100 = 0; _rep100 < N(17); _rep100++) {
+        const _cnt100 = Math.max(0, Math.floor(N(17)));
+        for (let _rep100 = 0; _rep100 < _cnt100; _rep100++) {
           G.Menu.add("0");
           if (!this.rt.warpActive) yield;
         }
         G.Menu.add("520");
-        for (let _rep101 = 0; _rep101 < N(2); _rep101++) {
+        const _cnt101 = Math.max(0, Math.floor(N(2)));
+        for (let _rep101 = 0; _rep101 < _cnt101; _rep101++) {
           G.Menu.add("0");
           if (!this.rt.warpActive) yield;
         }
         G.Menu.add("40");
         G.Menu.add("-250");
-        for (let _rep102 = 0; _rep102 < N(16); _rep102++) {
+        const _cnt102 = Math.max(0, Math.floor(N(16)));
+        for (let _rep102 = 0; _rep102 < _cnt102; _rep102++) {
           G.Menu.add("0");
           if (!this.rt.warpActive) yield;
         }
         G.Menu.add("520");
-        for (let _rep103 = 0; _rep103 < N(9); _rep103++) {
+        const _cnt103 = Math.max(0, Math.floor(N(9)));
+        for (let _rep103 = 0; _rep103 < _cnt103; _rep103++) {
           G.Menu.add("0");
           if (!this.rt.warpActive) yield;
         }
         G.Menu.add("160");
-        for (let _rep104 = 0; _rep104 < N(10); _rep104++) {
+        const _cnt104 = Math.max(0, Math.floor(N(10)));
+        for (let _rep104 = 0; _rep104 < _cnt104; _rep104++) {
           G.Menu.add("0");
           if (!this.rt.warpActive) yield;
         }
         G.Menu.add("270");
         G.Menu.add("-");
-        for (let _rep105 = 0; _rep105 < N(5); _rep105++) {
+        const _cnt105 = Math.max(0, Math.floor(N(5)));
+        for (let _rep105 = 0; _rep105 < _cnt105; _rep105++) {
           G.Menu.add("0");
           if (!this.rt.warpActive) yield;
         }
         G.Menu.add("520");
         G.Menu.add("520");
-        for (let _rep106 = 0; _rep106 < N(9); _rep106++) {
+        const _cnt106 = Math.max(0, Math.floor(N(9)));
+        for (let _rep106 = 0; _rep106 < _cnt106; _rep106++) {
           G.Menu.add("0");
           if (!this.rt.warpActive) yield;
         }
-        for (let _rep107 = 0; _rep107 < N(5); _rep107++) {
+        const _cnt107 = Math.max(0, Math.floor(N(5)));
+        for (let _rep107 = 0; _rep107 < _cnt107; _rep107++) {
           G.Menu.add("0");
           if (!this.rt.warpActive) yield;
         }
         G.Menu.add("0000");
         G.Menu.add("520");
-        for (let _rep108 = 0; _rep108 < N(7); _rep108++) {
+        const _cnt108 = Math.max(0, Math.floor(N(7)));
+        for (let _rep108 = 0; _rep108 < _cnt108; _rep108++) {
           G.Menu.add("0");
           if (!this.rt.warpActive) yield;
         }
         G.Menu.add("520");
         G.Menu.add("520");
-        for (let _rep109 = 0; _rep109 < N(2); _rep109++) {
+        const _cnt109 = Math.max(0, Math.floor(N(2)));
+        for (let _rep109 = 0; _rep109 < _cnt109; _rep109++) {
           G.Menu.add("0");
           if (!this.rt.warpActive) yield;
         }
         G.Menu.add("100");
         G.Menu.add("0");
-        for (let _rep110 = 0; _rep110 < N(4); _rep110++) {
+        const _cnt110 = Math.max(0, Math.floor(N(4)));
+        for (let _rep110 = 0; _rep110 < _cnt110; _rep110++) {
           G.Menu.add("-352");
           if (!this.rt.warpActive) yield;
         }
-        for (let _rep111 = 0; _rep111 < N(13); _rep111++) {
+        const _cnt111 = Math.max(0, Math.floor(N(13)));
+        for (let _rep111 = 0; _rep111 < _cnt111; _rep111++) {
           G.Menu.add("0");
           if (!this.rt.warpActive) yield;
         }
@@ -5648,11 +5759,13 @@ export class Pen_All extends Sprite {
         G.Menu.replace(116, "-");
         this.Inventory_mode.deleteAll();
         this.Inventory_mode.add("1");
-        for (let _rep112 = 0; _rep112 < N(6); _rep112++) {
+        const _cnt112 = Math.max(0, Math.floor(N(6)));
+        for (let _rep112 = 0; _rep112 < _cnt112; _rep112++) {
           this.Inventory_mode.add("");
           if (!this.rt.warpActive) yield;
         }
-        for (let _rep113 = 0; _rep113 < N(15); _rep113++) {
+        const _cnt113 = Math.max(0, Math.floor(N(15)));
+        for (let _rep113 = 0; _rep113 < _cnt113; _rep113++) {
           this.Inventory_mode.add("");
           this.Inventory_mode.add("");
           this.Inventory_mode.add("0");
@@ -5669,7 +5782,8 @@ export class Pen_All extends Sprite {
         G.Turrets.add("0");
         G.Turrets.add("戦車");
         G.Turrets.add("0");
-        for (let _rep114 = 0; _rep114 < N(8); _rep114++) {
+        const _cnt114 = Math.max(0, Math.floor(N(8)));
+        for (let _rep114 = 0; _rep114 < _cnt114; _rep114++) {
           G.Turrets.add("");
           if (!this.rt.warpActive) yield;
         }
@@ -5681,29 +5795,34 @@ export class Pen_All extends Sprite {
         G.Turrets.add("0");
         G.Turrets.add("0");
         G.Turrets.add("-");
-        for (let _rep115 = 0; _rep115 < N(7); _rep115++) {
+        const _cnt115 = Math.max(0, Math.floor(N(7)));
+        for (let _rep115 = 0; _rep115 < _cnt115; _rep115++) {
           G.Turrets.add("0");
           if (!this.rt.warpActive) yield;
         }
         this.Team_chat.deleteAll();
         G.My_shot.deleteAll();
-        for (let _rep116 = 0; _rep116 < N(9); _rep116++) {
+        const _cnt116 = Math.max(0, Math.floor(N(9)));
+        for (let _rep116 = 0; _rep116 < _cnt116; _rep116++) {
           G.My_shot.add("0000000");
           if (!this.rt.warpActive) yield;
         }
         this.Players_hit.deleteAll();
         G.My_hit.deleteAll();
-        for (let _rep117 = 0; _rep117 < N(6); _rep117++) {
+        const _cnt117 = Math.max(0, Math.floor(N(6)));
+        for (let _rep117 = 0; _rep117 < _cnt117; _rep117++) {
           G.My_hit.add("000000000");
           if (!this.rt.warpActive) yield;
         }
         G.DATA.deleteAll();
-        for (let _rep118 = 0; _rep118 < N(10); _rep118++) {
+        const _cnt118 = Math.max(0, Math.floor(N(10)));
+        for (let _rep118 = 0; _rep118 < _cnt118; _rep118++) {
           G.DATA.add("0");
           if (!this.rt.warpActive) yield;
         }
         G.Motion.deleteAll();
-        for (let _rep119 = 0; _rep119 < N(10); _rep119++) {
+        const _cnt119 = Math.max(0, Math.floor(N(10)));
+        for (let _rep119 = 0; _rep119 < _cnt119; _rep119++) {
           G.Motion.add("0");
           if (!this.rt.warpActive) yield;
         }
@@ -5714,19 +5833,22 @@ export class Pen_All extends Sprite {
         G.Mobile_2.add("100");
         G.Mobile_2.add("0");
         G.Mobile_2.add("-");
-        for (let _rep120 = 0; _rep120 < N(19); _rep120++) {
+        const _cnt120 = Math.max(0, Math.floor(N(19)));
+        for (let _rep120 = 0; _rep120 < _cnt120; _rep120++) {
           G.Mobile_2.add("0");
           if (!this.rt.warpActive) yield;
         }
         this.a = "1";
-        for (let _rep121 = 0; _rep121 < N((N(G.Buff.length) / N(20))); _rep121++) {
+        const _cnt121 = Math.max(0, Math.floor(N((N(G.Buff.length) / N(20)))));
+        for (let _rep121 = 0; _rep121 < _cnt121; _rep121++) {
           this.Buff_name.add(G.Buff.item(this.a));
           this.a = N(this.a) + N(20);
           if (!this.rt.warpActive) yield;
         }
         this.Bullet_name.deleteAll();
         this.a = "0";
-        for (let _rep122 = 0; _rep122 < N(G.Bullet_list.length); _rep122++) {
+        const _cnt122 = Math.max(0, Math.floor(N(G.Bullet_list.length)));
+        for (let _rep122 = 0; _rep122 < _cnt122; _rep122++) {
           this.a = N(this.a) + N(1);
           if (B(equals(G.Bullet_list.item((N(this.a) - N(1))), ""))) {
             this.Bullet_name.add(G.Bullet_list.item(this.a));
@@ -5735,13 +5857,15 @@ export class Pen_All extends Sprite {
         }
         this.Bullet.deleteAll();
         this.a = "0";
-        for (let _rep123 = 0; _rep123 < N(this.Bullet_name.length); _rep123++) {
+        const _cnt123 = Math.max(0, Math.floor(N(this.Bullet_name.length)));
+        for (let _rep123 = 0; _rep123 < _cnt123; _rep123++) {
           this.a = N(this.a) + N(1);
           this.Bullet.add(G.Bullet_list.itemNum(this.Bullet_name.item(this.a)));
           if (!this.rt.warpActive) yield;
         }
         this.a = "6";
-        for (let _rep124 = 0; _rep124 < N((N(G.Character_tree.length) / N(10))); _rep124++) {
+        const _cnt124 = Math.max(0, Math.floor(N((N(G.Character_tree.length) / N(10)))));
+        for (let _rep124 = 0; _rep124 < _cnt124; _rep124++) {
           G.Character_tree.replace(this.a, "0");
           this.a = N(this.a) + N(10);
           if (!this.rt.warpActive) yield;
@@ -5749,7 +5873,8 @@ export class Pen_All extends Sprite {
         G.Weapon_name.deleteAll();
         G.Weapon.deleteAll();
         this.a = "1";
-        for (let _rep125 = 0; _rep125 < N((N(G.Item_list.length) / N(14))); _rep125++) {
+        const _cnt125 = Math.max(0, Math.floor(N((N(G.Item_list.length) / N(14)))));
+        for (let _rep125 = 0; _rep125 < _cnt125; _rep125++) {
           this.b = G.Item_list.item(this.a);
           G.Weapon_name.add(this.b);
           this.b = G.Item_list.item((N(this.a) + N(3)));
@@ -5774,7 +5899,8 @@ export class Pen_All extends Sprite {
         while (!B((!B(S(this.costumeNumberName("name")).toLowerCase().includes(S("*").toLowerCase()))))) {
           this.a = "1";
           this.b = "";
-          for (let _rep126 = 0; _rep126 < N((N(S(this.costumeNumberName("name")).length) - N(1))); _rep126++) {
+          const _cnt126 = Math.max(0, Math.floor(N((N(S(this.costumeNumberName("name")).length) - N(1)))));
+          for (let _rep126 = 0; _rep126 < _cnt126; _rep126++) {
             this.a = N(this.a) + N(1);
             this.b = (S(this.b) + S(letterOf(this.costumeNumberName("name"), this.a)));
             if (!this.rt.warpActive) yield;
@@ -5838,7 +5964,8 @@ export class Pen_All extends Sprite {
         }
         this.b = "0";
         this.Temp1_2.deleteAll();
-        for (let _rep127 = 0; _rep127 < N(G.Weapon_name.length); _rep127++) {
+        const _cnt127 = Math.max(0, Math.floor(N(G.Weapon_name.length)));
+        for (let _rep127 = 0; _rep127 < _cnt127; _rep127++) {
           this.b = N(this.b) + N(1);
           this.c = G.Weapon_name.item(this.b);
           if (B((!B(equals(this.c, ""))))) {
@@ -5876,7 +6003,8 @@ export class Pen_All extends Sprite {
         }
         this.b = "0";
         this.Temp1_2.deleteAll();
-        for (let _rep128 = 0; _rep128 < N(G.Weapon_name.length); _rep128++) {
+        const _cnt128 = Math.max(0, Math.floor(N(G.Weapon_name.length)));
+        for (let _rep128 = 0; _rep128 < _cnt128; _rep128++) {
           this.b = N(this.b) + N(1);
           this.c = G.Weapon_name.item(this.b);
           if (B((!B(equals(this.c, ""))))) {
@@ -5901,7 +6029,8 @@ export class Pen_All extends Sprite {
         this.Starter.add(this.a);
         G.Guard.deleteAll();
         this.a = "0";
-        for (let _rep129 = 0; _rep129 < N((N(G.Pet_data.length) / N(10))); _rep129++) {
+        const _cnt129 = Math.max(0, Math.floor(N((N(G.Pet_data.length) / N(10)))));
+        for (let _rep129 = 0; _rep129 < _cnt129; _rep129++) {
           G.Pet_data.replace((N(this.a) + N(3)), "0");
           G.Pet_data.replace((N(this.a) + N(6)), "0");
           if (B((compare((N(this.a) + N(1)), G.Pet_data.itemNum("uk-400")) < 0))) {
@@ -5920,12 +6049,14 @@ export class Pen_All extends Sprite {
         }
         this.Character_status.deleteAll();
         this.a = "2";
-        for (let _rep130 = 0; _rep130 < N(6); _rep130++) {
+        const _cnt130 = Math.max(0, Math.floor(N(6)));
+        for (let _rep130 = 0; _rep130 < _cnt130; _rep130++) {
           this.a = N(this.a) + N(1);
           this.b = "0";
           this.c = "99999";
           this.d = "-99999";
-          for (let _rep131 = 0; _rep131 < N((N(G.Character_2.length) / N(15))); _rep131++) {
+          const _cnt131 = Math.max(0, Math.floor(N((N(G.Character_2.length) / N(15)))));
+          for (let _rep131 = 0; _rep131 < _cnt131; _rep131++) {
             if (B((!B(equals(G.Character_2.item((N((N(mathop("floor", (N((N(this.b) + N(this.a))) / N(15)))) * N(15))) + N(1))), "-"))))) {
               this.e = G.Character_2.item((N(this.b) + N(this.a)));
               if (B((compare(this.e, this.c) < 0))) {
@@ -5943,12 +6074,15 @@ export class Pen_All extends Sprite {
           if (!this.rt.warpActive) yield;
         }
         G.Inventory_2.deleteAll();
-        for (let _rep132 = 0; _rep132 < N(5); _rep132++) {
-          for (let _rep133 = 0; _rep133 < N(2); _rep133++) {
+        const _cnt132 = Math.max(0, Math.floor(N(5)));
+        for (let _rep132 = 0; _rep132 < _cnt132; _rep132++) {
+          const _cnt133 = Math.max(0, Math.floor(N(2)));
+          for (let _rep133 = 0; _rep133 < _cnt133; _rep133++) {
             G.Inventory_2.add("");
             if (!this.rt.warpActive) yield;
           }
-          for (let _rep134 = 0; _rep134 < N(4); _rep134++) {
+          const _cnt134 = Math.max(0, Math.floor(N(4)));
+          for (let _rep134 = 0; _rep134 < _cnt134; _rep134++) {
             G.Inventory_2.add("0");
             if (!this.rt.warpActive) yield;
           }
@@ -6030,10 +6164,12 @@ export class Pen_All extends Sprite {
   *Draw_bullet(size: any, Golden_Bot: any): ScriptGen {
       this.rotationStyle = "all around";
       this.a = "0";
-      for (let _rep135 = 0; _rep135 < N((N(G.Bullet_and_effect.length) / N(10))); _rep135++) {
+      const _cnt135 = Math.max(0, Math.floor(N((N(G.Bullet_and_effect.length) / N(10)))));
+      for (let _rep135 = 0; _rep135 < _cnt135; _rep135++) {
         this.b = "0";
         this.Temp1_2.deleteAll();
-        for (let _rep136 = 0; _rep136 < N(10); _rep136++) {
+        const _cnt136 = Math.max(0, Math.floor(N(10)));
+        for (let _rep136 = 0; _rep136 < _cnt136; _rep136++) {
           this.b = N(this.b) + N(1);
           this.Temp1_2.add(G.Bullet_and_effect.item((N(this.a) + N(this.b))));
           if (!this.rt.warpActive) yield;
@@ -6083,7 +6219,8 @@ export class Pen_All extends Sprite {
           this.IF_ACT = "1";
           this.clearEffects();
           this.b = "0";
-          for (let _rep137 = 0; _rep137 < N(10); _rep137++) {
+          const _cnt137 = Math.max(0, Math.floor(N(10)));
+          for (let _rep137 = 0; _rep137 < _cnt137; _rep137++) {
             this.b = N(this.b) + N(1);
             G.Bullet_and_effect.replace((N(this.a) + N(this.b)), this.Temp1_2.item(this.b));
             if (!this.rt.warpActive) yield;
@@ -6093,8 +6230,10 @@ export class Pen_All extends Sprite {
         if (!this.rt.warpActive) yield;
       }
       this.a = this.Delete_bullet.length;
-      for (let _rep138 = 0; _rep138 < N(this.Delete_bullet.length); _rep138++) {
-        for (let _rep139 = 0; _rep139 < N(10); _rep139++) {
+      const _cnt138 = Math.max(0, Math.floor(N(this.Delete_bullet.length)));
+      for (let _rep138 = 0; _rep138 < _cnt138; _rep138++) {
+        const _cnt139 = Math.max(0, Math.floor(N(10)));
+        for (let _rep139 = 0; _rep139 < _cnt139; _rep139++) {
           G.Bullet_and_effect.delete((N(this.Delete_bullet.item(this.a)) + N(1)));
           if (!this.rt.warpActive) yield;
         }
@@ -6181,7 +6320,8 @@ export class Pen_All extends Sprite {
                 if (B(equals(G.SURVIVAL, "1"))) {
                   this.b = "1";
                   this.Temp1_2.deleteAll();
-                  for (let _rep140 = 0; _rep140 < N(5); _rep140++) {
+                  const _cnt140 = Math.max(0, Math.floor(N(5)));
+                  for (let _rep140 = 0; _rep140 < _cnt140; _rep140++) {
                     if (B((!B(equals(G.Inventory_2.item(this.b), ""))))) {
                       this.Temp1_2.add(G.Inventory_2.item(this.b));
                     }
@@ -6192,7 +6332,8 @@ export class Pen_All extends Sprite {
                   if (B((compare("3", this.c) < 0))) {
                     this.c = "3";
                   }
-                  for (let _rep141 = 0; _rep141 < N(this.c); _rep141++) {
+                  const _cnt141 = Math.max(0, Math.floor(N(this.c)));
+                  for (let _rep141 = 0; _rep141 < _cnt141; _rep141++) {
                     this.b = random(1, this.Temp1_2.length);
                     G.My_shot.insert((S("7") + S((S(random(0, 9)) + S((S(random(0, 9)) + S((S(random(0, 9)) + S((N(G.Weapon_name.itemNum(this.Temp1_2.item(this.b))) + N(100)))))))))), (N(10) - N(this.c)));
                     this.Temp1_2.delete(this.b);
@@ -6306,7 +6447,8 @@ export class Pen_All extends Sprite {
         this.Temp2_2.add("2");
         this.gotoXY((N((N(-740) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(480) - N(G.All_camera_y))) * N(G.Zoom_temp)));
         this.b = "0";
-        for (let _rep142 = 0; _rep142 < N(8); _rep142++) {
+        const _cnt142 = Math.max(0, Math.floor(N(8)));
+        for (let _rep142 = 0; _rep142 < _cnt142; _rep142++) {
           this.b = N(this.b) + N(1);
           this.c = G.Buff_effect.item(this.Temp1_2.item(this.b));
           if (B((B(equals(this.Temp2_2.item(this.b), "2")) || B(equals(this.Temp2_2.item(this.b), "4"))))) {
@@ -6435,7 +6577,8 @@ export class Pen_All extends Sprite {
         if (B((B(equals(G.Not_hit, "0")) && B(equals(G.Buff_effect.item(12), "0"))))) {
           this.e = "0";
           this.First_type = type;
-          for (let _rep143 = 0; _rep143 < N((N(G.CLOUD.length) / N(G.Number_of_data))); _rep143++) {
+          const _cnt143 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
+          for (let _rep143 = 0; _rep143 < _cnt143; _rep143++) {
             if (B(equals(G.CLOUD.item((N(this.e) + N(16))), "0"))) {
               this.f = (N((N((N(G.CLOUD.item((N(this.e) + N(3)))) - N(this.Temp1_2.item(3)))) * N((N(G.CLOUD.item((N(this.e) + N(3)))) - N(this.Temp1_2.item(3)))))) + N((N((N(G.CLOUD.item((N(this.e) + N(4)))) - N(this.Temp1_2.item(4)))) * N((N(G.CLOUD.item((N(this.e) + N(4)))) - N(this.Temp1_2.item(4)))))));
               if (B((B((compare(this.f, this.First_distance) < 0)) && B((B((B(equals(type, "E")) && B((!B(equals(this.Bullet_team_ID, G.CLOUD.item((N(this.e) + N(12))))))))) || B((B((B(equals(type, "T")) && B((B((!B(equals(this.Temp1_2.item(1), G.CLOUD.item((N(this.e) + N(1))))))) && B(equals(this.Bullet_team_ID, G.CLOUD.item((N(this.e) + N(12))))))))) || B((B(equals(type, "U")) && B(equals(this.Bullet_team_ID, G.CLOUD.item((N(this.e) + N(12)))))))))))))) {
@@ -6554,7 +6697,8 @@ export class Pen_All extends Sprite {
           if (B(equals(create_type, "シールドファンネル"))) {
             yield* this.Make_sound(this.Temp1_2.item(3), this.Temp1_2.item(4), "シールドファンネル");
             this.Temp1 = (N(Math.round(N((N(this.Temp1_2.item(5)) / N(45))))) * N(45));
-            for (let _rep144 = 0; _rep144 < N(2); _rep144++) {
+            const _cnt144 = Math.max(0, Math.floor(N(2)));
+            for (let _rep144 = 0; _rep144 < _cnt144; _rep144++) {
               G.Bullet_and_effect.add(this.Temp1_2.item(1));
               G.Bullet_and_effect.add("シールドファンネル");
               G.Bullet_and_effect.add((N(this.Temp1_2.item(3)) + N((N(mathop("sin", this.Temp1)) * N(36)))));
@@ -6572,7 +6716,8 @@ export class Pen_All extends Sprite {
           }
           if (B(equals(create_type, "ガード破壊"))) {
             if (B(equals(G.Lag_cutter, "0"))) {
-              for (let _rep145 = 0; _rep145 < N(5); _rep145++) {
+              const _cnt145 = Math.max(0, Math.floor(N(5)));
+              for (let _rep145 = 0; _rep145 < _cnt145; _rep145++) {
                 G.Bullet_and_effect.add(this.Temp1_2.item(1));
                 G.Bullet_and_effect.add("ガード欠片");
                 G.Bullet_and_effect.add((N(this.Temp1_2.item(3)) + N((N((N(mathop("sin", this.Temp1_2.item(5))) * N(15))) + N(random(-8, 8))))));
@@ -6644,7 +6789,8 @@ export class Pen_All extends Sprite {
           }
           if (B(equals(create_type, "拡散爆発"))) {
             this.Temp1 = this.Temp1_2.item(5);
-            for (let _rep146 = 0; _rep146 < N(temp2); _rep146++) {
+            const _cnt146 = Math.max(0, Math.floor(N(temp2)));
+            for (let _rep146 = 0; _rep146 < _cnt146; _rep146++) {
               G.Bullet_and_effect.add(this.Temp1_2.item(1));
               G.Bullet_and_effect.add(temp1);
               G.Bullet_and_effect.add((N(this.Temp1_2.item(3)) + N((N(mathop("sin", this.Temp1)) * N(20)))));
@@ -6662,7 +6808,8 @@ export class Pen_All extends Sprite {
           }
           if (B(equals(create_type, "スパイク爆発"))) {
             this.Temp1 = this.Temp1_2.item(5);
-            for (let _rep147 = 0; _rep147 < N(5); _rep147++) {
+            const _cnt147 = Math.max(0, Math.floor(N(5)));
+            for (let _rep147 = 0; _rep147 < _cnt147; _rep147++) {
               G.Bullet_and_effect.add(this.Temp1_2.item(1));
               G.Bullet_and_effect.add("Gobo spike");
               G.Bullet_and_effect.add(this.Temp1_2.item(3));
@@ -6679,7 +6826,8 @@ export class Pen_All extends Sprite {
             return;
           }
           if (B(equals(create_type, "クレイモア爆発"))) {
-            for (let _rep148 = 0; _rep148 < N(10); _rep148++) {
+            const _cnt148 = Math.max(0, Math.floor(N(10)));
+            for (let _rep148 = 0; _rep148 < _cnt148; _rep148++) {
               this.Temp1 = (N(this.Temp1_2.item(5)) + N(random(-30, 30)));
               G.Bullet_and_effect.add(this.Temp1_2.item(1));
               G.Bullet_and_effect.add("鉄球");
@@ -6696,7 +6844,8 @@ export class Pen_All extends Sprite {
             return;
           }
           if (B(equals(create_type, "鉄球爆発"))) {
-            for (let _rep149 = 0; _rep149 < N(temp5); _rep149++) {
+            const _cnt149 = Math.max(0, Math.floor(N(temp5)));
+            for (let _rep149 = 0; _rep149 < _cnt149; _rep149++) {
               this.Temp1 = random(1, 360);
               G.Bullet_and_effect.add(this.Temp1_2.item(1));
               G.Bullet_and_effect.add("鉄球");
@@ -6723,7 +6872,8 @@ export class Pen_All extends Sprite {
             G.Bullet_and_effect.add(temp3);
             G.Bullet_and_effect.add(temp4);
             G.Bullet_and_effect.add(temp5);
-            for (let _rep150 = 0; _rep150 < N(6); _rep150++) {
+            const _cnt150 = Math.max(0, Math.floor(N(6)));
+            for (let _rep150 = 0; _rep150 < _cnt150; _rep150++) {
               this.Temp1 = random(1, 360);
               G.Bullet_and_effect.add(this.Temp1_2.item(1));
               G.Bullet_and_effect.add("飛び散りボム");
@@ -6839,7 +6989,8 @@ export class Pen_All extends Sprite {
             G.Bullet_and_effect.add("0");
             this.c = (N((N(this.c) - N(900))) * N(15));
             this.Temp2 = "2";
-            for (let _rep151 = 0; _rep151 < N(3); _rep151++) {
+            const _cnt151 = Math.max(0, Math.floor(N(3)));
+            for (let _rep151 = 0; _rep151 < _cnt151; _rep151++) {
               this.Temp2 = N(this.Temp2) + N(2);
               this.Temp1 = G.Skill_2.item((N(this.c) + N(this.Temp2)));
               if (B((!B(equals(this.Temp1, ""))))) {
@@ -6968,9 +7119,11 @@ export class Pen_All extends Sprite {
         if (B(equals(this.f, "2"))) {
           if (B(equals(this.c, "899"))) {
             this.f = "0";
-            for (let _rep152 = 0; _rep152 < N((N(G.Bullet_and_effect.length) / N(10))); _rep152++) {
+            const _cnt152 = Math.max(0, Math.floor(N((N(G.Bullet_and_effect.length) / N(10)))));
+            for (let _rep152 = 0; _rep152 < _cnt152; _rep152++) {
               if (B(equals(G.Bullet_and_effect.item((N(this.f) + N(6))), G.Charge))) {
-                for (let _rep153 = 0; _rep153 < N(10); _rep153++) {
+                const _cnt153 = Math.max(0, Math.floor(N(10)));
+                for (let _rep153 = 0; _rep153 < _cnt153; _rep153++) {
                   G.Bullet_and_effect.delete((N(this.f) + N(1)));
                   if (!this.rt.warpActive) yield;
                 }
@@ -7014,7 +7167,8 @@ export class Pen_All extends Sprite {
                   if (B((compare(G.X, "400") < 0))) {
                     if (B(G.Bullet_damage.contains(weapon))) {
                       this.a = "0";
-                      for (let _rep154 = 0; _rep154 < N((N(G.Bullet_and_effect.length) / N(10))); _rep154++) {
+                      const _cnt154 = Math.max(0, Math.floor(N((N(G.Bullet_and_effect.length) / N(10)))));
+                      for (let _rep154 = 0; _rep154 < _cnt154; _rep154++) {
                         if (B(equals(G.Bullet_and_effect.item((N(this.a) + N(2))), "Gライフクリスタル"))) {
                           if (B((B((compare(mathop("abs", (N(this.Pickupped.item(3)) - N(G.Bullet_and_effect.item((N(this.a) + N(3)))))), "350") < 0)) && B((compare(mathop("abs", (N(this.Pickupped.item(4)) - N(G.Bullet_and_effect.item((N(this.a) + N(4)))))), "350") < 0))))) {
                             this.g = "1";
@@ -7281,7 +7435,8 @@ export class Pen_All extends Sprite {
           this.changeYBy(-150);
           this.changeXBy(-140);
           this.changeYBy(150);
-          for (let _rep155 = 0; _rep155 < N(7); _rep155++) {
+          const _cnt155 = Math.max(0, Math.floor(N(7)));
+          for (let _rep155 = 0; _rep155 < _cnt155; _rep155++) {
             this.changeYBy(-20);
             this.changeXBy(140);
             this.changeXBy(-140);
@@ -7311,7 +7466,8 @@ export class Pen_All extends Sprite {
             this.c = "5";
           }
           this.a = "0";
-          for (let _rep156 = 0; _rep156 < N(this.c); _rep156++) {
+          const _cnt156 = Math.max(0, Math.floor(N(this.c)));
+          for (let _rep156 = 0; _rep156 < _cnt156; _rep156++) {
             this.a = N(this.a) + N(1);
             if (B((B((B((compare("-10", (N(this.rt.mouse.x) - N(this.x))) < 0)) && B((compare((N(this.rt.mouse.x) - N(this.x)), "90") < 0)))) && B((compare(mathop("abs", (N(this.rt.mouse.y) - N(this.y))), "10") < 0))))) {
               this.Touch = this.a;
@@ -7357,7 +7513,8 @@ export class Pen_All extends Sprite {
           this.changeYBy(-260);
           this.changeXBy(-440);
           this.changeYBy(260);
-          for (let _rep157 = 0; _rep157 < N(8); _rep157++) {
+          const _cnt157 = Math.max(0, Math.floor(N(8)));
+          for (let _rep157 = 0; _rep157 < _cnt157; _rep157++) {
             this.changeYBy(-30);
             this.changeXBy(440);
             this.changeXBy(-440);
@@ -7437,7 +7594,8 @@ export class Pen_All extends Sprite {
               this.a = "0";
               this.b = "0";
               this.c = "60";
-              for (let _rep158 = 0; _rep158 < N((N(this.Starter.length) - N(3))); _rep158++) {
+              const _cnt158 = Math.max(0, Math.floor(N((N(this.Starter.length) - N(3)))));
+              for (let _rep158 = 0; _rep158 < _cnt158; _rep158++) {
                 this.a = N(this.a) + N(1);
                 this.gotoXY((N(this.b) - N(222)), this.c);
                 if (B((B(equals(this.Starter.item((N(this.Starter.length) - N(1))), this.a)) || B(equals(this.Starter.item("last"), this.a))))) {
@@ -7460,7 +7618,8 @@ export class Pen_All extends Sprite {
                 this.setPenColor("#29ff00");
                 this.setPenSize(6);
                 this.penDown();
-                for (let _rep159 = 0; _rep159 < N(5); _rep159++) {
+                const _cnt159 = Math.max(0, Math.floor(N(5)));
+                for (let _rep159 = 0; _rep159 < _cnt159; _rep159++) {
                   this.changeXBy(25);
                   this.changeXBy(-25);
                   this.changeYBy(5);
@@ -7552,7 +7711,8 @@ export class Pen_All extends Sprite {
               }
               this.Temp1_2.deleteAll();
               this.c = "0";
-              for (let _rep160 = 0; _rep160 < N((N(G.CLOUD.length) / N(G.Number_of_data))); _rep160++) {
+              const _cnt160 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
+              for (let _rep160 = 0; _rep160 < _cnt160; _rep160++) {
                 this.c = N(this.c) + N(G.Number_of_data);
                 this.d = G.CLOUD.item(this.c);
                 if (B((!B(equals(this.d, ""))))) {
@@ -7612,7 +7772,8 @@ export class Pen_All extends Sprite {
               this.b = "-180";
               this.c = "0";
               this.d = (N(menu) - N(170));
-              for (let _rep161 = 0; _rep161 < N(5); _rep161++) {
+              const _cnt161 = Math.max(0, Math.floor(N(5)));
+              for (let _rep161 = 0; _rep161 < _cnt161; _rep161++) {
                 this.gotoXY(this.b, this.d);
                 this.setPenColor("#000000");
                 this.setPenSize(5);
@@ -7630,7 +7791,8 @@ export class Pen_All extends Sprite {
                 this.setPenColor("#29ff00");
                 this.setPenSize(6);
                 this.penDown();
-                for (let _rep162 = 0; _rep162 < N(5); _rep162++) {
+                const _cnt162 = Math.max(0, Math.floor(N(5)));
+                for (let _rep162 = 0; _rep162 < _cnt162; _rep162++) {
                   this.changeXBy(25);
                   this.changeXBy(-25);
                   this.changeYBy(5);
@@ -7653,7 +7815,8 @@ export class Pen_All extends Sprite {
               yield* this.Draw_text("Loadout", "105", "L", "-220");
               this.b = "0";
               this.c = "0";
-              for (let _rep163 = 0; _rep163 < N(G.Shop_menu.length); _rep163++) {
+              const _cnt163 = Math.max(0, Math.floor(N(G.Shop_menu.length)));
+              for (let _rep163 = 0; _rep163 < _cnt163; _rep163++) {
                 this.b = N(this.b) + N(1);
                 if (B((B((!B(equals(G.Shop_menu.item(this.b), "")))) && B(G.Weapon_name.contains(G.Shop_menu.item(this.b)))))) {
                   this.c = N(this.c) + N(1);
@@ -7690,7 +7853,8 @@ export class Pen_All extends Sprite {
                 if (B(G.Team.contains((S("2") + S(G.ID))))) {
                   this.b = G.Team.itemNum((S("2") + S(G.ID)));
                   this.c = "0";
-                  for (let _rep164 = 0; _rep164 < N(5); _rep164++) {
+                  const _cnt164 = Math.max(0, Math.floor(N(5)));
+                  for (let _rep164 = 0; _rep164 < _cnt164; _rep164++) {
                     this.b = N(this.b) + N(1);
                     if (B((!B(equals(G.Team.item(this.b), ""))))) {
                       this.c = N(this.c) + N(1);
@@ -7837,7 +8001,8 @@ export class Pen_All extends Sprite {
               this.a = "0";
               this.b = "-99999";
               this.gotoXY((N((N(G.Menu.item(88)) - N(1))) * N(-7)), (N(menu) - N(317)));
-              for (let _rep165 = 0; _rep165 < N(G.Menu.item(88)); _rep165++) {
+              const _cnt165 = Math.max(0, Math.floor(N(G.Menu.item(88))));
+              for (let _rep165 = 0; _rep165 < _cnt165; _rep165++) {
                 if (B((compare(this.distanceToMouse(), "5") < 0))) {
                   this.setPenColor("#ff7fed");
                   this.b = this.x;
@@ -7874,7 +8039,8 @@ export class Pen_All extends Sprite {
                 this.changeXBy(-40);
                 this.changeYBy(-25);
                 this.changeXBy(20);
-                for (let _rep166 = 0; _rep166 < N(3); _rep166++) {
+                const _cnt166 = Math.max(0, Math.floor(N(3)));
+                for (let _rep166 = 0; _rep166 < _cnt166; _rep166++) {
                   this.changeYBy(7);
                   this.changeXBy(19);
                   this.changeXBy(-38);
@@ -7925,7 +8091,8 @@ export class Pen_All extends Sprite {
               this.b = "-216";
               this.c = (N(menu) - N(115));
               this.Temp1_2.deleteAll();
-              for (let _rep167 = 0; _rep167 < N(5); _rep167++) {
+              const _cnt167 = Math.max(0, Math.floor(N(5)));
+              for (let _rep167 = 0; _rep167 < _cnt167; _rep167++) {
                 this.gotoXY(this.b, this.c);
                 this.setPenColor("#000000");
                 this.setPenSize(5);
@@ -7943,7 +8110,8 @@ export class Pen_All extends Sprite {
                 this.setPenColor("#29ff00");
                 this.setPenSize(6);
                 this.penDown();
-                for (let _rep168 = 0; _rep168 < N(5); _rep168++) {
+                const _cnt168 = Math.max(0, Math.floor(N(5)));
+                for (let _rep168 = 0; _rep168 < _cnt168; _rep168++) {
                   this.changeXBy(25);
                   this.changeXBy(-25);
                   this.changeYBy(5);
@@ -7968,7 +8136,8 @@ export class Pen_All extends Sprite {
               this.a = "0";
               this.b = "-180";
               this.c = (N(menu) - N(215));
-              for (let _rep169 = 0; _rep169 < N(G.Menu.item(25)); _rep169++) {
+              const _cnt169 = Math.max(0, Math.floor(N(G.Menu.item(25))));
+              for (let _rep169 = 0; _rep169 < _cnt169; _rep169++) {
                 this.a = N(this.a) + N(1);
                 this.d = G.Got_weapon.item(this.a);
                 if (B((!B(this.Temp1_2.contains(this.d))))) {
@@ -7987,7 +8156,8 @@ export class Pen_All extends Sprite {
               }
               this.c = N(this.c) + N(-80);
               this.b = "-180";
-              for (let _rep170 = 0; _rep170 < N((N(G.Got_weapon.length) - N(this.a))); _rep170++) {
+              const _cnt170 = Math.max(0, Math.floor(N((N(G.Got_weapon.length) - N(this.a)))));
+              for (let _rep170 = 0; _rep170 < _cnt170; _rep170++) {
                 this.a = N(this.a) + N(1);
                 this.d = G.Got_weapon.item(this.a);
                 if (B((!B(this.Temp1_2.contains(this.d))))) {
@@ -8107,7 +8277,8 @@ export class Pen_All extends Sprite {
               this.Inventory_mode.replace((N(this.Inventory_mode.item(1)) + N(4)), G.Special_skin);
               this.a = (N(7) + N((N((N(this.Inventory_mode.item(1)) - N(1))) * N(30))));
               this.b = "0";
-              for (let _rep171 = 0; _rep171 < N(30); _rep171++) {
+              const _cnt171 = Math.max(0, Math.floor(N(30)));
+              for (let _rep171 = 0; _rep171 < _cnt171; _rep171++) {
                 this.a = N(this.a) + N(1);
                 this.b = N(this.b) + N(1);
                 this.Inventory_mode.replace(this.a, G.Inventory_2.item(this.b));
@@ -8115,7 +8286,8 @@ export class Pen_All extends Sprite {
               }
               this.gotoXY(35, (N(menu) - N(70)));
               this.a = "0";
-              for (let _rep172 = 0; _rep172 < N(3); _rep172++) {
+              const _cnt172 = Math.max(0, Math.floor(N(3)));
+              for (let _rep172 = 0; _rep172 < _cnt172; _rep172++) {
                 this.a = N(this.a) + N(1);
                 if (B(equals(this.Inventory_mode.item(1), this.a))) {
                   this.setPenColor("#ff0000");
@@ -8204,7 +8376,8 @@ export class Pen_All extends Sprite {
               }
               this.a = "102";
               this.b = G.Menu.item(27);
-              for (let _rep173 = 0; _rep173 < N(this.c); _rep173++) {
+              const _cnt173 = Math.max(0, Math.floor(N(this.c)));
+              for (let _rep173 = 0; _rep173 < _cnt173; _rep173++) {
                 this.a = N(this.a) + N(-48);
                 this.b = N(this.b) + N(1);
                 this.c = (N(this.a) - N(G.Menu.item(28)));
@@ -8238,7 +8411,8 @@ export class Pen_All extends Sprite {
                   this.setPenColor("#29ff00");
                   this.setPenSize(6);
                   this.penDown();
-                  for (let _rep174 = 0; _rep174 < N(5); _rep174++) {
+                  const _cnt174 = Math.max(0, Math.floor(N(5)));
+                  for (let _rep174 = 0; _rep174 < _cnt174; _rep174++) {
                     this.changeXBy(25);
                     this.changeXBy(-25);
                     this.changeYBy(5);
@@ -8357,7 +8531,8 @@ export class Pen_All extends Sprite {
                 this.setPenColor("#5a5a5a");
                 this.setPenSize(10);
                 this.b = "0";
-                for (let _rep175 = 0; _rep175 < N(this.a); _rep175++) {
+                const _cnt175 = Math.max(0, Math.floor(N(this.a)));
+                for (let _rep175 = 0; _rep175 < _cnt175; _rep175++) {
                   this.b = N(this.b) + N(1);
                   if (B((compare(this.distanceToMouse(), "5") < 0))) {
                     this.Mouse_touch = "Shop page button";
@@ -8497,7 +8672,8 @@ export class Pen_All extends Sprite {
                 this.setPenColor("#0a4000");
                 this.setPenSize(31);
                 this.penDown();
-                for (let _rep176 = 0; _rep176 < N(7); _rep176++) {
+                const _cnt176 = Math.max(0, Math.floor(N(7)));
+                for (let _rep176 = 0; _rep176 < _cnt176; _rep176++) {
                   this.changeYBy(-30);
                   this.changeXBy(440);
                   this.changeXBy(-440);
@@ -8509,7 +8685,8 @@ export class Pen_All extends Sprite {
                 }
                 this.setPenSize(12);
                 this.a = "0";
-                for (let _rep177 = 0; _rep177 < N((N((N(G.Character_tree.length) / N(10))) - N(1))); _rep177++) {
+                const _cnt177 = Math.max(0, Math.floor(N((N((N(G.Character_tree.length) / N(10))) - N(1)))));
+                for (let _rep177 = 0; _rep177 < _cnt177; _rep177++) {
                   this.a = N(this.a) + N(10);
                   if (B((!B((B(equals(G.Character_tree.item((N(this.a) + N(1))), "-")) || B(equals(letterOf(G.Character_tree.item((N(this.a) + N(7))), 1), "m"))))))) {
                     this.d = G.Character_tree.item((N(this.a) + N(7)));
@@ -8524,7 +8701,8 @@ export class Pen_All extends Sprite {
                     this.c = (N(G.Character_tree.item((N(this.d) + N(3)))) - N(G.Menu.item(31)));
                     this.d = (N(menu) - N(173));
                     this.e = "0";
-                    for (let _rep178 = 0; _rep178 < N(11); _rep178++) {
+                    const _cnt178 = Math.max(0, Math.floor(N(11)));
+                    for (let _rep178 = 0; _rep178 < _cnt178; _rep178++) {
                       this.f = (N((N((N(this.IDX) * N(this.e))) + N((N(this.b) * N((N(10) - N(this.e))))))) / N(10));
                       this.g = (N((N((N(this.IDY) * N(this.e))) + N((N(this.c) * N((N(10) - N(this.e))))))) / N(10));
                       if (B((B((compare(mathop("abs", this.f), "220") < 0)) && B((compare(mathop("abs", this.g), "112") < 0))))) {
@@ -8541,7 +8719,8 @@ export class Pen_All extends Sprite {
                   if (!this.rt.warpActive) yield;
                 }
                 this.a = "0";
-                for (let _rep179 = 0; _rep179 < N((N(G.Character_tree.length) / N(10))); _rep179++) {
+                const _cnt179 = Math.max(0, Math.floor(N((N(G.Character_tree.length) / N(10)))));
+                for (let _rep179 = 0; _rep179 < _cnt179; _rep179++) {
                   if (B((!B(equals(G.Character_tree.item((N(this.a) + N(1))), "-"))))) {
                     this.IDX = (N(G.Character_tree.item((N(this.a) + N(2)))) - N(G.Menu.item(27)));
                     this.IDY = (N(G.Character_tree.item((N(this.a) + N(3)))) - N(G.Menu.item(31)));
@@ -8707,7 +8886,8 @@ export class Pen_All extends Sprite {
                 this.setPenColor("#1d00ff");
                 this.setPenParam(S("saturation"), (N(80) + N((N(mathop("sin", (N(this.rt.timer()) * N(250)))) * N(20)))));
                 this.setPenSize(3);
-                for (let _rep180 = 0; _rep180 < N(18); _rep180++) {
+                const _cnt180 = Math.max(0, Math.floor(N(18)));
+                for (let _rep180 = 0; _rep180 < _cnt180; _rep180++) {
                   this.penDown();
                   this.changeXBy(31);
                   this.penUp();
@@ -8727,7 +8907,8 @@ export class Pen_All extends Sprite {
                 this.b = G.Skill_2.item((N(G.Skill) + N(3)));
                 if (B((compare("1", this.b) < 0))) {
                   this.changeXBy((N((N(this.b) - N(1))) * N(-6)));
-                  for (let _rep181 = 0; _rep181 < N(this.b); _rep181++) {
+                  const _cnt181 = Math.max(0, Math.floor(N(this.b)));
+                  for (let _rep181 = 0; _rep181 < _cnt181; _rep181++) {
                     this.setPenColor("#00ffff");
                     this.setPenSize(10);
                     this.penDown();
@@ -8788,7 +8969,8 @@ export class Pen_All extends Sprite {
             this.setPenParam(S("transparency"), 100);
             this.penDown();
             this.setPenParam(S("transparency"), 5);
-            for (let _rep182 = 0; _rep182 < N(4); _rep182++) {
+            const _cnt182 = Math.max(0, Math.floor(N(4)));
+            for (let _rep182 = 0; _rep182 < _cnt182; _rep182++) {
               this.changeXBy(430);
               this.changeYBy(-30);
               this.changeXBy(-430);
@@ -8818,7 +9000,8 @@ export class Pen_All extends Sprite {
               this.gotoXY(-177, (N(menu) - N(50)));
               this.setPenSize(36);
               this.a = "1";
-              for (let _rep183 = 0; _rep183 < N(5); _rep183++) {
+              const _cnt183 = Math.max(0, Math.floor(N(5)));
+              for (let _rep183 = 0; _rep183 < _cnt183; _rep183++) {
                 this.changeYBy(-45);
                 this.setX(-177);
                 if (B((B((compare(mathop("abs", this.rt.mouse.x), "195") < 0)) && B((compare(mathop("abs", (N(this.rt.mouse.y) - N(this.y))), "18") < 0))))) {
@@ -8826,7 +9009,8 @@ export class Pen_All extends Sprite {
                   if (B(equals(letterOf(G.Team.item(this.a), 1), "2"))) {
                     this.Mouse_touch = "About team";
                     this.Touch = (N(G.Team.item(this.a)) - N(20000));
-                    for (let _rep184 = 0; _rep184 < N((N(4) - N(S(this.Touch).length))); _rep184++) {
+                    const _cnt184 = Math.max(0, Math.floor(N((N(4) - N(S(this.Touch).length)))));
+                    for (let _rep184 = 0; _rep184 < _cnt184; _rep184++) {
                       this.Touch = (S("0") + S(this.Touch));
                       if (!this.rt.warpActive) yield;
                     }
@@ -8850,7 +9034,8 @@ export class Pen_All extends Sprite {
               this.setEffect("BRIGHTNESS", 0);
               this.a = "1";
               this.b = (N(menu) - N(95));
-              for (let _rep185 = 0; _rep185 < N(5); _rep185++) {
+              const _cnt185 = Math.max(0, Math.floor(N(5)));
+              for (let _rep185 = 0; _rep185 < _cnt185; _rep185++) {
                 if (B(equals(letterOf(G.Team.item(this.a), 1), "2"))) {
                   this.c = G.ID_num.item(G.IDs.itemNum((N(G.Team.item(this.a)) - N(20000))));
                   this.gotoXY(-185, this.b);
@@ -8916,7 +9101,8 @@ export class Pen_All extends Sprite {
               this.gotoXY(-178, (N(menu) - N(117)));
               this.setPenSize(40);
               this.penDown();
-              for (let _rep186 = 0; _rep186 < N(2); _rep186++) {
+              const _cnt186 = Math.max(0, Math.floor(N(2)));
+              for (let _rep186 = 0; _rep186 < _cnt186; _rep186++) {
                 this.changeXBy(356);
                 this.changeYBy(-38);
                 this.changeXBy(-356);
@@ -9015,7 +9201,8 @@ export class Pen_All extends Sprite {
                 if (B((compare("13", S(this.d).length) < 0))) {
                   this.e = "0";
                   this.f = "";
-                  for (let _rep187 = 0; _rep187 < N(12); _rep187++) {
+                  const _cnt187 = Math.max(0, Math.floor(N(12)));
+                  for (let _rep187 = 0; _rep187 < _cnt187; _rep187++) {
                     this.e = N(this.e) + N(1);
                     this.f = (S(this.f) + S(letterOf(this.d, this.e)));
                     if (!this.rt.warpActive) yield;
@@ -9026,7 +9213,8 @@ export class Pen_All extends Sprite {
                 if (B(equals(this.a, "0"))) {
                   G.Menu.replace(40, "0");
                 }
-                for (let _rep188 = 0; _rep188 < N(4); _rep188++) {
+                const _cnt188 = Math.max(0, Math.floor(N(4)));
+                for (let _rep188 = 0; _rep188 < _cnt188; _rep188++) {
                   this.a = N(this.a) + N(1);
                   if (B((!B(equals(G.Team.item(this.a), ""))))) {
                     this.b = N(this.b) + N(1);
@@ -9034,7 +9222,8 @@ export class Pen_All extends Sprite {
                     if (B((compare("13", S(this.d).length) < 0))) {
                       this.e = "0";
                       this.f = "";
-                      for (let _rep189 = 0; _rep189 < N(12); _rep189++) {
+                      const _cnt189 = Math.max(0, Math.floor(N(12)));
+                      for (let _rep189 = 0; _rep189 < _cnt189; _rep189++) {
                         this.e = N(this.e) + N(1);
                         this.f = (S(this.f) + S(letterOf(this.d, this.e)));
                         if (!this.rt.warpActive) yield;
@@ -9114,12 +9303,14 @@ export class Pen_All extends Sprite {
                 this.gotoXY(-185, (N(menu) - N(100)));
                 yield* this.Draw_text("Team color", "130", "L", "-185");
                 this.Temp1_2.deleteAll();
-                for (let _rep190 = 0; _rep190 < N(8); _rep190++) {
+                const _cnt190 = Math.max(0, Math.floor(N(8)));
+                for (let _rep190 = 0; _rep190 < _cnt190; _rep190++) {
                   this.Temp1_2.add("0");
                   if (!this.rt.warpActive) yield;
                 }
                 this.a = "1";
-                for (let _rep191 = 0; _rep191 < N(5); _rep191++) {
+                const _cnt191 = Math.max(0, Math.floor(N(5)));
+                for (let _rep191 = 0; _rep191 < _cnt191; _rep191++) {
                   if (B(equals(letterOf(G.Team.item(this.a), 1), "2"))) {
                     this.Temp1_2.replace(G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum((N(G.Team.item(this.a)) - N(20000))))) + N(27))), "1");
                   }
@@ -9130,8 +9321,10 @@ export class Pen_All extends Sprite {
                 this.setPenColor("#ff0000");
                 this.setPenSize(20);
                 this.gotoXY(-171, (N(menu) - N(136)));
-                for (let _rep192 = 0; _rep192 < N(3); _rep192++) {
-                  for (let _rep193 = 0; _rep193 < N(3); _rep193++) {
+                const _cnt192 = Math.max(0, Math.floor(N(3)));
+                for (let _rep192 = 0; _rep192 < _cnt192; _rep192++) {
+                  const _cnt193 = Math.max(0, Math.floor(N(3)));
+                  for (let _rep193 = 0; _rep193 < _cnt193; _rep193++) {
                     this.a = N(this.a) + N(1);
                     if (B((!B(equals(G.Team_color_2.item(this.a), ""))))) {
                       if (B(equals(this.a, G.Menu.item(40)))) {
@@ -9181,7 +9374,8 @@ export class Pen_All extends Sprite {
           this.setPenParam(S("transparency"), 100);
           this.penDown();
           this.setPenParam(S("transparency"), 5);
-          for (let _rep194 = 0; _rep194 < N(4); _rep194++) {
+          const _cnt194 = Math.max(0, Math.floor(N(4)));
+          for (let _rep194 = 0; _rep194 < _cnt194; _rep194++) {
             this.changeXBy(430);
             this.changeYBy(-30);
             this.changeXBy(-430);
@@ -9205,7 +9399,8 @@ export class Pen_All extends Sprite {
           if (B((compare(G.Menu.item(96), "4") < 0))) {
             this.Temp1_2.deleteAll();
             this.a = "0";
-            for (let _rep195 = 0; _rep195 < N((N(G.CLOUD.length) / N(G.Number_of_data))); _rep195++) {
+            const _cnt195 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
+            for (let _rep195 = 0; _rep195 < _cnt195; _rep195++) {
               if (B((!B(equals(G.CLOUD.item((N(this.a) + N(1))), ""))))) {
                 if (B(equals(G.Menu.item(96), "3"))) {
                   this.Temp1_2.add(G.CLOUD.item((N(this.a) + N(G.Number_of_data))));
@@ -9221,7 +9416,8 @@ export class Pen_All extends Sprite {
                     }
                   } else {
                     this.b = "36";
-                    for (let _rep196 = 0; _rep196 < N(5); _rep196++) {
+                    const _cnt196 = Math.max(0, Math.floor(N(5)));
+                    for (let _rep196 = 0; _rep196 < _cnt196; _rep196++) {
                       this.b = N(this.b) + N(1);
                       this.c = G.CLOUD.item((N(this.a) + N(this.b)));
                       this.d = (N(S(G.Item_list.item((N(G.Weapon.item(this.c)) + N(1)))).toLowerCase().includes(S("サブ").toLowerCase())) + N(0));
@@ -9246,11 +9442,13 @@ export class Pen_All extends Sprite {
             }
             this.Temp2_2.deleteAll();
             this.a = "0";
-            for (let _rep197 = 0; _rep197 < N((N(this.Temp1_2.length) / N(2))); _rep197++) {
+            const _cnt197 = Math.max(0, Math.floor(N((N(this.Temp1_2.length) / N(2)))));
+            for (let _rep197 = 0; _rep197 < _cnt197; _rep197++) {
               this.a = N(this.a) + N(2);
               this.b = "0";
               this.c = "0";
-              for (let _rep198 = 0; _rep198 < N((N(this.Temp2_2.length) / N(2))); _rep198++) {
+              const _cnt198 = Math.max(0, Math.floor(N((N(this.Temp2_2.length) / N(2)))));
+              for (let _rep198 = 0; _rep198 < _cnt198; _rep198++) {
                 if (B(equals(this.c, "0"))) {
                   this.b = N(this.b) + N(2);
                   if (B((compare(this.Temp2_2.item(this.b), this.Temp1_2.item(this.a)) < 0))) {
@@ -9272,7 +9470,8 @@ export class Pen_All extends Sprite {
               this.a = "0";
               this.setPenColor("#00b7b7");
               this.setPenSize(20);
-              for (let _rep199 = 0; _rep199 < N(8); _rep199++) {
+              const _cnt199 = Math.max(0, Math.floor(N(8)));
+              for (let _rep199 = 0; _rep199 < _cnt199; _rep199++) {
                 if (B((!B(equals(this.Temp2_2.item((N(this.a) + N(2))), "0"))))) {
                   this.b = (N(230) / N((N(this.Temp2_2.item(2)) / N(this.Temp2_2.item((N(this.a) + N(2)))))));
                   this.penDown();
@@ -9304,12 +9503,14 @@ export class Pen_All extends Sprite {
             } else {
               this.gotoXY(-195, (N(menu) - N(35)));
               this.a = "0";
-              for (let _rep200 = 0; _rep200 < N(5); _rep200++) {
+              const _cnt200 = Math.max(0, Math.floor(N(5)));
+              for (let _rep200 = 0; _rep200 < _cnt200; _rep200++) {
                 if (B((compare("0", this.Temp2_2.item((N(this.a) + N(2)))) < 0))) {
                   if (B((compare("10", S(this.Temp2_2.item((N(this.a) + N(1)))).length) < 0))) {
                     this.b = "";
                     this.c = "0";
-                    for (let _rep201 = 0; _rep201 < N(10); _rep201++) {
+                    const _cnt201 = Math.max(0, Math.floor(N(10)));
+                    for (let _rep201 = 0; _rep201 < _cnt201; _rep201++) {
                       this.c = N(this.c) + N(1);
                       this.b = (S(this.b) + S(letterOf(this.Temp2_2.item((N(this.a) + N(1))), this.c)));
                       if (!this.rt.warpActive) yield;
@@ -9329,7 +9530,8 @@ export class Pen_All extends Sprite {
           if (B(equals(G.Menu.item(96), "4"))) {
             this.a = "0";
             this.Temp1_2.deleteAll();
-            for (let _rep202 = 0; _rep202 < N((N(G.CLOUD.length) / N(G.Number_of_data))); _rep202++) {
+            const _cnt202 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
+            for (let _rep202 = 0; _rep202 < _cnt202; _rep202++) {
               if (B((!B(equals(G.CLOUD.item((N(this.a) + N(1))), ""))))) {
                 this.Temp1_2.add(G.CLOUD.item((N(this.a) + N(36))));
               }
@@ -9338,7 +9540,8 @@ export class Pen_All extends Sprite {
             }
             this.a = "0";
             this.b = "0";
-            for (let _rep203 = 0; _rep203 < N(this.Temp1_2.length); _rep203++) {
+            const _cnt203 = Math.max(0, Math.floor(N(this.Temp1_2.length)));
+            for (let _rep203 = 0; _rep203 < _cnt203; _rep203++) {
               this.a = N(this.a) + N(1);
               this.b = N(this.b) + N(this.Temp1_2.item(this.a));
               if (!this.rt.warpActive) yield;
@@ -9346,7 +9549,8 @@ export class Pen_All extends Sprite {
             this.b = (N(this.b) / N(this.Temp1_2.length));
             this.a = "0";
             this.c = "0";
-            for (let _rep204 = 0; _rep204 < N(this.Temp1_2.length); _rep204++) {
+            const _cnt204 = Math.max(0, Math.floor(N(this.Temp1_2.length)));
+            for (let _rep204 = 0; _rep204 < _cnt204; _rep204++) {
               this.a = N(this.a) + N(1);
               this.c = N(this.c) + N((N((N(this.Temp1_2.item(this.a)) - N(this.b))) * N((N(this.Temp1_2.item(this.a)) - N(this.b)))));
               if (!this.rt.warpActive) yield;
@@ -9445,7 +9649,8 @@ export class Pen_All extends Sprite {
           this.setPenParam(S("transparency"), 100);
           this.penDown();
           this.setPenParam(S("transparency"), 5);
-          for (let _rep205 = 0; _rep205 < N(4); _rep205++) {
+          const _cnt205 = Math.max(0, Math.floor(N(4)));
+          for (let _rep205 = 0; _rep205 < _cnt205; _rep205++) {
             this.changeXBy(430);
             this.changeYBy(-30);
             this.changeXBy(-430);
@@ -9459,7 +9664,8 @@ export class Pen_All extends Sprite {
           this.setEffect("BRIGHTNESS", 100);
           this.a = "0";
           this.c = "0";
-          for (let _rep206 = 0; _rep206 < N((N(G.Wall___object.length) / N(7))); _rep206++) {
+          const _cnt206 = Math.max(0, Math.floor(N((N(G.Wall___object.length) / N(7)))));
+          for (let _rep206 = 0; _rep206 < _cnt206; _rep206++) {
             this.d = G.Wall___object.item((N(this.a) + N(2)));
             if (B(equals(S(this.d).length, "1"))) {
               this.d = (S("0") + S(this.d));
@@ -9505,7 +9711,8 @@ export class Pen_All extends Sprite {
           yield* this.Pen_mode();
           if (B(equals(UI_name, "Map pointer"))) {
             this.a = "0";
-            for (let _rep207 = 0; _rep207 < N((N(G.Bullet_and_effect.length) / N(10))); _rep207++) {
+            const _cnt207 = Math.max(0, Math.floor(N((N(G.Bullet_and_effect.length) / N(10)))));
+            for (let _rep207 = 0; _rep207 < _cnt207; _rep207++) {
               if (B(equals(G.Bullet_and_effect.item((N(this.a) + N(2))), "Gライフクリスタル"))) {
                 if (B((compare("150", G.Bullet_and_effect.item((N(this.a) + N(8)))) < 0))) {
                   if (B(equals(G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(G.Bullet_and_effect.item((N(this.a) + N(1)))))) + N(11))), G.Team_ID))) {
@@ -9530,7 +9737,8 @@ export class Pen_All extends Sprite {
           }
           this.a = "0";
           this.b = "99999";
-          for (let _rep208 = 0; _rep208 < N((N(G.CLOUD.length) / N(G.Number_of_data))); _rep208++) {
+          const _cnt208 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
+          for (let _rep208 = 0; _rep208 < _cnt208; _rep208++) {
             if (B((compare("400", G.CLOUD.item((N(this.a) + N(3)))) < 0))) {
               this.gotoXY((N((N(G.CLOUD.item((N(this.a) + N(3)))) - N(3200))) / N(7.25)), (N((N(G.CLOUD.item((N(this.a) + N(4)))) / N(7.25))) + N((N(menu) - N(160)))));
               if (B((B(equals(G.CLOUD.item((N(this.a) + N(12))), G.Team_ID)) && B((!B(equals(G.CLOUD.item((N(this.a) + N(1))), G.ID))))))) {
@@ -9914,7 +10122,8 @@ export class Pen_All extends Sprite {
         this.a = "1";
         this.b = "0";
         this.c = "0";
-        for (let _rep209 = 0; _rep209 < N((N(this.Rank.length) / N(2))); _rep209++) {
+        const _cnt209 = Math.max(0, Math.floor(N((N(this.Rank.length) / N(2)))));
+        for (let _rep209 = 0; _rep209 < _cnt209; _rep209++) {
           if (B((compare((N(this.Rank.item((N(this.a) + N(1)))) - N(0.1)), this.Kill_point) < 0))) {
             this.b = this.Rank.item((N((N(mathop("ceiling", (N(this.a) / N(6)))) * N(6))) + N(2)));
             this.d = this.Rank.item((N((N(mathop("ceiling", (N(this.a) / N(6)))) * N(6))) - N(4)));
@@ -9958,7 +10167,8 @@ export class Pen_All extends Sprite {
         G.Menu.replace(105, "0");
         G.Menu.replace(106, "0");
       }
-      for (let _rep210 = 0; _rep210 < N((N(G.Buff_Debuff.length) / N(2))); _rep210++) {
+      const _cnt210 = Math.max(0, Math.floor(N((N(G.Buff_Debuff.length) / N(2)))));
+      for (let _rep210 = 0; _rep210 < _cnt210; _rep210++) {
         if (B((compare(G.Buff_Debuff.item((N(this.a) + N(1))), "150") < 0))) {
           this.setEffect("GHOST", (N(30) + N((N(mathop("sin", (N(this.rt.timer()) * N(450)))) * N(30)))));
         }
@@ -10035,7 +10245,8 @@ export class Pen_All extends Sprite {
   *Set_bullet_val(v_length: any): ScriptGen {
       this.Temp2_2.deleteAll();
       this.e = "0";
-      for (let _rep211 = 0; _rep211 < N(v_length); _rep211++) {
+      const _cnt211 = Math.max(0, Math.floor(N(v_length)));
+      for (let _rep211 = 0; _rep211 < _cnt211; _rep211++) {
         this.e = N(this.e) + N(1);
         this.f = G.Bullet_list.item((N(this.d) + N(this.e)));
         if (B(equals(letterOf(this.f, 1), "["))) {
@@ -10231,7 +10442,8 @@ export class Pen_All extends Sprite {
                     if (B((B(equals(G.Mobile_2.item(23), "0")) || B((B(equals(G.Mobile_2.item(23), "1")) && B((compare(G.Mobile_2.item(24), "100") < 0))))))) {
                       this.c = "5";
                       this.d = "-1";
-                      for (let _rep212 = 0; _rep212 < N(5); _rep212++) {
+                      const _cnt212 = Math.max(0, Math.floor(N(5)));
+                      for (let _rep212 = 0; _rep212 < _cnt212; _rep212++) {
                         this.c = N(this.c) + N(-1);
                         if (B((B(S(G.Inventory_2.item((N((N(this.c) * N(6))) + N(2)))).toLowerCase().includes(S("サブ").toLowerCase())) && B((!B((compare(G.Inventory_2.item((N((N(this.c) * N(6))) + N(3))), G.Inventory_2.item((N((N(this.c) * N(6))) + N(4)))) < 0))))))) {
                           this.d = this.c;
@@ -10330,10 +10542,12 @@ export class Pen_All extends Sprite {
       }
       this.rotationStyle = "all around";
       this.a = "0";
-      for (let _rep213 = 0; _rep213 < N((N(this.Screen_effect.length) / N(10))); _rep213++) {
+      const _cnt213 = Math.max(0, Math.floor(N((N(this.Screen_effect.length) / N(10)))));
+      for (let _rep213 = 0; _rep213 < _cnt213; _rep213++) {
         this.b = "0";
         this.Temp1_2.deleteAll();
-        for (let _rep214 = 0; _rep214 < N(10); _rep214++) {
+        const _cnt214 = Math.max(0, Math.floor(N(10)));
+        for (let _rep214 = 0; _rep214 < _cnt214; _rep214++) {
           this.b = N(this.b) + N(1);
           this.Temp1_2.add(this.Screen_effect.item((N(this.a) + N(this.b))));
           if (!this.rt.warpActive) yield;
@@ -10349,7 +10563,8 @@ export class Pen_All extends Sprite {
           if (B(equals(this.Temp1_2.item(2), "Kill message"))) {
             this.b = "0";
             this.c = "0";
-            for (let _rep215 = 0; _rep215 < N((N(this.Screen_effect.length) / N(10))); _rep215++) {
+            const _cnt215 = Math.max(0, Math.floor(N((N(this.Screen_effect.length) / N(10)))));
+            for (let _rep215 = 0; _rep215 < _cnt215; _rep215++) {
               if (B((!B(equals(this.a, this.b))))) {
                 if (B(equals(this.Screen_effect.item((N(this.b) + N(2))), "Kill message"))) {
                   if (B((compare(this.a, this.b) < 0))) {
@@ -10451,7 +10666,8 @@ export class Pen_All extends Sprite {
         }
         this.clearEffects();
         this.b = "0";
-        for (let _rep216 = 0; _rep216 < N(10); _rep216++) {
+        const _cnt216 = Math.max(0, Math.floor(N(10)));
+        for (let _rep216 = 0; _rep216 < _cnt216; _rep216++) {
           this.b = N(this.b) + N(1);
           this.Screen_effect.replace((N(this.a) + N(this.b)), this.Temp1_2.item(this.b));
           if (!this.rt.warpActive) yield;
@@ -10460,8 +10676,10 @@ export class Pen_All extends Sprite {
         if (!this.rt.warpActive) yield;
       }
       this.a = this.Delete_screen_effect.length;
-      for (let _rep217 = 0; _rep217 < N(this.Delete_screen_effect.length); _rep217++) {
-        for (let _rep218 = 0; _rep218 < N(10); _rep218++) {
+      const _cnt217 = Math.max(0, Math.floor(N(this.Delete_screen_effect.length)));
+      for (let _rep217 = 0; _rep217 < _cnt217; _rep217++) {
+        const _cnt218 = Math.max(0, Math.floor(N(10)));
+        for (let _rep218 = 0; _rep218 < _cnt218; _rep218++) {
           this.Screen_effect.delete((N(this.Delete_screen_effect.item(this.a)) + N(1)));
           if (!this.rt.warpActive) yield;
         }
@@ -10546,7 +10764,8 @@ export class Pen_All extends Sprite {
             }
             this.a = Math.round(N((N((N(G.X) + N(this.c))) / N(50))));
             this.b = Math.round(N((N((N(G.Y) + N(this.d))) / N(50))));
-            for (let _rep219 = 0; _rep219 < N(40); _rep219++) {
+            const _cnt219 = Math.max(0, Math.floor(N(40)));
+            for (let _rep219 = 0; _rep219 < _cnt219; _rep219++) {
               this.a = N(this.a) + N((N(mathop("sin", G.Motion.item(3))) * N(1)));
               this.b = N(this.b) + N((N(mathop("cos", G.Motion.item(3))) * N(1)));
               this.Laser_sight.add((S(Math.round(N(this.a))) + S((S("/") + S(Math.round(N(this.b)))))));
@@ -10573,7 +10792,8 @@ export class Pen_All extends Sprite {
       } else {
         this.a = (N(13) + N(Math.round(N((N(14) / N((N((N(max) - N(center))) / N((N(val) - N(center))))))))));
       }
-      for (let _rep220 = 0; _rep220 < N(this.a); _rep220++) {
+      const _cnt220 = Math.max(0, Math.floor(N(this.a)));
+      for (let _rep220 = 0; _rep220 < _cnt220; _rep220++) {
         this.penDown();
         this.changeYBy(-19);
         this.changeYBy(19);
@@ -10640,7 +10860,8 @@ export class Pen_All extends Sprite {
 
   // procedure: "Fix position %s %s %s %s %s"
   *Fix_position(speed: any, X: any, Y: any, sen_x: any, sen_y: any): ScriptGen {
-      for (let _rep221 = 0; _rep221 < N(speed); _rep221++) {
+      const _cnt221 = Math.max(0, Math.floor(N(speed)));
+      for (let _rep221 = 0; _rep221 < _cnt221; _rep221++) {
         if (B((!B(equals(this.f, "0"))))) {
           this.e = G.X;
           G.X = N(G.X) + N(this.f);
@@ -10663,7 +10884,8 @@ export class Pen_All extends Sprite {
   *Set_weapon(): ScriptGen {
       this.a = "0";
       this.b = "";
-      for (let _rep222 = 0; _rep222 < N(5); _rep222++) {
+      const _cnt222 = Math.max(0, Math.floor(N(5)));
+      for (let _rep222 = 0; _rep222 < _cnt222; _rep222++) {
         if (B((B(equals(this.b, "")) && B(equals(G.Inventory_2.item((N(this.a) + N(1))), ""))))) {
           this.b = this.a;
         }
@@ -10739,7 +10961,8 @@ export class Pen_All extends Sprite {
         this.d = "1";
       }
       this.setPenSize(3);
-      for (let _rep223 = 0; _rep223 < N(18); _rep223++) {
+      const _cnt223 = Math.max(0, Math.floor(N(18)));
+      for (let _rep223 = 0; _rep223 < _cnt223; _rep223++) {
         this.penDown();
         this.changeXBy(31);
         this.penUp();
@@ -10759,7 +10982,8 @@ export class Pen_All extends Sprite {
       if (B((compare("1", this.a) < 0))) {
         this.changeXBy((N((N(this.a) - N(1))) * N(-6)));
         this.b = "0";
-        for (let _rep224 = 0; _rep224 < N(this.a); _rep224++) {
+        const _cnt224 = Math.max(0, Math.floor(N(this.a)));
+        for (let _rep224 = 0; _rep224 < _cnt224; _rep224++) {
           this.b = N(this.b) + N(1);
           if (B((compare(this.b, (N(mathop("floor", (N(G.Skill_point) / N(G.Max_skill_point)))) + N(1))) < 0))) {
             this.setPenColor("#00ffff");
@@ -10779,7 +11003,8 @@ export class Pen_All extends Sprite {
       this.gotoXY(203.5, -129);
       this.setPenColor("#9a9a9a");
       this.setPenSize(3.3);
-      for (let _rep225 = 0; _rep225 < N(8); _rep225++) {
+      const _cnt225 = Math.max(0, Math.floor(N(8)));
+      for (let _rep225 = 0; _rep225 < _cnt225; _rep225++) {
         this.changeXBy(3);
         this.penDown();
         this.changeYBy(112);
@@ -10805,7 +11030,8 @@ export class Pen_All extends Sprite {
       }
       G.Menu.replace(39, this.a);
       this.setPenColor("#7664ff");
-      for (let _rep226 = 0; _rep226 < N(8); _rep226++) {
+      const _cnt226 = Math.max(0, Math.floor(N(8)));
+      for (let _rep226 = 0; _rep226 < _cnt226; _rep226++) {
         this.changeXBy(3);
         this.penDown();
         this.changeYBy(G.Menu.item(37));
@@ -10833,7 +11059,8 @@ export class Pen_All extends Sprite {
           yield* this.Shot__c((N(Math.round(N((N(G.Skill) / N(15))))) + N(900)), equals("", ""));
           this.a = "3";
           this.b = "0";
-          for (let _rep227 = 0; _rep227 < N(3); _rep227++) {
+          const _cnt227 = Math.max(0, Math.floor(N(3)));
+          for (let _rep227 = 0; _rep227 < _cnt227; _rep227++) {
             this.a = N(this.a) + N(2);
             this.c = (N((N(G.Skill_2.item((N(G.Skill) + N(this.a)))) + N(1))) - N(1));
             if (B((compare(this.b, this.c) < 0))) {
@@ -10863,7 +11090,8 @@ export class Pen_All extends Sprite {
       this.d = (N(163) + N((N(G.Menu.item(23)) - N(40))));
       this.h = (N((compare("1", G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(G.Team_ID))) + N(28)))) < 0)) + N(0));
       this.i = "0";
-      for (let _rep228 = 0; _rep228 < N(5); _rep228++) {
+      const _cnt228 = Math.max(0, Math.floor(N(5)));
+      for (let _rep228 = 0; _rep228 < _cnt228; _rep228++) {
         this.e = G.Team.item(this.c);
         if (B(equals(this.e, ""))) {
           this.i = N(this.i) + N(1);
@@ -10871,7 +11099,8 @@ export class Pen_All extends Sprite {
         } else {
           if (B(equals(S(this.e).length, "5"))) {
             this.e = N(this.e) + N(-20000);
-            for (let _rep229 = 0; _rep229 < N((N(4) - N(S(this.e).length))); _rep229++) {
+            const _cnt229 = Math.max(0, Math.floor(N((N(4) - N(S(this.e).length)))));
+            for (let _rep229 = 0; _rep229 < _cnt229; _rep229++) {
               this.e = (S("0") + S(this.e));
               if (!this.rt.warpActive) yield;
             }
@@ -10936,7 +11165,8 @@ export class Pen_All extends Sprite {
               this.f = G.CLOUD.item((N(this.e) + N((N(G.Number_of_data) - N(1)))));
               this.a = "0";
               this.b = "0";
-              for (let _rep230 = 0; _rep230 < N(S(this.f).length); _rep230++) {
+              const _cnt230 = Math.max(0, Math.floor(N(S(this.f).length)));
+              for (let _rep230 = 0; _rep230 < _cnt230; _rep230++) {
                 this.a = N(this.a) + N(1);
                 this.switchCostume((S("Font ") + S(letterOf(this.f, this.a))));
                 this.b = N(this.b) + N((N((N(this.Font_size___Draw.item(this.costumeNumberName("number"))) * N(2))) + N(2)));
@@ -10959,7 +11189,8 @@ export class Pen_All extends Sprite {
                 this.changeXBy(-32);
                 this.setY((N(this.d) - N(14)));
                 this.a = "0";
-                for (let _rep231 = 0; _rep231 < N(G.Skill_2.item((N(this.g) + N(2)))); _rep231++) {
+                const _cnt231 = Math.max(0, Math.floor(N(G.Skill_2.item((N(this.g) + N(2))))));
+                for (let _rep231 = 0; _rep231 < _cnt231; _rep231++) {
                   this.a = N(this.a) + N(1);
                   if (B((compare(mathop("floor", (N(G.CLOUD.item((N(this.e) + N(29)))) / N(G.Skill_2.item((N(this.g) + N(1)))))), this.a) < 0))) {
                     this.setPenColor("#252525");
@@ -11011,7 +11242,8 @@ export class Pen_All extends Sprite {
   // procedure: "Draw screen stamp"
   *Draw_screen_stamp(): ScriptGen {
       this.a = "1";
-      for (let _rep232 = 0; _rep232 < N((N(this.Screen_stamp.length) / N(6))); _rep232++) {
+      const _cnt232 = Math.max(0, Math.floor(N((N(this.Screen_stamp.length) / N(6)))));
+      for (let _rep232 = 0; _rep232 < _cnt232; _rep232++) {
         this.setEffect("GHOST", this.Screen_stamp.item((N(this.a) + N(5))));
         this.pointInDirection(this.Screen_stamp.item((N(this.a) + N(3))));
         yield* this.Stamp((N((N(this.Screen_stamp.item((N(this.a) + N(1)))) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(this.Screen_stamp.item((N(this.a) + N(2)))) - N(G.All_camera_y))) * N(G.Zoom_temp)), (N(this.Screen_stamp.item((N(this.a) + N(4)))) * N(G.Zoom_temp)), this.Screen_stamp.item(this.a));
@@ -11025,7 +11257,8 @@ export class Pen_All extends Sprite {
   *Draw_map_object(X: any, Y: any, num: any): ScriptGen {
       this.Temp1_2.deleteAll();
       this.a = "0";
-      for (let _rep233 = 0; _rep233 < N(15); _rep233++) {
+      const _cnt233 = Math.max(0, Math.floor(N(15)));
+      for (let _rep233 = 0; _rep233 < _cnt233; _rep233++) {
         this.a = N(this.a) + N(1);
         this.Temp1_2.add(G.Turrets.item((N(num) + N(this.a))));
         if (!this.rt.warpActive) yield;
@@ -11052,17 +11285,20 @@ export class Pen_All extends Sprite {
               G.Health = G.Max_health;
               G.Temp_inventory.deleteAll();
               this.b = "0";
-              for (let _rep234 = 0; _rep234 < N(31); _rep234++) {
+              const _cnt234 = Math.max(0, Math.floor(N(31)));
+              for (let _rep234 = 0; _rep234 < _cnt234; _rep234++) {
                 this.b = N(this.b) + N(1);
                 G.Temp_inventory.add(G.Inventory_2.item(this.b));
                 if (!this.rt.warpActive) yield;
               }
               G.Special_weapon = "1";
               G.Inventory_2.deleteAll();
-              for (let _rep235 = 0; _rep235 < N(5); _rep235++) {
+              const _cnt235 = Math.max(0, Math.floor(N(5)));
+              for (let _rep235 = 0; _rep235 < _cnt235; _rep235++) {
                 G.Inventory_2.add("");
                 G.Inventory_2.add("");
-                for (let _rep236 = 0; _rep236 < N(4); _rep236++) {
+                const _cnt236 = Math.max(0, Math.floor(N(4)));
+                for (let _rep236 = 0; _rep236 < _cnt236; _rep236++) {
                   G.Inventory_2.add("0");
                   if (!this.rt.warpActive) yield;
                 }
@@ -11071,7 +11307,8 @@ export class Pen_All extends Sprite {
               G.Inventory_2.add("1");
               this.a = N(this.a) + N(2);
               this.b = "0";
-              for (let _rep237 = 0; _rep237 < N(G.Special_weapon_2.item(this.a)); _rep237++) {
+              const _cnt237 = Math.max(0, Math.floor(N(G.Special_weapon_2.item(this.a))));
+              for (let _rep237 = 0; _rep237 < _cnt237; _rep237++) {
                 this.a = N(this.a) + N(1);
                 G.Inventory_2.replace((N(this.b) + N(1)), G.Special_weapon_2.item(this.a));
                 this.c = G.Item_list.item((N(G.Weapon.item(G.Weapon_name.itemNum(G.Special_weapon_2.item(this.a)))) + N(1)));
@@ -11281,8 +11518,10 @@ export class Pen_All extends Sprite {
       }
       this.a = this.b;
       this.c = mathop("floor", (N(this.a) / N(18)));
-      for (let _rep238 = 0; _rep238 < N(2); _rep238++) {
-        for (let _rep239 = 0; _rep239 < N(this.c); _rep239++) {
+      const _cnt238 = Math.max(0, Math.floor(N(2)));
+      for (let _rep238 = 0; _rep238 < _cnt238; _rep238++) {
+        const _cnt239 = Math.max(0, Math.floor(N(this.c)));
+        for (let _rep239 = 0; _rep239 < _cnt239; _rep239++) {
           this.gotoXY((N(X) + N((N(mathop("sin", this.a)) * N((N(43) * N(G.Zoom_temp)))))), (N(Y) + N((N(mathop("cos", this.a)) * N((N(43) * N(G.Zoom_temp)))))));
           this.penDown();
           this.gotoXY((N(X) + N((N(mathop("sin", this.a)) * N((N(-43) * N(G.Zoom_temp)))))), (N(Y) + N((N(mathop("cos", this.a)) * N((N(43) * N(G.Zoom_temp)))))));
@@ -11327,7 +11566,8 @@ export class Pen_All extends Sprite {
             this.turnRight(90);
             this.setPenColor("#5a5a5a");
             this.setPenSize((N(18) * N(this.c)));
-            for (let _rep240 = 0; _rep240 < N(2); _rep240++) {
+            const _cnt240 = Math.max(0, Math.floor(N(2)));
+            for (let _rep240 = 0; _rep240 < _cnt240; _rep240++) {
               this.penDown();
               this.moveSteps((N(34) * N(this.c)));
               this.moveSteps((N(-34) * N(this.c)));
@@ -11372,7 +11612,8 @@ export class Pen_All extends Sprite {
             this.setPenColor("#737373");
             this.setPenSize((N(20) * N(this.c)));
             this.penDown();
-            for (let _rep241 = 0; _rep241 < N(20); _rep241++) {
+            const _cnt241 = Math.max(0, Math.floor(N(20)));
+            for (let _rep241 = 0; _rep241 < _cnt241; _rep241++) {
               this.moveSteps((N(mathop("sin", this.Temp1_2.item(6))) * N((N(1.2) * N(this.c)))));
               this.changePenParam(S("brightness"), (N(mathop("cos", this.Temp1_2.item(6))) * N(1.25)));
               if (!this.rt.warpActive) yield;
@@ -11382,7 +11623,8 @@ export class Pen_All extends Sprite {
             this.setPenColor("#737373");
             this.setPenSize((N(16) * N(this.c)));
             this.penDown();
-            for (let _rep242 = 0; _rep242 < N(20); _rep242++) {
+            const _cnt242 = Math.max(0, Math.floor(N(20)));
+            for (let _rep242 = 0; _rep242 < _cnt242; _rep242++) {
               this.moveSteps((N(mathop("sin", this.Temp1_2.item(6))) * N((N(2) * N(this.c)))));
               this.changePenParam(S("brightness"), (N(mathop("cos", this.Temp1_2.item(6))) * N(1.25)));
               if (!this.rt.warpActive) yield;
@@ -11398,7 +11640,8 @@ export class Pen_All extends Sprite {
         }
       }
       this.a = "0";
-      for (let _rep243 = 0; _rep243 < N(15); _rep243++) {
+      const _cnt243 = Math.max(0, Math.floor(N(15)));
+      for (let _rep243 = 0; _rep243 < _cnt243; _rep243++) {
         this.a = N(this.a) + N(1);
         G.Turrets.replace((N(num) + N(this.a)), this.Temp1_2.item(this.a));
         if (!this.rt.warpActive) yield;
@@ -11789,7 +12032,8 @@ export class Pen_All extends Sprite {
             if (B(equals(this.Temp2_2.item(1), "Fire"))) {
               this.setPenColor("#ff0000");
               this.f = "1";
-              for (let _rep244 = 0; _rep244 < N(10); _rep244++) {
+              const _cnt244 = Math.max(0, Math.floor(N(10)));
+              for (let _rep244 = 0; _rep244 < _cnt244; _rep244++) {
                 this.gotoXY(this.IDX, this.IDY);
                 this.setPenSize((N((N(this.Temp2_2.item(3)) * N(this.f))) * N(G.Zoom_temp)));
                 this.setPenParam(S("transparency"), 100);
@@ -12174,13 +12418,15 @@ export class Pen_All extends Sprite {
           this.f = this.IDY;
           this.g = (N(this.Temp1_2.item(6)) + N(180));
           this.k = "0";
-          for (let _rep245 = 0; _rep245 < N(3); _rep245++) {
+          const _cnt245 = Math.max(0, Math.floor(N(3)));
+          for (let _rep245 = 0; _rep245 < _cnt245; _rep245++) {
             this.k = N(this.k) + N(1);
             this.h = this.e;
             this.i = this.f;
             this.setPenColor("#ff0000");
             this.setPenSize((N(9) * N(G.Zoom_temp)));
-            for (let _rep246 = 0; _rep246 < N(10); _rep246++) {
+            const _cnt246 = Math.max(0, Math.floor(N(10)));
+            for (let _rep246 = 0; _rep246 < _cnt246; _rep246++) {
               this.j = (N((N(mathop("sin", this.g)) * N(18))) * N(G.Zoom_temp));
               this.gotoXY((N(this.h) + N((N(mathop("sin", (N(this.Temp1_2.item(5)) + N(90)))) * N(this.j)))), (N(this.i) + N((N(mathop("cos", (N(this.Temp1_2.item(5)) + N(90)))) * N(this.j)))));
               this.penDown();
@@ -12202,7 +12448,8 @@ export class Pen_All extends Sprite {
         }
         if (B(equals(v_name, "About JJ-100"))) {
           this.setPenColor("#00ffb6");
-          for (let _rep247 = 0; _rep247 < N(random(5, 10)); _rep247++) {
+          const _cnt247 = Math.max(0, Math.floor(N(random(5, 10))));
+          for (let _rep247 = 0; _rep247 < _cnt247; _rep247++) {
             this.gotoXY(this.IDX, this.IDY);
             this.setPenSize((N(random(5, 10)) * N(G.Zoom_temp)));
             this.setPenParam(S("transparency"), 100);
@@ -12364,7 +12611,8 @@ export class Pen_All extends Sprite {
         G.Bullet_and_effect.add("0");
         if (B(equals(create_type, "シールドキャノン"))) {
           if (B(equals(G.Lag_cutter, "0"))) {
-            for (let _rep248 = 0; _rep248 < N(8); _rep248++) {
+            const _cnt248 = Math.max(0, Math.floor(N(8)));
+            for (let _rep248 = 0; _rep248 < _cnt248; _rep248++) {
               G.Bullet_and_effect.add(this.Pickupped.item(1));
               G.Bullet_and_effect.add("煙");
               G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N((N((N(mathop("sin", this.Pickupped.item(5))) * N(30))) + N((N(mathop("sin", (N(this.Pickupped.item(5)) + N(90)))) * N(23)))))));
@@ -12381,7 +12629,8 @@ export class Pen_All extends Sprite {
         }
         if (B(equals(create_type, "煙ランチャー"))) {
           if (B(equals(G.Lag_cutter, "0"))) {
-            for (let _rep249 = 0; _rep249 < N(5); _rep249++) {
+            const _cnt249 = Math.max(0, Math.floor(N(5)));
+            for (let _rep249 = 0; _rep249 < _cnt249; _rep249++) {
               G.Bullet_and_effect.add(this.Pickupped.item(1));
               G.Bullet_and_effect.add("煙");
               G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N((N((N(mathop("sin", this.Pickupped.item(5))) * N(30))) + N((N(mathop("sin", (N(this.Pickupped.item(5)) + N(90)))) * N(15)))))));
@@ -12409,7 +12658,8 @@ export class Pen_All extends Sprite {
         } else {
           this.Temp2 = "1";
         }
-        for (let _rep250 = 0; _rep250 < N(this.Temp2); _rep250++) {
+        const _cnt250 = Math.max(0, Math.floor(N(this.Temp2)));
+        for (let _rep250 = 0; _rep250 < _cnt250; _rep250++) {
           G.Bullet_and_effect.add(this.Pickupped.item(1));
           if (B(S(create_type).toLowerCase().includes(S("二種拳銃").toLowerCase()))) {
             if (B(equals(G.Charge, "01"))) {
@@ -12467,7 +12717,8 @@ export class Pen_All extends Sprite {
           this.Temp1 = this.Chat_2.item((N(this.c) + N(100)));
           this.Temp2 = "0";
           this.Temp3 = "-2";
-          for (let _rep251 = 0; _rep251 < N(S(this.Temp1).length); _rep251++) {
+          const _cnt251 = Math.max(0, Math.floor(N(S(this.Temp1).length)));
+          for (let _rep251 = 0; _rep251 < _cnt251; _rep251++) {
             this.Temp2 = N(this.Temp2) + N(1);
             this.switchCostume((S("Font ") + S(letterOf(this.Temp1, this.Temp2))));
             this.Temp3 = N(this.Temp3) + N((N((N(this.Font_size___Draw.item(this.costumeNumberName("number"))) * N(2))) + N(2)));
@@ -12496,7 +12747,8 @@ export class Pen_All extends Sprite {
       if (B(equals(create_type, "戦車発火弾"))) {
         this.Temp1 = "15";
         this.Temp2 = "戦車発煙弾";
-        for (let _rep252 = 0; _rep252 < N(2); _rep252++) {
+        const _cnt252 = Math.max(0, Math.floor(N(2)));
+        for (let _rep252 = 0; _rep252 < _cnt252; _rep252++) {
           G.Bullet_and_effect.add(this.Pickupped.item(1));
           G.Bullet_and_effect.add(this.Temp2);
           G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N((N((N(mathop("sin", this.Pickupped.item(5))) * N(15))) + N((N(mathop("sin", (N(this.Pickupped.item(5)) + N(90)))) * N(12)))))));
@@ -12529,12 +12781,14 @@ export class Pen_All extends Sprite {
         G.Bullet_and_effect.add(this.Pickupped.item(3));
         G.Bullet_and_effect.add(this.Pickupped.item(4));
         G.Bullet_and_effect.add(direction);
-        for (let _rep253 = 0; _rep253 < N((N(letterOf(create_type, 1)) - N(6))); _rep253++) {
+        const _cnt253 = Math.max(0, Math.floor(N((N(letterOf(create_type, 1)) - N(6)))));
+        for (let _rep253 = 0; _rep253 < _cnt253; _rep253++) {
           G.Bullet_and_effect.add("0");
           if (!this.rt.warpActive) yield;
         }
         G.Bullet_and_effect.add((N((S(letterOf(create_type, 5)) + S((S(letterOf(create_type, 6)) + S(letterOf(create_type, 7)))))) - N(500)));
-        for (let _rep254 = 0; _rep254 < N((N(10) - N(letterOf(create_type, 1)))); _rep254++) {
+        const _cnt254 = Math.max(0, Math.floor(N((N(10) - N(letterOf(create_type, 1))))));
+        for (let _rep254 = 0; _rep254 < _cnt254; _rep254++) {
           G.Bullet_and_effect.add("0");
           if (!this.rt.warpActive) yield;
         }
@@ -12588,7 +12842,8 @@ export class Pen_All extends Sprite {
             G.Bullet_and_effect.add("0");
           }
           if (B(S(create_type).toLowerCase().includes(S("背面").toLowerCase()))) {
-            for (let _rep255 = 0; _rep255 < N(2); _rep255++) {
+            const _cnt255 = Math.max(0, Math.floor(N(2)));
+            for (let _rep255 = 0; _rep255 < _cnt255; _rep255++) {
               G.Bullet_and_effect.add(this.Pickupped.item(1));
               G.Bullet_and_effect.add(weapon);
               G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N((N((N(mathop("sin", this.Pickupped.item(5))) * N(-50))) + N(random((N(mathop("abs", mathop("cos", this.Pickupped.item(5)))) * N(20)), (N(mathop("abs", mathop("cos", this.Pickupped.item(5)))) * N(-20))))))));
@@ -12630,7 +12885,8 @@ export class Pen_All extends Sprite {
       }
       if (B(S(create_type).toLowerCase().includes(S("ショット").toLowerCase()))) {
         this.Temp1 = (N((S(letterOf(create_type, 5)) + S(letterOf(create_type, 6)))) - N(10));
-        for (let _rep256 = 0; _rep256 < N(this.Temp1); _rep256++) {
+        const _cnt256 = Math.max(0, Math.floor(N(this.Temp1)));
+        for (let _rep256 = 0; _rep256 < _cnt256; _rep256++) {
           G.Bullet_and_effect.add(this.Pickupped.item(1));
           G.Bullet_and_effect.add(weapon);
           G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N((N(mathop("sin", this.Pickupped.item(5))) * N(50)))));
@@ -12668,7 +12924,8 @@ export class Pen_All extends Sprite {
         if (B(equals(create_type, "半円ガード"))) {
           this.Temp1 = N(this.Temp1) + N(-90);
         }
-        for (let _rep257 = 0; _rep257 < N(3); _rep257++) {
+        const _cnt257 = Math.max(0, Math.floor(N(3)));
+        for (let _rep257 = 0; _rep257 < _cnt257; _rep257++) {
           if (B(equals(create_type, "半円ガード"))) {
             this.Temp1 = N(this.Temp1) + N(45);
           }
@@ -12701,7 +12958,8 @@ export class Pen_All extends Sprite {
       }
       if (B(equals(create_type, "ばらまき"))) {
         this.Temp1 = direction;
-        for (let _rep258 = 0; _rep258 < N(5); _rep258++) {
+        const _cnt258 = Math.max(0, Math.floor(N(5)));
+        for (let _rep258 = 0; _rep258 < _cnt258; _rep258++) {
           G.Bullet_and_effect.add(this.Pickupped.item(1));
           G.Bullet_and_effect.add(weapon);
           G.Bullet_and_effect.add(this.Pickupped.item(3));
@@ -12882,7 +13140,8 @@ export class Pen_All extends Sprite {
   // procedure: "Respawn"
   *Respawn(): ScriptGen {
       if (B((B((compare(G.Kill_counter, "1") < 0)) && B((compare("29", this.Match_damage) < 0))))) {
-        for (let _rep259 = 0; _rep259 < N(mathop("floor", (N(this.Match_damage) / N(35)))); _rep259++) {
+        const _cnt259 = Math.max(0, Math.floor(N(mathop("floor", (N(this.Match_damage) / N(35))))));
+        for (let _rep259 = 0; _rep259 < _cnt259; _rep259++) {
           yield* this.Get_mission_point("Money", "1");
           G.Bullet_and_effect.add("0000");
           G.Bullet_and_effect.add("Money");
@@ -12912,7 +13171,8 @@ export class Pen_All extends Sprite {
       G.Health = G.Max_health;
       if (B((B(equals(G.Special_weapon, "1")) || B(equals(G.SURVIVAL, "1"))))) {
         this.a = "0";
-        for (let _rep260 = 0; _rep260 < N(31); _rep260++) {
+        const _cnt260 = Math.max(0, Math.floor(N(31)));
+        for (let _rep260 = 0; _rep260 < _cnt260; _rep260++) {
           this.a = N(this.a) + N(1);
           G.Inventory_2.replace(this.a, G.Temp_inventory.item(this.a));
           if (!this.rt.warpActive) yield;
@@ -12953,7 +13213,8 @@ export class Pen_All extends Sprite {
           }
           this.a = "0";
           this.b = "0";
-          for (let _rep261 = 0; _rep261 < N((N(G.CLOUD.length) / N(G.Number_of_data))); _rep261++) {
+          const _cnt261 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
+          for (let _rep261 = 0; _rep261 < _cnt261; _rep261++) {
             if (B(equals(G.CLOUD.item((N(this.a) + N(1))), G.ID))) {
               this.b = N(this.b) + N(1);
             }
@@ -13025,7 +13286,8 @@ export class Pen_All extends Sprite {
   *Laser_detect(): ScriptGen {
       this.e = "0";
       this.k = (N(0) - N(G.Number_of_data));
-      for (let _rep262 = 0; _rep262 < N(this.f); _rep262++) {
+      const _cnt262 = Math.max(0, Math.floor(N(this.f)));
+      for (let _rep262 = 0; _rep262 < _cnt262; _rep262++) {
         if (B(equals(this.Temp2_2.item(5), "0"))) {
           if (B((compare("-1", this.k) < 0))) {
             this.f = "0";
@@ -13108,13 +13370,15 @@ export class Pen_All extends Sprite {
   *Create_user_ID(): ScriptGen {
       this.a = "0";
       G.User_ID = "";
-      for (let _rep263 = 0; _rep263 < N(S(this.rt.username).length); _rep263++) {
+      const _cnt263 = Math.max(0, Math.floor(N(S(this.rt.username).length)));
+      for (let _rep263 = 0; _rep263 < _cnt263; _rep263++) {
         this.a = N(this.a) + N(1);
         this.switchCostume((S("Font ") + S(letterOf(this.rt.username, this.a))));
         G.User_ID = (S(G.User_ID) + S((N(this.costumeNumberName("number")) + N(10))));
         if (!this.rt.warpActive) yield;
       }
-      for (let _rep264 = 0; _rep264 < N((N(20) - N(S(this.rt.username).length))); _rep264++) {
+      const _cnt264 = Math.max(0, Math.floor(N((N(20) - N(S(this.rt.username).length)))));
+      for (let _rep264 = 0; _rep264 < _cnt264; _rep264++) {
         G.User_ID = (S(G.User_ID) + S("00"));
         if (!this.rt.warpActive) yield;
       }
@@ -13164,7 +13428,8 @@ export class Pen_All extends Sprite {
       } else {
         this.Bullet_wall = "0";
         G.Menu.replace(104, "0");
-        for (let _rep265 = 0; _rep265 < N((N(G.Guard.length) / N(3))); _rep265++) {
+        const _cnt265 = Math.max(0, Math.floor(N((N(G.Guard.length) / N(3)))));
+        for (let _rep265 = 0; _rep265 < _cnt265; _rep265++) {
           if (B(equals(G.Guard.item((N(G.Menu.item(104)) + N(1))), position))) {
             if (B((B(equals(G.Guard.item((N(G.Menu.item(104)) + N(2))), "A")) || B((compare(mathop("abs", (N(mod((N((N(G.Guard.item((N(G.Menu.item(104)) + N(2)))) - N(this.Temp1_2.item(G.Bullet_damage.item((N(G.Bullet_damage.itemNum(this.Temp1_2.item(2))) + N(2))))))) + N(180)), 360)) - N(180))), "60") < 0))))) {
               this.Bullet_wall = "1";
@@ -13204,7 +13469,8 @@ export class Pen_All extends Sprite {
       if (B((compare(G.Menu.item(113), "232") < 0))) {
         this.a = G.Team.itemNum((S("2") + S(G.Menu.item(112))));
         this.b = "0";
-        for (let _rep266 = 0; _rep266 < N(5); _rep266++) {
+        const _cnt266 = Math.max(0, Math.floor(N(5)));
+        for (let _rep266 = 0; _rep266 < _cnt266; _rep266++) {
           this.a = N(this.a) + N(1);
           if (B((!B(equals(G.Team.item(this.a), ""))))) {
             this.b = N(this.b) + N(1);
@@ -13218,7 +13484,8 @@ export class Pen_All extends Sprite {
         this.setPenColor("#404040");
         this.setPenSize(20);
         this.penDown();
-        for (let _rep267 = 0; _rep267 < N(4); _rep267++) {
+        const _cnt267 = Math.max(0, Math.floor(N(4)));
+        for (let _rep267 = 0; _rep267 < _cnt267; _rep267++) {
           this.changeXBy(150);
           this.changeXBy(-150);
           this.changeYBy(-10);
@@ -13296,7 +13563,8 @@ export class Pen_All extends Sprite {
       this.setY((N(G.Mobile_2.item(2)) + N(35)));
       this.setPenSize(20);
       this.a = "7";
-      for (let _rep268 = 0; _rep268 < N(3); _rep268++) {
+      const _cnt268 = Math.max(0, Math.floor(N(3)));
+      for (let _rep268 = 0; _rep268 < _cnt268; _rep268++) {
         this.setX((N(G.Mobile_2.item(1)) + N(17)));
         this.setPenColor("#828282");
         this.penDown();
@@ -13323,7 +13591,8 @@ export class Pen_All extends Sprite {
       this.setX((N(G.Mobile_2.item(1)) + N(7)));
       this.setPenColor("#828282");
       this.a = "10";
-      for (let _rep269 = 0; _rep269 < N(4); _rep269++) {
+      const _cnt269 = Math.max(0, Math.floor(N(4)));
+      for (let _rep269 = 0; _rep269 < _cnt269; _rep269++) {
         this.penDown();
         if (B((B(equals(this.Clicking, "1")) && B((compare(this.distanceToMouse(), "10") < 0))))) {
           if (B((compare("11", this.a) < 0))) {
@@ -13340,7 +13609,8 @@ export class Pen_All extends Sprite {
       }
       this.gotoXY((N(G.Mobile_2.item(1)) + N(37)), (N(G.Mobile_2.item(2)) + N(35)));
       this.a = "0";
-      for (let _rep270 = 0; _rep270 < N(3); _rep270++) {
+      const _cnt270 = Math.max(0, Math.floor(N(3)));
+      for (let _rep270 = 0; _rep270 < _cnt270; _rep270++) {
         this.a = N(this.a) + N(1);
         if (B((B(equals(this.Clicking, "1")) && B((B((compare(mathop("abs", (N(this.rt.mouse.x) - N(this.x))), "30") < 0)) && B((compare(mathop("abs", (N(this.rt.mouse.y) - N(this.y))), "10") < 0))))))) {
           G.Mobile_2.replace(6, this.a);
@@ -13356,9 +13626,11 @@ export class Pen_All extends Sprite {
       this.setPenColor("#828282");
       this.setPenSize(13);
       this.a = "3";
-      for (let _rep271 = 0; _rep271 < N(2); _rep271++) {
+      const _cnt271 = Math.max(0, Math.floor(N(2)));
+      for (let _rep271 = 0; _rep271 < _cnt271; _rep271++) {
         this.setX((N(G.Mobile_2.item(3)) + N(-53)));
-        for (let _rep272 = 0; _rep272 < N(this.a); _rep272++) {
+        const _cnt272 = Math.max(0, Math.floor(N(this.a)));
+        for (let _rep272 = 0; _rep272 < _cnt272; _rep272++) {
           this.penDown();
           this.changeXBy(13);
           this.changeYBy(-13);
@@ -13376,9 +13648,11 @@ export class Pen_All extends Sprite {
       this.b = "0";
       this.setY((N(G.Mobile_2.item(4)) + N(10)));
       this.setEffect("BRIGHTNESS", 100);
-      for (let _rep273 = 0; _rep273 < N(2); _rep273++) {
+      const _cnt273 = Math.max(0, Math.floor(N(2)));
+      for (let _rep273 = 0; _rep273 < _cnt273; _rep273++) {
         this.setX((N(G.Mobile_2.item(3)) + N(-53)));
-        for (let _rep274 = 0; _rep274 < N(this.a); _rep274++) {
+        const _cnt274 = Math.max(0, Math.floor(N(this.a)));
+        for (let _rep274 = 0; _rep274 < _cnt274; _rep274++) {
           this.b = N(this.b) + N(1);
           if (B((B(equals(this.b, "2")) || B((compare("3", this.b) < 0))))) {
             G.Mobile_2.replace((N(this.b) + N(13)), "0");
@@ -13452,7 +13726,8 @@ export class Pen_All extends Sprite {
         this.setEffect("BRIGHTNESS", 0);
         this.a = "0";
         this.gotoXY(-30, 160);
-        for (let _rep275 = 0; _rep275 < N(2); _rep275++) {
+        const _cnt275 = Math.max(0, Math.floor(N(2)));
+        for (let _rep275 = 0; _rep275 < _cnt275; _rep275++) {
           if (B(equals(G.TEAMMODE_2.item(6), (N(this.a) + N(1))))) {
             this.setPenColor("#ff0000");
           } else {

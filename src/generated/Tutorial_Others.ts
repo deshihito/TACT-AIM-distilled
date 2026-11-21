@@ -382,7 +382,8 @@ export class Tutorial_Others extends Sprite {
       while (true) {
         if (B((compare("0", G.Respawned_player.length) < 0))) {
           this.detect_change1 = "0";
-          for (let _rep1 = 0; _rep1 < N(G.Respawned_player.length); _rep1++) {
+          const _cnt1 = Math.max(0, Math.floor(N(G.Respawned_player.length)));
+          for (let _rep1 = 0; _rep1 < _cnt1; _rep1++) {
             this.detect_change1 = N(this.detect_change1) + N(1);
             if (B(this.Server_changer.contains(G.Respawned_player.item(this.detect_change1)))) {
               this.detect_change2 = (N(this.Server_changer.itemNum(G.Respawned_player.item(this.detect_change1))) + N(1));
@@ -549,7 +550,8 @@ export class Tutorial_Others extends Sprite {
   *Sp_sear(): ScriptGen {
       this.c = "1";
       this.d = "0";
-      for (let _rep2 = 0; _rep2 < N(5); _rep2++) {
+      const _cnt2 = Math.max(0, Math.floor(N(5)));
+      for (let _rep2 = 0; _rep2 < _cnt2; _rep2++) {
         if (B((!B(equals(G.Inventory_2.item(this.c), ""))))) {
           if (B((!B(G.Got_weapon.contains(G.Inventory_2.item(this.c)))))) {
             if (B(equals(G.SURVIVAL, "0"))) {
@@ -567,7 +569,8 @@ export class Tutorial_Others extends Sprite {
     this.rt.pushWarp();
     try {
         this.Weapon_festival = "0";
-        for (let _rep3 = 0; _rep3 < N(5); _rep3++) {
+        const _cnt3 = Math.max(0, Math.floor(N(5)));
+        for (let _rep3 = 0; _rep3 < _cnt3; _rep3++) {
           if (B(equals(G.Inventory_2.item((N(this.Weapon_festival) + N(1))), ""))) {
             G.Inventory_2.replace((N(this.Weapon_festival) + N(1)), "投擲用ナイフ");
             G.Inventory_2.replace((N(this.Weapon_festival) + N(2)), "サブ");
@@ -587,7 +590,8 @@ export class Tutorial_Others extends Sprite {
       if (B(equals(remain, "Save"))) {
         G.Temp_inventory.deleteAll();
         this.Weapon_festival = "0";
-        for (let _rep4 = 0; _rep4 < N(31); _rep4++) {
+        const _cnt4 = Math.max(0, Math.floor(N(31)));
+        for (let _rep4 = 0; _rep4 < _cnt4; _rep4++) {
           this.Weapon_festival = N(this.Weapon_festival) + N(1);
           G.Temp_inventory.add(G.Inventory_2.item(this.Weapon_festival));
           if (!this.rt.warpActive) yield;
@@ -652,7 +656,8 @@ export class Tutorial_Others extends Sprite {
             } else {
               this.Temp2 = "0";
               this.Temp3 = "-";
-              for (let _rep5 = 0; _rep5 < N(5); _rep5++) {
+              const _cnt5 = Math.max(0, Math.floor(N(5)));
+              for (let _rep5 = 0; _rep5 < _cnt5; _rep5++) {
                 if (B(equals(this.Temp3, "-"))) {
                   if (B(equals(G.Inventory_2.item((N(this.Temp2) + N(1))), ""))) {
                     this.Temp3 = this.Temp2;
@@ -696,10 +701,12 @@ export class Tutorial_Others extends Sprite {
           }
           this.defender_a = "3";
           this.defender_d = "1";
-          for (let _rep6 = 0; _rep6 < N((N(G.BU.length) / N(3))); _rep6++) {
+          const _cnt6 = Math.max(0, Math.floor(N((N(G.BU.length) / N(3)))));
+          for (let _rep6 = 0; _rep6 < _cnt6; _rep6++) {
             if (B(equals((S(G.BU.item((N(this.defender_a) + N(1)))) + S(G.BU.item((N(this.defender_a) + N(3))))), this.defender_b))) {
               this.defender_d = N(this.defender_d) + N(1);
-              for (let _rep7 = 0; _rep7 < N(3); _rep7++) {
+              const _cnt7 = Math.max(0, Math.floor(N(3)));
+              for (let _rep7 = 0; _rep7 < _cnt7; _rep7++) {
                 G.BU.delete((N(this.defender_a) + N(1)));
                 if (!this.rt.warpActive) yield;
               }
@@ -718,7 +725,8 @@ export class Tutorial_Others extends Sprite {
               }
             }
           }
-          for (let _rep8 = 0; _rep8 < N(3); _rep8++) {
+          const _cnt8 = Math.max(0, Math.floor(N(3)));
+          for (let _rep8 = 0; _rep8 < _cnt8; _rep8++) {
             G.BU.delete(1);
             if (!this.rt.warpActive) yield;
           }

@@ -68,7 +68,8 @@ export class TEAMMODE extends Sprite {
       G.MVPpoint.deleteAll();
       this.MVPcount.deleteAll();
       G.TEAMMODE_2.deleteAll();
-      for (let _rep1 = 0; _rep1 < N(6); _rep1++) {
+      const _cnt1 = Math.max(0, Math.floor(N(6)));
+      for (let _rep1 = 0; _rep1 < _cnt1; _rep1++) {
         G.TEAMMODE_2.add("0");
         if (!this.rt.warpActive) yield;
       }
@@ -83,7 +84,8 @@ export class TEAMMODE extends Sprite {
       G.TEAMMODE_2.add("6");
       G.TEAMMODE_2.add("30");
       G.TEAMMODE_2.add("0000");
-      for (let _rep2 = 0; _rep2 < N(2); _rep2++) {
+      const _cnt2 = Math.max(0, Math.floor(N(2)));
+      for (let _rep2 = 0; _rep2 < _cnt2; _rep2++) {
         G.TEAMMODE_2.add("");
         if (!this.rt.warpActive) yield;
       }
@@ -196,7 +198,8 @@ export class TEAMMODE extends Sprite {
         G.TEAMMODE_2.replace(1, "0");
         G.TEAMMODE_2.replace(2, "0");
         this.MVP.deleteAll();
-        for (let _rep3 = 0; _rep3 < N((N(G.CLOUD.length) / N(G.Number_of_data))); _rep3++) {
+        const _cnt3 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
+        for (let _rep3 = 0; _rep3 < _cnt3; _rep3++) {
           if (B((!B(equals(G.CLOUD.item((N(this.process_a) + N(1))), ""))))) {
             if (B((compare("400", G.CLOUD.item((N(this.process_a) + N(3)))) < 0))) {
               this.Score_dif = N(this.Score_dif) + N(G.CLOUD.item((N(this.process_a) + N(61))));
@@ -261,7 +264,8 @@ export class TEAMMODE extends Sprite {
           }
         }
         this.process_a = "1";
-        for (let _rep4 = 0; _rep4 < N((N(G.MVPpoint.length) / N(2))); _rep4++) {
+        const _cnt4 = Math.max(0, Math.floor(N((N(G.MVPpoint.length) / N(2)))));
+        for (let _rep4 = 0; _rep4 < _cnt4; _rep4++) {
           if (B(equals(G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(G.MVPpoint.item(this.process_a)))) + N(11))), G.Team_ID))) {
             this.process_b = (S("#") + S(G.MVPpoint.item(this.process_a)));
             if (B(this.MVPcount.contains(this.process_b))) {
@@ -278,7 +282,8 @@ export class TEAMMODE extends Sprite {
         G.MVPpoint.deleteAll();
         this.process_a = "1";
         this.process_b = "0";
-        for (let _rep5 = 0; _rep5 < N((N(this.MVPcount.length) / N(2))); _rep5++) {
+        const _cnt5 = Math.max(0, Math.floor(N((N(this.MVPcount.length) / N(2)))));
+        for (let _rep5 = 0; _rep5 < _cnt5; _rep5++) {
           if (B((compare(this.process_b, this.MVPcount.item((N(this.process_a) + N(1)))) < 0))) {
             this.process_b = this.MVPcount.item((N(this.process_a) + N(1)));
             this.process_c = this.MVPcount.item(this.process_a);
@@ -300,7 +305,8 @@ export class TEAMMODE extends Sprite {
       if (B((B((compare("100", (N(G.TEAMMODE_2.item(3)) + N(G.TEAMMODE_2.item(4)))) < 0)) && B((compare("1", G.Active_players) < 0))))) {
         if (B((B((B(equals(letterOf(G.Team_ID, 1), "1")) && B((compare(G.TEAMMODE_2.item(4), G.TEAMMODE_2.item(3)) < 0)))) || B((B(equals(letterOf(G.Team_ID, 1), "2")) && B((compare(G.TEAMMODE_2.item(3), G.TEAMMODE_2.item(4)) < 0))))))) {
           this.rt.soundPlay("35b7f0e706d7ba8dd3305fd3c8146e7d.wav");
-          for (let _rep6 = 0; _rep6 < N(25); _rep6++) {
+          const _cnt6 = Math.max(0, Math.floor(N(25)));
+          for (let _rep6 = 0; _rep6 < _cnt6; _rep6++) {
             G.Bullet_and_effect.add("0000");
             G.Bullet_and_effect.add("Money");
             G.Bullet_and_effect.add("350");
@@ -313,7 +319,8 @@ export class TEAMMODE extends Sprite {
             G.Bullet_and_effect.add("0");
             if (!this.rt.warpActive) yield;
           }
-          for (let _rep7 = 0; _rep7 < N(2); _rep7++) {
+          const _cnt7 = Math.max(0, Math.floor(N(2)));
+          for (let _rep7 = 0; _rep7 < _cnt7; _rep7++) {
             G.Bullet_and_effect.add("0000");
             G.Bullet_and_effect.add("Tektite");
             G.Bullet_and_effect.add("350");
@@ -436,7 +443,8 @@ export class TEAMMODE extends Sprite {
 
   // procedure: "Wait %s"
   *Wait(seconds: any): ScriptGen {
-      for (let _rep8 = 0; _rep8 < N(seconds); _rep8++) {
+      const _cnt8 = Math.max(0, Math.floor(N(seconds)));
+      for (let _rep8 = 0; _rep8 < _cnt8; _rep8++) {
         if (B(equals(G.TEAMMODE_2.item(5), "0"))) {
           this.player_reload = "0";
           yield { waitUntil: () => B(equals(this.player_reload, "1")) };
@@ -460,7 +468,8 @@ export class TEAMMODE extends Sprite {
   *MVP_2(team: any): ScriptGen {
       this.process_a = "1";
       this.process_b = "0";
-      for (let _rep9 = 0; _rep9 < N((N(this.MVP.length) / N(2))); _rep9++) {
+      const _cnt9 = Math.max(0, Math.floor(N((N(this.MVP.length) / N(2)))));
+      for (let _rep9 = 0; _rep9 < _cnt9; _rep9++) {
         if (B((B(equals(letterOf(G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(this.MVP.item(this.process_a)))) + N(11))), 1), team)) && B((compare(this.process_b, this.MVP.item((N(this.process_a) + N(1)))) < 0))))) {
           this.process_b = this.MVP.item((N(this.process_a) + N(1)));
           this.process_c = this.MVP.item(this.process_a);

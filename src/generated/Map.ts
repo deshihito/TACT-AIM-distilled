@@ -92,7 +92,8 @@ export class Map extends Sprite {
               G.Turret_position.add("-650");
             }
           } else {
-            for (let _rep1 = 0; _rep1 < N(4); _rep1++) {
+            const _cnt1 = Math.max(0, Math.floor(N(4)));
+            for (let _rep1 = 0; _rep1 < _cnt1; _rep1++) {
               G.Turret_position.add("3200");
               G.Turret_position.add("-2000");
               if (!this.rt.warpActive) yield;
@@ -135,9 +136,11 @@ export class Map extends Sprite {
   // procedure: "Delete level"
   *Delete_level(): ScriptGen {
       this.a = "0";
-      for (let _rep2 = 0; _rep2 < N((N(G.Wall___object.length) / N(7))); _rep2++) {
+      const _cnt2 = Math.max(0, Math.floor(N((N(G.Wall___object.length) / N(7)))));
+      for (let _rep2 = 0; _rep2 < _cnt2; _rep2++) {
         if (B((compare("8", G.Wall___object.item((N(this.a) + N(3)))) < 0))) {
-          for (let _rep3 = 0; _rep3 < N(7); _rep3++) {
+          const _cnt3 = Math.max(0, Math.floor(N(7)));
+          for (let _rep3 = 0; _rep3 < _cnt3; _rep3++) {
             G.Wall___object.delete((N(this.a) + N(1)));
             if (!this.rt.warpActive) yield;
           }
@@ -166,9 +169,11 @@ export class Map extends Sprite {
           if (!this.rt.warpActive) yield;
         }
         this.a = "0";
-        for (let _rep4 = 0; _rep4 < N((N(this.temp.length) / N(7))); _rep4++) {
+        const _cnt4 = Math.max(0, Math.floor(N((N(this.temp.length) / N(7)))));
+        for (let _rep4 = 0; _rep4 < _cnt4; _rep4++) {
           if (B((compare(this.temp.item((N(this.a) + N(3))), "9") < 0))) {
-            for (let _rep5 = 0; _rep5 < N(7); _rep5++) {
+            const _cnt5 = Math.max(0, Math.floor(N(7)));
+            for (let _rep5 = 0; _rep5 < _cnt5; _rep5++) {
               this.temp.delete((N(this.a) + N(1)));
               if (!this.rt.warpActive) yield;
             }
@@ -179,7 +184,8 @@ export class Map extends Sprite {
         }
         this.a = "0";
         this.b = "";
-        for (let _rep6 = 0; _rep6 < N(this.temp.length); _rep6++) {
+        const _cnt6 = Math.max(0, Math.floor(N(this.temp.length)));
+        for (let _rep6 = 0; _rep6 < _cnt6; _rep6++) {
           this.a = N(this.a) + N(1);
           this.b = (S(this.b) + S((S(this.temp.item(this.a)) + S("@"))));
           if (!this.rt.warpActive) yield;
@@ -197,9 +203,11 @@ export class Map extends Sprite {
     try {
         this.temp.deleteAll();
         this.a = "0";
-        for (let _rep7 = 0; _rep7 < N((N(G.Wall___object.length) / N(7))); _rep7++) {
+        const _cnt7 = Math.max(0, Math.floor(N((N(G.Wall___object.length) / N(7)))));
+        for (let _rep7 = 0; _rep7 < _cnt7; _rep7++) {
           if (B(this.temp.contains(G.Wall___object.item((N(this.a) + N(1)))))) {
-            for (let _rep8 = 0; _rep8 < N(7); _rep8++) {
+            const _cnt8 = Math.max(0, Math.floor(N(7)));
+            for (let _rep8 = 0; _rep8 < _cnt8; _rep8++) {
               G.Wall___object.delete((N(this.a) + N(1)));
               if (!this.rt.warpActive) yield;
             }

@@ -67,7 +67,8 @@ export class Title extends Sprite {
       } else {
         /* モニター表示の切替のみ: 実行時は何もしない */
       }
-      for (let _rep1 = 0; _rep1 < N(8); _rep1++) {
+      const _cnt1 = Math.max(0, Math.floor(N(8)));
+      for (let _rep1 = 0; _rep1 < _cnt1; _rep1++) {
         yield { waitSeconds: N(0.1) };
         if (B(equals(G.Festival, "0"))) {
           if (B((!B(/* arg is turbowarp? */ 0)))) {
@@ -107,7 +108,8 @@ export class Title extends Sprite {
       if (B((B(equals(this.rt.current("MONTH"), "4")) && B(equals(this.rt.current("DATE"), "1"))))) {
         this.Temp.deleteAll();
         this.a = "0";
-        for (let _rep2 = 0; _rep2 < N((N(G.Character_2.length) / N(15))); _rep2++) {
+        const _cnt2 = Math.max(0, Math.floor(N((N(G.Character_2.length) / N(15)))));
+        for (let _rep2 = 0; _rep2 < _cnt2; _rep2++) {
           this.Temp.add(G.Character_2.item((N(this.a) + N(2))));
           this.a = N(this.a) + N(15);
           if (!this.rt.warpActive) yield;
@@ -115,7 +117,8 @@ export class Title extends Sprite {
         this.Temp.delete(this.Temp.itemNum("狙撃ワープ"));
         if (B(equals(this.Temp.length, (N((N(G.Character_2.length) / N(15))) - N(1))))) {
           this.a = "0";
-          for (let _rep3 = 0; _rep3 < N((N(G.Character_2.length) / N(15))); _rep3++) {
+          const _cnt3 = Math.max(0, Math.floor(N((N(G.Character_2.length) / N(15)))));
+          for (let _rep3 = 0; _rep3 < _cnt3; _rep3++) {
             if (B((!B(equals(G.Character_2.item((N(this.a) + N(1))), "April Cat"))))) {
               G.Character_2.replace((N(this.a) + N(2)), this.Temp.item(random(1, this.Temp.length)));
             }
@@ -128,7 +131,8 @@ export class Title extends Sprite {
 
   // hat: event_whenflagclicked (flag)
   *script6(): ScriptGen {
-      for (let _rep4 = 0; _rep4 < N(30); _rep4++) {
+      const _cnt4 = Math.max(0, Math.floor(N(30)));
+      for (let _rep4 = 0; _rep4 < _cnt4; _rep4++) {
         if (B((B((compare("9820", mathop("floor", (N(this.rt.daysSince2000()) + N(0.375)))) < 0)) && B((compare(mathop("floor", (N(this.rt.daysSince2000()) + N(0.375))), "9852") < 0))))) {
           if (B(equals(mod(mathop("floor", (N(this.rt.daysSince2000()) + N(0.375))), 2), "0"))) {
             G.Festival = "0";

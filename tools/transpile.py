@@ -560,8 +560,13 @@ class TargetTranspiler:
     def stmt_control_repeat(self, b, indent):
         pad = "  " * indent
         times = self.input_expr(b, "TIMES")
-        var = f"_rep{self.uniq()}"
-        lines = [f"{pad}for (let {var} = 0; {var} < N({times}); {var}++) {{"]
+        uid = self.uniq()
+        var = f"_rep{uid}"
+        cnt = f"_cnt{uid}"
+        # Scratch の repeat は回数をループ開始時に1回だけ評価する。
+        # 条件式の中で再評価すると、本体でリスト長などが変わるループの回数が原作とズレる。
+        lines = [f"{pad}const {cnt} = Math.max(0, Math.floor(N({times})));",
+                 f"{pad}for (let {var} = 0; {var} < {cnt}; {var}++) {{"]
         lines += self.substack(b, "SUBSTACK", indent + 1)
         lines.append(f"{pad}  if (!this.rt.warpActive) yield;")
         lines.append(f"{pad}}}")
@@ -1011,6 +1016,7 @@ def main():
     R("- warp は手順定義単位ではなくスレッドの実行状態として扱い、呼び出し先へ伝播させる（scratch-vm の意味論）。")
     R("  本作の Cloud(warp) → Load cloud data(非warp) のような設計はこの伝播が前提であり、伝播させないと起動時の ID 割り当てループが進まない。")
     R("- warp 中でも 1 回の実行が 100ms を超えたら 1 フレーム譲る安全弁を入れた（ブラウザ固着防止）。原作の挙動との差が出る場合は Phase 2 で校正する。")
+    R("- repeat の回数はループ開始時に 1 回だけ評価する（Scratch の意味論）。条件式で再評価すると、本体でリストを縮めるループ（例: Ranking の選抜ソート）の回数が原作より少なくなる。")
     R("- 目標 FPS は TurboWarp の既定に合わせて 60 とした（要オラクル実測で校正）。")
     R("")
     R("## 実行到達不可能なブロックの内訳")

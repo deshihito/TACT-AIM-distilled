@@ -92,7 +92,9 @@ if (stopAllCalls !== 0) failures.push(`unexpected stopAll: ${stopAllCalls}`);
 if (alive === 0) failures.push('all threads finished before the end');
 // 決定論ダイジェストの固定値。蒸留で挙動が変わったらここが落ちる。
 // 意図的な挙動変更のときだけ、オラクル比較のうえで値を更新すること。
-const EXPECTED_DIGESTS = { 9000: '2dc83a44', 12000: '66140722', 14999: '89c2ff21' };
+// 履歴: 2026-11-21 repeat 回数を「開始時に1回評価」へ修正（Scratch 意味論）したため更新。
+//       本体でリストを縮めるループが原作通りの回数だけ回るようになり、描画回数が増えた。
+const EXPECTED_DIGESTS = { 9000: 'a01d17c5', 12000: 'ae1f8f83', 14999: 'fe6909e0' };
 for (const [frame, expected] of Object.entries(EXPECTED_DIGESTS)) {
   if (digests[frame] !== expected) {
     failures.push(`digest mismatch at frame ${frame}: got ${digests[frame]}, expected ${expected}`);

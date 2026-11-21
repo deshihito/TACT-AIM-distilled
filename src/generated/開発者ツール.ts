@@ -182,7 +182,8 @@ export class 開発者ツール extends Sprite {
         this.開発者ツール.add(番号);
         this.開発者ツール.add((S(this.番号と効果名.item(番号)) + S("の比較")));
         this.a = "1";
-        for (let _rep1 = 0; _rep1 < N((N(G.Item_list.length) / N(14))); _rep1++) {
+        const _cnt1 = Math.max(0, Math.floor(N((N(G.Item_list.length) / N(14)))));
+        for (let _rep1 = 0; _rep1 < _cnt1; _rep1++) {
           if (B(equals(G.Item_list.item((N(this.a) - N(1))), ""))) {
             this.開発者ツール.add(G.Item_list.item(this.a));
             this.開発者ツール.add(G.Item_list.item((N(this.a) + N(番号))));
@@ -200,7 +201,8 @@ export class 開発者ツール extends Sprite {
       if (B((!B(equals(this.開発者ツール.length, "0"))))) {
         if (B(S(this.開発者ツール.item(2)).toLowerCase().includes(S("の比較").toLowerCase()))) {
           this.a = "0";
-          for (let _rep2 = 0; _rep2 < N((N((N(this.開発者ツール.length) / N(2))) - N(1))); _rep2++) {
+          const _cnt2 = Math.max(0, Math.floor(N((N((N(this.開発者ツール.length) / N(2))) - N(1)))));
+          for (let _rep2 = 0; _rep2 < _cnt2; _rep2++) {
             this.a = N(this.a) + N(2);
             this.b = this.開発者ツール.item((N(this.a) + N(1)));
             if (B((!B(equals(this.b, ""))))) {
@@ -240,9 +242,11 @@ export class 開発者ツール extends Sprite {
     try {
         this.a = "0";
         this.temp.deleteAll();
-        for (let _rep3 = 0; _rep3 < N((N(G.Wall___object.length) / N(7))); _rep3++) {
+        const _cnt3 = Math.max(0, Math.floor(N((N(G.Wall___object.length) / N(7)))));
+        for (let _rep3 = 0; _rep3 < _cnt3; _rep3++) {
           if (B((B(equals(G.Wall___object.item((N(this.a) + N(2))), "6")) || B(equals(G.Wall___object.item((N(this.a) + N(2))), "7"))))) {
-            for (let _rep4 = 0; _rep4 < N(7); _rep4++) {
+            const _cnt4 = Math.max(0, Math.floor(N(7)));
+            for (let _rep4 = 0; _rep4 < _cnt4; _rep4++) {
               this.temp.add(G.Wall___object.item((N(this.a) + N(1))));
               G.Wall___object.delete((N(this.a) + N(1)));
               if (!this.rt.warpActive) yield;
@@ -272,7 +276,8 @@ export class 開発者ツール extends Sprite {
           if (!this.rt.warpActive) yield;
         }
         this.a = "0";
-        for (let _rep5 = 0; _rep5 < N(this.temp.length); _rep5++) {
+        const _cnt5 = Math.max(0, Math.floor(N(this.temp.length)));
+        for (let _rep5 = 0; _rep5 < _cnt5; _rep5++) {
           this.a = N(this.a) + N(1);
           G.Wall___object.add(this.temp.item(this.a));
           if (!this.rt.warpActive) yield;
@@ -280,7 +285,8 @@ export class 開発者ツール extends Sprite {
         this.セーブコード.deleteAll();
         this.セーブコード.add("");
         this.a = "0";
-        for (let _rep6 = 0; _rep6 < N(G.Wall___object.length); _rep6++) {
+        const _cnt6 = Math.max(0, Math.floor(N(G.Wall___object.length)));
+        for (let _rep6 = 0; _rep6 < _cnt6; _rep6++) {
           this.a = N(this.a) + N(1);
           this.セーブコード.replace(1, (S(this.セーブコード.item(1)) + S((S(G.Wall___object.item(this.a)) + S("@")))));
           if (!this.rt.warpActive) yield;
@@ -344,7 +350,8 @@ export class 開発者ツール extends Sprite {
               if (!this.rt.warpActive) yield;
             }
             this.b = this.開発者ツール.length;
-            for (let _rep7 = 0; _rep7 < N((N(this.開発者ツール.length) - N(1))); _rep7++) {
+            const _cnt7 = Math.max(0, Math.floor(N((N(this.開発者ツール.length) - N(1)))));
+            for (let _rep7 = 0; _rep7 < _cnt7; _rep7++) {
               G.Bullet_list.insert(this.開発者ツール.item(this.b), this.a);
               this.b = N(this.b) + N(-1);
               if (!this.rt.warpActive) yield;

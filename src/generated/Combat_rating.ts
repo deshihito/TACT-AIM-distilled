@@ -121,7 +121,8 @@ export class Combat_rating extends Sprite {
     this.rt.pushWarp();
     try {
         this.a = "0";
-        for (let _rep1 = 0; _rep1 < N((N(G.Combat_data.length) / N(7))); _rep1++) {
+        const _cnt1 = Math.max(0, Math.floor(N((N(G.Combat_data.length) / N(7)))));
+        for (let _rep1 = 0; _rep1 < _cnt1; _rep1++) {
           this.type = G.Combat_data.item((N(this.a) + N(1)));
           if (B((!B((B(equals(this.type, "Run")) || B(equals(this.type, "Back"))))))) {
             if (B((!B(equals(G.Combat_data.item((N(this.a) + N(5))), ""))))) {
@@ -177,7 +178,8 @@ export class Combat_rating extends Sprite {
     try {
         this.a = "0";
         this.temp.deleteAll();
-        for (let _rep2 = 0; _rep2 < N((N(G.CLOUD.length) / N(G.Number_of_data))); _rep2++) {
+        const _cnt2 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
+        for (let _rep2 = 0; _rep2 < _cnt2; _rep2++) {
           if (B((!B(equals(G.CLOUD.item((N(this.a) + N(1))), ""))))) {
             this.temp.add(G.CLOUD.item((N(this.a) + N(G.Number_of_data))));
             this.temp.add(G.CLOUD.item((N(this.a) + N(59))));
@@ -186,11 +188,13 @@ export class Combat_rating extends Sprite {
           if (!this.rt.warpActive) yield;
         }
         G.Ranking.deleteAll();
-        for (let _rep3 = 0; _rep3 < N((N(this.temp.length) / N(2))); _rep3++) {
+        const _cnt3 = Math.max(0, Math.floor(N((N(this.temp.length) / N(2)))));
+        for (let _rep3 = 0; _rep3 < _cnt3; _rep3++) {
           this.a = "0";
           this.b = "0";
           this.c = "0";
-          for (let _rep4 = 0; _rep4 < N((N(this.temp.length) / N(2))); _rep4++) {
+          const _cnt4 = Math.max(0, Math.floor(N((N(this.temp.length) / N(2)))));
+          for (let _rep4 = 0; _rep4 < _cnt4; _rep4++) {
             if (B((compare(this.b, this.temp.item((N(this.a) + N(2)))) < 0))) {
               this.b = this.temp.item((N(this.a) + N(2)));
               this.c = this.a;
@@ -200,7 +204,8 @@ export class Combat_rating extends Sprite {
           }
           G.Ranking.add(this.temp.item((N(this.c) + N(1))));
           G.Ranking.add(this.b);
-          for (let _rep5 = 0; _rep5 < N(2); _rep5++) {
+          const _cnt5 = Math.max(0, Math.floor(N(2)));
+          for (let _rep5 = 0; _rep5 < _cnt5; _rep5++) {
             this.temp.delete((N(this.c) + N(1)));
             if (!this.rt.warpActive) yield;
           }

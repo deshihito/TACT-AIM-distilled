@@ -68,13 +68,15 @@ export class April extends Sprite {
         while (true) {
           yield { waitSeconds: N(random(60, 120)) };
           this.pos_y = "-230";
-          for (let _rep1 = 0; _rep1 < N(25); _rep1++) {
+          const _cnt1 = Math.max(0, Math.floor(N(25)));
+          for (let _rep1 = 0; _rep1 < _cnt1; _rep1++) {
             this.pos_y = N(this.pos_y) + N(2);
             if (!this.rt.warpActive) yield;
           }
           yield { waitSeconds: N(1) };
           if (B(equals(random(1, 2), "1"))) {
-            for (let _rep2 = 0; _rep2 < N(random(1, 2)); _rep2++) {
+            const _cnt2 = Math.max(0, Math.floor(N(random(1, 2))));
+            for (let _rep2 = 0; _rep2 < _cnt2; _rep2++) {
               this.pointInDirection(-90);
               yield { waitSeconds: N(0.5) };
               this.pointInDirection(90);
@@ -82,7 +84,8 @@ export class April extends Sprite {
               if (!this.rt.warpActive) yield;
             }
           }
-          for (let _rep3 = 0; _rep3 < N(25); _rep3++) {
+          const _cnt3 = Math.max(0, Math.floor(N(25)));
+          for (let _rep3 = 0; _rep3 < _cnt3; _rep3++) {
             this.pos_y = N(this.pos_y) + N(-2);
             if (!this.rt.warpActive) yield;
           }
