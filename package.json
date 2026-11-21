@@ -7,7 +7,7 @@
     "transpile": "python3 tools/transpile.py",
     "build": "tsc",
     "check": "tsc --noEmit",
-    "test": "tsc && node tests/boot.test.mjs && node tests/combat-rating.test.mjs"
+    "test": "tsc && node tests/boot.test.mjs && node tests/combat-rating.test.mjs && node tests/title.test.mjs"
   },
   "devDependencies": {
     "typescript": "^5.6.0"

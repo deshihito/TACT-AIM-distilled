@@ -4,7 +4,7 @@ import { G } from "./globals.js";
 import { Idea } from "./Idea.js";
 import { Pen_All } from "./Pen_All.js";
 import { Tutorial_Others } from "./Tutorial_Others.js";
-import { Title } from "./Title.js";
+import { Title } from "../distilled/Title.js";
 import { Map } from "./Map.js";
 import { April } from "./April.js";
 import { Combat_rating } from "../distilled/Combat_rating.js";
