@@ -10,6 +10,7 @@
 //   チャンク3a（戦闘・弾の前半）: Shot / Reload inventory / Damage / Delete / Create /
 //     Distance to bullet / Player shot / Damage effect / Set bullet val / Weapon motion /
 //     Direction to bullet / Laser sight / Set weapon / Reset dummy damage / Create guard
+//   チャンク3b（戦闘・弾の後半）: Bullet action（Bullet_list の命令解釈系）/ Shot create
 //
 // 共有フィールドの方針（このスプライト特有）:
 //   a〜i 等の 1 文字フィールドは手順間の受け渡しインターフェースそのもの
@@ -11688,16 +11689,27 @@ export class Pen_All extends Sprite {
 
   // procedure: "Bullet action %s %s %b"
   *Bullet_action(v_name: any, size: any, Golden_Bot: any): ScriptGen {
+      // 弾の振る舞いスクリプト（Bullet_list のデータ列）を1命令ずつ実行する解釈系。
+      // 呼び出し側が d（読み位置）をセットし、各命令は Set bullet val で
+      // 引数を Temp2_2 へ読み込んでから処理する。Temp1_2 は対象の弾レコード
+      // （[1]=所有者 [2]=種別 [3..4]=位置 [5]=向き [6]=汎用値 [10]=ガード番号）。
+      // IF 系は IF / IF_T_F の組で条件分岐を構成する（IF はラッチ）。
+      const V = this.Temp2_2; // 引数レジスタ（Set bullet val が毎回作り直す）
+      const T = this.Temp1_2; // 弾レコード
       if (B(equals(v_name, "IF END"))) {
         this.IF = "0";
         return;
       }
       if (B(equals(v_name, "IF"))) {
         yield* this.Set_bullet_val("3");
-        if (B((B((B(equals(this.Temp2_2.item(3), "<")) && B((compare(this.Temp2_2.item(1), this.Temp2_2.item(2)) < 0)))) || B((B((B(equals(this.Temp2_2.item(3), "=")) && B(equals(this.Temp2_2.item(1), this.Temp2_2.item(2))))) || B((B(equals(this.Temp2_2.item(3), "%")) && B((B(equals(mod(Math.round(N(this.Temp2_2.item(1))), this.Temp2_2.item(2)), "0")) && B(equals(mod(Math.round(N((N(this.Temp2_2.item(1)) + N(G.FPS_temp)))), this.Temp2_2.item(2)), "1"))))))))))) {
-          if (B(equals(this.IF, "0"))) {
-            this.IF_T_F = "T";
-          }
+        const op = V.item(3);
+        const cond =
+          (B(equals(op, "<")) && compare(V.item(1), V.item(2)) < 0) ||
+          (B(equals(op, "=")) && B(equals(V.item(1), V.item(2)))) ||
+          (B(equals(op, "%")) && B(equals(mod(Math.round(N(V.item(1))), V.item(2)), "0")) &&
+            B(equals(mod(Math.round(N(N(V.item(1)) + N(G.FPS_temp))), V.item(2)), "1")));
+        if (cond) {
+          if (B(equals(this.IF, "0"))) this.IF_T_F = "T";
         } else {
           this.IF_T_F = "F";
         }
@@ -11705,20 +11717,14 @@ export class Pen_All extends Sprite {
         return;
       }
       if (B(equals(v_name, "ELSE"))) {
-        if (B(equals(this.IF_T_F, "T"))) {
-          this.IF_T_F = "F";
-        } else {
-          this.IF_T_F = "T";
-        }
+        this.IF_T_F = B(equals(this.IF_T_F, "T")) ? "F" : "T";
         return;
       }
       if (B(equals(v_name, "Distance IF"))) {
         yield* this.Set_bullet_val("2");
-        yield* this.Search_first__b(this.Temp2_2.item(2), "-1");
-        if (B((compare(this.First_distance, this.Temp2_2.item(1)) < 0))) {
-          if (B(equals(this.IF, "0"))) {
-            this.IF_T_F = "T";
-          }
+        yield* this.Search_first__b(V.item(2), "-1");
+        if (B(compare(this.First_distance, V.item(1)) < 0)) {
+          if (B(equals(this.IF, "0"))) this.IF_T_F = "T";
         } else {
           this.IF_T_F = "F";
         }
@@ -11727,91 +11733,90 @@ export class Pen_All extends Sprite {
       }
       if (B(equals(v_name, "CS val"))) {
         yield* this.Set_bullet_val("3");
-        yield* this.CS_val(this.Temp2_2.item(1), this.Temp2_2.item(2), this.Temp2_2.item(3));
+        yield* this.CS_val(V.item(1), V.item(2), V.item(3));
         return;
       }
       if (B(equals(v_name, "Sound"))) {
         yield* this.Set_bullet_val("1");
         if (B(equals(this.IF_ACT, "1"))) {
-          yield* this.Make_sound(this.Temp1_2.item(3), this.Temp1_2.item(4), this.Temp2_2.item(1));
+          yield* this.Make_sound(T.item(3), T.item(4), V.item(1));
         }
         return;
       }
       if (B(equals(v_name, "Step"))) {
         yield* this.Set_bullet_val("1");
-        yield* this.Step(this.Temp2_2.item(1), "5");
+        yield* this.Step(V.item(1), "5");
         return;
       }
       if (B(equals(v_name, "Roll step"))) {
         yield* this.Set_bullet_val("1");
-        yield* this.Step(this.Temp2_2.item(1), "6");
+        yield* this.Step(V.item(1), "6");
         return;
       }
       if (B(equals(v_name, "Length"))) {
+        // 汎用値（引数1のフィールド）を進め、制限を超えたら生成物へ変換する
         yield* this.Set_bullet_val("8");
         if (B(equals(this.IF_ACT, "1"))) {
-          yield* this.CS_val(this.Temp2_2.item(1), "1", "C");
-          if (B((compare(this.Temp2_2.item(2), this.Temp1_2.item(this.Temp2_2.item(1))) < 0))) {
-            yield* this.Delete(this.Temp2_2.item(3), this.Temp2_2.item(4), this.Temp2_2.item(5), this.Temp2_2.item(6), this.Temp2_2.item(7), this.Temp2_2.item(8));
+          yield* this.CS_val(V.item(1), "1", "C");
+          if (B(compare(V.item(2), T.item(V.item(1))) < 0)) {
+            yield* this.Delete(V.item(3), V.item(4), V.item(5), V.item(6), V.item(7), V.item(8));
           }
         }
         return;
       }
       if (B(equals(v_name, "Damage"))) {
+        // ダメージ1以上は所有者レコードの24番（CP頻度係数）が倍率になる
         yield* this.Set_bullet_val("9");
         this.Hit = "0";
-        if (B((compare(this.Temp2_2.item(1), "1") < 0))) {
-          yield* this.Damage(this.Temp2_2.item(1), this.Temp2_2.item(2), this.Temp2_2.item(3), this.Temp2_2.item(4), this.Temp2_2.item(5), this.Temp2_2.item(6), this.Temp2_2.item(7), this.Temp2_2.item(8), this.Temp2_2.item(9));
+        if (B(compare(V.item(1), "1") < 0)) {
+          yield* this.Damage(V.item(1), V.item(2), V.item(3), V.item(4), V.item(5), V.item(6), V.item(7), V.item(8), V.item(9));
         } else {
-          yield* this.Damage((N(this.Temp2_2.item(1)) * N(G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(this.Temp1_2.item(1)))) + N(23))))), this.Temp2_2.item(2), this.Temp2_2.item(3), this.Temp2_2.item(4), this.Temp2_2.item(5), this.Temp2_2.item(6), this.Temp2_2.item(7), this.Temp2_2.item(8), this.Temp2_2.item(9));
+          const scaled = N(V.item(1)) * N(G.CLOUD.item(N(G.ID_num.item(G.IDs.itemNum(T.item(1)))) + 23));
+          yield* this.Damage(scaled, V.item(2), V.item(3), V.item(4), V.item(5), V.item(6), V.item(7), V.item(8), V.item(9));
         }
         return;
       }
       if (B(equals(v_name, "Sword damage"))) {
+        // 近接攻撃: 壁に当たれば跳ね返り、範囲と扇角で命中を判定する
         yield* this.Set_bullet_val("4");
         yield* this.Break_wall__b("", "", "", "", "", "");
         if (B(equals(this.Bullet_wall, "1"))) {
-          G.Speed_x = (N(0) - N(G.Speed_x));
-          G.Speed_y = (N(0) - N(G.Speed_y));
+          G.Speed_x = 0 - N(G.Speed_x);
+          G.Speed_y = 0 - N(G.Speed_y);
         }
         this.Hit = "0";
-        this.e = G.ID_num.item(G.IDs.itemNum(this.Temp1_2.item(1)));
-        yield* this.CS_val("3", G.CLOUD.item((N(this.e) + N(2))), "S");
-        yield* this.CS_val("4", G.CLOUD.item((N(this.e) + N(3))), "S");
-        yield* this.CS_val("5", G.CLOUD.item((N(this.e) + N(4))), "S");
-        if (B((B(equals(G.Not_hit, "1")) || B((B(equals(G.Not_hit, "0")) && B((!B(equals(G.Team_ID, this.Bullet_team_ID))))))))) {
+        this.e = G.ID_num.item(G.IDs.itemNum(T.item(1)));
+        yield* this.CS_val("3", G.CLOUD.item(N(this.e) + 2), "S");
+        yield* this.CS_val("4", G.CLOUD.item(N(this.e) + 3), "S");
+        yield* this.CS_val("5", G.CLOUD.item(N(this.e) + 4), "S");
+        if (B(equals(G.Not_hit, "1")) || (B(equals(G.Not_hit, "0")) && B(!B(equals(G.Team_ID, this.Bullet_team_ID))))) {
           if (B(equals(G.Not_hit, "1"))) {
-            this.e = (N(this.Dummy_X) - N(this.Temp1_2.item(3)));
-            this.f = (N(this.Dummy_Y) - N(this.Temp1_2.item(4)));
+            this.e = N(this.Dummy_X) - N(T.item(3));
+            this.f = N(this.Dummy_Y) - N(T.item(4));
           } else {
-            this.e = (N(G.X) - N(this.Temp1_2.item(3)));
-            this.f = (N(G.Y) - N(this.Temp1_2.item(4)));
+            this.e = N(G.X) - N(T.item(3));
+            this.f = N(G.Y) - N(T.item(4));
           }
-          this.g = mathop("sqrt", (N((N(this.e) * N(this.e))) + N((N(this.f) * N(this.f)))));
-          if (B((compare(this.g, this.Temp2_2.item(2)) < 0))) {
-            if (B((compare(this.g, "30") < 0))) {
-              this.Hit = "1";
-            }
-            this.g = (N(mathop("atan", (N(this.e) / N(this.f)))) + N((N((compare(this.f, "0") < 0)) * N(180))));
+          this.g = mathop("sqrt", N(this.e) * N(this.e) + N(this.f) * N(this.f));
+          if (B(compare(this.g, V.item(2)) < 0)) {
+            if (B(compare(this.g, "30") < 0)) this.Hit = "1";
+            this.g = N(mathop("atan", N(this.e) / N(this.f))) + N(compare(this.f, "0") < 0) * 180;
             if (B(equals(this.Hit, "0"))) {
-              if (B((compare(mathop("abs", (N(mod((N((N(this.g) - N(this.Temp1_2.item(5)))) + N(180)), 360)) - N(180))), this.Temp2_2.item(3)) < 0))) {
-                this.Hit = "1";
-              }
+              const arc = mathop("abs", N(mod(N(N(this.g) - N(T.item(5))) + 180, 360)) - 180);
+              if (B(compare(arc, V.item(3)) < 0)) this.Hit = "1";
             }
             if (B(equals(this.Hit, "1"))) {
-              if (B((compare(this.Temp2_2.item(1), "1") < 0))) {
-                this.Bullet_damage = N(this.Bullet_damage) + N(this.Temp2_2.item(1));
+              if (B(compare(V.item(1), "1") < 0)) {
+                this.Bullet_damage = N(this.Bullet_damage) + N(V.item(1));
               } else {
-                this.Bullet_damage = N(this.Bullet_damage) + N((N(this.Temp2_2.item(1)) * N(G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(this.Temp1_2.item(1)))) + N(23))))));
+                this.Bullet_damage = N(this.Bullet_damage) + N(V.item(1)) * N(G.CLOUD.item(N(G.ID_num.item(G.IDs.itemNum(T.item(1)))) + 23));
               }
               if (B(equals(G.Not_hit, "1"))) {
                 G.Menu.replace(1, "5");
-              } else {
-                if (B(equals(G.Buff_effect.item(12), "0"))) {
-                  this.Hit_ID = this.Temp1_2.item(1);
-                  G.Speed_x = N(G.Speed_x) + N((N(mathop("sin", this.g)) * N(this.Temp2_2.item(4))));
-                  G.Speed_y = N(G.Speed_y) + N((N(mathop("cos", this.g)) * N(this.Temp2_2.item(4))));
-                }
+              } else if (B(equals(G.Buff_effect.item(12), "0"))) {
+                this.Hit_ID = T.item(1);
+                G.Speed_x = N(G.Speed_x) + N(mathop("sin", this.g)) * N(V.item(4));
+                G.Speed_y = N(G.Speed_y) + N(mathop("cos", this.g)) * N(V.item(4));
               }
               yield* this.Delete("-", "-", "-", "-", "-", "-");
             }
@@ -11821,71 +11826,75 @@ export class Pen_All extends Sprite {
       }
       if (B(equals(v_name, "Break wall"))) {
         yield* this.Set_bullet_val("6");
-        yield* this.Break_wall__b(this.Temp2_2.item(1), this.Temp2_2.item(2), this.Temp2_2.item(3), this.Temp2_2.item(4), this.Temp2_2.item(5), this.Temp2_2.item(6));
+        yield* this.Break_wall__b(V.item(1), V.item(2), V.item(3), V.item(4), V.item(5), V.item(6));
         return;
       }
       if (B(equals(v_name, "Delete"))) {
         yield* this.Set_bullet_val("6");
-        yield* this.Delete(this.Temp2_2.item(1), this.Temp2_2.item(2), this.Temp2_2.item(3), this.Temp2_2.item(4), this.Temp2_2.item(5), this.Temp2_2.item(6));
+        yield* this.Delete(V.item(1), V.item(2), V.item(3), V.item(4), V.item(5), V.item(6));
         return;
       }
-      if (B((B(equals(v_name, "Stamp")) || B(equals(v_name, "Team stamp"))))) {
+      if (B(equals(v_name, "Stamp")) || B(equals(v_name, "Team stamp"))) {
         yield* this.Set_bullet_val("3");
         if (B(equals(this.IF_ACT, "1"))) {
           if (B(equals(v_name, "Team stamp"))) {
-            if (B((compare(this.Temp1_2.item(3), "3200") < 0))) {
-              this.setEffect("COLOR", (N(G.Team_color_2.item(G.TEAMMODE_2.item(8))) * N(2)));
+            // マップ中央（x=3200）で R/B のチームカラーが切り替わる
+            if (B(compare(T.item(3), "3200") < 0)) {
+              this.setEffect("COLOR", N(G.Team_color_2.item(G.TEAMMODE_2.item(8))) * 2);
             } else {
-              this.setEffect("COLOR", (N(G.Team_color_2.item(G.TEAMMODE_2.item(9))) * N(2)));
+              this.setEffect("COLOR", N(G.Team_color_2.item(G.TEAMMODE_2.item(9))) * 2);
             }
           }
-          this.setEffect("GHOST", this.Temp2_2.item(3));
-          yield* this.Stamp(this.IDX, this.IDY, (N(this.Temp2_2.item(2)) * N(G.Zoom_temp)), this.Temp2_2.item(1));
+          this.setEffect("GHOST", V.item(3));
+          yield* this.Stamp(this.IDX, this.IDY, N(V.item(2)) * N(G.Zoom_temp), V.item(1));
           this.setEffect("GHOST", 0);
         }
         this.setEffect("COLOR", 0);
         return;
       }
       if (B(equals(v_name, "Create"))) {
+        // 向きを一時的にずらして生成し、戻す
         yield* this.Set_bullet_val("7");
         if (B(equals(this.IF_ACT, "1"))) {
-          this.Temp1_2.replace(5, (N(this.Temp1_2.item(5)) + N(this.Temp2_2.item(2))));
-          yield* this.Create(this.Temp2_2.item(1), this.Temp2_2.item(3), this.Temp2_2.item(4), this.Temp2_2.item(5), this.Temp2_2.item(6), this.Temp2_2.item(7));
-          this.Temp1_2.replace(5, (N(this.Temp1_2.item(5)) - N(this.Temp2_2.item(2))));
+          T.replace(5, N(T.item(5)) + N(V.item(2)));
+          yield* this.Create(V.item(1), V.item(3), V.item(4), V.item(5), V.item(6), V.item(7));
+          T.replace(5, N(T.item(5)) - N(V.item(2)));
         }
         return;
       }
       if (B(equals(v_name, "Set length"))) {
+        // 向き方向へ50刻みで壁を辿り、5刻みで戻って到達距離を引数1のフィールドへ書く
         yield* this.Set_bullet_val("2");
         if (B(equals(this.IF_ACT, "1"))) {
-          this.e = this.Temp1_2.item(3);
-          this.f = this.Temp1_2.item(4);
+          this.e = T.item(3);
+          this.f = T.item(4);
           this.g = "-50";
           this.Bullet_wall = "0";
-          while (!B((B((compare(this.Temp2_2.item(2), this.g) < 0)) || B(equals(this.Bullet_wall, "1"))))) {
-            this.g = N(this.g) + N(50);
-            yield* this.Bullet_wall_2((S(Math.round(N((N(this.e) / N(50))))) + S((S("/") + S(Math.round(N((N(this.f) / N(50)))))))), "1");
+          while (!B(compare(V.item(2), this.g) < 0 || B(equals(this.Bullet_wall, "1")))) {
+            this.g = N(this.g) + 50;
+            yield* this.Bullet_wall_2(S(Math.round(N(N(this.e) / 50))) + S(S("/") + S(Math.round(N(N(this.f) / 50)))), "1");
             if (B(equals(this.Bullet_wall, "0"))) {
-              this.e = N(this.e) + N((N(mathop("sin", this.Temp1_2.item(5))) * N(50)));
-              this.f = N(this.f) + N((N(mathop("cos", this.Temp1_2.item(5))) * N(50)));
+              this.e = N(this.e) + N(mathop("sin", T.item(5))) * 50;
+              this.f = N(this.f) + N(mathop("cos", T.item(5))) * 50;
             }
             if (!this.rt.warpActive) yield;
           }
-          while (!B((B((compare(this.g, "1") < 0)) || B(equals(this.Bullet_wall, "0"))))) {
-            this.e = N(this.e) + N((N(mathop("sin", this.Temp1_2.item(5))) * N(-5)));
-            this.f = N(this.f) + N((N(mathop("cos", this.Temp1_2.item(5))) * N(-5)));
-            this.g = N(this.g) + N(-5);
-            yield* this.Bullet_wall_2((S(Math.round(N((N(this.e) / N(50))))) + S((S("/") + S(Math.round(N((N(this.f) / N(50)))))))), "0");
+          while (!B(compare(this.g, "1") < 0 || B(equals(this.Bullet_wall, "0")))) {
+            this.e = N(this.e) + N(mathop("sin", T.item(5))) * -5;
+            this.f = N(this.f) + N(mathop("cos", T.item(5))) * -5;
+            this.g = N(this.g) - 5;
+            yield* this.Bullet_wall_2(S(Math.round(N(N(this.e) / 50))) + S(S("/") + S(Math.round(N(N(this.f) / 50)))), "0");
             if (!this.rt.warpActive) yield;
           }
-          this.Temp1_2.replace(this.Temp2_2.item(1), this.g);
+          T.replace(V.item(1), this.g);
         }
         return;
       }
       if (B(equals(v_name, "Bush"))) {
         yield* this.Set_bullet_val("1");
         if (B(equals(this.IF_ACT, "1"))) {
-          if (B((compare(mathop("sqrt", (N((N((N(this.Temp1_2.item(3)) - N(G.X))) * N((N(this.Temp1_2.item(3)) - N(G.X))))) + N((N((N(this.Temp1_2.item(4)) - N(G.Y))) * N((N(this.Temp1_2.item(4)) - N(G.Y))))))), this.Temp2_2.item(1)) < 0))) {
+          const dist = mathop("sqrt", N(N(T.item(3)) - N(G.X)) * N(N(T.item(3)) - N(G.X)) + N(N(T.item(4)) - N(G.Y)) * N(N(T.item(4)) - N(G.Y)));
+          if (B(compare(dist, V.item(1)) < 0)) {
             G.Bush = "1";
             G.Hiding = "1";
           }
@@ -11893,80 +11902,81 @@ export class Pen_All extends Sprite {
         return;
       }
       if (B(equals(v_name, "Set position"))) {
+        // 所有者の座標 + 向きオフセットへ弾を置く
         yield* this.Set_bullet_val("2");
         if (B(equals(this.IF_ACT, "1"))) {
-          yield* this.CS_val("3", (N(G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(this.Temp1_2.item(1)))) + N(2)))) + N((N(mathop("sin", this.Temp2_2.item(1))) * N(this.Temp2_2.item(2))))), "S");
-          yield* this.CS_val("4", (N(G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(this.Temp1_2.item(1)))) + N(3)))) + N((N(mathop("cos", this.Temp2_2.item(1))) * N(this.Temp2_2.item(2))))), "S");
+          const base = G.ID_num.item(G.IDs.itemNum(T.item(1)));
+          yield* this.CS_val("3", N(G.CLOUD.item(N(base) + 2)) + N(mathop("sin", V.item(1))) * N(V.item(2)), "S");
+          yield* this.CS_val("4", N(G.CLOUD.item(N(base) + 3)) + N(mathop("cos", V.item(1))) * N(V.item(2)), "S");
         }
         return;
       }
       if (B(equals(v_name, "Round slide"))) {
+        // 対象フィールドが負なら条件成立、正なら滑らせて反転させる
         yield* this.Set_bullet_val("3");
-        if (B((compare(this.Temp1_2.item(this.Temp2_2.item(2)), "0") < 0))) {
-          if (B(equals(this.IF, "0"))) {
-            this.IF_T_F = "T";
-          }
+        if (B(compare(T.item(V.item(2)), "0") < 0)) {
+          if (B(equals(this.IF, "0"))) this.IF_T_F = "T";
         } else {
           this.IF_T_F = "F";
           if (B(equals(this.IF_ACT, "1"))) {
-            yield* this.Step(this.Temp1_2.item(this.Temp2_2.item(2)), this.Temp2_2.item(1));
-            yield* this.CS_val(this.Temp2_2.item(2), (N(0) - N(this.Temp2_2.item(3))), "C");
+            yield* this.Step(T.item(V.item(2)), V.item(1));
+            yield* this.CS_val(V.item(2), 0 - N(V.item(3)), "C");
           }
         }
         this.IF = "1";
         return;
       }
-      if (B((B(equals(v_name, "Draw laser")) || B(equals(v_name, "Laser"))))) {
+      if (B(equals(v_name, "Draw laser")) || B(equals(v_name, "Laser"))) {
         if (B(equals(v_name, "Draw laser"))) {
           yield* this.Set_bullet_val("4");
         } else {
           yield* this.Set_bullet_val("6");
         }
         if (B(equals(this.IF_ACT, "1"))) {
-          if (B((!B(equals(this.Temp2_2.item(1), "-"))))) {
-            if (B(equals(this.Temp2_2.item(1), "Fire"))) {
+          if (B(!B(equals(V.item(1), "-")))) {
+            if (B(equals(V.item(1), "Fire"))) {
+              // 炎レーザー: 太さが細りながら色が変わる10重描画
               this.setPenColor("#ff0000");
               this.f = "1";
-              const _cnt244 = Math.max(0, Math.floor(N(10)));
-              for (let _rep244 = 0; _rep244 < _cnt244; _rep244++) {
+              for (let i = 0; i < 10; i++) {
                 this.gotoXY(this.IDX, this.IDY);
-                this.setPenSize((N((N(this.Temp2_2.item(3)) * N(this.f))) * N(G.Zoom_temp)));
+                this.setPenSize(N(V.item(3)) * N(this.f) * N(G.Zoom_temp));
                 this.setPenParam(S("transparency"), 100);
                 this.penDown();
-                this.setPenParam(S("transparency"), this.Temp2_2.item(4));
-                this.moveSteps((N(this.Temp2_2.item(2)) * N(G.Zoom_temp)));
+                this.setPenParam(S("transparency"), V.item(4));
+                this.moveSteps(N(V.item(2)) * N(G.Zoom_temp));
                 this.penUp();
-                this.f = N(this.f) + N(-0.08);
+                this.f = N(this.f) - 0.08;
                 this.changePenParam(S("color"), 1.5);
                 this.changePenParam(S("brightness"), 10);
                 if (!this.rt.warpActive) yield;
               }
             } else {
               this.gotoXY(this.IDX, this.IDY);
-              this.setPenColor(this.Temp2_2.item(1));
-              this.setPenSize((N(this.Temp2_2.item(3)) * N(G.Zoom_temp)));
+              this.setPenColor(V.item(1));
+              this.setPenSize(N(V.item(3)) * N(G.Zoom_temp));
               this.setPenParam(S("transparency"), 100);
               this.penDown();
-              if (B(equals(this.Temp2_2.item(4), "T"))) {
+              if (B(equals(V.item(4), "T"))) {
+                // チームレーザーは味方に薄く、敵には Golden_Bot 時のみ見える
                 if (B(equals(this.Bullet_team_ID, G.Team_ID))) {
                   this.setPenParam(S("transparency"), 50);
-                } else {
-                  if (B(Golden_Bot)) {
-                    this.setPenParam(S("transparency"), 70);
-                  }
+                } else if (B(Golden_Bot)) {
+                  this.setPenParam(S("transparency"), 70);
                 }
               } else {
-                this.setPenParam(S("transparency"), this.Temp2_2.item(4));
+                this.setPenParam(S("transparency"), V.item(4));
               }
-              this.moveSteps((N(this.Temp2_2.item(2)) * N(G.Zoom_temp)));
+              this.moveSteps(N(V.item(2)) * N(G.Zoom_temp));
               this.penUp();
             }
           }
           if (B(equals(v_name, "Laser"))) {
-            if (B((B(equals(this.Temp2_2.item(4), "0")) || B(equals(this.Temp2_2.item(5), "0"))))) {
+            if (B(equals(V.item(4), "0")) || B(equals(V.item(5), "0"))) {
               this.Hit = "0";
-              if (B(equals(this.Temp2_2.item(5), "0"))) {
-                this.f = (N((N(G.CLOUD.length) / N(G.Number_of_data))) + N(1));
+              if (B(equals(V.item(5), "0"))) {
+                // 全プレイヤー対象: Laser detect が f を走査カウンタとして使う
+                this.f = N(G.CLOUD.length) / N(G.Number_of_data) + 1;
                 this.i = this.Dummy_X;
                 this.j = this.Dummy_Y;
                 yield* this.Laser_detect();
@@ -11979,21 +11989,17 @@ export class Pen_All extends Sprite {
                   this.i = G.X;
                   this.j = G.Y;
                 }
-                if (B((B(equals(G.Not_hit, "1")) || B((!B(equals(this.Bullet_team_ID, G.Team_ID))))))) {
+                if (B(equals(G.Not_hit, "1")) || B(!B(equals(this.Bullet_team_ID, G.Team_ID)))) {
                   yield* this.Laser_detect();
                 }
               }
               if (B(equals(this.e, "-"))) {
                 this.Hit = "1";
-                if (B((!B(equals(this.Temp2_2.item(5), "0"))))) {
-                  this.Hit_ID = this.Temp1_2.item(1);
-                  if (B(equals(this.Temp2_2.item(6), "1"))) {
-                    this.e = (N(this.Temp2_2.item(5)) * N(G.FPS_temp));
-                  } else {
-                    this.e = this.Temp2_2.item(5);
-                  }
-                  if (B((compare("1", this.Temp2_2.item(5)) < 0))) {
-                    this.e = (N(this.e) * N(G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(this.Temp1_2.item(1)))) + N(23)))));
+                if (B(!B(equals(V.item(5), "0")))) {
+                  this.Hit_ID = T.item(1);
+                  this.e = B(equals(V.item(6), "1")) ? N(V.item(5)) * N(G.FPS_temp) : V.item(5);
+                  if (B(compare("1", V.item(5)) < 0)) {
+                    this.e = N(this.e) * N(G.CLOUD.item(N(G.ID_num.item(G.IDs.itemNum(T.item(1)))) + 23));
                   }
                   this.Bullet_damage = N(this.Bullet_damage) + N(this.e);
                   if (B(equals(G.Not_hit, "1"))) {
@@ -12007,34 +12013,37 @@ export class Pen_All extends Sprite {
         return;
       }
       if (B(equals(v_name, "Put buff"))) {
+        // 命中時に確率でバフを付ける
         yield* this.Set_bullet_val("3");
-        if (B(equals(this.IF_ACT, "1"))) {
-          if (B(equals(this.Hit, "1"))) {
-            if (B((B((B((compare(G.X, "400") < 0)) || B(equals(G.Not_hit, "0")))) && B(equals(G.Buff_effect.item(12), "0"))))) {
-              if (B((compare((N(random(1, 1000)) / N(10)), (N(this.Temp2_2.item(3)) + N(0.01))) < 0))) {
-                yield* this.Put_buff(this.Temp2_2.item(1), this.Temp2_2.item(2));
-              }
+        if (B(equals(this.IF_ACT, "1")) && B(equals(this.Hit, "1"))) {
+          if ((compare(G.X, "400") < 0 || B(equals(G.Not_hit, "0"))) && B(equals(G.Buff_effect.item(12), "0"))) {
+            if (B(compare(N(random(1, 1000)) / 10, N(V.item(3)) + 0.01) < 0)) {
+              yield* this.Put_buff(V.item(1), V.item(2));
             }
           }
         }
         return;
       }
       if (B(equals(v_name, "Put buff+"))) {
+        // 範囲バフ: 引数4が 0 なら所有者本人、他は距離と対象（T=味方/E=敵）で判定
         yield* this.Set_bullet_val("5");
         if (B(equals(this.IF_ACT, "1"))) {
-          if (B((B((B((compare(G.X, "400") < 0)) || B(equals(G.Not_hit, "0")))) && B(equals(G.Buff_effect.item(12), "0"))))) {
-            if (B(equals(this.Temp2_2.item(4), "0"))) {
-              if (B(equals(G.ID, this.Temp1_2.item(1)))) {
-                if (B((compare((N(random(1, 1000)) / N(10)), (N(this.Temp2_2.item(3)) + N(0.01))) < 0))) {
-                  yield* this.Put_buff(this.Temp2_2.item(1), this.Temp2_2.item(2));
+          if ((compare(G.X, "400") < 0 || B(equals(G.Not_hit, "0"))) && B(equals(G.Buff_effect.item(12), "0"))) {
+            if (B(equals(V.item(4), "0"))) {
+              if (B(equals(G.ID, T.item(1)))) {
+                if (B(compare(N(random(1, 1000)) / 10, N(V.item(3)) + 0.01) < 0)) {
+                  yield* this.Put_buff(V.item(1), V.item(2));
                 }
               }
             } else {
-              if (B((B((compare(G.X, "400") < 0)) || B((B((B(equals(this.Temp2_2.item(5), "T")) && B(equals(G.Team_ID, this.Bullet_team_ID)))) || B((B(equals(this.Temp2_2.item(5), "E")) && B((!B(equals(G.Team_ID, this.Bullet_team_ID))))))))))) {
+              const targetOk = compare(G.X, "400") < 0 ||
+                (B(equals(V.item(5), "T")) && B(equals(G.Team_ID, this.Bullet_team_ID))) ||
+                (B(equals(V.item(5), "E")) && B(!B(equals(G.Team_ID, this.Bullet_team_ID))));
+              if (targetOk) {
                 yield* this.Distance_to_bullet__e();
-                if (B((compare(this.e, this.Temp2_2.item(4)) < 0))) {
-                  if (B((compare((N(random(1, 1000)) / N(10)), (N(this.Temp2_2.item(3)) + N(0.01))) < 0))) {
-                    yield* this.Put_buff(this.Temp2_2.item(1), this.Temp2_2.item(2));
+                if (B(compare(this.e, V.item(4)) < 0)) {
+                  if (B(compare(N(random(1, 1000)) / 10, N(V.item(3)) + 0.01) < 0)) {
+                    yield* this.Put_buff(V.item(1), V.item(2));
                   }
                 }
               }
@@ -12044,70 +12053,69 @@ export class Pen_All extends Sprite {
         return;
       }
       if (B(equals(v_name, "Guard"))) {
+        // ガードとの衝突: 耐久（弾レコードの引数2番フィールド）を削り、
+        // 壊れたら生成物へ、耐えたら跳ね返し量をガード側へ蓄える
         yield* this.Set_bullet_val("8");
         this.Hit = "0";
         if (B(equals(this.IF_ACT, "1"))) {
-          if (B(equals(this.Temp2_2.item(4), "1"))) {
-            G.Guard.replace((N(this.Temp1_2.item(10)) + N(2)), "A");
+          if (B(equals(V.item(4), "1"))) {
+            G.Guard.replace(N(T.item(10)) + 2, "A");
           }
-          yield* this.CS_val(this.Temp2_2.item(5), "-10", "C");
-          if (B((compare(this.Temp1_2.item(this.Temp2_2.item(5)), "0") < 0))) {
-            yield* this.CS_val(this.Temp2_2.item(5), "0", "S");
+          yield* this.CS_val(V.item(5), "-10", "C");
+          if (B(compare(T.item(V.item(5)), "0") < 0)) {
+            yield* this.CS_val(V.item(5), "0", "S");
           }
           if (B(equals(random(1, 60), "1"))) {
-            if (B(G.Bullet_wall.contains((S((N(this.Temp1_2.item(3)) / N(50))) + S((S("/") + S((N(this.Temp1_2.item(4)) / N(50))))))))) {
-              G.Guard.replace((N(this.Temp1_2.item(10)) + N(1)), "");
-              if (B((B(equals(this.Temp2_2.item(4), "0")) || B(equals(this.Temp2_2.item(4), "1"))))) {
-                yield* this.Make_sound(this.Temp1_2.item(3), this.Temp1_2.item(4), "ガード破壊");
+            if (G.Bullet_wall.contains(S(N(T.item(3)) / 50) + S(S("/") + S(N(T.item(4)) / 50)))) {
+              G.Guard.replace(N(T.item(10)) + 1, "");
+              if (B(equals(V.item(4), "0")) || B(equals(V.item(4), "1"))) {
+                yield* this.Make_sound(T.item(3), T.item(4), "ガード破壊");
                 yield* this.Delete("ガード破壊", "-", "-", "-", "-", "-");
               } else {
-                yield* this.Delete(this.Temp2_2.item(4), "-", "-", "-", "-", "-");
+                yield* this.Delete(V.item(4), "-", "-", "-", "-", "-");
               }
             }
           }
-          this.e = (N(this.Temp1_2.item(10)) + N(3));
-          if (B((compare("0", G.Guard.item(this.e)) < 0))) {
+          this.e = N(T.item(10)) + 3;
+          if (B(compare("0", G.Guard.item(this.e)) < 0)) {
             this.Hit = "1";
-            if (B((compare(G.Guard.item(this.e), "50") < 0))) {
-              yield* this.Make_sound(this.Temp1_2.item(3), this.Temp1_2.item(4), "ガード（小）");
-            } else {
-              yield* this.Make_sound(this.Temp1_2.item(3), this.Temp1_2.item(4), "ガード（大）");
-            }
-            yield* this.CS_val(this.Temp2_2.item(5), "50", "S");
-            yield* this.CS_val(this.Temp2_2.item(2), G.Guard.item(this.e), "M");
+            yield* this.Make_sound(T.item(3), T.item(4), B(compare(G.Guard.item(this.e), "50") < 0) ? "ガード（小）" : "ガード（大）");
+            yield* this.CS_val(V.item(5), "50", "S");
+            yield* this.CS_val(V.item(2), G.Guard.item(this.e), "M");
             G.Guard.replace(this.e, "0");
           }
-          yield* this.CS_val(this.Temp2_2.item(2), this.Temp2_2.item(3), "C");
-          if (B((compare(this.Temp2_2.item(1), this.Temp1_2.item(this.Temp2_2.item(2))) < 0))) {
-            G.Guard.replace((N(this.Temp1_2.item(10)) + N(1)), "");
-            if (B((B(equals(this.Temp2_2.item(4), "0")) || B(equals(this.Temp2_2.item(4), "1"))))) {
-              yield* this.Make_sound(this.Temp1_2.item(3), this.Temp1_2.item(4), "ガード破壊");
+          yield* this.CS_val(V.item(2), V.item(3), "C");
+          if (B(compare(V.item(1), T.item(V.item(2))) < 0)) {
+            G.Guard.replace(N(T.item(10)) + 1, "");
+            if (B(equals(V.item(4), "0")) || B(equals(V.item(4), "1"))) {
+              yield* this.Make_sound(T.item(3), T.item(4), "ガード破壊");
               yield* this.Delete("ガード破壊", "-", "-", "-", "-", "-");
             } else {
-              yield* this.Delete(this.Temp2_2.item(4), "-", "-", "-", "-", "-");
+              yield* this.Delete(V.item(4), "-", "-", "-", "-", "-");
             }
           }
-          if (B(equals(G.X_Y, G.Guard.item((N(this.Temp1_2.item(10)) + N(1)))))) {
-            if (B((!B(equals(G.Team_ID, this.Bullet_team_ID))))) {
-              if (B((compare("400", G.X) < 0))) {
-                G.Speed_x = N(G.Speed_x) + N((N(mathop("sin", this.Temp1_2.item(5))) * N((N(this.Temp2_2.item(7)) * N(G.FPS_temp)))));
-                G.Speed_y = N(G.Speed_y) + N((N(mathop("cos", this.Temp1_2.item(5))) * N((N(this.Temp2_2.item(7)) * N(G.FPS_temp)))));
+          // ガード設置者が自分で敵の弾なら押し戻す
+          if (B(equals(G.X_Y, G.Guard.item(N(T.item(10)) + 1)))) {
+            if (B(!B(equals(G.Team_ID, this.Bullet_team_ID)))) {
+              if (B(compare("400", G.X) < 0)) {
+                G.Speed_x = N(G.Speed_x) + N(mathop("sin", T.item(5))) * N(N(V.item(7)) * N(G.FPS_temp));
+                G.Speed_y = N(G.Speed_y) + N(mathop("cos", T.item(5))) * N(N(V.item(7)) * N(G.FPS_temp));
               }
             }
           }
-          if (B(equals(this.Temp2_2.item(6), "-"))) {
+          if (B(equals(V.item(6), "-"))) {
             this.e = "";
           } else {
-            this.e = this.Temp2_2.item(6);
+            this.e = V.item(6);
           }
-          if (B((B(equals(this.Temp2_2.item(8), "S")) && B((!B(equals(G.Team_ID, this.Bullet_team_ID))))))) {
+          if (B(equals(V.item(8), "S")) && B(!B(equals(G.Team_ID, this.Bullet_team_ID)))) {
             this.setEffect("GHOST", 100);
           } else {
-            this.setEffect("COLOR", this.Temp2_2.item(8));
-            this.setEffect("BRIGHTNESS", this.Temp1_2.item(this.Temp2_2.item(5)));
-            this.setEffect("GHOST", (N(70) / N((N(this.Temp2_2.item(1)) / N(this.Temp1_2.item(this.Temp2_2.item(2)))))));
+            this.setEffect("COLOR", V.item(8));
+            this.setEffect("BRIGHTNESS", T.item(V.item(5)));
+            this.setEffect("GHOST", 70 / (N(V.item(1)) / N(T.item(V.item(2)))));
           }
-          yield* this.Stamp(this.IDX, this.IDY, (N(100) * N(G.Zoom_temp)), (S(this.e) + S(this.Temp1_2.item(2))));
+          yield* this.Stamp(this.IDX, this.IDY, 100 * N(G.Zoom_temp), S(this.e) + S(T.item(2)));
           this.setEffect("COLOR", 0);
           this.setEffect("BRIGHTNESS", 0);
           this.setEffect("GHOST", 0);
@@ -12117,25 +12125,22 @@ export class Pen_All extends Sprite {
       if (B(equals(v_name, "Screen stamp"))) {
         yield* this.Set_bullet_val("3");
         if (B(equals(this.IF_ACT, "1"))) {
-          this.Screen_stamp.add(this.Temp2_2.item(1));
-          this.Screen_stamp.add(this.Temp1_2.item(3));
-          this.Screen_stamp.add(this.Temp1_2.item(4));
-          this.Screen_stamp.add(this.Temp1_2.item(5));
-          this.Screen_stamp.add(this.Temp2_2.item(2));
-          this.Screen_stamp.add(this.Temp2_2.item(3));
+          this.Screen_stamp.add(V.item(1));
+          this.Screen_stamp.add(T.item(3));
+          this.Screen_stamp.add(T.item(4));
+          this.Screen_stamp.add(T.item(5));
+          this.Screen_stamp.add(V.item(2));
+          this.Screen_stamp.add(V.item(3));
         }
         return;
       }
       if (B(equals(v_name, "Mine stamp"))) {
+        // 地雷は味方（と Golden_Bot）にだけ見える
         yield* this.Set_bullet_val("2");
         if (B(equals(this.IF_ACT, "1"))) {
-          if (B((B(equals(this.Bullet_team_ID, G.Team_ID)) || B(Golden_Bot)))) {
-            if (B(Golden_Bot)) {
-              this.setEffect("GHOST", 70);
-            } else {
-              this.setEffect("GHOST", 50);
-            }
-            yield* this.Stamp(this.IDX, this.IDY, (N(this.Temp2_2.item(2)) * N(G.Zoom_temp)), this.Temp2_2.item(1));
+          if (B(equals(this.Bullet_team_ID, G.Team_ID)) || B(Golden_Bot)) {
+            this.setEffect("GHOST", B(Golden_Bot) ? 70 : 50);
+            yield* this.Stamp(this.IDX, this.IDY, N(V.item(2)) * N(G.Zoom_temp), V.item(1));
             this.setEffect("GHOST", 0);
           }
         }
@@ -12144,51 +12149,44 @@ export class Pen_All extends Sprite {
       if (B(equals(v_name, "Color"))) {
         yield* this.Set_bullet_val("1");
         if (B(equals(this.IF_ACT, "1"))) {
-          this.setEffect("COLOR", this.Temp2_2.item(1));
+          this.setEffect("COLOR", V.item(1));
         }
         return;
       }
-      if (B((B(equals(v_name, "Homing")) || B((B(equals(v_name, "Team homing")) || B(equals(v_name, "Roll homing"))))))) {
+      if (B(equals(v_name, "Homing")) || B(equals(v_name, "Team homing")) || B(equals(v_name, "Roll homing"))) {
+        // 最寄り（敵/味方）へ旋回しながら進む。回収アイテム類は自分へ直行する
         yield* this.Set_bullet_val("2");
         if (B(equals(this.IF_ACT, "1"))) {
-          if (B((B(equals(this.Temp1_2.item(2), "Money")) || B((B(equals(this.Temp1_2.item(2), "Tektite")) || B((B(equals(this.Temp1_2.item(2), "Present")) || B(equals(this.Temp1_2.item(2), "エネルギーボール"))))))))) {
-            this.e = (N(mathop("atan", (N((N(G.X) - N(this.Temp1_2.item(3)))) / N((N(G.Y) - N(this.Temp1_2.item(4))))))) + N((N((compare(G.Y, this.Temp1_2.item(4)) < 0)) * N(180))));
+          const pickupType = B(equals(T.item(2), "Money")) || B(equals(T.item(2), "Tektite")) ||
+            B(equals(T.item(2), "Present")) || B(equals(T.item(2), "エネルギーボール"));
+          if (pickupType) {
+            this.e = N(mathop("atan", N(N(G.X) - N(T.item(3))) / N(N(G.Y) - N(T.item(4))))) + N(compare(G.Y, T.item(4)) < 0) * 180;
           } else {
-            if (B(equals(this.Temp1_2.item(2), "シェアバリア"))) {
-              this.First_number = this.Temp1_2.item(1);
+            if (B(equals(T.item(2), "シェアバリア"))) {
+              this.First_number = T.item(1);
+            } else if (B(equals(v_name, "Team homing"))) {
+              yield* this.Search_first__b("T", "-1");
             } else {
-              if (B(equals(v_name, "Team homing"))) {
-                yield* this.Search_first__b("T", "-1");
-              } else {
-                yield* this.Search_first__b("E", "-1");
-              }
+              yield* this.Search_first__b("E", "-1");
             }
             yield* this.Direction_to_bullet__e__f();
           }
-          if (B(equals(v_name, "Roll homing"))) {
-            this.g = "6";
-          } else {
-            this.g = "5";
-          }
-          this.f = (N(mod((N((N(this.e) - N(this.Temp1_2.item(this.g)))) + N(180)), 360)) - N(180));
-          if (B((compare(mathop("abs", this.f), (N(this.Temp2_2.item(2)) * N(G.FPS_temp))) < 0))) {
+          this.g = B(equals(v_name, "Roll homing")) ? "6" : "5";
+          this.f = N(mod(N(N(this.e) - N(T.item(this.g))) + 180, 360)) - 180;
+          if (B(compare(mathop("abs", this.f), N(V.item(2)) * N(G.FPS_temp)) < 0)) {
             yield* this.CS_val(this.g, this.e, "S");
+          } else if (B(compare("0", this.f) < 0)) {
+            yield* this.CS_val(this.g, V.item(2), "C");
           } else {
-            if (B((compare("0", this.f) < 0))) {
-              yield* this.CS_val(this.g, this.Temp2_2.item(2), "C");
-            } else {
-              yield* this.CS_val(this.g, (N(0) - N(this.Temp2_2.item(2))), "C");
-            }
+            yield* this.CS_val(this.g, 0 - N(V.item(2)), "C");
           }
-          yield* this.Step(this.Temp2_2.item(1), this.g);
+          yield* this.Step(V.item(1), this.g);
         }
         return;
       }
       if (B(equals(v_name, "Hit IF"))) {
         if (B(equals(this.Hit, "1"))) {
-          if (B(equals(this.IF, "0"))) {
-            this.IF_T_F = "T";
-          }
+          if (B(equals(this.IF, "0"))) this.IF_T_F = "T";
         } else {
           this.IF_T_F = "F";
         }
@@ -12198,16 +12196,14 @@ export class Pen_All extends Sprite {
       if (B(equals(v_name, "Search first"))) {
         yield* this.Set_bullet_val("2");
         if (B(equals(this.IF_ACT, "1"))) {
-          yield* this.Search_first__b(this.Temp2_2.item(1), this.Temp2_2.item(2));
+          yield* this.Search_first__b(V.item(1), V.item(2));
         }
         return;
       }
       if (B(equals(v_name, "Skill point"))) {
         yield* this.Set_bullet_val("1");
-        if (B(equals(this.IF_ACT, "1"))) {
-          if (B(equals(this.Temp1_2.item(1), G.ID))) {
-            G.Skill_point = N(G.Skill_point) + N(this.Temp2_2.item(1));
-          }
+        if (B(equals(this.IF_ACT, "1")) && B(equals(T.item(1), G.ID))) {
+          G.Skill_point = N(G.Skill_point) + N(V.item(1));
         }
         return;
       }
@@ -12215,86 +12211,80 @@ export class Pen_All extends Sprite {
         yield* this.Set_bullet_val("1");
         if (B(equals(this.IF_ACT, "1"))) {
           yield* this.Search_first__b("T", "-1");
-          if (B(equals(this.Temp1_2.item(1), G.ID))) {
-            G.Shield = N(G.Shield) + N(this.Temp2_2.item(1));
-            if (B((compare((N(G.Character_2.item((N(G.Character) + N(4)))) / N(4)), G.Shield) < 0))) {
-              G.Shield = (N(G.Character_2.item((N(G.Character) + N(4)))) / N(4));
-            }
+          if (B(equals(T.item(1), G.ID))) {
+            G.Shield = N(G.Shield) + N(V.item(1));
+            const cap = N(G.Character_2.item(N(G.Character) + 4)) / 4;
+            if (B(compare(cap, G.Shield) < 0)) G.Shield = cap;
           }
         }
         return;
       }
       if (B(equals(v_name, "Auto heal"))) {
+        // 回復は Health_timer（残り回復量プール）へ積む。正の即時分と
+        // 負の継続分（15%ずつ）で積み方が違う
         yield* this.Set_bullet_val("1");
         if (B(equals(this.IF_ACT, "1"))) {
           yield* this.Search_first__b("T", "-1");
-          if (B(equals(this.Temp1_2.item(1), G.ID))) {
-            this.e = this.Temp2_2.item(1);
-            if (B((compare("0", G.Health_timer) < 0))) {
+          if (B(equals(T.item(1), G.ID))) {
+            this.e = V.item(1);
+            if (B(compare("0", G.Health_timer) < 0)) {
               G.Health_timer = N(G.Health_timer) + N(this.e);
               this.e = N(this.e) + N(G.Health_timer);
-              if (B((compare(G.Health_timer, "0") < 0))) {
-                G.Health_timer = "0";
-              }
+              if (B(compare(G.Health_timer, "0") < 0)) G.Health_timer = "0";
             }
-            if (B((compare(this.e, "0") < 0))) {
-              G.Health_timer = N(G.Health_timer) + N((N(this.e) * N(0.15)));
-              if (B((compare(G.Health_timer, (N(G.Character_2.item((N(G.Character) + N(8)))) * N(40))) < 0))) {
-                G.Health_timer = (N(G.Character_2.item((N(G.Character) + N(8)))) * N(40));
-              }
+            if (B(compare(this.e, "0") < 0)) {
+              G.Health_timer = N(G.Health_timer) + N(this.e) * 0.15;
+              const cap = N(G.Character_2.item(N(G.Character) + 8)) * 40;
+              if (B(compare(G.Health_timer, cap) < 0)) G.Health_timer = cap;
             }
           }
         }
         return;
       }
-      if (B(S(v_name).toLowerCase().includes(S("About").toLowerCase()))) {
+      if (S(v_name).toLowerCase().includes(S("About").toLowerCase())) {
+        // About 系は「オブジェクトの振る舞い」: 描画と取得判定を兼ねる
         if (B(equals(v_name, "About damage val"))) {
-          this.setEffect("COLOR", this.Temp1_2.item(10));
+          // ダメージ数値の表示
+          this.setEffect("COLOR", T.item(10));
           this.gotoXY(this.IDX, this.IDY);
-          yield* this.Draw_text(this.Temp1_2.item(6), (N(this.Temp1_2.item(7)) * N(G.Zoom_temp)), "C", this.x);
+          yield* this.Draw_text(T.item(6), N(T.item(7)) * N(G.Zoom_temp), "C", this.x);
           this.rotationStyle = "all around";
           this.setEffect("COLOR", 0);
           return;
         }
         if (B(equals(v_name, "About drop item"))) {
+          // ドロップ武器のアイコンと、近づいたときの取得キー案内
           this.pointInDirection(90);
-          yield* this.Stamp(this.IDX, this.IDY, (N((N(90) + N((N(mathop("sin", (N(this.Temp1_2.item(9)) * N(5)))) * N(7))))) * N(G.Zoom_temp)), (S("@") + S(G.Weapon_name.item(this.Temp1_2.item(7)))));
-          this.e = mathop("sqrt", (N((N((N(G.X) - N(this.Temp1_2.item(3)))) * N((N(G.X) - N(this.Temp1_2.item(3)))))) + N((N((N(G.Y) - N(this.Temp1_2.item(4)))) * N((N(G.Y) - N(this.Temp1_2.item(4))))))));
-          if (B((compare(this.e, "35") < 0))) {
-            if (B(equals(G.Menu.item(116), "-"))) {
-              G.Menu.replace(116, this.a);
-              this.changeYBy((N(25) * N(G.Zoom_temp)));
-              this.setEffect("BRIGHTNESS", 100);
-              yield* this.Draw_text("R key", (N(65) * N(G.Zoom_temp)), "C", this.x);
-              this.setEffect("BRIGHTNESS", 0);
-              this.rotationStyle = "all around";
-            }
+          yield* this.Stamp(this.IDX, this.IDY, N(90 + N(mathop("sin", N(T.item(9)) * 5)) * 7) * N(G.Zoom_temp), S("@") + S(G.Weapon_name.item(T.item(7))));
+          this.e = mathop("sqrt", N(N(G.X) - N(T.item(3))) * N(N(G.X) - N(T.item(3))) + N(N(G.Y) - N(T.item(4))) * N(N(G.Y) - N(T.item(4))));
+          if (B(compare(this.e, "35") < 0) && B(equals(G.Menu.item(116), "-"))) {
+            G.Menu.replace(116, this.a);
+            this.changeYBy(25 * N(G.Zoom_temp));
+            this.setEffect("BRIGHTNESS", 100);
+            yield* this.Draw_text("R key", 65 * N(G.Zoom_temp), "C", this.x);
+            this.setEffect("BRIGHTNESS", 0);
+            this.rotationStyle = "all around";
           }
           return;
         }
-        if (B((B(equals(v_name, "About money")) || B((B(equals(v_name, "About tektite")) || B(equals(v_name, "About present"))))))) {
+        if (B(equals(v_name, "About money")) || B(equals(v_name, "About tektite")) || B(equals(v_name, "About present"))) {
+          // 回収物: 25以内に入ったら取得して消える
           if (B(equals(this.IF_ACT, "1"))) {
-            this.e = mathop("sqrt", (N((N((N(G.X) - N(this.Temp1_2.item(3)))) * N((N(G.X) - N(this.Temp1_2.item(3)))))) + N((N((N(G.Y) - N(this.Temp1_2.item(4)))) * N((N(G.Y) - N(this.Temp1_2.item(4))))))));
-            if (B((compare(this.e, "25") < 0))) {
+            this.e = mathop("sqrt", N(N(G.X) - N(T.item(3))) * N(N(G.X) - N(T.item(3))) + N(N(G.Y) - N(T.item(4))) * N(N(G.Y) - N(T.item(4))));
+            if (B(compare(this.e, "25") < 0)) {
               if (B(equals(v_name, "About money"))) {
                 this.rt.soundPlay("05eb8cce38b1e1449ade186a8e10c489.wav");
-                G.Money = N(G.Money) + N(1);
+                G.Money = N(G.Money) + 1;
+              } else if (B(equals(v_name, "About tektite"))) {
+                this.rt.soundPlay("a9cc64d36bbf56f761c68197351d68e4.wav");
+                G.Tektite = N(G.Tektite) + 1;
               } else {
-                if (B(equals(v_name, "About tektite"))) {
-                  this.rt.soundPlay("a9cc64d36bbf56f761c68197351d68e4.wav");
-                  G.Tektite = N(G.Tektite) + N(1);
+                this.rt.soundPlay("cd16a3c1d3f80a53e4251b72d8fb515a.wav");
+                this.f = B(equals(T.item(1), "0000")) ? random(1, 10) : random(1, 9);
+                if (B(equals(this.f, "10"))) {
+                  yield* this.Create("サンタ", "0", "0", "0", "0", "0");
                 } else {
-                  this.rt.soundPlay("cd16a3c1d3f80a53e4251b72d8fb515a.wav");
-                  if (B(equals(this.Temp1_2.item(1), "0000"))) {
-                    this.f = random(1, 10);
-                  } else {
-                    this.f = random(1, 9);
-                  }
-                  if (B(equals(this.f, "10"))) {
-                    yield* this.Create("サンタ", "0", "0", "0", "0", "0");
-                  } else {
-                    yield* this.Put_buff((S("クリスマス") + S(this.f)), "450");
-                  }
+                  yield* this.Put_buff(S("クリスマス") + S(this.f), "450");
                 }
               }
               yield* this.Delete("-", "-", "-", "-", "-", "-");
@@ -12303,58 +12293,59 @@ export class Pen_All extends Sprite {
           }
         }
         if (B(equals(v_name, "About shield cannon"))) {
+          // シールドキャノンの一連の振る舞い: 前進、範囲爆発、溜め、炎の描画
           yield* this.Step("8", "5");
           yield* this.Damage("50", "35", "0", "爆発", "10", "8", "5", "0", "0");
           yield* this.CS_val("6", "10", "C");
-          if (B((compare("120", this.Temp1_2.item(6)) < 0))) {
+          if (B(compare("120", T.item(6)) < 0)) {
             yield* this.CS_val("6", "0", "S");
           }
           this.e = this.IDX;
           this.f = this.IDY;
-          this.g = (N(this.Temp1_2.item(6)) + N(180));
+          this.g = N(T.item(6)) + 180;
           this.k = "0";
-          const _cnt245 = Math.max(0, Math.floor(N(3)));
-          for (let _rep245 = 0; _rep245 < _cnt245; _rep245++) {
-            this.k = N(this.k) + N(1);
+          for (let rep = 0; rep < 3; rep++) {
+            this.k = N(this.k) + 1;
             this.h = this.e;
             this.i = this.f;
             this.setPenColor("#ff0000");
-            this.setPenSize((N(9) * N(G.Zoom_temp)));
-            const _cnt246 = Math.max(0, Math.floor(N(10)));
-            for (let _rep246 = 0; _rep246 < _cnt246; _rep246++) {
-              this.j = (N((N(mathop("sin", this.g)) * N(18))) * N(G.Zoom_temp));
-              this.gotoXY((N(this.h) + N((N(mathop("sin", (N(this.Temp1_2.item(5)) + N(90)))) * N(this.j)))), (N(this.i) + N((N(mathop("cos", (N(this.Temp1_2.item(5)) + N(90)))) * N(this.j)))));
+            this.setPenSize(9 * N(G.Zoom_temp));
+            for (let rep2 = 0; rep2 < 10; rep2++) {
+              this.j = N(mathop("sin", this.g)) * 18 * N(G.Zoom_temp);
+              this.gotoXY(N(this.h) + N(mathop("sin", N(T.item(5)) + 90)) * N(this.j), N(this.i) + N(mathop("cos", N(T.item(5)) + 90)) * N(this.j));
               this.penDown();
               this.changePenParam(S("color"), 1);
               this.changePenParam(S("transparency"), 10);
-              this.setPenParam(S("brightness"), (N(70) + N((N(mathop("cos", this.g)) * N(30)))));
-              this.changePenSize((N(-0.8) * N(G.Zoom_temp)));
-              this.g = N(this.g) + N(-12);
-              this.h = N(this.h) + N((N(mathop("sin", this.Temp1_2.item(5))) * N(-6)));
-              this.i = N(this.i) + N((N(mathop("cos", this.Temp1_2.item(5))) * N(-6)));
+              this.setPenParam(S("brightness"), 70 + N(mathop("cos", this.g)) * 30);
+              this.changePenSize(-0.8 * N(G.Zoom_temp));
+              this.g = N(this.g) - 12;
+              this.h = N(this.h) + N(mathop("sin", T.item(5))) * -6;
+              this.i = N(this.i) + N(mathop("cos", T.item(5))) * -6;
               if (!this.rt.warpActive) yield;
             }
             this.penUp();
-            if (B((B((B(equals(this.k, "1")) && B((compare("-0.3", mathop("cos", (N(this.Temp1_2.item(6)) + N(60)))) < 0)))) || B((B(equals(this.k, "2")) && B((compare(mathop("cos", (N(this.Temp1_2.item(6)) + N(60))), "-0.3") < 0))))))) {
+            if ((B(equals(this.k, "1")) && B(compare("-0.3", mathop("cos", N(T.item(6)) + 60)) < 0)) ||
+                (B(equals(this.k, "2")) && B(compare(mathop("cos", N(T.item(6)) + 60), "-0.3") < 0))) {
               yield* this.Stamp(this.e, this.f, size, "シールドキャノン見た目");
             }
             if (!this.rt.warpActive) yield;
           }
         }
         if (B(equals(v_name, "About JJ-100"))) {
+          // 電撃のランダムウォーク描画（半径125まで）
           this.setPenColor("#00ffb6");
-          const _cnt247 = Math.max(0, Math.floor(N(random(5, 10))));
-          for (let _rep247 = 0; _rep247 < _cnt247; _rep247++) {
+          const cnt = Math.max(0, Math.floor(N(random(5, 10))));
+          for (let rep = 0; rep < cnt; rep++) {
             this.gotoXY(this.IDX, this.IDY);
-            this.setPenSize((N(random(5, 10)) * N(G.Zoom_temp)));
+            this.setPenSize(N(random(5, 10)) * N(G.Zoom_temp));
             this.setPenParam(S("transparency"), 100);
             this.penDown();
             this.setPenParam(S("transparency"), 70);
             this.g = random(0, 360);
-            while (!B((compare((N(125) * N(G.Zoom_temp)), mathop("sqrt", (N((N((N(this.x) - N(this.IDX))) * N((N(this.x) - N(this.IDX))))) + N((N((N(this.y) - N(this.IDY))) * N((N(this.y) - N(this.IDY)))))))) < 0))) {
+            while (!B(compare(N(125) * N(G.Zoom_temp), mathop("sqrt", N(N(this.x) - N(this.IDX)) * N(N(this.x) - N(this.IDX)) + N(N(this.y) - N(this.IDY)) * N(N(this.y) - N(this.IDY)))) < 0)) {
               this.f = random(-60, 60);
-              this.pointInDirection((N(this.g) + N(this.f)));
-              this.moveSteps((N(random(5, 20)) * N(G.Zoom_temp)));
+              this.pointInDirection(N(this.g) + N(this.f));
+              this.moveSteps(N(random(5, 20)) * N(G.Zoom_temp));
               if (!this.rt.warpActive) yield;
             }
             this.penUp();
@@ -12363,49 +12354,49 @@ export class Pen_All extends Sprite {
           return;
         }
         if (B(equals(v_name, "About Chat"))) {
+          // チャット吹き出し: フェードしながら持ち主を追い、寿命で消える
           this.gotoXY(this.IDX, this.IDY);
           this.setPenColor("#ffffff");
-          this.setPenSize((N(18) * N(G.Zoom_temp)));
+          this.setPenSize(18 * N(G.Zoom_temp));
           this.setPenParam(S("transparency"), 100);
-          this.changeXBy((N(-36) * N(G.Zoom_temp)));
+          this.changeXBy(-36 * N(G.Zoom_temp));
           this.penDown();
-          this.e = (N(mathop("abs", mathop("cos", this.Temp1_2.item(7)))) * N(100));
+          this.e = N(mathop("abs", mathop("cos", T.item(7)))) * 100;
           this.setPenParam(S("transparency"), this.e);
-          this.changeXBy((N(72) * N(G.Zoom_temp)));
+          this.changeXBy(72 * N(G.Zoom_temp));
           this.penUp();
-          this.changeXBy((N(-36) * N(G.Zoom_temp)));
+          this.changeXBy(-36 * N(G.Zoom_temp));
           this.setEffect("GHOST", this.e);
           if (B(equals(G.Language, "1"))) {
-            yield* this.Stamp(this.x, this.y, (N(90) * N(G.Zoom_temp)), (S("Chat ") + S(this.Chat_2.item(this.Temp1_2.item(6)))));
+            yield* this.Stamp(this.x, this.y, 90 * N(G.Zoom_temp), S("Chat ") + S(this.Chat_2.item(T.item(6))));
           } else {
             this.setEffect("BRIGHTNESS", -100);
-            yield* this.Draw_text(this.Chat_2.item((N(this.Temp1_2.item(6)) + N(100))), (N(this.Temp1_2.item(10)) * N(G.Zoom_temp)), "C", this.x);
+            yield* this.Draw_text(this.Chat_2.item(N(T.item(6)) + 100), N(T.item(10)) * N(G.Zoom_temp), "C", this.x);
             this.setEffect("BRIGHTNESS", 0);
           }
           this.setEffect("GHOST", 0);
-          if (B((B((compare(this.Temp1_2.item(7), "89") < 0)) || B((B((!B((compare(this.Temp1_2.item(7), "89") < 0)))) && B((compare("89", this.Temp1_2.item(8)) < 0))))))) {
+          if (compare(T.item(7), "89") < 0 || compare("89", T.item(8)) < 0) {
             yield* this.CS_val("7", "6", "C");
-            yield* this.CS_val("9", (N(mathop("abs", mathop("cos", this.Temp1_2.item(7)))) * N(2)), "C");
+            yield* this.CS_val("9", N(mathop("abs", mathop("cos", T.item(7)))) * 2, "C");
           } else {
             yield* this.CS_val("8", "1", "C");
           }
-          if (B(equals(G.ID, this.Temp1_2.item(1)))) {
+          if (B(equals(G.ID, T.item(1)))) {
             this.IDX = G.X;
             this.IDY = G.Y;
           } else {
-            this.IDX = G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(this.Temp1_2.item(1)))) + N(2)));
-            this.IDY = G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(this.Temp1_2.item(1)))) + N(3)));
+            this.IDX = G.CLOUD.item(N(G.ID_num.item(G.IDs.itemNum(T.item(1)))) + 2);
+            this.IDY = G.CLOUD.item(N(G.ID_num.item(G.IDs.itemNum(T.item(1)))) + 3);
           }
           yield* this.CS_val("3", this.IDX, "S");
-          yield* this.CS_val("4", (N(this.IDY) + N(this.Temp1_2.item(9))), "S");
-          if (B((compare("180", this.Temp1_2.item(7)) < 0))) {
+          yield* this.CS_val("4", N(this.IDY) + N(T.item(9)), "S");
+          if (B(compare("180", T.item(7)) < 0)) {
             yield* this.Delete("-", "-", "-", "-", "-", "-");
           }
         }
         return;
       }
   }
-
   // procedure: "Get mission point %s %s"
   *Get_mission_point(mission_name: any, point: any): ScriptGen {
       if (B(equals(G.Mission, mission_name))) {
@@ -12424,527 +12415,343 @@ export class Pen_All extends Sprite {
 
   // procedure: "Shot create %s %s %s"
   *Shot_create(weapon: any, create_type: any, direction: any): ScriptGen {
-      if (B((B((!B(S(create_type).toLowerCase().includes(S("魔法").toLowerCase())))) && B((B(S(create_type).toLowerCase().includes(S("中央").toLowerCase())) || B(S(create_type).toLowerCase().includes(S("設置").toLowerCase()))))))) {
-        G.Bullet_and_effect.add(this.Pickupped.item(1));
+      // 発射された弾・設置物を Bullet_and_effect へ生成する。create_type の
+      // キーワードで分岐する（武器データ側の文字列がそのまま仕様）。
+      // レコードは Create と同じ10フィールド。Pickupped は発射者レコード。
+      // マズル位置は「向き方向へ dist、横へ side」が基本形。
+      const P = this.Pickupped;
+      const addRecord = (type: any, x: any, y: any, dir: any, v1: any, v2: any, v3: any, v4: any, v5: any) => {
+        G.Bullet_and_effect.add(P.item(1)); G.Bullet_and_effect.add(type);
+        G.Bullet_and_effect.add(x); G.Bullet_and_effect.add(y); G.Bullet_and_effect.add(dir);
+        G.Bullet_and_effect.add(v1); G.Bullet_and_effect.add(v2); G.Bullet_and_effect.add(v3);
+        G.Bullet_and_effect.add(v4); G.Bullet_and_effect.add(v5);
+      };
+      const muzzle = (dist: number, side: number) => [
+        N(P.item(3)) + N(mathop("sin", P.item(5))) * dist + N(mathop("sin", N(P.item(5)) + 90)) * side,
+        N(P.item(4)) + N(mathop("cos", P.item(5))) * dist + N(mathop("cos", N(P.item(5)) + 90)) * side,
+      ];
+      const isMagic = S(create_type).toLowerCase().includes(S("魔法").toLowerCase());
+      // ---- 設置・中央（魔法でないもの）: その場に置く ----
+      if (!isMagic && (S(create_type).toLowerCase().includes(S("中央").toLowerCase()) || S(create_type).toLowerCase().includes(S("設置").toLowerCase()))) {
+        let x = P.item(3), y = P.item(4);
+        if (S(create_type).toLowerCase().includes(S("方眼").toLowerCase())) {
+          this.Temp2 = Math.round(N(N(P.item(3)) / 50));
+          this.Temp3 = Math.round(N(N(P.item(4)) / 50));
+          x = N(this.Temp2) * 50;
+          y = N(this.Temp3) * 50;
+        }
+        const dir = S(create_type).toLowerCase().includes(S("設置").toLowerCase()) ? "90" : direction;
+        G.Bullet_and_effect.add(P.item(1));
         G.Bullet_and_effect.add(weapon);
-        if (B(S(create_type).toLowerCase().includes(S("方眼").toLowerCase()))) {
-          this.Temp2 = Math.round(N((N(this.Pickupped.item(3)) / N(50))));
-          this.Temp3 = Math.round(N((N(this.Pickupped.item(4)) / N(50))));
-          G.Bullet_and_effect.add((N(this.Temp2) * N(50)));
-          G.Bullet_and_effect.add((N(this.Temp3) * N(50)));
-        } else {
-          G.Bullet_and_effect.add(this.Pickupped.item(3));
-          G.Bullet_and_effect.add(this.Pickupped.item(4));
-        }
-        if (B(S(create_type).toLowerCase().includes(S("設置").toLowerCase()))) {
-          G.Bullet_and_effect.add("90");
-        } else {
-          G.Bullet_and_effect.add(direction);
-        }
+        G.Bullet_and_effect.add(x);
+        G.Bullet_and_effect.add(y);
+        G.Bullet_and_effect.add(dir);
         G.Bullet_and_effect.add("0");
         G.Bullet_and_effect.add("0");
         G.Bullet_and_effect.add("0");
         G.Bullet_and_effect.add("0");
-        if (B(S(create_type).toLowerCase().includes(S("ガード").toLowerCase()))) {
+        if (S(create_type).toLowerCase().includes(S("ガード").toLowerCase())) {
           this.Temp1 = "A";
-          yield* this.Create_guard((S(this.Temp2) + S((S("/") + S(this.Temp3)))));
+          yield* this.Create_guard(S(this.Temp2) + S(S("/") + S(this.Temp3)));
         } else {
           G.Bullet_and_effect.add("0");
         }
         return;
       }
-      if (B((B((!B(S(create_type).toLowerCase().includes(S("魔法").toLowerCase())))) && B((B(S(create_type).toLowerCase().includes(S("普通").toLowerCase())) || B((B((B((B(S(create_type).toLowerCase().includes(S("片手反動").toLowerCase())) || B(S(create_type).toLowerCase().includes(S("呪い").toLowerCase())))) || B((B(S(create_type).toLowerCase().includes(S("戦車反動").toLowerCase())) || B(S(create_type).toLowerCase().includes(S("近接反動").toLowerCase())))))) || B((B(S(create_type).toLowerCase().includes(S("ランチャー").toLowerCase())) || B(equals(create_type, "シールドキャノン"))))))))))) {
-        if (B(equals(this.Pickupped.item(1), G.ID))) {
-          if (B(S(create_type).toLowerCase().includes(S("呪い").toLowerCase()))) {
-            if (B(equals(weapon, "US-144"))) {
-              yield* this.Put_buff("疲労", "90");
-            }
-            if (B(equals(weapon, "TM-016"))) {
-              yield* this.Put_buff("呪詛", "150");
-            }
+      // ---- 通常射撃（魔法でないもの）: 反動・呪い・煙つき ----
+      const isNormalShot = !isMagic &&
+        (S(create_type).toLowerCase().includes(S("普通").toLowerCase()) ||
+          S(create_type).toLowerCase().includes(S("片手反動").toLowerCase()) ||
+          S(create_type).toLowerCase().includes(S("呪い").toLowerCase()) ||
+          S(create_type).toLowerCase().includes(S("戦車反動").toLowerCase()) ||
+          S(create_type).toLowerCase().includes(S("近接反動").toLowerCase()) ||
+          S(create_type).toLowerCase().includes(S("ランチャー").toLowerCase()) ||
+          B(equals(create_type, "シールドキャノン")));
+      if (isNormalShot) {
+        if (B(equals(P.item(1), G.ID))) {
+          if (S(create_type).toLowerCase().includes(S("呪い").toLowerCase())) {
+            if (B(equals(weapon, "US-144"))) yield* this.Put_buff("疲労", "90");
+            if (B(equals(weapon, "TM-016"))) yield* this.Put_buff("呪詛", "150");
           }
-          if (B(S(create_type).toLowerCase().includes(S("反動").toLowerCase()))) {
-            if (B(S(create_type).toLowerCase().includes(S("ランチャー").toLowerCase()))) {
-              this.Temp1 = (N((N((S(letterOf(create_type, 8)) + S(letterOf(create_type, 9)))) - N(50))) * N(-1));
+          if (S(create_type).toLowerCase().includes(S("反動").toLowerCase())) {
+            // 反動値は種別名の数字（ランチャーは8-9文字目、他は5-6文字目）-50 の逆向き
+            if (S(create_type).toLowerCase().includes(S("ランチャー").toLowerCase())) {
+              this.Temp1 = (N(S(letterOf(create_type, 8)) + S(letterOf(create_type, 9))) - 50) * -1;
             } else {
-              this.Temp1 = (N((N((S(letterOf(create_type, 5)) + S(letterOf(create_type, 6)))) - N(50))) * N(-1));
+              this.Temp1 = (N(S(letterOf(create_type, 5)) + S(letterOf(create_type, 6))) - 50) * -1;
             }
-            if (B(S(create_type).toLowerCase().includes(S("戦車").toLowerCase()))) {
-              this.Temp1 = (N(mathop("cos", (N(direction) - N(G.Motion.item(9))))) * N(this.Temp1));
-              G.Speed_x = N(G.Speed_x) + N((N(mathop("sin", G.Motion.item(9))) * N(this.Temp1)));
-              G.Speed_y = N(G.Speed_y) + N((N(mathop("cos", G.Motion.item(9))) * N(this.Temp1)));
+            if (S(create_type).toLowerCase().includes(S("戦車").toLowerCase())) {
+              this.Temp1 = N(mathop("cos", N(direction) - N(G.Motion.item(9)))) * N(this.Temp1);
+              G.Speed_x = N(G.Speed_x) + N(mathop("sin", G.Motion.item(9))) * N(this.Temp1);
+              G.Speed_y = N(G.Speed_y) + N(mathop("cos", G.Motion.item(9))) * N(this.Temp1);
             } else {
-              G.Speed_x = N(G.Speed_x) + N((N(mathop("sin", direction)) * N(this.Temp1)));
-              G.Speed_y = N(G.Speed_y) + N((N(mathop("cos", direction)) * N(this.Temp1)));
+              G.Speed_x = N(G.Speed_x) + N(mathop("sin", direction)) * N(this.Temp1);
+              G.Speed_y = N(G.Speed_y) + N(mathop("cos", direction)) * N(this.Temp1);
             }
           }
         }
-        G.Bullet_and_effect.add(this.Pickupped.item(1));
-        G.Bullet_and_effect.add(weapon);
-        if (B(S(create_type).toLowerCase().includes(S("ランチャー").toLowerCase()))) {
-          G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N((N((N(mathop("sin", this.Pickupped.item(5))) * N(50))) + N((N(mathop("sin", (N(this.Pickupped.item(5)) + N(90)))) * N(15)))))));
-          G.Bullet_and_effect.add((N(this.Pickupped.item(4)) + N((N((N(mathop("cos", this.Pickupped.item(5))) * N(50))) + N((N(mathop("cos", (N(this.Pickupped.item(5)) + N(90)))) * N(15)))))));
+        let mx: any, my: any;
+        if (S(create_type).toLowerCase().includes(S("ランチャー").toLowerCase())) {
+          [mx, my] = muzzle(50, 15);
+        } else if (B(equals(create_type, "シールドキャノン"))) {
+          [mx, my] = muzzle(60, 23);
+        } else if (S(create_type).toLowerCase().includes(S("近接").toLowerCase())) {
+          mx = P.item(3); my = P.item(4);
         } else {
-          if (B(equals(create_type, "シールドキャノン"))) {
-            G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N((N((N(mathop("sin", this.Pickupped.item(5))) * N(60))) + N((N(mathop("sin", (N(this.Pickupped.item(5)) + N(90)))) * N(23)))))));
-            G.Bullet_and_effect.add((N(this.Pickupped.item(4)) + N((N((N(mathop("cos", this.Pickupped.item(5))) * N(60))) + N((N(mathop("cos", (N(this.Pickupped.item(5)) + N(90)))) * N(23)))))));
-          } else {
-            if (B(S(create_type).toLowerCase().includes(S("近接").toLowerCase()))) {
-              G.Bullet_and_effect.add(this.Pickupped.item(3));
-              G.Bullet_and_effect.add(this.Pickupped.item(4));
-            } else {
-              G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N((N(mathop("sin", this.Pickupped.item(5))) * N(50)))));
-              G.Bullet_and_effect.add((N(this.Pickupped.item(4)) + N((N(mathop("cos", this.Pickupped.item(5))) * N(50)))));
-            }
+          [mx, my] = muzzle(50, 0);
+        }
+        addRecord(weapon, mx, my, direction, "0", "0", "0", "0", "0");
+        // 煙（Lag_cutter 有効時は省略）
+        if (B(equals(create_type, "シールドキャノン")) && B(equals(G.Lag_cutter, "0"))) {
+          for (let i = 0; i < 8; i++) {
+            const [sx, sy] = muzzle(30, 23);
+            addRecord("煙", sx, sy, N(direction) + N(random(160, 200)), N(random(120, 150)) / 10, "0", "0", "0", "0");
+            if (!this.rt.warpActive) yield;
           }
         }
-        G.Bullet_and_effect.add(direction);
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        if (B(equals(create_type, "シールドキャノン"))) {
-          if (B(equals(G.Lag_cutter, "0"))) {
-            const _cnt248 = Math.max(0, Math.floor(N(8)));
-            for (let _rep248 = 0; _rep248 < _cnt248; _rep248++) {
-              G.Bullet_and_effect.add(this.Pickupped.item(1));
-              G.Bullet_and_effect.add("煙");
-              G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N((N((N(mathop("sin", this.Pickupped.item(5))) * N(30))) + N((N(mathop("sin", (N(this.Pickupped.item(5)) + N(90)))) * N(23)))))));
-              G.Bullet_and_effect.add((N(this.Pickupped.item(4)) + N((N((N(mathop("cos", this.Pickupped.item(5))) * N(30))) + N((N(mathop("cos", (N(this.Pickupped.item(5)) + N(90)))) * N(23)))))));
-              G.Bullet_and_effect.add((N(direction) + N(random(160, 200))));
-              G.Bullet_and_effect.add((N(random(120, 150)) / N(10)));
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
-              if (!this.rt.warpActive) yield;
-            }
-          }
-        }
-        if (B(equals(create_type, "煙ランチャー"))) {
-          if (B(equals(G.Lag_cutter, "0"))) {
-            const _cnt249 = Math.max(0, Math.floor(N(5)));
-            for (let _rep249 = 0; _rep249 < _cnt249; _rep249++) {
-              G.Bullet_and_effect.add(this.Pickupped.item(1));
-              G.Bullet_and_effect.add("煙");
-              G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N((N((N(mathop("sin", this.Pickupped.item(5))) * N(30))) + N((N(mathop("sin", (N(this.Pickupped.item(5)) + N(90)))) * N(15)))))));
-              G.Bullet_and_effect.add((N(this.Pickupped.item(4)) + N((N((N(mathop("cos", this.Pickupped.item(5))) * N(30))) + N((N(mathop("cos", (N(this.Pickupped.item(5)) + N(90)))) * N(15)))))));
-              G.Bullet_and_effect.add((N(direction) + N(random(160, 200))));
-              G.Bullet_and_effect.add((N(random(110, 140)) / N(10)));
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
-              if (!this.rt.warpActive) yield;
-            }
+        if (B(equals(create_type, "煙ランチャー")) && B(equals(G.Lag_cutter, "0"))) {
+          for (let i = 0; i < 5; i++) {
+            const [sx, sy] = muzzle(30, 15);
+            addRecord("煙", sx, sy, N(direction) + N(random(160, 200)), N(random(110, 140)) / 10, "0", "0", "0", "0");
+            if (!this.rt.warpActive) yield;
           }
         }
         return;
       }
-      if (B((B(S(create_type).toLowerCase().includes(S("二丁拳銃").toLowerCase())) || B(S(create_type).toLowerCase().includes(S("二種拳銃").toLowerCase()))))) {
-        if (B(equals(G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(this.Pickupped.item(1)))) + N(25))), "1"))) {
-          this.Temp1 = "3";
-        } else {
-          this.Temp1 = "10";
-        }
-        if (B(S(create_type).toLowerCase().includes(S("拡散").toLowerCase()))) {
-          this.Temp2 = (N((S(letterOf(create_type, 7)) + S(letterOf(create_type, 8)))) - N(10));
-        } else {
-          this.Temp2 = "1";
-        }
-        const _cnt250 = Math.max(0, Math.floor(N(this.Temp2)));
-        for (let _rep250 = 0; _rep250 < _cnt250; _rep250++) {
-          G.Bullet_and_effect.add(this.Pickupped.item(1));
-          if (B(S(create_type).toLowerCase().includes(S("二種拳銃").toLowerCase()))) {
-            if (B(equals(G.Charge, "01"))) {
-              G.Bullet_and_effect.add((S(weapon) + S("1")));
-            } else {
-              G.Bullet_and_effect.add((S(weapon) + S("2")));
-            }
-          } else {
-            G.Bullet_and_effect.add(weapon);
+      // ---- 二丁拳銃・二種拳銃: 左右交互、拡散つき ----
+      if (S(create_type).toLowerCase().includes(S("二丁拳銃").toLowerCase()) || S(create_type).toLowerCase().includes(S("二種拳銃").toLowerCase())) {
+        // 手の横オフセットは発射者レコードの26番で変わる
+        this.Temp1 = B(equals(G.CLOUD.item(N(G.ID_num.item(G.IDs.itemNum(P.item(1)))) + 25), "1")) ? "3" : "10";
+        this.Temp2 = S(create_type).toLowerCase().includes(S("拡散").toLowerCase())
+          ? N(S(letterOf(create_type, 7)) + S(letterOf(create_type, 8))) - 10
+          : "1";
+        const cnt = Math.max(0, Math.floor(N(this.Temp2)));
+        for (let i = 0; i < cnt; i++) {
+          let name = weapon;
+          if (S(create_type).toLowerCase().includes(S("二種拳銃").toLowerCase())) {
+            name = S(weapon) + S(B(equals(G.Charge, "01")) ? "1" : "2");
           }
-          if (B(equals(G.Charge, "01"))) {
-            G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N((N((N(mathop("sin", this.Pickupped.item(5))) * N(50))) + N((N(mathop("sin", (N(this.Pickupped.item(5)) + N(90)))) * N(this.Temp1)))))));
-            G.Bullet_and_effect.add((N(this.Pickupped.item(4)) + N((N((N(mathop("cos", this.Pickupped.item(5))) * N(50))) + N((N(mathop("cos", (N(this.Pickupped.item(5)) + N(90)))) * N(this.Temp1)))))));
-          } else {
-            G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N((N((N(mathop("sin", this.Pickupped.item(5))) * N(50))) + N((N(mathop("sin", (N(this.Pickupped.item(5)) - N(90)))) * N(this.Temp1)))))));
-            G.Bullet_and_effect.add((N(this.Pickupped.item(4)) + N((N((N(mathop("cos", this.Pickupped.item(5))) * N(50))) + N((N(mathop("cos", (N(this.Pickupped.item(5)) - N(90)))) * N(this.Temp1)))))));
-          }
-          if (B(equals(this.Temp2, "1"))) {
-            G.Bullet_and_effect.add(direction);
-          } else {
-            G.Bullet_and_effect.add((N(this.Pickupped.item(5)) + N(random((N(0) - N(this.e)), this.e))));
-          }
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
+          const [mx, my] = B(equals(G.Charge, "01")) ? muzzle(50, N(this.Temp1)) : muzzle(50, -N(this.Temp1));
+          const dir = B(equals(this.Temp2, "1")) ? direction : N(P.item(5)) + N(random(0 - N(this.e), this.e));
+          addRecord(name, mx, my, dir, "0", "0", "0", "0", "0");
           if (!this.rt.warpActive) yield;
         }
         return;
       }
+      // ---- チャット: 頭上に吹き出し（この分岐だけ return せず後続へ落ちる） ----
       if (B(equals(create_type, "Chat"))) {
-        yield* this.Make_sound(this.Pickupped.item(3), this.Pickupped.item(4), "Pop");
-        if (B(equals(G.ID, this.Pickupped.item(1)))) {
+        yield* this.Make_sound(P.item(3), P.item(4), "Pop");
+        if (B(equals(G.ID, P.item(1)))) {
           if (B(equals(letterOf(this.c, 1), "3"))) {
             G.Menu.replace(64, letterOf(this.c, 2));
           }
         }
-        G.Bullet_and_effect.add(this.Pickupped.item(1));
+        G.Bullet_and_effect.add(P.item(1));
         G.Bullet_and_effect.add(weapon);
-        G.Bullet_and_effect.add(this.Pickupped.item(3));
-        G.Bullet_and_effect.add((N(this.Pickupped.item(4)) + N(35)));
+        G.Bullet_and_effect.add(P.item(3));
+        G.Bullet_and_effect.add(N(P.item(4)) + 35);
         G.Bullet_and_effect.add("90");
         G.Bullet_and_effect.add(this.c);
         G.Bullet_and_effect.add("0");
         G.Bullet_and_effect.add("0");
-        if (B((B(equals(G.Character_name, "Cat Bot")) && B(equals(G.Scoping, "1"))))) {
-          G.Bullet_and_effect.add("45");
-        } else {
-          G.Bullet_and_effect.add("35");
-        }
+        G.Bullet_and_effect.add(B(equals(G.Character_name, "Cat Bot")) && B(equals(G.Scoping, "1")) ? "45" : "35");
         if (B(equals(G.Language, "1"))) {
           G.Bullet_and_effect.add("0");
         } else {
-          this.Temp1 = this.Chat_2.item((N(this.c) + N(100)));
+          // 他言語は文字幅を測って吹き出し幅を決める
+          this.Temp1 = this.Chat_2.item(N(this.c) + 100);
           this.Temp2 = "0";
           this.Temp3 = "-2";
-          const _cnt251 = Math.max(0, Math.floor(N(S(this.Temp1).length)));
-          for (let _rep251 = 0; _rep251 < _cnt251; _rep251++) {
-            this.Temp2 = N(this.Temp2) + N(1);
-            this.switchCostume((S("Font ") + S(letterOf(this.Temp1, this.Temp2))));
-            this.Temp3 = N(this.Temp3) + N((N((N(this.Font_size___Draw.item(this.costumeNumberName("number"))) * N(2))) + N(2)));
+          const len = Math.max(0, Math.floor(N(S(this.Temp1).length)));
+          for (let i = 0; i < len; i++) {
+            this.Temp2 = N(this.Temp2) + 1;
+            this.switchCostume(S("Font ") + S(letterOf(this.Temp1, this.Temp2)));
+            this.Temp3 = N(this.Temp3) + N(N(this.Font_size___Draw.item(this.costumeNumberName("number"))) * 2 + 2);
             if (!this.rt.warpActive) yield;
           }
-          this.Temp1 = (N(100) * N((N(72) / N(this.Temp3))));
-          if (B((compare("75", this.Temp1) < 0))) {
-            this.Temp1 = "75";
-          }
+          this.Temp1 = 100 * (72 / N(this.Temp3));
+          if (B(compare("75", this.Temp1) < 0)) this.Temp1 = "75";
           G.Bullet_and_effect.add(this.Temp1);
         }
       }
       if (B(equals(create_type, "戦車重機関銃"))) {
-        G.Bullet_and_effect.add(this.Pickupped.item(1));
-        G.Bullet_and_effect.add(weapon);
-        G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N((N((N(mathop("sin", this.Pickupped.item(5))) * N(10))) + N((N(mathop("sin", (N(this.Pickupped.item(5)) + N(90)))) * N(-2)))))));
-        G.Bullet_and_effect.add((N(this.Pickupped.item(4)) + N((N((N(mathop("cos", this.Pickupped.item(5))) * N(10))) + N((N(mathop("cos", (N(this.Pickupped.item(5)) + N(90)))) * N(-2)))))));
-        G.Bullet_and_effect.add(direction);
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
+        const [mx, my] = muzzle(10, -2);
+        addRecord(weapon, mx, my, direction, "0", "0", "0", "0", "0");
         return;
       }
       if (B(equals(create_type, "戦車発火弾"))) {
+        // 発煙弾（±15°）→ 火炎弾（±20°）を左右1発ずつ
         this.Temp1 = "15";
         this.Temp2 = "戦車発煙弾";
-        const _cnt252 = Math.max(0, Math.floor(N(2)));
-        for (let _rep252 = 0; _rep252 < _cnt252; _rep252++) {
-          G.Bullet_and_effect.add(this.Pickupped.item(1));
-          G.Bullet_and_effect.add(this.Temp2);
-          G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N((N((N(mathop("sin", this.Pickupped.item(5))) * N(15))) + N((N(mathop("sin", (N(this.Pickupped.item(5)) + N(90)))) * N(12)))))));
-          G.Bullet_and_effect.add((N(this.Pickupped.item(4)) + N((N((N(mathop("cos", this.Pickupped.item(5))) * N(15))) + N((N(mathop("cos", (N(this.Pickupped.item(5)) + N(90)))) * N(12)))))));
-          G.Bullet_and_effect.add((N(direction) + N(this.Temp1)));
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add(this.Pickupped.item(1));
-          G.Bullet_and_effect.add(this.Temp2);
-          G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N((N((N(mathop("sin", this.Pickupped.item(5))) * N(15))) + N((N(mathop("sin", (N(this.Pickupped.item(5)) + N(90)))) * N(-12)))))));
-          G.Bullet_and_effect.add((N(this.Pickupped.item(4)) + N((N((N(mathop("cos", this.Pickupped.item(5))) * N(15))) + N((N(mathop("cos", (N(this.Pickupped.item(5)) + N(90)))) * N(-12)))))));
-          G.Bullet_and_effect.add((N(direction) - N(this.Temp1)));
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
+        for (let i = 0; i < 2; i++) {
+          const [lx, ly] = muzzle(15, 12);
+          addRecord(this.Temp2, lx, ly, N(direction) + N(this.Temp1), "0", "0", "0", "0", "0");
+          const [rx, ry] = muzzle(15, -12);
+          addRecord(this.Temp2, rx, ry, N(direction) - N(this.Temp1), "0", "0", "0", "0", "0");
           this.Temp1 = "20";
           this.Temp2 = "戦車火炎弾";
           if (!this.rt.warpActive) yield;
         }
         return;
       }
-      if (B(S(create_type).toLowerCase().includes(S("番設定").toLowerCase()))) {
-        G.Bullet_and_effect.add(this.Pickupped.item(1));
+      if (S(create_type).toLowerCase().includes(S("番設定").toLowerCase())) {
+        // 「N番設定VVV」: 値 VVV-500 を N 番目の値フィールドへ置く（残りは 0）
+        G.Bullet_and_effect.add(P.item(1));
         G.Bullet_and_effect.add(weapon);
-        G.Bullet_and_effect.add(this.Pickupped.item(3));
-        G.Bullet_and_effect.add(this.Pickupped.item(4));
+        G.Bullet_and_effect.add(P.item(3));
+        G.Bullet_and_effect.add(P.item(4));
         G.Bullet_and_effect.add(direction);
-        const _cnt253 = Math.max(0, Math.floor(N((N(letterOf(create_type, 1)) - N(6)))));
-        for (let _rep253 = 0; _rep253 < _cnt253; _rep253++) {
+        const before = Math.max(0, Math.floor(N(letterOf(create_type, 1)) - 6));
+        for (let i = 0; i < before; i++) {
           G.Bullet_and_effect.add("0");
           if (!this.rt.warpActive) yield;
         }
-        G.Bullet_and_effect.add((N((S(letterOf(create_type, 5)) + S((S(letterOf(create_type, 6)) + S(letterOf(create_type, 7)))))) - N(500)));
-        const _cnt254 = Math.max(0, Math.floor(N((N(10) - N(letterOf(create_type, 1))))));
-        for (let _rep254 = 0; _rep254 < _cnt254; _rep254++) {
+        G.Bullet_and_effect.add(N(S(letterOf(create_type, 5)) + S(S(letterOf(create_type, 6)) + S(letterOf(create_type, 7)))) - 500);
+        const after = Math.max(0, Math.floor(N(10 - N(letterOf(create_type, 1)))));
+        for (let i = 0; i < after; i++) {
           G.Bullet_and_effect.add("0");
           if (!this.rt.warpActive) yield;
         }
         return;
       }
-      if (B(S(create_type).toLowerCase().includes(S("魔法").toLowerCase()))) {
-        this.Temp1 = (N((S(letterOf(create_type, (N(S(create_type).length) - N(2)))) + S((S(letterOf(create_type, (N(S(create_type).length) - N(1)))) + S(letterOf(create_type, S(create_type).length)))))) - N(100));
-        if (B(equals(G.ID, this.Pickupped.item(1)))) {
-          this.Temp2 = G.Health;
-        } else {
-          this.Temp2 = G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(this.Pickupped.item(1)))) + N(20)));
-        }
-        if (B((compare(this.Temp1, this.Temp2) < 0))) {
-          if (B(equals(G.ID, this.Pickupped.item(1)))) {
-            G.Health = N(G.Health) + N((N(0) - N(this.Temp1)));
-            if (B((compare(G.Health, "1") < 0))) {
-              G.Health = "1";
-            }
-            if (B(S(create_type).toLowerCase().includes(S("呪い").toLowerCase()))) {
-              if (B(equals(weapon, "JJ-100"))) {
-                yield* this.Put_buff("リジェネカース", "150");
-              }
+      // ---- 魔法: 体力をコスト（末尾3桁-100）として払う ----
+      if (isMagic) {
+        this.Temp1 = N(S(letterOf(create_type, N(S(create_type).length) - 2)) + S(S(letterOf(create_type, N(S(create_type).length) - 1)) + S(letterOf(create_type, S(create_type).length)))) - 100;
+        this.Temp2 = B(equals(G.ID, P.item(1))) ? G.Health : G.CLOUD.item(N(G.ID_num.item(G.IDs.itemNum(P.item(1)))) + 20);
+        if (B(compare(this.Temp1, this.Temp2) < 0)) {
+          if (B(equals(G.ID, P.item(1)))) {
+            G.Health = N(G.Health) - N(this.Temp1);
+            if (B(compare(G.Health, "1") < 0)) G.Health = "1";
+            if (S(create_type).toLowerCase().includes(S("呪い").toLowerCase()) && B(equals(weapon, "JJ-100"))) {
+              yield* this.Put_buff("リジェネカース", "150");
             }
           }
-          if (B(S(create_type).toLowerCase().includes(S("中央").toLowerCase()))) {
-            G.Bullet_and_effect.add(this.Pickupped.item(1));
-            G.Bullet_and_effect.add(weapon);
-            G.Bullet_and_effect.add(this.Pickupped.item(3));
-            G.Bullet_and_effect.add(this.Pickupped.item(4));
-            G.Bullet_and_effect.add(direction);
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
+          if (S(create_type).toLowerCase().includes(S("中央").toLowerCase())) {
+            addRecord(weapon, P.item(3), P.item(4), direction, "0", "0", "0", "0", "0");
           }
-          if (B((B(S(create_type).toLowerCase().includes(S("普通").toLowerCase())) || B(S(create_type).toLowerCase().includes(S("回転").toLowerCase()))))) {
-            G.Bullet_and_effect.add(this.Pickupped.item(1));
-            G.Bullet_and_effect.add(weapon);
-            G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N((N(mathop("sin", this.Pickupped.item(5))) * N(50)))));
-            G.Bullet_and_effect.add((N(this.Pickupped.item(4)) + N((N(mathop("cos", this.Pickupped.item(5))) * N(50)))));
-            G.Bullet_and_effect.add(direction);
-            if (B(S(create_type).toLowerCase().includes(S("回転").toLowerCase()))) {
-              G.Bullet_and_effect.add(direction);
-            } else {
-              G.Bullet_and_effect.add("0");
-            }
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
+          if (S(create_type).toLowerCase().includes(S("普通").toLowerCase()) || S(create_type).toLowerCase().includes(S("回転").toLowerCase())) {
+            const [mx, my] = muzzle(50, 0);
+            const spin = S(create_type).toLowerCase().includes(S("回転").toLowerCase()) ? direction : "0";
+            addRecord(weapon, mx, my, direction, spin, "0", "0", "0", "0");
           }
-          if (B(S(create_type).toLowerCase().includes(S("背面").toLowerCase()))) {
-            const _cnt255 = Math.max(0, Math.floor(N(2)));
-            for (let _rep255 = 0; _rep255 < _cnt255; _rep255++) {
-              G.Bullet_and_effect.add(this.Pickupped.item(1));
-              G.Bullet_and_effect.add(weapon);
-              G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N((N((N(mathop("sin", this.Pickupped.item(5))) * N(-50))) + N(random((N(mathop("abs", mathop("cos", this.Pickupped.item(5)))) * N(20)), (N(mathop("abs", mathop("cos", this.Pickupped.item(5)))) * N(-20))))))));
-              G.Bullet_and_effect.add((N(this.Pickupped.item(4)) + N((N((N(mathop("cos", this.Pickupped.item(5))) * N(-50))) + N(random((N(mathop("abs", mathop("sin", this.Pickupped.item(5)))) * N(20)), (N(mathop("abs", mathop("sin", this.Pickupped.item(5)))) * N(-20))))))));
-              G.Bullet_and_effect.add(direction);
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
+          if (S(create_type).toLowerCase().includes(S("背面").toLowerCase())) {
+            for (let i = 0; i < 2; i++) {
+              const bx = N(P.item(3)) + N(N(mathop("sin", P.item(5))) * -50 + N(random(N(mathop("abs", mathop("cos", P.item(5)))) * 20, N(mathop("abs", mathop("cos", P.item(5)))) * -20)));
+              const by = N(P.item(4)) + N(N(mathop("cos", P.item(5))) * -50 + N(random(N(mathop("abs", mathop("sin", P.item(5)))) * 20, N(mathop("abs", mathop("sin", P.item(5)))) * -20)));
+              addRecord(weapon, bx, by, direction, "0", "0", "0", "0", "0");
               if (!this.rt.warpActive) yield;
             }
           }
         }
         return;
       }
-      if (B(S(create_type).toLowerCase().includes(S("左右").toLowerCase()))) {
-        G.Bullet_and_effect.add(this.Pickupped.item(1));
-        G.Bullet_and_effect.add(weapon);
-        G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N((N(mathop("sin", (N(this.Pickupped.item(5)) + N(90)))) * N(40)))));
-        G.Bullet_and_effect.add((N(this.Pickupped.item(4)) + N((N(mathop("cos", (N(this.Pickupped.item(5)) + N(90)))) * N(40)))));
-        G.Bullet_and_effect.add(direction);
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add(this.Pickupped.item(1));
-        G.Bullet_and_effect.add(weapon);
-        G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N((N(mathop("sin", (N(this.Pickupped.item(5)) - N(90)))) * N(40)))));
-        G.Bullet_and_effect.add((N(this.Pickupped.item(4)) + N((N(mathop("cos", (N(this.Pickupped.item(5)) - N(90)))) * N(40)))));
-        G.Bullet_and_effect.add(direction);
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
+      // ---- 左右: 横へ40ずらして2発 ----
+      if (S(create_type).toLowerCase().includes(S("左右").toLowerCase())) {
+        addRecord(weapon,
+          N(P.item(3)) + N(mathop("sin", N(P.item(5)) + 90)) * 40,
+          N(P.item(4)) + N(mathop("cos", N(P.item(5)) + 90)) * 40,
+          direction, "0", "0", "0", "0", "0");
+        addRecord(weapon,
+          N(P.item(3)) + N(mathop("sin", N(P.item(5)) - 90)) * 40,
+          N(P.item(4)) + N(mathop("cos", N(P.item(5)) - 90)) * 40,
+          direction, "0", "0", "0", "0", "0");
         return;
       }
-      if (B(S(create_type).toLowerCase().includes(S("ショット").toLowerCase()))) {
-        this.Temp1 = (N((S(letterOf(create_type, 5)) + S(letterOf(create_type, 6)))) - N(10));
-        const _cnt256 = Math.max(0, Math.floor(N(this.Temp1)));
-        for (let _rep256 = 0; _rep256 < _cnt256; _rep256++) {
-          G.Bullet_and_effect.add(this.Pickupped.item(1));
-          G.Bullet_and_effect.add(weapon);
-          G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N((N(mathop("sin", this.Pickupped.item(5))) * N(50)))));
-          G.Bullet_and_effect.add((N(this.Pickupped.item(4)) + N((N(mathop("cos", this.Pickupped.item(5))) * N(50)))));
-          G.Bullet_and_effect.add((N(this.Pickupped.item(5)) + N(random((N(0) - N(this.e)), this.e))));
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
+      // ---- ショット: 「ショットNN」の NN-10 発を拡散 e でばらまく ----
+      if (S(create_type).toLowerCase().includes(S("ショット").toLowerCase())) {
+        this.Temp1 = N(S(letterOf(create_type, 5)) + S(letterOf(create_type, 6))) - 10;
+        const cnt = Math.max(0, Math.floor(N(this.Temp1)));
+        for (let i = 0; i < cnt; i++) {
+          const [mx, my] = muzzle(50, 0);
+          addRecord(weapon, mx, my, N(P.item(5)) + N(random(0 - N(this.e), this.e)), "0", "0", "0", "0", "0");
           if (!this.rt.warpActive) yield;
         }
         return;
       }
       if (B(equals(create_type, "1マスガード"))) {
-        this.Temp1 = (N(Math.round(N((N(this.Pickupped.item(5)) / N(45))))) * N(45));
-        G.Bullet_and_effect.add(this.Pickupped.item(1));
-        G.Bullet_and_effect.add((S("C") + S(weapon)));
-        G.Bullet_and_effect.add((N(Math.round(N((N((N(this.Pickupped.item(3)) + N((N(mathop("sin", this.Temp1)) * N(50))))) / N(50))))) * N(50)));
-        G.Bullet_and_effect.add((N(Math.round(N((N((N(this.Pickupped.item(4)) + N((N(mathop("cos", this.Temp1)) * N(50))))) / N(50))))) * N(50)));
+        // 45°刻みに丸めた正面1マスへ C付きガードを置く
+        this.Temp1 = N(Math.round(N(N(P.item(5)) / 45))) * 45;
+        G.Bullet_and_effect.add(P.item(1));
+        G.Bullet_and_effect.add(S("C") + S(weapon));
+        G.Bullet_and_effect.add(N(Math.round(N(N(P.item(3)) + N(mathop("sin", this.Temp1)) * 50) / 50)) * 50);
+        G.Bullet_and_effect.add(N(Math.round(N(N(P.item(4)) + N(mathop("cos", this.Temp1)) * 50) / 50)) * 50);
         G.Bullet_and_effect.add(this.Temp1);
         G.Bullet_and_effect.add("0");
         G.Bullet_and_effect.add("0");
         G.Bullet_and_effect.add("0");
         G.Bullet_and_effect.add("0");
-        yield* this.Create_guard((S(Math.round(N((N(G.Bullet_and_effect.item((N(G.Bullet_and_effect.length) - N(6)))) / N(50))))) + S((S("/") + S(Math.round(N((N(G.Bullet_and_effect.item((N(G.Bullet_and_effect.length) - N(5)))) / N(50)))))))));
+        yield* this.Create_guard(S(Math.round(N(N(G.Bullet_and_effect.item(N(G.Bullet_and_effect.length) - 6)) / 50))) + S(S("/") + S(Math.round(N(N(G.Bullet_and_effect.item(N(G.Bullet_and_effect.length) - 5)) / 50)))));
         return;
       }
-      if (B((B(equals(create_type, "3マスガード")) || B(equals(create_type, "半円ガード"))))) {
-        this.Temp1 = (N(Math.round(N((N(this.Pickupped.item(5)) / N(90))))) * N(90));
-        this.Temp2 = (N(Math.round(N((N((N(this.Pickupped.item(3)) + N((N(mathop("sin", this.Temp1)) * N(50))))) / N(50))))) * N(50));
-        this.Temp3 = (N(Math.round(N((N((N(this.Pickupped.item(4)) + N((N(mathop("cos", this.Temp1)) * N(50))))) / N(50))))) * N(50));
+      if (B(equals(create_type, "3マスガード")) || B(equals(create_type, "半円ガード"))) {
+        // 正面マスを中心に横3マス（半円は45°刻みで扇形に）
+        this.Temp1 = N(Math.round(N(N(P.item(5)) / 90))) * 90;
+        this.Temp2 = N(Math.round(N(N(P.item(3)) + N(mathop("sin", this.Temp1)) * 50) / 50)) * 50;
+        this.Temp3 = N(Math.round(N(N(P.item(4)) + N(mathop("cos", this.Temp1)) * 50) / 50)) * 50;
         this.Temp4 = "-50";
         this.Temp5 = this.Temp1;
         if (B(equals(create_type, "半円ガード"))) {
-          this.Temp1 = N(this.Temp1) + N(-90);
+          this.Temp1 = N(this.Temp1) - 90;
         }
-        const _cnt257 = Math.max(0, Math.floor(N(3)));
-        for (let _rep257 = 0; _rep257 < _cnt257; _rep257++) {
+        for (let i = 0; i < 3; i++) {
           if (B(equals(create_type, "半円ガード"))) {
-            this.Temp1 = N(this.Temp1) + N(45);
+            this.Temp1 = N(this.Temp1) + 45;
           }
-          G.Bullet_and_effect.add(this.Pickupped.item(1));
-          if (B(equals(this.Temp4, "0"))) {
-            G.Bullet_and_effect.add((S("C") + S(weapon)));
-          } else {
-            G.Bullet_and_effect.add((S("S") + S(weapon)));
-          }
-          G.Bullet_and_effect.add((N(this.Temp2) + N((N(mathop("sin", (N(this.Temp5) + N(90)))) * N(this.Temp4)))));
-          G.Bullet_and_effect.add((N(this.Temp3) + N((N(mathop("cos", (N(this.Temp5) + N(90)))) * N(this.Temp4)))));
+          G.Bullet_and_effect.add(P.item(1));
+          G.Bullet_and_effect.add(S(B(equals(this.Temp4, "0")) ? "C" : "S") + S(weapon));
+          G.Bullet_and_effect.add(N(this.Temp2) + N(mathop("sin", N(this.Temp5) + 90)) * N(this.Temp4));
+          G.Bullet_and_effect.add(N(this.Temp3) + N(mathop("cos", N(this.Temp5) + 90)) * N(this.Temp4));
           G.Bullet_and_effect.add(this.Temp1);
           G.Bullet_and_effect.add("0");
           G.Bullet_and_effect.add("0");
           G.Bullet_and_effect.add("0");
           if (B(equals(create_type, "半円ガード"))) {
-            if (B(equals(this.Temp4, "0"))) {
-              G.Bullet_and_effect.add("0");
-            } else {
-              G.Bullet_and_effect.add((N(1) + N((compare("0", this.Temp4) < 0))));
-            }
+            G.Bullet_and_effect.add(B(equals(this.Temp4, "0")) ? "0" : N(1) + N(compare("0", this.Temp4) < 0));
           } else {
             G.Bullet_and_effect.add("0");
           }
-          yield* this.Create_guard((S(Math.round(N((N(G.Bullet_and_effect.item((N(G.Bullet_and_effect.length) - N(6)))) / N(50))))) + S((S("/") + S(Math.round(N((N(G.Bullet_and_effect.item((N(G.Bullet_and_effect.length) - N(5)))) / N(50)))))))));
-          this.Temp4 = N(this.Temp4) + N(50);
+          yield* this.Create_guard(S(Math.round(N(N(G.Bullet_and_effect.item(N(G.Bullet_and_effect.length) - 6)) / 50))) + S(S("/") + S(Math.round(N(N(G.Bullet_and_effect.item(N(G.Bullet_and_effect.length) - 5)) / 50)))));
+          this.Temp4 = N(this.Temp4) + 50;
           if (!this.rt.warpActive) yield;
         }
         return;
       }
       if (B(equals(create_type, "ばらまき"))) {
         this.Temp1 = direction;
-        const _cnt258 = Math.max(0, Math.floor(N(5)));
-        for (let _rep258 = 0; _rep258 < _cnt258; _rep258++) {
-          G.Bullet_and_effect.add(this.Pickupped.item(1));
-          G.Bullet_and_effect.add(weapon);
-          G.Bullet_and_effect.add(this.Pickupped.item(3));
-          G.Bullet_and_effect.add(this.Pickupped.item(4));
-          G.Bullet_and_effect.add(this.Temp1);
-          G.Bullet_and_effect.add(this.Temp1);
-          G.Bullet_and_effect.add("10");
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
-          this.Temp1 = N(this.Temp1) + N(72);
+        for (let i = 0; i < 5; i++) {
+          addRecord(weapon, P.item(3), P.item(4), this.Temp1, this.Temp1, "10", "0", "0", "0");
+          this.Temp1 = N(this.Temp1) + 72;
           if (!this.rt.warpActive) yield;
         }
         return;
       }
-      if (B(S(create_type).toLowerCase().includes(S("回転投げ").toLowerCase()))) {
-        if (B(equals(G.ID, this.Pickupped.item(1)))) {
-          if (B(equals(weapon, "TM-016"))) {
-            yield* this.Put_buff("呪詛", "300");
-          }
+      if (S(create_type).toLowerCase().includes(S("回転投げ").toLowerCase())) {
+        if (B(equals(G.ID, P.item(1))) && B(equals(weapon, "TM-016"))) {
+          yield* this.Put_buff("呪詛", "300");
         }
-        G.Bullet_and_effect.add(this.Pickupped.item(1));
-        G.Bullet_and_effect.add(weapon);
-        G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N((N(mathop("sin", this.Pickupped.item(5))) * N(50)))));
-        G.Bullet_and_effect.add((N(this.Pickupped.item(4)) + N((N(mathop("cos", this.Pickupped.item(5))) * N(50)))));
-        G.Bullet_and_effect.add(direction);
-        G.Bullet_and_effect.add(direction);
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
+        const [mx, my] = muzzle(50, 0);
+        addRecord(weapon, mx, my, direction, direction, "0", "0", "0", "0");
         return;
       }
-      if (B(S(create_type).toLowerCase().includes(S("特殊投げ").toLowerCase()))) {
-        G.Bullet_and_effect.add(this.Pickupped.item(1));
-        G.Bullet_and_effect.add(weapon);
-        G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N((N(mathop("sin", this.Pickupped.item(5))) * N(50)))));
-        G.Bullet_and_effect.add((N(this.Pickupped.item(4)) + N((N(mathop("cos", this.Pickupped.item(5))) * N(50)))));
-        G.Bullet_and_effect.add(direction);
-        G.Bullet_and_effect.add(direction);
-        G.Bullet_and_effect.add("20");
-        G.Bullet_and_effect.add("-20");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
+      if (S(create_type).toLowerCase().includes(S("特殊投げ").toLowerCase())) {
+        const [mx, my] = muzzle(50, 0);
+        addRecord(weapon, mx, my, direction, direction, "20", "-20", "0", "0");
         return;
       }
       if (B(equals(create_type, "シェア投げ"))) {
-        G.Bullet_and_effect.add(this.Pickupped.item(1));
-        G.Bullet_and_effect.add(weapon);
-        G.Bullet_and_effect.add(this.Pickupped.item(3));
-        G.Bullet_and_effect.add(this.Pickupped.item(4));
-        G.Bullet_and_effect.add(direction);
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add(this.Pickupped.item(1));
-        G.Bullet_and_effect.add((S("S") + S(weapon)));
-        G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N((N(mathop("sin", this.Pickupped.item(5))) * N(50)))));
-        G.Bullet_and_effect.add((N(this.Pickupped.item(4)) + N((N(mathop("cos", this.Pickupped.item(5))) * N(50)))));
-        G.Bullet_and_effect.add(direction);
-        if (B(equals(weapon, "シェアバリア"))) {
-          G.Bullet_and_effect.add("15");
-        } else {
-          G.Bullet_and_effect.add("0");
-        }
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
+        addRecord(weapon, P.item(3), P.item(4), direction, "0", "0", "0", "0", "0");
+        const [mx, my] = muzzle(50, 0);
+        addRecord(S("S") + S(weapon), mx, my, direction, B(equals(weapon, "シェアバリア")) ? "15" : "0", "0", "0", "0", "0");
         return;
       }
       if (B(equals(create_type, "自分"))) {
-        if (B(equals(this.Pickupped.item(1), G.ID))) {
-          G.Bullet_and_effect.add(this.Pickupped.item(1));
-          G.Bullet_and_effect.add(weapon);
-          G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N((N(mathop("sin", this.Pickupped.item(5))) * N(50)))));
-          G.Bullet_and_effect.add((N(this.Pickupped.item(4)) + N((N(mathop("cos", this.Pickupped.item(5))) * N(50)))));
-          G.Bullet_and_effect.add(direction);
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
+        if (B(equals(P.item(1), G.ID))) {
+          const [mx, my] = muzzle(50, 0);
+          addRecord(weapon, mx, my, direction, "0", "0", "0", "0", "0");
         }
         return;
       }
   }
-
   // procedure: "Draw dummy rail"
   *Draw_dummy_rail(): ScriptGen {
       this.a = (N(mod(mathop("floor", (N(G.Menu.item(49)) / N(120))), 3)) + N(1));
