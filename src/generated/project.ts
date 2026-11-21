@@ -9,7 +9,7 @@ import { Map } from "../distilled/Map.js";
 import { April } from "../distilled/April.js";
 import { Combat_rating } from "../distilled/Combat_rating.js";
 import { TEAMMODE } from "./TEAMMODE.js";
-import { 開発者ツール } from "./開発者ツール.js";
+import { 開発者ツール } from "../distilled/開発者ツール.js";
 
 export function createProject(rt: Runtime): void {
   G.bindCloud(rt.cloud);
