@@ -52,7 +52,7 @@ function expectEq(name, actual, expected) {
 // [type, OtherCP, CP_freq, amount, opponentId, Special_weapon, cloudField44]
 // （書き込み側は Pen/All の Add combat data 相当の手順）
 G.Combat_Power = 200;
-rating.survive = 0; rating.time = 0; rating.score_p = 0; rating.score_n = 0; rating.ECP = 120;
+rating.survive = 0; rating.time = 0; rating.scorePlus = 0; rating.scoreMinus = 0; rating.enemyCp = 120;
 G.Combat_data.items = [
   // Hit: OCP = floor(12345/10000)*100 + 12345%10000 = 2445
   //   b = (120*0.8 + 2445*0.2)/200 = 2.925 → score_p += 30*2.925*5 = 438.75
@@ -67,11 +67,11 @@ G.Combat_data.items = [
   'Run', 100, 30, 10, '', '0', '0',
 ];
 drive(rating.Rate());
-expectClose('score_p', rating.score_p, 438.75);
-expectClose('score_n', rating.score_n, 164.2335766423356, 1e-6);
+expectClose('scorePlus', rating.scorePlus, 438.75);
+expectClose('scoreMinus', rating.scoreMinus, 164.2335766423356, 1e-6);
 expectClose('time', rating.time, 90);
 expectClose('survive', rating.survive, 30.20333333333333, 1e-6);
-expectClose('ECP after special-weapon record', rating.ECP, 1.0148148148148148, 1e-9);
+expectClose('enemyCp after special-weapon record', rating.enemyCp, 1.0148148148148148, 1e-9);
 expectEq('Combat_data cleared', G.Combat_data.length, 0);
 
 // ---- Ranking ----

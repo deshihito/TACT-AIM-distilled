@@ -7,7 +7,7 @@ import { Tutorial_Others } from "./Tutorial_Others.js";
 import { Title } from "./Title.js";
 import { Map } from "./Map.js";
 import { April } from "./April.js";
-import { Combat_rating } from "./Combat_rating.js";
+import { Combat_rating } from "../distilled/Combat_rating.js";
 import { TEAMMODE } from "./TEAMMODE.js";
 import { 開発者ツール } from "./開発者ツール.js";
 
