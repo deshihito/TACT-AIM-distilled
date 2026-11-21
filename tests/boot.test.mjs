@@ -96,7 +96,13 @@ if (alive === 0) failures.push('all threads finished before the end');
 //       本体でリストを縮めるループが原作通りの回数だけ回るようになり、描画回数が増えた。
 //       2026-11-21 compare の空文字列規則を scratch-vm 通りに修正（"" と "0" は不等）したため更新。
 //       従来は "0" フィールドでパースが止まり、マップ等のデータ読み込みが途中で切れていた。
-const EXPECTED_DIGESTS = { 9000: 'bfb2ee13', 12000: '926c3f15', 14999: 'fcae7641' };
+//       2026-11-21 スケジューラを scratch-vm Sequencer の意味論へ修正したため更新。
+//       旧実装は全 yield をフレーム境界にしており、非 warp 反復1回＝1フレームで、
+//       起動時の走査ループ（約7,800回）だけで約7,800フレームかかっていた。
+//       TurboWarp 実測（スマホで起動約10秒）と比較して誤りと判断し、ソフト yield の
+//       同一フレーム再開＋描画要求でのフレーム終了に変更。All 初回到達は frame 26、
+//       All は 15,000 フレームで 14,974 回（約1回/フレーム）になった。
+const EXPECTED_DIGESTS = { 9000: 'd77f95a8', 12000: '9f4d1e72', 14999: '515fdc34' };
 for (const [frame, expected] of Object.entries(EXPECTED_DIGESTS)) {
   if (digests[frame] !== expected) {
     failures.push(`digest mismatch at frame ${frame}: got ${digests[frame]}, expected ${expected}`);

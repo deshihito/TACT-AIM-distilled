@@ -16,7 +16,7 @@ cd "$WORK"
 rm -rf node_modules
 ln -s "$SRC/node_modules" node_modules
 cp "$OUT" original/TACT-AIM-16.8-original.sb3
-python3 tools/transpile.py > /dev/null
 rm -rf src/distilled
+python3 tools/transpile.py > /dev/null
 npm run build > /dev/null
 node tests/boot.test.mjs

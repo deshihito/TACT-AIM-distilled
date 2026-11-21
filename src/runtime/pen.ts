@@ -126,6 +126,8 @@ export function changePenParam(state: PenState, param: string, v: SVal): void {
 
 /** ペンレイヤー（ステージ座標 480x360 のキャンバス）。 */
 export class PenLayer {
+  /** 描画が起きたことを Runtime へ伝えるフック (redrawRequested 用)。 */
+  onDraw: (() => void) | null = null;
   canvas: HTMLCanvasElement;
   private ctx: CanvasRenderingContext2D;
   /** 描画解像度倍率（表示キャンバスに合わせて上げる） */
@@ -142,6 +144,7 @@ export class PenLayer {
   }
 
   clear(): void {
+    this.onDraw?.();
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
   }
 
@@ -151,6 +154,7 @@ export class PenLayer {
 
   /** 線を引く。太さはペンサイズ（ステージ座標単位）、端は丸める（Scratch の描画に合わせる）。 */
   drawLine(state: PenState, x0: number, y0: number, x1: number, y1: number): void {
+    this.onDraw?.();
     const ctx = this.ctx;
     const [ax, ay] = this.toPx(x0, y0);
     const [bx, by] = this.toPx(x1, y1);
@@ -168,6 +172,7 @@ export class PenLayer {
 
   /** スタンプ: 画像をペンレイヤーへ焼き付ける。 */
   stampImage(img: CanvasImageSource, w: number, h: number, cx: number, cy: number, rotationRad: number, flipX: boolean, alpha: number): void {
+    this.onDraw?.();
     const ctx = this.ctx;
     const [px, py] = this.toPx(cx, cy);
     ctx.save();

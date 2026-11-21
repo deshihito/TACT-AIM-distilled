@@ -1464,14 +1464,23 @@ class TsTarget {
       if (whileCond.kind === ts.SyntaxKind.TrueKeyword) {
         return { s: 'block', op: 'control_forever', fields: {}, inputs: {}, body, body2: [] };
       }
-      // while (!B(cond))
+      // while (!B(cond)) -> repeat_until(cond) / while (cond) -> repeat_until(not cond)
+      // 生成形は常に !B(...) だが、蒸留形の素の while (cond) では否定を補わないと
+      // ループ条件が反転する（ID_check の rollId で実証: 振り直しが一切走らなかった）。
       let condNode = whileCond;
+      let negated = false;
       if (ts.isPrefixUnaryExpression(condNode) && condNode.operator === ts.SyntaxKind.ExclamationToken) {
         condNode = condNode.operand;
+        negated = true;
       }
+      const condExpr = this.expr(condNode);
       return {
         s: 'block', op: 'control_repeat_until', fields: {},
-        inputs: { CONDITION: this.expr(condNode) }, body, body2: [],
+        inputs: {
+          CONDITION: negated ? condExpr : {
+            e: 'block', op: 'operator_not', fields: {}, inputs: { OPERAND: condExpr },
+          },
+        }, body, body2: [],
       };
     }
     // try { ... } finally { ... } (warp 手順のラッパ)
@@ -1560,7 +1569,11 @@ class TsTarget {
     if (vr) {
       const field = { VARIABLE: [vr.name, vr.id] };
       // ref = N(ref) + N(delta) -> changevariableby
-      if (ts.isBinaryExpression(value) && value.operatorToken.kind === ts.SyntaxKind.PlusToken) {
+      // ※ S() で包まれた + は operator_join (文字列連結) であって数値加算ではない。
+      //    join を changevariableby に化けさせると連結が数値加算になり値が壊れる
+      //    (Load_cloud_data のレコード再符号化で実証)。
+      if (ts.isBinaryExpression(value) && value.operatorToken.kind === ts.SyntaxKind.PlusToken &&
+          !this.isWrapperCall(value.left, 'S') && !this.isWrapperCall(value.right, 'S')) {
         const leftCanon = this.expr(value.left);
         if (JSON.stringify(leftCanon) === JSON.stringify(vr)) {
           return { s: 'block', op: 'data_changevariableby', fields: field, inputs: { VALUE: this.expr(value.right) }, body: [], body2: [] };
@@ -1588,7 +1601,8 @@ class TsTarget {
       const v = this.ctx.cloudVarsByName.get(nm);
       const field = { VARIABLE: [nm, v ? v.id : null] };
       const value = A[1];
-      if (ts.isBinaryExpression(value) && value.operatorToken.kind === ts.SyntaxKind.PlusToken) {
+      if (ts.isBinaryExpression(value) && value.operatorToken.kind === ts.SyntaxKind.PlusToken &&
+          !this.isWrapperCall(value.left, 'S') && !this.isWrapperCall(value.right, 'S')) {
         const leftCanon = this.expr(value.left);
         if (leftCanon.e === 'var' && leftCanon.name === nm) {
           return B1('data_changevariableby', { VALUE: this.expr(value.right) }, field);
