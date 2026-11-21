@@ -1,0 +1,110 @@
+// Scratch の値セマンティクス（scratch-vm の Cast 相当）。
+// 移植の同一性はこの型変換規則にかかっているため、推測で変えないこと。
+// 参照: scratch-vm src/util/cast.js
+
+export type SVal = number | string | boolean;
+
+/** Scratch の toNumber: 数値化できないものは 0。NaN は 0。 */
+export function toNumber(v: SVal): number {
+  if (typeof v === "number") return Number.isNaN(v) ? 0 : v;
+  if (typeof v === "boolean") return v ? 1 : 0;
+  const n = Number(v);
+  return Number.isNaN(n) ? 0 : n;
+}
+
+/** Scratch の toString: 数値は JS の String() とほぼ同じ。真偽値は "true"/"false"。 */
+export function toString(v: SVal): string {
+  if (typeof v === "string") return v;
+  if (typeof v === "boolean") return v ? "true" : "false";
+  return String(v);
+}
+
+/** Scratch の toBoolean: false になるのは false / 0 / "0" / "false" / "" のみ。 */
+export function toBoolean(v: SVal): boolean {
+  if (typeof v === "boolean") return v;
+  if (typeof v === "string") {
+    if (v === "" || v === "0" || v.toLowerCase() === "false") return false;
+    return true;
+  }
+  return v !== 0 && !Number.isNaN(v);
+}
+
+function isNumericLike(v: SVal): boolean {
+  if (typeof v === "number") return !Number.isNaN(v);
+  if (typeof v === "boolean") return true;
+  // Number('') === 0 など JS の Number 変換で NaN にならない文字列は数値扱い
+  return !Number.isNaN(Number(v));
+}
+
+/**
+ * Scratch の compare: 両方とも数値として読める場合は数値比較、
+ * そうでない場合は大文字小文字を無視した文字列比較。
+ * 戻り値は a<b で負、a==b で 0、a>b で正。
+ */
+export function compare(a: SVal, b: SVal): number {
+  if (isNumericLike(a) && isNumericLike(b)) {
+    const na = toNumber(a);
+    const nb = toNumber(b);
+    if (na < nb) return -1;
+    if (na > nb) return 1;
+    return 0;
+  }
+  const sa = toString(a).toLowerCase();
+  const sb = toString(b).toLowerCase();
+  if (sa < sb) return -1;
+  if (sa > sb) return 1;
+  return 0;
+}
+
+export function equals(a: SVal, b: SVal): boolean {
+  return compare(a, b) === 0;
+}
+
+/** Scratch の mod は床除算方式（負数でも結果は除数の符号に従う）。 */
+export function mod(a: SVal, b: SVal): number {
+  const na = toNumber(a);
+  const nb = toNumber(b);
+  return ((na % nb) + nb) % nb;
+}
+
+/** Scratch の乱数: 両端とも整数なら整数（両端含む）、そうでなければ実数。 */
+export function random(from: SVal, to: SVal): number {
+  const nf = toNumber(from);
+  const nt = toNumber(to);
+  const lo = Math.min(nf, nt);
+  const hi = Math.max(nf, nt);
+  if (Number.isInteger(nf) && Number.isInteger(nt)) {
+    return lo + Math.floor(Math.random() * (hi - lo + 1));
+  }
+  return lo + Math.random() * (hi - lo);
+}
+
+const MATHOPS: Record<string, (n: number) => number> = {
+  abs: (n) => Math.abs(n),
+  floor: (n) => Math.floor(n),
+  ceiling: (n) => Math.ceil(n),
+  sqrt: (n) => Math.sqrt(n),
+  sin: (n) => Math.sin((n * Math.PI) / 180),
+  cos: (n) => Math.cos((n * Math.PI) / 180),
+  tan: (n) => Math.tan((n * Math.PI) / 180),
+  asin: (n) => (Math.asin(n) * 180) / Math.PI,
+  acos: (n) => (Math.acos(n) * 180) / Math.PI,
+  atan: (n) => (Math.atan(n) * 180) / Math.PI,
+  ln: (n) => Math.log(n),
+  log: (n) => Math.log10(n),
+  "e ^": (n) => Math.exp(n),
+  "10 ^": (n) => Math.pow(10, n),
+};
+
+export function mathop(op: string, v: SVal): number {
+  const f = MATHOPS[op];
+  return f ? f(toNumber(v)) : 0;
+}
+
+/** 文字列の letter of（1始まり、範囲外は空文字）。 */
+export function letterOf(v: SVal, idx: SVal): string {
+  const s = toString(v);
+  const i = Math.floor(toNumber(idx)) - 1;
+  if (i < 0 || i >= s.length) return "";
+  return s.charAt(i);
+}

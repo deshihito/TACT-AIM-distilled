@@ -1,0 +1,32 @@
+// プロジェクトの組み立て（自動生成）。
+import { Runtime } from "../runtime/runtime.js";
+import { G } from "./globals.js";
+import { Idea } from "./Idea.js";
+import { Pen_All } from "./Pen_All.js";
+import { Tutorial_Others } from "./Tutorial_Others.js";
+import { Title } from "./Title.js";
+import { Map } from "./Map.js";
+import { April } from "./April.js";
+import { Combat_rating } from "./Combat_rating.js";
+import { TEAMMODE } from "./TEAMMODE.js";
+import { 開発者ツール } from "./開発者ツール.js";
+
+export function createProject(rt: Runtime): void {
+  G.bindCloud(rt.cloud);
+  rt.backdrop.images = [
+    (() => { const img = new Image(); img.src = "assets/4f034c594e645bd0d35da0c0c37c2490.svg"; return img; })(),
+  ];
+  const sprites = [
+    new Idea(rt),
+    new Pen_All(rt),
+    new Tutorial_Others(rt),
+    new Title(rt),
+    new Map(rt),
+    new April(rt),
+    new Combat_rating(rt),
+    new TEAMMODE(rt),
+    new 開発者ツール(rt),
+  ];
+  rt.sprites = sprites;
+  for (const s of sprites) s.registerHats();
+}

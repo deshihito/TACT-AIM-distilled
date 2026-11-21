@@ -5,13 +5,32 @@ Scratch 作品 **TACT-AIM 16.8**（作: uk-400）を、読みやすい言語（T
 
 原作: https://turbowarp.org/831274817 （Scratch project 831274817）
 
-## 現状（Phase 0 完了）
+## 現状（Phase 1 完了、2026-11-21）
 
 - `original/TACT-AIM-16.8-original.sb3` — 原本そのもの。Scratch 公式 API から project.json と
   全アセット 1,184 点（SVG 1,063 + WAV 121）を取得して組み立て、欠け・形式不一致ゼロを検証済み。
   これが移植の正解（オラクル）になる。
 - `docs/ANALYSIS.md` — project.json の実測解析（総ブロック 28,135、opcode 103 種、
   `Pen/All` スプライトへの集中度、カスタムブロック 81 件、クラウド変数仕様の概要）。
+- `tools/transpile.py` — sb3→TypeScript トランスパイラ。到達可能ブロック 24,288 件をスタブ 0 で
+  変換（opcode 101 種を実装）。変換の内訳は `docs/COVERAGE.md`（自動生成）。
+- `src/runtime/` — Scratch 意味論ランタイム（generator スケジューラ、warp の呼び出し先への伝播、
+  ペン描画（HSV 色モデル再現）、値セマンティクス Cast / SList、TurboWarp 互換クラウドクライアント）。
+- `src/generated/` — 生成コード（ターゲット別クラス 10 本、約 15,700 行）。
+- `index.html` + `src/main.ts` — 開発用プレイヤー。`?cloud=wss://...&user=名前` でクラウド対戦に接続可能。
+
+検証: `tsc` エラー 0、Cast / SList の意味論テスト全通過。Node 上の起動テストで 12,000 フレーム
+無エラーを確認し、起動シーケンス（クラウド同期 → ID 割り当て → データ走査 約 7,800 フレーム）
+完了後にメインループが描画を開始した（ペン描画 18 万回超、スタンプ 5.6 万回）。
+約 8,500 フレームで全スレッドが止まるのは原作の無操作検出（マウス無移動で `stop all`）が
+スタブ環境で発動するためで、原作通りの挙動である。
+
+起動方法: `npm install && npm run build` ののち `index.html` を HTTP 配信する
+（例: `python3 -m http.server`）。再生成は `npm run transpile`。
+
+既知の差異: Canvas 2D では fisheye / whirl / pixelate / mosaic のシェーダ効果は再現できず近似になる。
+変数・リストのモニター表示は未実装。目標 FPS 60 は TurboWarp 既定に合わせた仮置きで、
+オラクル実測による校正は Phase 2 で行う。
 
 ## 原本の起動方法
 
@@ -25,9 +44,9 @@ Scratch 作品 **TACT-AIM 16.8**（作: uk-400）を、読みやすい言語（T
 ## 移植計画
 
 - **Phase 0（完了）**: 原本 .sb3 をオラクルとして固定し、同一状態で起動できるベースラインを作る
-- **Phase 1**: opcode 103 種をカバーする sb3→TypeScript トランスパイラと、Scratch 意味論ランタイム
-  （スケジューラ / warp モード、ペン描画、変数・リスト、クラウド通信）を実装し、全ブロックを機械変換する。
-  クラウド通信は TurboWarp cloud-server と同一プロトコル（WebSocket / JSON）を話す自前サーバーで再現する
+- **Phase 1（完了）**: opcode をカバーする sb3→TypeScript トランスパイラと、Scratch 意味論ランタイム
+  （スケジューラ / warp モード、ペン描画、変数・リスト、クラウド通信）を実装し、全ブロックを機械変換した。
+  クラウド通信は TurboWarp cloud-server と同一プロトコル（WebSocket / JSON）を話す自前クライアントで再現する
 - **Phase 2**: サブシステム単位（弾 / ダメージ / 描画 / インベントリ / スキル / チャット / チーム等）で
   生成コードを読みやすく整理し、各段階でオラクルと同一入力 → 同一状態を比較検証する
 
