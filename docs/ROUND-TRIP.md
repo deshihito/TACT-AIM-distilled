@@ -1,0 +1,78 @@
+# TS → sb3 逆変換（往復ワークフロー）の設計
+
+最終目標: MOD を TS 側で改造し、Scratch（.sb3）に戻して TurboWarp / Scratch 上で
+動かせること。この文書は逆変換の設計と段階計画を定める。
+
+## 前提（実測済み）
+
+- 順変換（tools/transpile.py）の出力 TS は、opcode ごとに固定テンプレートで
+  生成される正規化された部分言語である。式は N()/S()/B() のラッパー、
+  (N(a) + N(b)) 形式の二項演算、equals/compare/mod/random/mathop/letterOf の
+  関数呼び出し、リストメソッド（.item/.itemNum/.length/.contains）、
+  変数参照（this.x / G.x / G.cloudGet("名前")）だけからなる。
+- スタブ（unimplemented）は 0 件。到達可能ブロック 24,288 件は全て実変換されている。
+- 変数読みは全て入力リテラル [12, 名前, id] 形式（data_variable ブロックは 0 件）。
+- ハットは event_whenflagclicked / whenkeypressed / whenbroadcastreceived の
+  3 種のみ（+ procedures_definition 117 件）。非ハットの topLevel 断片 11 件は
+  デッドコードとして原作に残置する。
+- 対応表 src/generated/blockmap.json が、メソッド ↔ 元ブロック ID（出現順）、
+  変数/リスト ID ↔ TS 識別子、手順の proccode/引数、コスチューム/サウンドを保持する。
+
+## 方式
+
+逆変換は TypeScript コンパイラ API で生成 TS を AST 化し、順変換のテンプレートを
+逆向きにたどってブロック木を再構築する（tools/detranspile.mjs）。
+
+ブロック ID の扱い:
+
+- 同一性検証（Stage A）では ID を捨て、構造（opcode / fields / 入力木）だけで
+  原作 project.json と比較する。
+- 実出力（Stage B）では blockmap の出現順と位置対応させて元 ID を再利用し、
+  未訪問ブロック（デッドコード等）は原作のまま残す。新規ブロックには新規 ID を振る。
+  ハット・手順定義・プロトタイプは原作オブジェクトを再利用し、next だけ差し替える。
+
+原作側の正規化（比較時）:
+
+- メニューブロック（looks_costume 等）は順変換でフィールド値の文字列に潰れるため、
+  文字列リテラルとして比較する。
+- 数値リテラル種別（4〜8）は値で正規化する。
+- sensing_of（ステージ変数）は順変換で通常の変数読みと同一の TS になるため、
+  変数読みとして比較する。
+- モニター表示切替（show/hide variable/list）は順変換でコメントに潰れるため、
+  位置だけを比較する（実体は Stage B で元ブロックを再利用して復元する）。
+
+## 段階
+
+- **Stage A**: 生成 TS（無改造）→ ブロック木の再構築が、原作と構造一致することの
+  全メソッド検証。→ tools/detranspile.mjs の `--check` モード。
+- **Stage B**: ID 再利用 + 未訪問ブロック残置で project.json を組み立て、.sb3 を出す。
+  検証は「出した .sb3 を順変換し直すと入力 TS とバイト同一になること」+
+  起動ダイジェスト一致。
+- **Stage C**: MOD スモークテスト。生成 TS のリテラルを 1 つ書き換えて往復させ、
+  差分がその 1 点だけに閉じることを確認する。
+- **Stage D**: 蒸留 TS への対応拡張。蒸留で導入されたパターン（ループ変数の改名は
+  構造的に同一なので無追加で対応、ローカル const のインライン化、muzzle() 等の
+  ローカルヘルパーのインライン展開）を順に追加する。
+
+## 実績（2026-11-21、Stage A〜C 完了）
+
+- Stage A: **167/167 メソッド**が原作と構造一致（`npm run detranspile:check`）。
+- Stage B: 往復 .sb3 を原作 project.json と全ブロック比較すると、**28,135 件中
+  28,133 件がバイト一致**。残り 2 件は Set val 内の operator_not で、原作では
+  OPERAND 入力自体が空（順変換がデフォルト 0 を補う箇所）— 意味論は同一。
+  往復 .sb3 を順変換し直すと生成 TS はバイト同一、起動ダイジェストも不変
+  （bfb2ee13 / 926c3f15 / fcae7641）、全テスト通過。
+- Stage C: Title の waitSeconds 0.5 → 0.25 の MOD で往復させると、原作との差分は
+  その control_wait ブロック 1 件（+ 上記の既知 2 件）だけに閉じ、再順変換の
+  TS 差分もその 1 行だけになることを確認。
+- 使い方: `npm run detranspile:build` で `out/TACT-AIM-16.8-from-ts.sb3` を生成。
+  生成 TS を編集してから実行すれば、その編集が反映された .sb3 が得られる。
+- 残るは Stage D（蒸留 TS の編集を往復させる対応）。現状の往復対象は生成 TS。
+
+## 既知の制限
+
+- 入力の背後に隠れたブロック（obscured input）は全体で 2 件のみ。順変換が
+  リテラルを優先するため、逆変換後もリテラルが残り、隠れたブロックは
+  親を持たない残置ブロックになる（scratch-vm のロードには影響しない）。
+- 色リテラル（種別 9）と文字列リテラル（種別 10）の区別は、ペン色入力位置でのみ
+  復元する（"#rrggbb" 形式）。
