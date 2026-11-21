@@ -5,7 +5,7 @@ Scratch 作品 **TACT-AIM 16.8**（作: uk-400）を、読みやすい言語（T
 
 原作: https://turbowarp.org/831274817 （Scratch project 831274817）
 
-## 現状（Phase 2 蒸留 + 往復変換 Stage A〜C 完了、2026-11-21）
+## 現状（Phase 2 蒸留 + 往復変換 Stage A〜D 完了、2026-11-21）
 
 - `original/TACT-AIM-16.8-original.sb3` — 原本そのもの。Scratch 公式 API から project.json と
   全アセット 1,184 点（SVG 1,063 + WAV 121）を取得して組み立て、欠け・形式不一致ゼロを検証済み。
@@ -20,10 +20,12 @@ Scratch 作品 **TACT-AIM 16.8**（作: uk-400）を、読みやすい言語（T
 - `index.html` + `src/main.ts` — 開発用プレイヤー。`?cloud=wss://...&user=名前` でクラウド対戦に接続可能。
 - `src/distilled/` — 全 10 ターゲットの蒸留済みコード（生成コードと等価検証済み。
   起動ダイジェスト固定 + サブシステム単体テスト約 780 チェック）。
-- `tools/detranspile.mjs` — TS→sb3 逆変換（往復ワークフロー）。生成 TS を編集して
-  `npm run detranspile:build` を実行すると、編集を反映した .sb3 が `out/` に出る。
+- `tools/detranspile.mjs` — TS→sb3 逆変換（往復ワークフロー）。生成 TS / 蒸留 TS の
+  どちらを編集しても .sb3 に戻せる。生成 TS は `npm run detranspile:build`、
+  蒸留 TS は `npm run detranspile:build-distilled` で `out/` に .sb3 が出る。
   無改造の往復では原作と 28,135 ブロック中 28,133 件がバイト一致し、残り 2 件も
-  意味論同一（詳細は `docs/ROUND-TRIP.md`）。蒸留 TS の往復対応は Stage D として残る。
+  意味論同一。蒸留 TS の往復は行動検証（起動ダイジェスト一致）で等価性を担保
+  （詳細は `docs/ROUND-TRIP.md`）。
 
 検証: `tsc` エラー 0、Cast / SList の意味論テスト全通過。Node 上の起動テストで 12,000 フレーム
 無エラーを確認し、起動シーケンス（クラウド同期 → ID 割り当て → データ走査 約 7,800 フレーム）

@@ -192,17 +192,32 @@ class OrigTarget {
 }
 
 // ---------- 生成 TS 側の正規形抽出 ----------
+// 蒸留で改名されたリストのうち、初期値が空同士で機械的に対応付けできないもの
+const DISTILLED_LIST_OVERRIDES = {
+  // 'ターゲット名/蒸留側 ident': '原作リスト名'
+  '開発者ツール/saveCode': 'セーブコード',
+  '開発者ツール/workList': 'temp',
+};
+
 class TsTarget {
-  constructor(sf, bmTarget, ctx) {
+  constructor(sf, bmTarget, ctx, opts = {}) {
     this.sf = sf;
     this.bm = bmTarget;
     this.ctx = ctx; // {globalVars, globalLists, broadcastsByName}
+    this.distilled = !!opts.distilled;
     this.varsByIdent = new Map(bmTarget.variables.map(v => [v.ident, v]));
     this.listsByIdent = new Map(bmTarget.lists.map(l => [l.ident, l]));
     this.methodsByName = new Map(bmTarget.methods.map(m => [m.method, m]));
     this.soundNameByAsset = new Map(bmTarget.sounds.map(s => [s.assetFile, s.name]));
     this.argsByIdent = new Map(); // 手順内でのみ有効
     this.errors = [];
+    // Stage D (蒸留対応) の状態
+    this.envStack = [];      // {counts, locals, funcs, inline, tables} のフレーム列
+    this.substStack = [];    // ローカル関数の実引数置換フレーム列
+    this.localVars = new Map(); // TS ローカル名 -> {scratchName, id} (追加する Scratch 変数)
+    this.moduleTables = new Map(); // モジュールレベル const の表データ (評価済み JS 値)
+    this.declaredFields = new Set();
+    if (this.distilled) this.initDistilled(opts.origLists || new Map());
     // コメント (モニター切替 / stop:) の位置収集
     this.comments = [];
     const text = sf.text;
@@ -216,6 +231,197 @@ class TsTarget {
   }
 
   err(msg) { this.errors.push(msg); return { e: '__error', v: msg }; }
+
+  // --- Stage D: 蒸留ファイルの ident 対応付け ---
+  initDistilled(origLists) {
+    const classDecl = this.sf.statements.find(s => ts.isClassDeclaration(s));
+    if (!classDecl) return;
+    for (const member of classDecl.members) {
+      if (ts.isPropertyDeclaration(member) && member.name) this.declaredFields.add(member.name.text);
+    }
+    // varByName の case から「元の変数名 -> 蒸留 ident」を得て varsByIdent を組み直す
+    const varByNameMethod = classDecl.members.find(m => ts.isMethodDeclaration(m) && m.name && m.name.text === 'varByName');
+    if (varByNameMethod && varByNameMethod.body) {
+      const inv = new Map();
+      const walk = (n) => {
+        if (ts.isCaseClause(n) && ts.isStringLiteral(n.expression)) {
+          for (const s of n.statements) {
+            if (ts.isReturnStatement(s) && s.expression && ts.isPropertyAccessExpression(s.expression) && ts.isThis(s.expression.expression)) {
+              inv.set(n.expression.text, s.expression.name.text);
+            }
+          }
+        }
+        n.forEachChild(walk);
+      };
+      walk(varByNameMethod.body);
+      if (inv.size) {
+        const nameCount = new Map();
+        for (const v of this.bm.variables) nameCount.set(v.name, (nameCount.get(v.name) || 0) + 1);
+        const remapped = new Map();
+        for (const v of this.bm.variables) {
+          // 同名変数が複数ある場合 (Pen/All の a-e 2組) は varByName が片方しか
+          // 指さないため、反転で対応付けを壊さないよう元の ident を維持する
+          const target = nameCount.get(v.name) === 1 ? (inv.get(v.name) || v.ident) : v.ident;
+          remapped.set(target, v);
+        }
+        this.varsByIdent = remapped;
+      }
+    }
+    // リストは SList 初期値の内容一致で対応付ける
+    const origByContent = new Map();
+    for (const [lname, values] of origLists) {
+      const key = JSON.stringify(values.map(String));
+      if (!origByContent.has(key)) origByContent.set(key, []);
+      origByContent.get(key).push(lname);
+    }
+    const remappedLists = new Map(this.listsByIdent);
+    for (const member of classDecl.members) {
+      if (!ts.isPropertyDeclaration(member) || !member.name || !member.initializer) continue;
+      const init = member.initializer;
+      if (!ts.isNewExpression(init) || !ts.isIdentifier(init.expression) || init.expression.text !== 'SList') continue;
+      const dIdent = member.name.text;
+      const vals = init.arguments && init.arguments.length ? this.literalValue(init.arguments[0]) : undefined;
+      let origName = null;
+      if (Array.isArray(vals)) {
+        const cands = origByContent.get(JSON.stringify(vals.map(String))) || [];
+        if (cands.length === 1) origName = cands[0];
+      }
+      if (!origName) origName = DISTILLED_LIST_OVERRIDES[this.bm.name + '/' + dIdent] || null;
+      const entry = origName ? this.bm.lists.find(l => l.name === origName) : this.listsByIdent.get(dIdent);
+      if (entry) remappedLists.set(dIdent, entry);
+      else if (!remappedLists.has(dIdent)) this.errors.push('distilled list mapping failed: ' + dIdent);
+    }
+    if (remappedLists.size) this.listsByIdent = remappedLists;
+    // モジュールレベルの const 表 (TURRET_POSITIONS 等)
+    for (const st of this.sf.statements) {
+      if (!ts.isVariableStatement(st)) continue;
+      for (const d of st.declarationList.declarations) {
+        if (!ts.isIdentifier(d.name) || !d.initializer) continue;
+        const v = this.literalValue(d.initializer);
+        if (v !== undefined) this.moduleTables.set(d.name.text, v);
+      }
+    }
+  }
+
+  // リテラル / 配列 / オブジェクトリテラルを JS 値へ評価する (できなければ undefined)
+  literalValue(node) {
+    if (!node) return undefined;
+    switch (node.kind) {
+      case ts.SyntaxKind.StringLiteral:
+      case ts.SyntaxKind.NoSubstitutionTemplateLiteral:
+        return node.text;
+      case ts.SyntaxKind.NumericLiteral:
+        return Number(node.text);
+      case ts.SyntaxKind.TrueKeyword: return true;
+      case ts.SyntaxKind.FalseKeyword: return false;
+      case ts.SyntaxKind.NullKeyword: return null;
+      case ts.SyntaxKind.PrefixUnaryExpression: {
+        const v = this.literalValue(node.operand);
+        if (typeof v !== 'number') return undefined;
+        if (node.operator === ts.SyntaxKind.MinusToken) return -v;
+        if (node.operator === ts.SyntaxKind.PlusToken) return v;
+        return undefined;
+      }
+      case ts.SyntaxKind.ArrayLiteralExpression: {
+        const out = [];
+        for (const el of node.elements) {
+          const v = this.literalValue(el);
+          if (v === undefined) return undefined;
+          out.push(v);
+        }
+        return out;
+      }
+      case ts.SyntaxKind.ObjectLiteralExpression: {
+        const out = {};
+        for (const p of node.properties) {
+          if (!ts.isPropertyAssignment(p)) return undefined;
+          const key = ts.isStringLiteral(p.name) || ts.isIdentifier(p.name) ? p.name.text : null;
+          if (key === null) return undefined;
+          const v = this.literalValue(p.initializer);
+          if (v === undefined) return undefined;
+          out[key] = v;
+        }
+        return out;
+      }
+      default:
+        return undefined;
+    }
+  }
+
+  // 評価済み JS 値 -> 正規形
+  valueCanon(v) {
+    if (typeof v === 'string') return { e: 'str', v };
+    if (typeof v === 'number') return { e: 'num', v: canonNum(String(v)) };
+    if (typeof v === 'boolean') return { e: 'bool', v };
+    if (Array.isArray(v)) return { e: '__array', items: v.map(x => this.valueCanon(x)) };
+    return this.err('valueCanon: ' + typeof v);
+  }
+
+  // TS ローカル / 余分なフィールドに対応する Scratch 変数を用意する
+  scratchVar(tsName) {
+    const existing = this.localVars.get(tsName);
+    if (existing) return existing;
+    const taken = new Set();
+    for (const v of this.bm.variables) taken.add(v.name);
+    for (const l of this.bm.lists) taken.add(l.name);
+    for (const v of this.ctx.globalVars.values()) taken.add(v.name);
+    for (const l of this.ctx.globalLists.values()) taken.add(l.name);
+    for (const lv of this.localVars.values()) taken.add(lv.name);
+    const scratchName = taken.has(tsName) ? 'ts_' + tsName : tsName;
+    const entry = { name: scratchName, id: 'tsv_' + this.bm.name.replace(/[^\p{L}\p{N}]/gu, '_') + '_' + tsName };
+    this.localVars.set(tsName, entry);
+    return entry;
+  }
+
+  // 動的インデックスで参照される表を初期値付き Scratch リストとして実体化する
+  tableList(tsName, values) {
+    if (!this.localLists) this.localLists = new Map();
+    const existing = this.localLists.get(tsName);
+    if (existing) return existing;
+    const entry = {
+      name: 'ts_' + tsName,
+      id: 'tsl_' + this.bm.name.replace(/[^\p{L}\p{N}]/gu, '_') + '_' + tsName,
+      values: values.map(v => (typeof v === 'string' ? v : String(v))),
+    };
+    this.localLists.set(tsName, entry);
+    return entry;
+  }
+
+  // レコード表をキー/値の2リストとして実体化する
+  tableRecordLists(tsName, record) {
+    if (!this.localLists) this.localLists = new Map();
+    const kKey = tsName + ':keys';
+    const vKey = tsName + ':values';
+    if (!this.localLists.has(kKey)) {
+      const base = 'tsl_' + this.bm.name.replace(/[^\p{L}\p{N}]/gu, '_') + '_' + tsName;
+      this.localLists.set(kKey, {
+        name: 'ts_' + tsName + '_keys', id: base + '_keys',
+        values: Object.keys(record).map(String),
+      });
+      this.localLists.set(vKey, {
+        name: 'ts_' + tsName + '_vals', id: base + '_vals',
+        values: Object.values(record).map(v => String(v)),
+      });
+    }
+    return [this.localLists.get(kKey), this.localLists.get(vKey)];
+  }
+
+  envLookup(kind, name) {
+    for (let i = this.envStack.length - 1; i >= 0; i--) {
+      const f = this.envStack[i];
+      if (f[kind] && f[kind].has(name)) return f[kind].get(name);
+    }
+    return undefined;
+  }
+  envHasLocal(name) {
+    for (let i = this.envStack.length - 1; i >= 0; i--) {
+      if (this.envStack[i].locals.has(name)) return true;
+    }
+    return false;
+  }
+  newEnvFrame() {
+    return { counts: new Map(), locals: new Set(), funcs: new Map(), inline: new Map(), tables: new Map() };
+  }
 
   // 式 ------------------------------------------------------------
   expr(node) {
@@ -232,6 +438,12 @@ class TsTarget {
         if (node.operator === ts.SyntaxKind.MinusToken && node.operand.kind === ts.SyntaxKind.NumericLiteral) {
           return { e: 'num', v: canonNum('-' + node.operand.text) };
         }
+        if (node.operator === ts.SyntaxKind.MinusToken && this.distilled) {
+          return {
+            e: 'block', op: 'operator_subtract', fields: {},
+            inputs: { NUM1: { e: 'num', v: '0' }, NUM2: this.expr(node.operand) },
+          };
+        }
         if (node.operator === ts.SyntaxKind.ExclamationToken) {
           return { e: 'block', op: 'operator_not', fields: {}, inputs: { OPERAND: this.expr(node.operand) } };
         }
@@ -240,6 +452,23 @@ class TsTarget {
       case ts.SyntaxKind.TrueKeyword: return { e: 'bool', v: true };
       case ts.SyntaxKind.FalseKeyword: return { e: 'bool', v: false };
       case ts.SyntaxKind.Identifier: {
+        // ローカル関数の実引数置換 (最優先)
+        for (let i = this.substStack.length - 1; i >= 0; i--) {
+          if (this.substStack[i].has(node.text)) {
+            return JSON.parse(JSON.stringify(this.substStack[i].get(node.text)));
+          }
+        }
+        // for-of 展開のインライン束縛
+        const inl = this.envLookup('inline', node.text);
+        if (inl !== undefined) return JSON.parse(JSON.stringify(inl));
+        // ローカル変数
+        if (this.envHasLocal(node.text)) {
+          const sv = this.scratchVar(node.text);
+          return { e: 'var', name: sv.name, id: sv.id };
+        }
+        // 回数束縛を値として読む場合は値側 (floor 込み) をインラインする
+        const countEntry = this.envLookup('counts', node.text);
+        if (countEntry) return this.expr(countEntry.value);
         const arg = this.argsByIdent.get(node.text);
         if (arg) {
           return { e: 'block', op: arg.reporterOp, fields: { VALUE: arg.name }, inputs: {} };
@@ -252,6 +481,57 @@ class TsTarget {
         return this.callExpr(node);
       case ts.SyntaxKind.BinaryExpression:
         return this.binExpr(node);
+      case ts.SyntaxKind.ElementAccessExpression: {
+        // ローカル表 / モジュール表の要素参照
+        const table = ts.isIdentifier(node.expression) ? this.resolveTable(node.expression) : undefined;
+        const arg = node.argumentExpression;
+        if (table !== undefined && !Array.isArray(table) && typeof table === 'object' && table !== null &&
+            (ts.isStringLiteral(arg) || ts.isNumericLiteral(arg))) {
+          const v = table[arg.text];
+          if (v !== undefined) return this.valueCanon(v);
+        }
+        if (table !== undefined && !Array.isArray(table) && typeof table === 'object' && table !== null &&
+            ts.isIdentifier(node.expression)) {
+          // 動的キー: キー/値リスト (初期値付き) の itemNum -> item で引く
+          const [keysList, valsList] = this.tableRecordLists(node.expression.text, table);
+          return {
+            e: 'block', op: 'data_itemoflist',
+            fields: { LIST: [valsList.name, valsList.id] },
+            inputs: {
+              INDEX: {
+                e: 'block', op: 'data_itemnumoflist',
+                fields: { LIST: [keysList.name, keysList.id] },
+                inputs: { ITEM: this.expr(arg) },
+              },
+            },
+          };
+        }
+        if (Array.isArray(table)) {
+          if (ts.isNumericLiteral(arg)) {
+            const v = table[Number(arg.text)];
+            if (v !== undefined) return this.valueCanon(v);
+          }
+          // 動的インデックス: 表を初期値付き Scratch リストとして実体化する (0始まり -> +1)
+          const listName = ts.isIdentifier(node.expression) ? node.expression.text : null;
+          if (listName) {
+            const ll = this.tableList(listName, table);
+            return {
+              e: 'block', op: 'data_itemoflist',
+              fields: { LIST: [ll.name, ll.id] },
+              inputs: {
+                INDEX: {
+                  e: 'block', op: 'operator_add', fields: {},
+                  inputs: { NUM1: this.expr(arg), NUM2: { e: 'num', v: '1' } },
+                },
+              },
+            };
+          }
+        }
+        return this.err('element access: ' + node.getText(this.sf).slice(0, 50));
+      }
+      case ts.SyntaxKind.ConditionalExpression: {
+        return this.err('conditional expression (statement-level handling required)');
+      }
       default:
         return this.err('expr kind ' + ts.SyntaxKind[node.kind]);
     }
@@ -273,6 +553,11 @@ class TsTarget {
       if (v) return { e: 'var', name: v.name, id: v.id };
       const l = this.listsByIdent.get(name);
       if (l) return { e: 'listref', name: l.name, id: l.id };
+      // 蒸留で追加された作業用フィールド (Combat rating の bestValue 等) は変数化する
+      if (this.distilled && this.declaredFields.has(name)) {
+        const sv = this.scratchVar(name);
+        return { e: 'var', name: sv.name, id: sv.id };
+      }
       return this.err('this.' + name);
     }
     if (ts.isIdentifier(obj) && obj.text === 'G') {
@@ -294,6 +579,11 @@ class TsTarget {
       if (name === 'y') return { e: 'block', op: 'sensing_mousey', fields: {}, inputs: {} };
       if (name === 'down') return { e: 'block', op: 'sensing_mousedown', fields: {}, inputs: {} };
     }
+    // rt 別名 .warpActive (yield 条件以外では使われない)
+    if (ts.isIdentifier(obj)) {
+      const t = this.envLookup('tables', obj.text);
+      if (t && t.rtAlias && name === 'warpActive') return { e: 'bool', v: true };
+    }
     // <list>.length
     const lr = this.listRefOf(obj);
     if (lr && name === 'length') {
@@ -304,6 +594,11 @@ class TsTarget {
 
   // ノードがリスト参照 (this.L / G.L) なら {name, id} を返す
   listRefOf(node) {
+    if (ts.isIdentifier(node)) {
+      const t = this.envLookup('tables', node.text);
+      if (t && t.list) return t.list;
+      return null;
+    }
     if (!ts.isPropertyAccessExpression(node)) return null;
     const name = node.name.text;
     if (ts.isThis(node.expression)) return this.listsByIdent.get(name) || null;
@@ -316,7 +611,12 @@ class TsTarget {
     const name = node.name.text;
     if (ts.isThis(node.expression)) {
       const v = this.varsByIdent.get(name);
-      return v ? { e: 'var', name: v.name, id: v.id } : null;
+      if (v) return { e: 'var', name: v.name, id: v.id };
+      if (this.distilled && this.declaredFields.has(name)) {
+        const sv = this.scratchVar(name);
+        return { e: 'var', name: sv.name, id: sv.id };
+      }
+      return null;
     }
     if (ts.isIdentifier(node.expression) && node.expression.text === 'G') {
       const v = this.ctx.globalVars.get(name);
@@ -333,6 +633,20 @@ class TsTarget {
     const callee = node.expression;
     if (ts.isIdentifier(callee)) {
       const w = callee.text;
+      // 蒸留のローカル関数 (単一式) のインライン展開
+      const func = this.envLookup('funcs', w);
+      if (func && func.single) {
+        const subst = new Map();
+        func.params.forEach((p, idx) => {
+          subst.set(p, node.arguments[idx] ? this.expr(node.arguments[idx]) : { e: 'num', v: '0' });
+        });
+        this.substStack.push(subst);
+        try {
+          return this.expr(func.single);
+        } finally {
+          this.substStack.pop();
+        }
+      }
       if (w === '__orphanArg') {
         const a = node.arguments[0];
         return { e: 'block', op: '__orphan_arg', fields: { VALUE: ts.isStringLiteral(a) ? a.text : '?' }, inputs: {} };
@@ -357,6 +671,9 @@ class TsTarget {
       if (ts.isIdentifier(obj) && obj.text === 'Math' && name === 'round') {
         return { e: 'block', op: 'operator_round', fields: {}, inputs: { NUM: this.expr(node.arguments[0]) } };
       }
+      if (ts.isIdentifier(obj) && obj.text === 'Math' && name === 'floor') {
+        return { e: 'block', op: 'operator_mathop', fields: { OPERATOR: 'floor' }, inputs: { NUM: this.expr(node.arguments[0]) } };
+      }
       // S(a).toLowerCase().includes(S(b)...) -- contains
       if (name === 'includes') {
         const inner = this.expr(obj); // toLowerCase() は callExpr で目印 (partial) になる
@@ -370,12 +687,20 @@ class TsTarget {
         if (inner && inner.e === 'block' && inner.op === 'operator_contains_partial') {
           return { e: 'block', op: 'operator_contains', fields: {}, inputs: { STRING1: inner.inputs.STRING1, STRING2: arg } };
         }
+        // 蒸留では toLowerCase を省いた S("...").includes(S(x)) もある (Scratch の contains は大小無区別)
+        if (this.distilled && inner && inner.e !== '__error') {
+          return { e: 'block', op: 'operator_contains', fields: {}, inputs: { STRING1: inner, STRING2: arg } };
+        }
         return this.err('includes without toLowerCase pattern');
       }
       if (name === 'toLowerCase') {
         // S(x).toLowerCase() 単体は x の文字列化。contains の左辺として使う場合は目印を残す
         if (this.isWrapperCall(obj, 'S')) {
           return { e: 'block', op: 'operator_contains_partial', fields: {}, inputs: { STRING1: this.expr(obj.arguments[0]) } };
+        }
+        // 蒸留では素のローカル変数にも toLowerCase が付く (type.toLowerCase().includes(..))
+        if (this.distilled) {
+          return { e: 'block', op: 'operator_contains_partial', fields: {}, inputs: { STRING1: this.expr(obj) } };
         }
         return this.expr(obj);
       }
@@ -448,6 +773,24 @@ class TsTarget {
       const [a, b] = names[arith[op]];
       return { e: 'block', op: arith[op], fields: {}, inputs: { [a]: this.expr(L), [b]: this.expr(R) } };
     }
+    if (op === ts.SyntaxKind.LessThanToken) {
+      return { e: 'block', op: 'operator_lt', fields: {}, inputs: { OPERAND1: this.expr(L), OPERAND2: this.expr(R) } };
+    }
+    if (op === ts.SyntaxKind.GreaterThanToken) {
+      return { e: 'block', op: 'operator_gt', fields: {}, inputs: { OPERAND1: this.expr(L), OPERAND2: this.expr(R) } };
+    }
+    if (op === ts.SyntaxKind.LessThanEqualsToken) {
+      return { e: 'block', op: 'operator_not', fields: {}, inputs: { OPERAND: { e: 'block', op: 'operator_gt', fields: {}, inputs: { OPERAND1: this.expr(L), OPERAND2: this.expr(R) } } } };
+    }
+    if (op === ts.SyntaxKind.GreaterThanEqualsToken) {
+      return { e: 'block', op: 'operator_not', fields: {}, inputs: { OPERAND: { e: 'block', op: 'operator_lt', fields: {}, inputs: { OPERAND1: this.expr(L), OPERAND2: this.expr(R) } } } };
+    }
+    if (op === ts.SyntaxKind.EqualsEqualsToken || op === ts.SyntaxKind.EqualsEqualsEqualsToken) {
+      return { e: 'block', op: 'operator_equals', fields: {}, inputs: { OPERAND1: this.expr(L), OPERAND2: this.expr(R) } };
+    }
+    if (op === ts.SyntaxKind.ExclamationEqualsToken || op === ts.SyntaxKind.ExclamationEqualsEqualsToken) {
+      return { e: 'block', op: 'operator_not', fields: {}, inputs: { OPERAND: { e: 'block', op: 'operator_equals', fields: {}, inputs: { OPERAND1: this.expr(L), OPERAND2: this.expr(R) } } } };
+    }
     if (op === ts.SyntaxKind.AmpersandAmpersandToken) {
       return { e: 'block', op: 'operator_and', fields: {}, inputs: { OPERAND1: this.expr(L), OPERAND2: this.expr(R) } };
     }
@@ -510,11 +853,25 @@ class TsTarget {
   }
 
   stmtList(blockNode) {
+    this.envStack.push(this.newEnvFrame());
+    try {
+      return this.stmtListInner(blockNode);
+    } finally {
+      this.envStack.pop();
+    }
+  }
+
+  stmtListInner(blockNode) {
     const out = [];
     const stmts = blockNode.statements;
     for (let i = 0; i < stmts.length; i++) {
       const st = stmts[i];
       out.push(...this.drainComments(st.getStart(this.sf)));
+      // Stage D: 蒸留構文 (ローカル変数 / 一般化 for / for-of / 分割代入) の横取り
+      if (this.distilled) {
+        const consumed = this.distilledStmt(stmts, i, out);
+        if (consumed > 0) { i += consumed - 1; continue; }
+      }
       // const _cntN + for の組 (control_repeat)
       if (ts.isVariableStatement(st) && i + 1 < stmts.length && ts.isForStatement(stmts[i + 1])) {
         const rep = this.repeatPair(st, stmts[i + 1]);
@@ -569,6 +926,493 @@ class TsTarget {
     // 合成ブロックは end を持たないため、末尾側のコメントは元のブロック終端まで拾う
     list.push(...this.drainComments(blockNode.end));
     return list;
+  }
+
+  // Math.max(0, Math.floor(N(x))) / Math.floor(N(x)) の回数イディオムを剥がす
+  unwrapCount(node) {
+    let n = node;
+    let sawMath = false;
+    for (let guard = 0; guard < 6; guard++) {
+      if (ts.isCallExpression(n) && ts.isPropertyAccessExpression(n.expression) &&
+          ts.isIdentifier(n.expression.expression) && n.expression.expression.text === 'Math') {
+        if (n.expression.name.text === 'max' && n.arguments.length === 2) { n = n.arguments[1]; sawMath = true; continue; }
+        if (n.expression.name.text === 'floor' && n.arguments.length === 1) { n = n.arguments[0]; sawMath = true; continue; }
+        return null;
+      }
+      if (sawMath && this.isWrapperCall(n, 'N')) { n = n.arguments[0]; continue; }
+      break;
+    }
+    return sawMath && n !== node ? n : null;
+  }
+
+  // 回数イディオムの「値」側: Math.max(0, ·) だけを剥がす (floor は値の一部として残す)
+  countValueNode(init) {
+    let n = init;
+    if (ts.isCallExpression(n) && ts.isPropertyAccessExpression(n.expression) &&
+        ts.isIdentifier(n.expression.expression) && n.expression.expression.text === 'Math' &&
+        n.expression.name.text === 'max' && n.arguments.length === 2 &&
+        ts.isNumericLiteral(n.arguments[0]) && Number(n.arguments[0].text) === 0) {
+      n = n.arguments[1];
+    }
+    return n;
+  }
+
+  // 識別子 name が本体 AST 内で読まれるか (プロパティ名・束縛位置は除く簡易判定)
+  usesIdent(node, name) {
+    let found = false;
+    const walk = (n) => {
+      if (found || !n) return;
+      if (ts.isPropertyAccessExpression(n)) {
+        walk(n.expression);
+        return;
+      }
+      if (ts.isIdentifier(n)) {
+        if (n.text === name) found = true;
+        return;
+      }
+      n.forEachChild(walk);
+    };
+    walk(node);
+    return found;
+  }
+
+  // ローカル関数の呼び出しをインライン展開し、要素の正規形配列を返す
+  inlineFuncElems(callNode, func) {
+    const subst = new Map();
+    func.params.forEach((p, idx) => {
+      subst.set(p, callNode.arguments[idx] ? this.expr(callNode.arguments[idx]) : { e: 'num', v: '0' });
+    });
+    this.substStack.push(subst);
+    try {
+      return func.elems.map(e => this.expr(e));
+    } finally {
+      this.substStack.pop();
+    }
+  }
+
+  // 分割代入 (const [a, b] = f(...) / [a, b] = cond ? f(..) : f(..)) を setvar 列へ
+  emitBinds(names, initNode) {
+    const frame = this.envStack[this.envStack.length - 1];
+    for (const n of names) { frame.locals.add(n); this.scratchVar(n); }
+    const setChain = (elems) => names.map((n, idx) => {
+      const sv = this.scratchVar(n);
+      return {
+        s: 'block', op: 'data_setvariableto',
+        fields: { VARIABLE: [sv.name, sv.id] },
+        inputs: { VALUE: elems[idx] || { e: 'num', v: '0' } }, body: [], body2: [],
+      };
+    });
+    const funcCallElems = (node) => {
+      if (!ts.isCallExpression(node) || !ts.isIdentifier(node.expression)) return null;
+      const func = this.envLookup('funcs', node.expression.text);
+      if (!func) return null;
+      return this.inlineFuncElems(node, func);
+    };
+    const direct = funcCallElems(initNode);
+    if (direct) return setChain(direct);
+    if (ts.isConditionalExpression(initNode)) {
+      const a = funcCallElems(initNode.whenTrue);
+      const b = funcCallElems(initNode.whenFalse);
+      if (a && b) {
+        return [{
+          s: 'block', op: 'control_if_else', fields: {},
+          inputs: { CONDITION: this.expr(initNode.condition ?? initNode.expression) },
+          body: setChain(a), body2: setChain(b),
+        }];
+      }
+    }
+    if (ts.isArrayLiteralExpression(initNode)) {
+      return setChain(initNode.elements.map(e => this.expr(e)));
+    }
+    this.errors.push('emitBinds: unsupported init ' + initNode.getText(this.sf).slice(0, 60));
+    return [];
+  }
+
+  // 式位置にある最初の三項演算子を探す (アロー関数の中は除く)
+  findConditional(node) {
+    let found = null;
+    const walk = (n) => {
+      if (found || !n) return;
+      if (ts.isConditionalExpression(n)) { found = n; return; }
+      if (ts.isArrowFunction(n) || ts.isFunctionExpression(n)) return;
+      n.forEachChild(walk);
+    };
+    walk(node);
+    return found;
+  }
+
+  // 文のテキスト上で三項演算子を片方の分岐に置換し、文として再パースする
+  substituteBranch(stmtNode, condNode, branchNode) {
+    const stmtText = stmtNode.getText(this.sf);
+    const condText = condNode.getText(this.sf);
+    const branchText = branchNode.getText(this.sf);
+    const idx = stmtText.indexOf(condText);
+    if (idx < 0) return null;
+    const newText = stmtText.slice(0, idx) + branchText + stmtText.slice(idx + condText.length);
+    const wrapped = ts.createSourceFile('subst.ts', 'function* __f() {\n' + newText + '\n}', ts.ScriptTarget.Latest, true);
+    const fn = wrapped.statements[0];
+    return fn && fn.body ? (fn.body.statements[0] || null) : null;
+  }
+
+  // 1 文だけを変換する (三項展開の分岐側で使う)
+  convertStmtNode(node) {
+    const out = [];
+    if (!node) return out;
+    const consumed = this.distilledStmt([node], 0, out);
+    if (consumed > 0) return out;
+    const converted = this.stmt(node);
+    if (converted === 'SKIP' || !converted) return out;
+    if (Array.isArray(converted)) out.push(...converted);
+    else out.push(converted);
+    return out;
+  }
+
+  // 蒸留構文の横取り。処理したら消費した文の数を返す (0 = 未処理)
+  distilledStmt(stmts, i, out) {
+    const st = stmts[i];
+    const frame = this.envStack[this.envStack.length - 1];
+    // if (!this.rt.warpActive) yield; はループ反復の譲りマーカーとして落とす
+    if (ts.isIfStatement(st) && !st.elseStatement) {
+      const condText = (st.expression ?? st.condition).getText(this.sf).replace(/\s+/g, '');
+      if (condText === '!this.rt.warpActive') return 1;
+      const am = condText.match(/^!(\w+)\.warpActive$/);
+      if (am) {
+        const t = this.envLookup('tables', am[1]);
+        if (t && t.rtAlias) return 1;
+      }
+    }
+    // 三項演算子を含む文は if_else に展開する (分岐側は置換した文を再帰変換)
+    if (ts.isExpressionStatement(st) || ts.isVariableStatement(st)) {
+      const condNode = this.findConditional(st);
+      if (condNode) {
+        const thenStmts = this.convertStmtNode(this.substituteBranch(st, condNode, condNode.whenTrue));
+        const elseStmts = this.convertStmtNode(this.substituteBranch(st, condNode, condNode.whenFalse));
+        out.push({
+          s: 'block', op: 'control_if_else', fields: {},
+          inputs: { CONDITION: this.expr(condNode.condition ?? condNode.expression) },
+          body: thenStmts, body2: elseStmts,
+        });
+        return 1;
+      }
+    }
+    // 変数宣言
+    if (ts.isVariableStatement(st)) {
+      for (const decl of st.declarationList.declarations) {
+        const init = decl.initializer;
+        // const [a, b] = ...
+        if (ts.isArrayBindingPattern(decl.name)) {
+          const names = decl.name.elements.map(e => e.name.text);
+          if (init) out.push(...this.emitBinds(names, init));
+          else for (const n of names) { frame.locals.add(n); this.scratchVar(n); }
+          continue;
+        }
+        if (!ts.isIdentifier(decl.name)) continue;
+        const name = decl.name.text;
+        if (!init) { frame.locals.add(name); this.scratchVar(name); continue; }
+        // function*() {...}.bind(this) 形は中身の関数を取り出す
+        let initFn = init;
+        const init0 = init;
+        if (ts.isCallExpression(init) && ts.isPropertyAccessExpression(init.expression) &&
+            init.expression.name.text === 'bind' &&
+            (ts.isFunctionExpression(init.expression.expression) || ts.isArrowFunction(init.expression.expression))) {
+          initFn = init.expression.expression;
+        }
+        // ローカル関数 (const f = (params) => [...] / => 式 / function*() {})
+        if (ts.isArrowFunction(initFn) || ts.isFunctionExpression(initFn)) {
+          const params = initFn.parameters.map(p => p.name.text);
+          if (ts.isArrayLiteralExpression(initFn.body)) {
+            frame.funcs.set(name, { params, elems: [...initFn.body.elements] });
+          } else if (!ts.isBlock(initFn.body)) {
+            frame.funcs.set(name, { params, single: initFn.body });
+          } else {
+            const rets = initFn.body.statements.filter(s => ts.isReturnStatement(s) && s.expression);
+            if (rets.length === 1 && initFn.body.statements[initFn.body.statements.length - 1] === rets[0]) {
+              if (ts.isArrayLiteralExpression(rets[0].expression)) {
+                frame.funcs.set(name, { params, elems: [...rets[0].expression.elements] });
+              } else {
+                frame.funcs.set(name, { params, single: rets[0].expression });
+              }
+            } else if (rets.length === 0) {
+              // 文の列だけのローカル関数 (Create の addRecord 等): 呼び出し文で展開する
+              frame.funcs.set(name, { params, stmtBody: initFn.body });
+            }
+          }
+          continue;
+        }
+        // 回数イディオム
+        const inner = this.unwrapCount(init);
+        if (inner) { frame.counts.set(name, { times: inner, value: this.countValueNode(init) }); continue; }
+        // const rt = this.rt の別名 (ID_check の rollId 等が rt.warpActive で参照する)
+        if (ts.isPropertyAccessExpression(init) && ts.isThis(init.expression) && init.name.text === 'rt') {
+          frame.tables.set(name, { rtAlias: true });
+          continue;
+        }
+        // 表データ (配列 / オブジェクト / テーブル参照) は for-of 解決用に保持
+        const tableVal = this.resolveTable(init);
+        if (tableVal !== undefined) { frame.tables.set(name, { value: tableVal }); continue; }
+        // リスト別名
+        const lr = this.listRefOf(init);
+        if (lr) { frame.tables.set(name, { list: lr }); continue; }
+        // 通常のローカル変数
+        frame.locals.add(name);
+        const sv = this.scratchVar(name);
+        out.push({
+          s: 'block', op: 'data_setvariableto',
+          fields: { VARIABLE: [sv.name, sv.id] },
+          inputs: { VALUE: this.expr(init) }, body: [], body2: [],
+        });
+      }
+      return 1;
+    }
+    // for
+    if (ts.isForStatement(st)) {
+      const before = out.length;
+      const converted = this.distilledFor(st, out);
+      if (converted) { out.push(...converted); return 1; }
+      if (out.length > before) return 1; // 初期化子の宣言だけ処理した場合
+      return 0;
+    }
+    // for-of
+    if (ts.isForOfStatement(st)) {
+      const converted = this.distilledForOf(st);
+      if (converted) { out.push(...converted); return 1; }
+      return 0;
+    }
+    // 文本体ローカル関数の呼び出し文 (yield* 含む) は本体をインライン展開する
+    if (ts.isExpressionStatement(st)) {
+      let callNode = null;
+      if (ts.isCallExpression(st.expression)) callNode = st.expression;
+      else if (st.expression.kind === ts.SyntaxKind.YieldExpression && ts.isCallExpression(st.expression.expression)) {
+        callNode = st.expression.expression;
+      }
+      if (callNode && ts.isIdentifier(callNode.expression)) {
+        const func = this.envLookup('funcs', callNode.expression.text);
+        if (func && func.stmtBody) {
+          const subst = new Map();
+          func.params.forEach((p, idx) => {
+            subst.set(p, callNode.arguments[idx] ? this.expr(callNode.arguments[idx]) : { e: 'num', v: '0' });
+          });
+          this.substStack.push(subst);
+          try {
+            out.push(...this.stmtList(func.stmtBody));
+          } finally {
+            this.substStack.pop();
+          }
+          return 1;
+        }
+      }
+    }
+    // ローカルへの代入 / 分割代入 (式文)
+    if (ts.isExpressionStatement(st) && ts.isBinaryExpression(st.expression) &&
+        st.expression.operatorToken.kind === ts.SyntaxKind.EqualsToken) {
+      const { left, right } = st.expression;
+      if (ts.isArrayLiteralExpression(left)) {
+        const names = left.elements.map(e => (ts.isIdentifier(e) ? e.text : null));
+        if (names.every(n => n)) { out.push(...this.emitBinds(names, right)); return 1; }
+      }
+      if (ts.isIdentifier(left) && this.envHasLocal(left.text)) {
+        const sv = this.scratchVar(left.text);
+        out.push({
+          s: 'block', op: 'data_setvariableto',
+          fields: { VARIABLE: [sv.name, sv.id] },
+          inputs: { VALUE: this.expr(right) }, body: [], body2: [],
+        });
+        return 1;
+      }
+    }
+    return 0;
+  }
+
+  // 表参照 (識別子 / 要素アクセス / ?? フォールバック) を評価済み値へ解決する
+  resolveTable(node) {
+    if (ts.isIdentifier(node)) {
+      if (this.moduleTables.has(node.text)) return this.moduleTables.get(node.text);
+      const t = this.envLookup('tables', node.text);
+      if (t && t.value !== undefined) return t.value;
+      return undefined;
+    }
+    // スカラーリテラルは表ではない (let placed = "0" 等を誤認しない)
+    if (ts.isArrayLiteralExpression(node) || ts.isObjectLiteralExpression(node)) {
+      return this.literalValue(node);
+    }
+    return undefined;
+  }
+
+  // 一般化 for: (let x = init; x <op> bound; x++ / x += k) { ... }
+  distilledFor(st, out = []) {
+    const frame = this.envStack[this.envStack.length - 1];
+    const init = st.initializer;
+    let counter = null, initNode = null;
+    if (init && ts.isVariableDeclarationList(init) && init.declarations.length >= 1) {
+      // 条件が参照する宣言をカウンタとし、それ以外 (回数イディオム等) は先に登録する
+      const condLeft = st.condition && ts.isBinaryExpression(st.condition) && ts.isIdentifier(st.condition.left)
+        ? st.condition.left.text : null;
+      let counterDecl = null;
+      for (const d of init.declarations) {
+        if (!ts.isIdentifier(d.name)) continue;
+        if (d.name.text === condLeft) { counterDecl = d; continue; }
+        if (d.initializer) {
+          const inner = this.unwrapCount(d.initializer);
+          if (inner) { frame.counts.set(d.name.text, { times: inner, value: this.countValueNode(d.initializer) }); continue; }
+          frame.locals.add(d.name.text);
+          this.scratchVar(d.name.text);
+          out.push({
+            s: 'block', op: 'data_setvariableto',
+            fields: { VARIABLE: [this.scratchVar(d.name.text).name, this.scratchVar(d.name.text).id] },
+            inputs: { VALUE: this.expr(d.initializer) }, body: [], body2: [],
+          });
+        } else {
+          frame.locals.add(d.name.text);
+          this.scratchVar(d.name.text);
+        }
+      }
+      if (!counterDecl && init.declarations.length === 1) counterDecl = init.declarations[0];
+      if (!counterDecl || !ts.isIdentifier(counterDecl.name)) return null;
+      counter = counterDecl.name.text;
+      initNode = counterDecl.initializer || null;
+    } else if (init && ts.isBinaryExpression(init) && ts.isIdentifier(init.left)) {
+      counter = init.left.text;
+      initNode = init.right;
+    } else {
+      return null;
+    }
+    const cond = st.condition;
+    if (!cond || !ts.isBinaryExpression(cond) || !ts.isIdentifier(cond.left) || cond.left.text !== counter) return null;
+    const op = cond.operatorToken.kind;
+    if (![ts.SyntaxKind.LessThanToken, ts.SyntaxKind.LessThanEqualsToken,
+          ts.SyntaxKind.GreaterThanToken, ts.SyntaxKind.GreaterThanEqualsToken].includes(op)) return null;
+    let step = 1;
+    const inc = st.incrementor;
+    if (inc && ts.isPostfixUnaryExpression(inc)) step = 1;
+    else if (inc && ts.isPrefixUnaryExpression(inc)) step = 1;
+    else if (inc && ts.isBinaryExpression(inc) && inc.operatorToken.kind === ts.SyntaxKind.PlusEqualsToken) {
+      const v = this.literalValue(inc.right);
+      if (typeof v !== 'number') return null;
+      step = v;
+    } else if (inc) return null;
+    if (!ts.isBlock(st.statement)) return null;
+    const boundNode = cond.right;
+    const counterUsed = this.usesIdent(st.statement, counter);
+    const initIsZero = initNode !== null && ts.isNumericLiteral(initNode) && Number(initNode.text) === 0;
+    // 単純形: 初期値 0・< 比較・カウンタ未使用 -> control_repeat
+    if (initIsZero && op === ts.SyntaxKind.LessThanToken && !counterUsed) {
+      let times;
+      const countEntry = ts.isIdentifier(boundNode) ? this.envLookup('counts', boundNode.text) : undefined;
+      const countNode = countEntry ? countEntry.times : undefined;
+      if (countNode !== undefined) {
+        times = this.expr(countNode);
+      } else {
+        times = this.expr(boundNode);
+      }
+      return [{
+        s: 'block', op: 'control_repeat', fields: {},
+        inputs: { TIMES: times },
+        body: this.loopBodyStmts(st.statement), body2: [],
+      }];
+    }
+    // 変数形: set + repeat_until(否定条件) { 本体; change }
+    frame.locals.add(counter);
+    const sv = this.scratchVar(counter);
+    const varCanon = { e: 'var', name: sv.name, id: sv.id };
+    const boundEntry = ts.isIdentifier(boundNode) ? this.envLookup('counts', boundNode.text) : undefined;
+    const bound = boundEntry ? this.expr(boundEntry.value) : this.expr(boundNode);
+    const lt = { e: 'block', op: 'operator_lt', fields: {}, inputs: { OPERAND1: varCanon, OPERAND2: bound } };
+    const gt = { e: 'block', op: 'operator_gt', fields: {}, inputs: { OPERAND1: varCanon, OPERAND2: bound } };
+    let untilCond;
+    if (op === ts.SyntaxKind.LessThanToken) untilCond = { e: 'block', op: 'operator_not', fields: {}, inputs: { OPERAND: lt } };
+    else if (op === ts.SyntaxKind.LessThanEqualsToken) untilCond = gt;
+    else if (op === ts.SyntaxKind.GreaterThanToken) untilCond = { e: 'block', op: 'operator_not', fields: {}, inputs: { OPERAND: gt } };
+    else untilCond = lt;
+    const body = this.loopBodyStmts(st.statement);
+    body.push({
+      s: 'block', op: 'data_changevariableby',
+      fields: { VARIABLE: [sv.name, sv.id] },
+      inputs: { VALUE: { e: 'num', v: String(step) } }, body: [], body2: [],
+    });
+    return [
+      {
+        s: 'block', op: 'data_setvariableto',
+        fields: { VARIABLE: [sv.name, sv.id] },
+        inputs: { VALUE: initNode ? this.expr(initNode) : { e: 'num', v: '0' } }, body: [], body2: [],
+      },
+      {
+        s: 'block', op: 'control_repeat_until', fields: {},
+        inputs: { CONDITION: untilCond }, body, body2: [],
+      },
+    ];
+  }
+
+  // for-of の展開: 配列リテラル / 表データは直線展開、表のキー参照は if 分岐へ
+  distilledForOf(st) {
+    const decl = st.initializer;
+    if (!decl || !ts.isVariableDeclarationList(decl) || decl.declarations.length !== 1) return null;
+    const d = decl.declarations[0];
+    const bodyBlock = ts.isBlock(st.statement) ? st.statement : ts.factory.createBlock([st.statement], true);
+    const bindAndEmit = (elemCanon) => {
+      const frame = this.newEnvFrame();
+      if (ts.isIdentifier(d.name)) {
+        frame.inline.set(d.name.text, elemCanon);
+      } else if (ts.isArrayBindingPattern(d.name)) {
+        if (elemCanon.e !== '__array') return null;
+        d.name.elements.forEach((el, idx) => {
+          frame.inline.set(el.name.text, elemCanon.items[idx] || { e: 'num', v: '0' });
+        });
+      } else return null;
+      this.envStack.push(frame);
+      try {
+        return this.stmtList(bodyBlock);
+      } finally {
+        this.envStack.pop();
+      }
+    };
+    let iterable = st.expression;
+    if (ts.isParenthesizedExpression(iterable)) iterable = iterable.expression;
+    // (TABLE[key] ?? []) 形
+    if (ts.isBinaryExpression(iterable) && iterable.operatorToken.kind === ts.SyntaxKind.QuestionQuestionToken) {
+      iterable = iterable.left;
+    }
+    if (ts.isParenthesizedExpression(iterable)) iterable = iterable.expression;
+    // TABLE[key] 形: キーごとの if 分岐
+    if (ts.isElementAccessExpression(iterable)) {
+      const table = this.resolveTable(iterable.expression);
+      if (table && typeof table === 'object' && !Array.isArray(table)) {
+        const keyCanon = this.expr(iterable.argumentExpression);
+        const out = [];
+        for (const [key, arr] of Object.entries(table)) {
+          if (!Array.isArray(arr)) continue;
+          const inner = [];
+          for (const el of arr) {
+            const part = bindAndEmit(this.valueCanon(el));
+            if (part === null) return null;
+            inner.push(...part);
+          }
+          if (!inner.length) continue;
+          out.push({
+            s: 'block', op: 'control_if', fields: {},
+            inputs: {
+              CONDITION: {
+                e: 'block', op: 'operator_equals', fields: {},
+                inputs: { OPERAND1: keyCanon, OPERAND2: { e: 'str', v: key } },
+              },
+            },
+            body: inner, body2: [],
+          });
+        }
+        return out;
+      }
+      return null;
+    }
+    const table = this.resolveTable(iterable);
+    if (Array.isArray(table)) {
+      const out = [];
+      for (const el of table) {
+        const part = bindAndEmit(this.valueCanon(el));
+        if (part === null) return null;
+        out.push(...part);
+      }
+      return out;
+    }
+    return null;
   }
 
   repeatPair(varStmt, forStmt) {
@@ -840,6 +1684,8 @@ class TsTarget {
   // メソッド本体 -> 文の正規形リスト
   methodCanon(methodNode, bmEntry) {
     this.argsByIdent = new Map();
+    this.envStack = [];
+    this.substStack = [];
     if (bmEntry.kind === 'procedure') {
       const placeholders = [...bmEntry.proccode.matchAll(/%([sb])/g)].map(m => m[1]);
       bmEntry.args.forEach((a, i) => {
@@ -908,6 +1754,67 @@ function sanitizeJs(name) {
   return s;
 }
 
+// ---------- Stage D: 蒸留 TS の構造チェック (診断用) ----------
+// 蒸留は表現を変えるため原作との構造一致は期待値ではない。変換エラーが無いことと
+// 一致率の推移を見るための診断。等価性の担保は verify-distilled.sh の行動検証。
+function checkDistilled(targetFilter, verbose) {
+  const pj = JSON.parse(readZipEntry(path.join(ROOT, 'original', 'TACT-AIM-16.8-original.sb3'), 'project.json').toString('utf8'));
+  const blockmap = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'generated', 'blockmap.json'), 'utf8'));
+  const ctx = {
+    globalVars: new Map(blockmap.globals.variables.filter(v => !v.cloud && v.ident).map(v => [v.ident, v])),
+    globalLists: new Map(blockmap.globals.lists.filter(v => v.ident).map(v => [v.ident, v])),
+    cloudVarsByName: new Map(blockmap.globals.variables.filter(v => v.cloud).map(v => [v.name, v])),
+    broadcastsByName: new Map(Object.entries(blockmap.broadcasts).map(([id, name]) => [name, id])),
+  };
+  let totalMethods = 0, okMethods = 0, totalErrors = 0;
+  const failures = [];
+  for (const bmTarget of blockmap.targets) {
+    if (targetFilter && bmTarget.name !== targetFilter) continue;
+    const fname = sanitizeJs(bmTarget.name) + '.ts';
+    const distilledPath = path.join(ROOT, 'src', 'distilled', fname);
+    if (!fs.existsSync(distilledPath)) continue;
+    const pjTarget = pj.targets.find(t => t.name === bmTarget.name);
+    const orig = new OrigTarget(pj, pjTarget, bmTarget, blockmap.globals);
+    let text = fs.readFileSync(distilledPath, 'utf8');
+    text = text.replace(/\/\* arg (.*?) \*\/ 0/g, (m, name) => '__orphanArg(' + JSON.stringify(name) + ')');
+    const sf = ts.createSourceFile(fname, text, ts.ScriptTarget.Latest, true);
+    const origLists = new Map(Object.values(pjTarget.lists || {}).map(([name, values]) => [name, values]));
+    const tt = new TsTarget(sf, bmTarget, ctx, { distilled: true, origLists });
+    const classDecl = sf.statements.find(s => ts.isClassDeclaration(s));
+    const methodNodes = new Map();
+    for (const member of classDecl.members) {
+      if (ts.isMethodDeclaration(member) && member.name) methodNodes.set(member.name.text, member);
+    }
+    let tOk = 0, tAll = 0;
+    for (const m of bmTarget.methods) {
+      if (m.kind === 'script' && !(m.hat || '').startsWith('event_')) {
+        const skipNode = methodNodes.get(m.method);
+        if (skipNode) tt.skipPast(skipNode.end);
+        continue;
+      }
+      totalMethods++; tAll++;
+      const node = methodNodes.get(m.method);
+      if (!node) { failures.push(`${bmTarget.name}/${m.method}: TS method not found`); continue; }
+      const origCanon = orig.methodCanon(m);
+      const tsCanon = tt.methodCanon(node, m);
+      const d = firstDiff(origCanon, tsCanon, 'body');
+      if (d === null) { okMethods++; tOk++; }
+      else failures.push(`${bmTarget.name}/${m.method}: ${d}`);
+      if (tt.errors.length) {
+        totalErrors += tt.errors.length;
+        if (verbose) for (const e of tt.errors) failures.push(`${bmTarget.name}/${m.method}: ERR ${e}`);
+        tt.errors = [];
+      }
+    }
+    console.log(`${bmTarget.name}: ${tOk}/${tAll} methods structurally match (distilled)`);
+  }
+  console.log(`TOTAL (distilled): ${okMethods}/${totalMethods} methods match, ts-side errors: ${totalErrors}`);
+  const show = failures.slice(0, 40);
+  for (const f of show) console.log('DIFF:', f);
+  if (failures.length > show.length) console.log(`... and ${failures.length - show.length} more`);
+  process.exit(totalErrors === 0 ? 0 : 1);
+}
+
 // ---------- main ----------
 function main() {
   const args = process.argv.slice(2);
@@ -918,8 +1825,16 @@ function main() {
     buildSb3(args[args.indexOf('--build') + 1]);
     return;
   }
+  if (args.includes('--build-distilled')) {
+    buildSb3(args[args.indexOf('--build-distilled') + 1], true);
+    return;
+  }
+  if (args.includes('--check-distilled')) {
+    checkDistilled(targetFilter, verbose);
+    return;
+  }
   if (!check) {
-    console.error('使い方: --check (Stage A) または --build <out.sb3> (Stage B)');
+    console.error('使い方: --check (Stage A) / --build <out.sb3> (Stage B) / --check-distilled / --build-distilled <out.sb3> (Stage D)');
     process.exit(2);
   }
   const pj = JSON.parse(readZipEntry(path.join(ROOT, 'original', 'TACT-AIM-16.8-original.sb3'), 'project.json').toString('utf8'));
@@ -1018,17 +1933,34 @@ function freshId() {
   return 'det' + freshIdCounter.toString(36) + 'x' + Date.now().toString(36);
 }
 
+const MONITOR_OPS = new Set(['data_showvariable', 'data_hidevariable', 'data_showlist', 'data_hidelist']);
+
 class Emitter {
-  constructor(origBlocks, bmMethod) {
+  constructor(origBlocks, bmMethod, opts = {}) {
     this.orig = origBlocks;         // 元 target の blocks 辞書
     this.queue = [...(bmMethod.blocks || [])]; // 出現順の元ブロック ID
     this.qi = 0;
     this.out = {};                   // id -> block
     this.bmMethod = bmMethod;
+    this.distilled = !!opts.distilled;
+    // 蒸留モード: モニター / 孤児レポーターだけは元の ID を出現順に再利用する
+    this.specialQueue = this.distilled
+      ? this.queue.filter(id => {
+          const b = origBlocks[id];
+          return b && (MONITOR_OPS.has(b.opcode) || String(b.opcode).startsWith('argument_reporter'));
+        })
+      : [];
+    this.si = 0;
   }
 
   takeId() {
+    if (this.distilled) return freshId();
     if (this.qi < this.queue.length) return this.queue[this.qi++];
+    return freshId();
+  }
+
+  takeSpecialId() {
+    if (this.si < this.specialQueue.length) { this.qi++; return this.specialQueue[this.si++]; }
     return freshId();
   }
 
@@ -1071,6 +2003,12 @@ class Emitter {
       if (same) return JSON.parse(JSON.stringify(oi));
     }
     switch (node.e) {
+      case 'bool':
+        // 真偽値リテラルは (1 = 1) / (1 = 0) のレポーターで表す
+        return this.emitInput({
+          e: 'block', op: 'operator_equals', fields: {},
+          inputs: { OPERAND1: { e: 'num', v: '1' }, OPERAND2: { e: 'num', v: node.v ? '1' : '0' } },
+        }, parentId, parentOp, inputName);
       case 'num': return [1, [4, node.v]];
       case 'str': {
         const menu = MENU_POSITIONS[parentOp + '/' + inputName];
@@ -1104,7 +2042,7 @@ class Emitter {
         return [2, mid];
       }
       case 'block': {
-        const id = this.takeId();
+        const id = this.distilled && node.op === '__orphan_arg' ? this.takeSpecialId() : this.takeId();
         if (node.op === '__orphan_arg') {
           const b = this.cloneOrig(id, parentId);
           if (b) return [2, id];
@@ -1158,7 +2096,7 @@ class Emitter {
   emitChain(list, i, parentId, prevId = null) {
     if (i >= list.length) return null;
     const node = list[i];
-    const id = this.takeId();
+    const id = this.distilled && node.s === 'monitor' ? this.takeSpecialId() : this.takeId();
     const myParent = i === 0 ? parentId : prevId;
     let b;
     if (node.s === 'monitor') {
@@ -1284,7 +2222,7 @@ function writeZip(zipPath, entries) {
 }
 
 // ---------- Stage B: .sb3 の組み立て ----------
-function buildSb3(outPath) {
+function buildSb3(outPath, distilledMode = false) {
   const sb3Path = path.join(ROOT, 'original', 'TACT-AIM-16.8-original.sb3');
   const pj = JSON.parse(readZipEntry(sb3Path, 'project.json').toString('utf8'));
   const blockmap = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'generated', 'blockmap.json'), 'utf8'));
@@ -1299,10 +2237,13 @@ function buildSb3(outPath) {
     const pjTarget = pj.targets.find(t => t.name === bmTarget.name);
     if (!pjTarget) throw new Error('target not in project.json: ' + bmTarget.name);
     const fname = sanitizeJs(bmTarget.name) + '.ts';
-    let text = fs.readFileSync(path.join(ROOT, 'src', 'generated', fname), 'utf8');
+    const distilledPath = path.join(ROOT, 'src', 'distilled', fname);
+    const useDistilled = distilledMode && fs.existsSync(distilledPath);
+    let text = fs.readFileSync(useDistilled ? distilledPath : path.join(ROOT, 'src', 'generated', fname), 'utf8');
     text = text.replace(/\/\* arg (.*?) \*\/ 0/g, (m, name) => '__orphanArg(' + JSON.stringify(name) + ')');
     const sf = ts.createSourceFile(fname, text, ts.ScriptTarget.Latest, true);
-    const tt = new TsTarget(sf, bmTarget, ctx);
+    const origLists = new Map(Object.values(pjTarget.lists || {}).map(([name, values]) => [name, values]));
+    const tt = new TsTarget(sf, bmTarget, ctx, { distilled: useDistilled, origLists });
     const classDecl = sf.statements.find(s => ts.isClassDeclaration(s));
     const methodNodes = new Map();
     for (const member of classDecl.members) {
@@ -1319,9 +2260,9 @@ function buildSb3(outPath) {
       const tsCanon = tt.methodCanon(node, m);
       if (tt.errors.length) throw new Error(`${bmTarget.name}/${m.method}: ${tt.errors.join('; ')}`);
       const anchorId = m.kind === 'script' ? m.hatBlock : m.definitionBlock;
-      const emitter = new Emitter(pjTarget.blocks, m);
+      const emitter = new Emitter(pjTarget.blocks, m, { distilled: useDistilled });
       const firstId = emitter.emitStmtList(tsCanon, anchorId);
-      if (emitter.qi !== (m.blocks || []).length) {
+      if (!useDistilled && emitter.qi !== (m.blocks || []).length) {
         throw new Error(`${bmTarget.name}/${m.method}: ID consumption ${emitter.qi} != blockmap ${m.blocks.length}`);
       }
       for (const id of m.blocks) delete newBlocks[id];
@@ -1331,6 +2272,22 @@ function buildSb3(outPath) {
       totalReused += emitter.qi;
     }
     pjTarget.blocks = newBlocks;
+    // 蒸留のローカル変数ぶんを Scratch 変数として追加する
+    if (useDistilled && tt.localVars.size) {
+      pjTarget.variables = pjTarget.variables || {};
+      for (const lv of tt.localVars.values()) {
+        pjTarget.variables[lv.id] = [lv.name, 0];
+      }
+      console.log(`${bmTarget.name}: added ${tt.localVars.size} local variables`);
+    }
+    // 動的参照される表は初期値付きリストとして追加する
+    if (useDistilled && tt.localLists && tt.localLists.size) {
+      pjTarget.lists = pjTarget.lists || {};
+      for (const ll of tt.localLists.values()) {
+        pjTarget.lists[ll.id] = [ll.name, [...ll.values]];
+      }
+      console.log(`${bmTarget.name}: added ${tt.localLists.size} table lists`);
+    }
     console.log(`${bmTarget.name}: blocks now ${Object.keys(newBlocks).length}`);
   }
   const entries = readAllZipEntries(sb3Path);
