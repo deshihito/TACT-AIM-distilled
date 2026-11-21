@@ -193,6 +193,16 @@ class TargetTranspiler:
         self.current_warp = False
         self.counter = 0
         self.visited = set()
+        # 逆変換（TS -> sb3）用の対応表: メソッドごとに、変換したブロック ID を
+        # 出現順に記録する（blockmap.json として出力。最終目標の往復変換の土台）
+        self.block_map = []
+        self._cur_blocks = None
+        self._cur_set = set()
+
+    def _note_block(self, bid):
+        if self._cur_blocks is not None and bid not in self._cur_set:
+            self._cur_set.add(bid)
+            self._cur_blocks.append(bid)
 
     def uniq(self) -> int:
         self.counter += 1
@@ -297,6 +307,7 @@ class TargetTranspiler:
     # ---------- 式の生成 ----------
     def expr(self, bid: str) -> str:
         self.visited.add(bid)
+        self._note_block(bid)
         b = self.blocks.get(bid)
         if not isinstance(b, dict):
             return "0"
@@ -459,6 +470,7 @@ class TargetTranspiler:
         while bid is not None and bid not in seen:
             seen.add(bid)
             self.visited.add(bid)
+            self._note_block(bid)
             b = self.blocks.get(bid)
             if not isinstance(b, dict):
                 break
@@ -833,7 +845,14 @@ class TargetTranspiler:
             coverage[op] += 1
             self.current_proc = None
             self.current_warp = False
+            self._cur_blocks = []
+            self._cur_set = set()
             body = self.stmt_seq(b.get("next"), 3)
+            self.block_map.append({
+                "kind": "script", "method": method, "hat": op, "hatKey": hat_key,
+                "hatBlock": bid, "blocks": self._cur_blocks,
+            })
+            self._cur_blocks = None
             scripts.append((method, hat_key, body, op))
 
         A("  registerHats(): void {")
@@ -853,6 +872,8 @@ class TargetTranspiler:
             b = self.blocks[def_id]
             self.current_proc = info
             self.current_warp = info.warp
+            self._cur_blocks = []
+            self._cur_set = set()
             params = ", ".join(f"{info.arg_idents[aid]}: any" for aid in info.arg_ids)
             A(f"  // procedure: {json.dumps(info.proccode, ensure_ascii=False)}" + (" (warp)" if info.warp else ""))
             A(f"  *{info.method}({params}): ScriptGen {{")
@@ -866,11 +887,35 @@ class TargetTranspiler:
                 A("    }")
             else:
                 lines.extend(self.stmt_seq(b.get("next"), 3))
+            self.block_map.append({
+                "kind": "procedure", "method": info.method, "proccode": info.proccode,
+                "warp": info.warp, "definitionBlock": def_id,
+                "prototypeBlock": b["inputs"]["custom_block"][1],
+                "args": [{"id": aid, "name": aname, "ident": info.arg_idents[aid]}
+                         for aid, aname in zip(info.arg_ids, info.arg_names)],
+                "blocks": self._cur_blocks,
+            })
+            self._cur_blocks = None
             A("  }")
             A("")
         self.current_proc = None
         A("}")
         return "\n".join(lines) + "\n"
+
+    def target_map(self):
+        # 逆変換用のターゲット単位の対応表（変数/リスト/アセット/メソッド）
+        return {
+            "name": self.name,
+            "variables": [{"id": vid, "name": self.proj.vars_by_id[vid].name, "ident": ident}
+                          for vid, ident in self.local_var_idents.items()],
+            "lists": [{"id": lid, "name": self.proj.lists_by_id[lid].name, "ident": ident}
+                      for lid, ident in self.local_list_idents.items()],
+            "costumes": [{"name": c["name"], "assetFile": c["md5ext"]}
+                         for c in self.t.get("costumes", [])],
+            "sounds": [{"name": s["name"], "assetFile": s["md5ext"]}
+                       for s in self.t.get("sounds", [])],
+            "methods": self.block_map,
+        }
 
 
 def gen_globals(proj: Project) -> str:
@@ -926,6 +971,7 @@ def main():
     creations = []
     file_by_target = {}
     all_visited = set()
+    target_maps = []
     for t in proj.targets:
         if t.get("isStage"):
             continue
@@ -933,6 +979,7 @@ def main():
         slug = sanitize(t["name"], set(), prefix_on_base=False)
         fname = f"{slug}.ts"
         (GEN / fname).write_text(tt.gen_target_file(), encoding="utf-8")
+        target_maps.append(tt.target_map())
         for bid in tt.visited:
             all_visited.add((t["name"], bid))
         # 定義・プロトタイプ自体は処理済みとして数える
@@ -975,6 +1022,21 @@ def main():
     A("}")
     (GEN / "project.ts").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
+    # 逆変換（TS -> sb3）用の対応表: メソッド ↔ 元ブロック ID、変数/リスト ↔ 識別子
+    blockmap = {
+        "globals": {
+            "variables": [{"id": vid, "name": info.name, "ident": getattr(info, "ident", None),
+                           "cloud": info.is_cloud}
+                          for vid, info in proj.vars_by_id.items() if info.scope == "global"],
+            "lists": [{"id": lid, "name": info.name, "ident": getattr(info, "ident", None)}
+                      for lid, info in proj.lists_by_id.items() if info.scope == "global"],
+        },
+        "broadcasts": proj.broadcasts,
+        "targets": target_maps,
+    }
+    (GEN / "blockmap.json").write_text(
+        json.dumps(blockmap, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
     # 到達可能性の集計（実行されないブロックの内訳）
     unvisited_hist = Counter()
     total_dict_blocks = 0
@@ -997,6 +1059,7 @@ def main():
     R(f"- 実行到達可能なブロック: {total_dict_blocks - unvisited_total}")
     R(f"- 実行到達不可能なブロック: {unvisited_total}（下記の内訳参照。Scratch VM でも実行されない）")
     R(f"- opcode 種類: {len(coverage)}")
+    R(f"- ブロック対応表: `src/generated/blockmap.json`（メソッド ↔ 元ブロック ID、変数/リスト ↔ 識別子。TS → sb3 逆変換用）")
     R("")
     R("| opcode | 出現 | スタブ（未変換） |")
     R("|---|---:|---:|")
