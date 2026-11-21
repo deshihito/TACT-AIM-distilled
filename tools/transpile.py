@@ -936,7 +936,10 @@ def main():
                 all_visited.add((t["name"], bid))
         class_name = sanitize(t["name"], set(), prefix_on_base=False)
         file_by_target[t["name"]] = (fname, class_name)
-        imports.append(f'import {{ {class_name} }} from "./{fname[:-3]}.js";')
+        # 蒸留済みクラスが src/distilled/ にあればそちらを使う（Phase 2 の置換フック）
+        distilled = ROOT / "src" / "distilled" / fname
+        origin = "../distilled" if distilled.exists() else "."
+        imports.append(f'import {{ {class_name} }} from "{origin}/{fname[:-3]}.js";')
         creations.append(f"    new {class_name}(rt),")
 
     (GEN / "globals.ts").write_text(gen_globals(proj), encoding="utf-8")
