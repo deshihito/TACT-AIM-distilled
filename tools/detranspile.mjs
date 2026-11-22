@@ -1957,14 +1957,36 @@ class Emitter {
     this.out = {};                   // id -> block
     this.bmMethod = bmMethod;
     this.distilled = !!opts.distilled;
-    // 蒸留モード: モニター / 孤児レポーターだけは元の ID を出現順に再利用する
+    // 蒸留モード: モニター表示ブロックと引数レポーターだけは元の ID を再利用する。
+    // ただし両者を1本の出現順キューで混ぜると、蒸留側で文を削除・挿入したときに
+    // 対応がずれて、レポーターが文の位置に落ちたり演算子の入力に表示ブロックが
+    // 入ったりする（TurboWarp が "Unknown stacked block: argument_reporter_*"
+    // で停止する実害あり）。モニターは出現順、レポーターは引数名で引く。
     this.specialQueue = this.distilled
       ? this.queue.filter(id => {
           const b = origBlocks[id];
-          return b && (MONITOR_OPS.has(b.opcode) || String(b.opcode).startsWith('argument_reporter'));
+          return b && MONITOR_OPS.has(b.opcode);
+        })
+      : [];
+    this.reporterQueue = this.distilled
+      ? this.queue.filter(id => {
+          const b = origBlocks[id];
+          return b && String(b.opcode).startsWith('argument_reporter');
         })
       : [];
     this.si = 0;
+  }
+
+  // 引数レポーターは引数名（fields.VALUE）で対応する元ブロックを引く。
+  // 名前が見つからなければ残りの先頭、それも無ければ新規 ID。
+  takeReporterId(argName) {
+    const idx = this.reporterQueue.findIndex(id => {
+      const b = this.orig[id];
+      return b && Array.isArray(b.fields && b.fields.VALUE) && b.fields.VALUE[0] === argName;
+    });
+    if (idx >= 0) { this.qi++; return this.reporterQueue.splice(idx, 1)[0]; }
+    if (this.reporterQueue.length) { this.qi++; return this.reporterQueue.shift(); }
+    return freshId();
   }
 
   takeId() {
@@ -2056,7 +2078,7 @@ class Emitter {
         return [2, mid];
       }
       case 'block': {
-        const id = this.distilled && node.op === '__orphan_arg' ? this.takeSpecialId() : this.takeId();
+        const id = this.distilled && node.op === '__orphan_arg' ? this.takeReporterId(node.fields && node.fields.VALUE) : this.takeId();
         if (node.op === '__orphan_arg') {
           const b = this.cloneOrig(id, parentId);
           if (b) return [2, id];
