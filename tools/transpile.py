@@ -918,6 +918,34 @@ class TargetTranspiler:
         }
 
 
+def stage_list_entries(proj: Project):
+    """分割生成の対象になるステージリスト (info, 初期値) の一覧を返す。"""
+    stage = next(t for t in proj.targets if t.get("isStage"))
+    entries = []
+    for lid, v in stage.get("lists", {}).items():
+        info = proj.lists_by_id[lid]
+        # ユーザー指示で丸ごと削除した要素 (2026-11-22): フェスアクセス表示の
+        # リスト「osamepurinフェス開催中！」(フェス会場への URL 入り) は生成しない。
+        if info.name == "osamepurinフェス開催中！":
+            continue
+        entries.append((info, v[1]))
+    return entries
+
+
+def gen_stage_list_file(info, initial) -> str:
+    """ステージリスト 1 件分の初期値ファイル (lists/stage/<ident>.ts) を生成する。"""
+    lines = []
+    A = lines.append
+    A(f"// ステージリスト {json.dumps(info.name, ensure_ascii=False)} の初期値。自動生成。")
+    A("// リスト管理は TACT-AIM の核のため 1 リスト 1 ファイルに分割している")
+    A("// (ユーザー指示 2026-11-22)。globals.ts が集めて G を組み立てる。")
+    A('import { SVal } from "../../../runtime/cast.js";')
+    A("")
+    A(f"const initial: SVal[] = {ts_literal(initial)};")
+    A("export default initial;")
+    return "\n".join(lines) + "\n"
+
+
 def gen_globals(proj: Project) -> str:
     stage = next(t for t in proj.targets if t.get("isStage"))
     lines = []
@@ -926,6 +954,8 @@ def gen_globals(proj: Project) -> str:
     A('import { SList } from "../runtime/list.js";')
     A('import { CloudStore } from "../runtime/runtime.js";')
     A('import { SVal } from "../runtime/cast.js";')
+    for info, _ in stage_list_entries(proj):
+        A(f'import {info.ident}_initial from "./lists/stage/{info.ident}.js";')
     A("")
     A("class Globals {")
     for vid, v in stage.get("variables", {}).items():
@@ -933,13 +963,8 @@ def gen_globals(proj: Project) -> str:
         if info.is_cloud:
             continue
         A(f"  {info.ident}: any = {ts_literal(v[1])}; // {json.dumps(info.name, ensure_ascii=False)}")
-    for lid, v in stage.get("lists", {}).items():
-        info = proj.lists_by_id[lid]
-        # ユーザー指示で丸ごと削除した要素 (2026-11-22): フェスアクセス表示の
-        # リスト「osamepurinフェス開催中！」(フェス会場への URL 入り) は生成しない。
-        if info.name == "osamepurinフェス開催中！":
-            continue
-        A(f"  {info.ident} = new SList({ts_literal(v[1])}); // {json.dumps(info.name, ensure_ascii=False)}")
+    for info, _ in stage_list_entries(proj):
+        A(f"  {info.ident} = new SList({info.ident}_initial); // {json.dumps(info.name, ensure_ascii=False)}")
     A("")
     A("  private cloudStore: CloudStore | null = null;")
     A("  private cloudLocal = new Map<string, SVal>();")
@@ -999,6 +1024,18 @@ def main():
         creations.append(f"    new {class_name}(rt),")
 
     (GEN / "globals.ts").write_text(gen_globals(proj), encoding="utf-8")
+    # ステージリストは 1 リスト 1 ファイルで lists/stage/ へ分割生成する。
+    # 生成対象から外れたファイルが残らないよう、陳腐化した .ts は消す。
+    lists_dir = GEN / "lists" / "stage"
+    lists_dir.mkdir(parents=True, exist_ok=True)
+    written = set()
+    for info, initial in stage_list_entries(proj):
+        fname = f"{info.ident}.ts"
+        (lists_dir / fname).write_text(gen_stage_list_file(info, initial), encoding="utf-8")
+        written.add(fname)
+    for stale in lists_dir.glob("*.ts"):
+        if stale.name not in written:
+            stale.unlink()
 
     stage = next(t for t in proj.targets if t.get("isStage"))
     stage_costumes = stage.get("costumes", [])
