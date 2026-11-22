@@ -152,26 +152,38 @@ export class PenLayer {
     return [(x + 240) * this.scale, (180 - y) * this.scale];
   }
 
-  /** 線を引く。太さはペンサイズ（ステージ座標単位）、端は丸める（Scratch の描画に合わせる）。 */
+  /** 線を引く。Scratch (WebGL PenSkin) と同じクアッド描画: 線分を太さ分の
+   *  矩形として塗る。端は平らになり、継ぎ目には原作どおり重なりと欠けが出る
+   *  （丸キャップの stroke とは縁の出方が違うため、2026-11-22 に変更）。 */
   drawLine(state: PenState, x0: number, y0: number, x1: number, y1: number): void {
     this.onDraw?.();
     const ctx = this.ctx;
     const [ax, ay] = this.toPx(x0, y0);
     const [bx, by] = this.toPx(x1, y1);
-    ctx.strokeStyle = penCssColor(state);
-    ctx.lineWidth = Math.max(0.5, state.penSize * this.scale);
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
+    ctx.fillStyle = penCssColor(state);
+    const dx = bx - ax;
+    const dy = by - ay;
+    const len = Math.hypot(dx, dy);
+    const half = (state.penSize * this.scale) / 2;
+    if (len < 1e-9) {
+      // 点: ペンサイズ四方の正方形 (Scratch のペン下ろし点)
+      ctx.fillRect(ax - half, ay - half, half * 2, half * 2);
+      return;
+    }
+    const nx = (-dy / len) * half;
+    const ny = (dx / len) * half;
     ctx.beginPath();
-    ctx.moveTo(ax, ay);
-    // 同一点の場合は丸キャップで点になるよう僅かにずらす
-    if (ax === bx && ay === by) ctx.lineTo(bx + 0.01, by);
-    else ctx.lineTo(bx, by);
-    ctx.stroke();
+    ctx.moveTo(ax + nx, ay + ny);
+    ctx.lineTo(bx + nx, by + ny);
+    ctx.lineTo(bx - nx, by - ny);
+    ctx.lineTo(ax - nx, ay - ny);
+    ctx.closePath();
+    ctx.fill();
   }
 
-  /** スタンプ: 画像をペンレイヤーへ焼き付ける。 */
-  stampImage(img: CanvasImageSource, w: number, h: number, cx: number, cy: number, rotationRad: number, flipX: boolean, alpha: number): void {
+  /** スタンプ: 画像をペンレイヤーへ焼き付ける。
+   *  offX/offY は回転中心ぶんのずらし（ステージ座標単位、Sprite.stamp が計算）。 */
+  stampImage(img: CanvasImageSource, w: number, h: number, cx: number, cy: number, rotationRad: number, flipX: boolean, alpha: number, offX = 0, offY = 0): void {
     this.onDraw?.();
     const ctx = this.ctx;
     const [px, py] = this.toPx(cx, cy);
@@ -180,7 +192,7 @@ export class PenLayer {
     ctx.rotate(rotationRad);
     if (flipX) ctx.scale(-1, 1);
     ctx.globalAlpha = alpha;
-    ctx.drawImage(img, (-w / 2) * this.scale, (-h / 2) * this.scale, w * this.scale, h * this.scale);
+    ctx.drawImage(img, (-w / 2 + offX) * this.scale, (-h / 2 + offY) * this.scale, w * this.scale, h * this.scale);
     ctx.restore();
   }
 }
