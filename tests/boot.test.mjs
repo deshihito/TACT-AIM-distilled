@@ -106,7 +106,11 @@ if (alive === 0) failures.push('all threads finished before the end');
 //       決定論エポック（2026-11-21）は原作では Festival="1" になる日で、無効化により
 //       Festival は初期値 0 のままになり、タイトル描画経路が通常モードに変わった。
 //       原作との意図的な乖離（戻す場合は script6 の return を外す）。
-const EXPECTED_DIGESTS = { 9000: '78e722c9', 12000: 'f7374bd3', 14999: '345f8e75' };
+//       2026-11-22 フェスアクセス表示をユーザー指示で丸ごと削除したため更新。
+//       リスト「osamepurinフェス開催中！」を globals から削除したことで G のキーが
+//       減りハッシュ入力が変わったのみ。Title script1 の表示分岐も削除。
+//       penLines/stamps は不変で、ゲーム挙動への影響なし。
+const EXPECTED_DIGESTS = { 9000: '65ba91e6', 12000: '3f7fbe3c', 14999: '9302e85a' };
 for (const [frame, expected] of Object.entries(EXPECTED_DIGESTS)) {
   if (digests[frame] !== expected) {
     failures.push(`digest mismatch at frame ${frame}: got ${digests[frame]}, expected ${expected}`);

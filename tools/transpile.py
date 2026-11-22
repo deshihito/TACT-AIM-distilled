@@ -935,6 +935,10 @@ def gen_globals(proj: Project) -> str:
         A(f"  {info.ident}: any = {ts_literal(v[1])}; // {json.dumps(info.name, ensure_ascii=False)}")
     for lid, v in stage.get("lists", {}).items():
         info = proj.lists_by_id[lid]
+        # ユーザー指示で丸ごと削除した要素 (2026-11-22): フェスアクセス表示の
+        # リスト「osamepurinフェス開催中！」(フェス会場への URL 入り) は生成しない。
+        if info.name == "osamepurinフェス開催中！":
+            continue
         A(f"  {info.ident} = new SList({ts_literal(v[1])}); // {json.dumps(info.name, ensure_ascii=False)}")
     A("")
     A("  private cloudStore: CloudStore | null = null;")
