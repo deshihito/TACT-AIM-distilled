@@ -102,7 +102,11 @@ if (alive === 0) failures.push('all threads finished before the end');
 //       TurboWarp 実測（スマホで起動約10秒）と比較して誤りと判断し、ソフト yield の
 //       同一フレーム再開＋描画要求でのフレーム終了に変更。All 初回到達は frame 26、
 //       All は 15,000 フレームで 14,974 回（約1回/フレーム）になった。
-const EXPECTED_DIGESTS = { 9000: 'd77f95a8', 12000: '9f4d1e72', 14999: '515fdc34' };
+//       2026-11-22 フェス日判定（Title script6）をユーザー指示で無効化したため更新。
+//       決定論エポック（2026-11-21）は原作では Festival="1" になる日で、無効化により
+//       Festival は初期値 0 のままになり、タイトル描画経路が通常モードに変わった。
+//       原作との意図的な乖離（戻す場合は script6 の return を外す）。
+const EXPECTED_DIGESTS = { 9000: '78e722c9', 12000: 'f7374bd3', 14999: '345f8e75' };
 for (const [frame, expected] of Object.entries(EXPECTED_DIGESTS)) {
   if (digests[frame] !== expected) {
     failures.push(`digest mismatch at frame ${frame}: got ${digests[frame]}, expected ${expected}`);

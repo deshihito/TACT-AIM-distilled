@@ -7,6 +7,7 @@
 // - 起動時の武器ダメージ表（G.Bullet_damage）の構築（Check bullet damage）
 // - 4/1 のエイプリルフール処理（キャラ名シャッフル）
 // - Festival フラグの期間判定（2000年からの通算日数による絶対ウィンドウ）
+//   ※ 2026-11-22 ユーザー指示により無効化（script6 参照）。原作からの意図的な乖離。
 // - "Hide title" でタイトルをゴースト化して消す
 import { Sprite, Runtime, ScriptGen } from "../runtime/runtime.js";
 import { SList } from "../runtime/list.js";
@@ -146,22 +147,15 @@ export class Title extends Sprite {
       }
   }
 
-  // Festival 期間の判定: 2000年からの通算日数（+0.375 は日境界の調整）が
-  // 9821〜9851（2026年の 11/24〜12/24 相当）の間だけ、その日の偶奇で Festival を切り替える。
-  // 絶対日数のウィンドウなので他年では発動しない。原作の実装のまま保持する。
+  // Festival 期間の判定は 2026-11-22 のユーザー指示で無効化した（意図的な乖離）。
+  // 原作の script6 は、2000年からの通算日数（+0.375 は日境界の調整）が
+  // 9821〜9851（2026年の 11/24〜12/24 相当）の間だけ、その日の偶奇で
+  // G.Festival を "0"/"1" に切り替えていた（フェスの日はタイトルが
+  // 「Festival!」表示になり MOD 側へ誘導される）。無効化により Festival は
+  // 初期値 0（通常モード）のままになる。戻す場合はこの return を外し、
+  // 上記の判定ループ（30回、0.1秒間隔）を復元する。
   *script6(): ScriptGen {
-      const _cnt4 = Math.max(0, Math.floor(N(30)));
-      for (let _rep4 = 0; _rep4 < _cnt4; _rep4++) {
-        if (B((B((compare("9820", mathop("floor", (N(this.rt.daysSince2000()) + N(0.375)))) < 0)) && B((compare(mathop("floor", (N(this.rt.daysSince2000()) + N(0.375))), "9852") < 0))))) {
-          if (B(equals(mod(mathop("floor", (N(this.rt.daysSince2000()) + N(0.375))), 2), "0"))) {
-            G.Festival = "0";
-          } else {
-            G.Festival = "1";
-          }
-        }
-        yield { waitSeconds: N(0.1) };
-        if (!this.rt.warpActive) yield;
-      }
+    return;
   }
 
   // 武器ダメージ表の構築（warp）。
