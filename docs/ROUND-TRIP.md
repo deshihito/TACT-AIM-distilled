@@ -13,7 +13,7 @@
 - スタブ（unimplemented）は 0 件。到達可能ブロック 24,288 件は全て実変換されている。
 - 変数読みは全て入力リテラル [12, 名前, id] 形式（data_variable ブロックは 0 件）。
 - ハットは event_whenflagclicked / whenkeypressed / whenbroadcastreceived の
-  3 種のみ（+ procedures_definition 117 件）。非ハットの topLevel 断片 11 件は
+  3 種のみ（+ procedures_definition 118 件）。非ハットの topLevel 断片 11 件は
   デッドコードとして原作に残置する。
 - 対応表 src/generated/blockmap.json が、メソッド ↔ 元ブロック ID（出現順）、
   変数/リスト ID ↔ TS 識別子、手順の proccode/引数、コスチューム/サウンドを保持する。
@@ -67,30 +67,30 @@
   キー参照は if 分岐へ）、三項演算子は文レベルの if_else 展開、ローカル関数は
   インライン展開（値関数・文関数・generator 関数とも）。動的インデックスで
   参照される表は初期値付き Scratch リストとして実体化する。
-- 構造チェック（診断）: 141/167 メソッドが原作と構造一致、変換エラー 0。
+- 構造チェック（診断）: 142/168 メソッドが原作と構造一致、変換エラー 0（16.9 時点）。
   残りの差分は表現の違い（カウンタ変数化、set/change の書き分け等）で、
   等価性は次の行動検証で担保する。
 - **行動検証（合格）**: 蒸留 TS から逆変換した .sb3 を順変換し直し、蒸留フックを
-  外して起動すると、起動ダイジェストが完全一致（bfb2ee13 / 926c3f15 /
-  fcae7641、ペン描画 2,475,222 回・スタンプ 867,851 回も同一）。
+  外して起動すると、起動ダイジェストが完全一致（16.9 では 648883ff / 51648265 /
+  42afe643、ペン描画 5,308,362 回・スタンプ 1,935,089 回も同一）。
   `tools/verify-distilled.sh` で再現できる。
 - MOD スモークテスト: 蒸留 Title の waitSeconds 0.5 → 0.25 の編集が、往復後の
   生成 TS でその 1 行だけの差分になることを確認。
 - 使い方: 蒸留 TS を編集して `npm run detranspile:build-distilled` を実行すると
-  `out/TACT-AIM-16.8-from-distilled.sb3` が得られる。
+  `out/TACT-AIM-16.9-from-distilled.sb3` が得られる。
 
 ## 実績（2026-11-21、Stage A〜C 完了）
 
-- Stage A: **167/167 メソッド**が原作と構造一致（`npm run detranspile:check`）。
-- Stage B: 往復 .sb3 を原作 project.json と全ブロック比較すると、**28,135 件中
-  28,133 件がバイト一致**。残り 2 件は Set val 内の operator_not で、原作では
+- Stage A: **168/168 メソッド**が原作と構造一致（`npm run detranspile:check`、16.9 時点）。
+- Stage B: 往復 .sb3 を原作 project.json と全ブロック比較すると、**28,453 件中
+  28,451 件がバイト一致**（16.9 で再実測）。残り 2 件は Set val 内の operator_not で、原作では
   OPERAND 入力自体が空（順変換がデフォルト 0 を補う箇所）— 意味論は同一。
   往復 .sb3 を順変換し直すと生成 TS はバイト同一、起動ダイジェストも不変
-  （bfb2ee13 / 926c3f15 / fcae7641）、全テスト通過。
+  （16.9 では 648883ff / 51648265 / 42afe643）、全テスト通過。
 - Stage C: Title の waitSeconds 0.5 → 0.25 の MOD で往復させると、原作との差分は
   その control_wait ブロック 1 件（+ 上記の既知 2 件）だけに閉じ、再順変換の
   TS 差分もその 1 行だけになることを確認。
-- 使い方: `npm run detranspile:build` で `out/TACT-AIM-16.8-from-ts.sb3` を生成。
+- 使い方: `npm run detranspile:build` で `out/TACT-AIM-16.9-from-ts.sb3` を生成。
   生成 TS を編集してから実行すれば、その編集が反映された .sb3 が得られる。
 
 ## 既知の制限

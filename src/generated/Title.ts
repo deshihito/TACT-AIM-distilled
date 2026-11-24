@@ -16,9 +16,9 @@ export class Title extends Sprite {
   constructor(rt: Runtime) {
     super(rt, "Title");
     this.costumes = [
-      { name: "Title", assetFile: "5c6bed87f34944b7f75b76f6d9a7a7e0.svg", rotationCenterX: 265.090565, rotationCenterY: 253.3112938745556 },
-      { name: "Xmas Title", assetFile: "ef6d9b72a6c3e88d95ae8ec8c44b296c.svg", rotationCenterX: 265.090565, rotationCenterY: 253.3112994372778 },
-      { name: "Logo", assetFile: "c67bcfe40aed0ad8715fceeec4bd809e.svg", rotationCenterX: 152, rotationCenterY: 22.761066178179533 },
+      { name: "Title", assetFile: "dd495bffc07cec6950c8fbf50baaa50d.svg", rotationCenterX: 265.090565, rotationCenterY: 253.3112938745556 },
+      { name: "Xmas Title", assetFile: "2ec1e0d6a23006885210311cfc86e393.svg", rotationCenterX: 265.090565, rotationCenterY: 253.3112994372778 },
+      { name: "Logo", assetFile: "ff51efea5cbdbe6396f06aa8dce694ae.svg", rotationCenterX: 152, rotationCenterY: 22.761066178179533 },
     ];
     this.loadCostumeImages();
     this.x = 0;
@@ -48,7 +48,7 @@ export class Title extends Sprite {
 
   // hat: event_whenflagclicked (flag)
   *script1(): ScriptGen {
-      G.Version_name = "v16.8";
+      G.Version_name = "v16.9";
       if (B(equals(this.rt.current("MONTH"), "12"))) {
         this.switchCostume("Xmas Title");
         G.Version_name = (S(G.Version_name) + S(" Xmas"));

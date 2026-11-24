@@ -81,7 +81,7 @@ export class Pen_All extends Pen_All_UI {
         if (B((compare("0", G.Menu.item(15)) < 0))) {
           yield* this.CSM_menu("15", "-1", "C", "0");
           if (B((compare(G.Menu.item(15), "0.1") < 0))) {
-            this.rt.soundPlay("88c767230588cfacd395d32a7f633994.wav");
+            this.rt.soundPlay("ded43f9689c20dc131459c3d712b8b32.wav");
             yield* this.Respawn();
           }
           if (B((compare(G.Menu.item(15), "135") < 0))) {
@@ -119,9 +119,6 @@ export class Pen_All extends Pen_All_UI {
             if (B((compare(G.Health_timer, "300") < 0))) {
               if (B(equals(G.Character_name, "Shield Pico"))) {
                 G.Shield = N(G.Shield) + N((N(-0.5) * N((N(this.a) * N(G.FPS_temp)))));
-                if (B((compare((N(G.Max_health) / N(4)), G.Shield) < 0))) {
-                  G.Shield = (N(G.Max_health) / N(4));
-                }
               }
             }
             if (B((compare("0", G.Health_timer) < 0))) {
@@ -134,9 +131,6 @@ export class Pen_All extends Pen_All_UI {
                 if (B(equals(G.Character_name, "Sacred Tera"))) {
                   if (B((compare((N(G.Character_2.item((N(G.Character) + N(8)))) * N(40)), G.Health_timer) < 0))) {
                     G.Health_timer = N(G.Health_timer) + N((N(0.1) * N((N(this.a) * N(G.FPS_temp)))));
-                    if (B((compare(G.Health_timer, (N(G.Character_2.item((N(G.Character) + N(8)))) * N(40))) < 0))) {
-                      G.Health_timer = (N(G.Character_2.item((N(G.Character) + N(8)))) * N(40));
-                    }
                   }
                 }
                 this.a = (N((N(-0.2) * N(this.a))) * N(G.FPS_temp));
@@ -260,9 +254,6 @@ export class Pen_All extends Pen_All_UI {
               if (B(equals(mod(this.Frame_cutter, (N(50) + N((N((compare("45", G.FPS) < 0)) * N(50))))), "0"))) {
                 G.Shield = N(G.Shield) + N(4);
               }
-              if (B((compare((N(G.Max_health) / N(4)), G.Shield) < 0))) {
-                G.Shield = (N(G.Max_health) / N(4));
-              }
             } else {
               if (B((!B((B(S(G.Inventory_2.item((N(G.Inventory) + N(2)))).toLowerCase().includes(S("サブ").toLowerCase())) || B(equals(G.Inventory_2.item((N(G.Inventory) + N(1))), ""))))))) {
                 G.Speed = (N(G.Speed) * N(0.7));
@@ -327,7 +318,7 @@ export class Pen_All extends Pen_All_UI {
           if (B((compare("0.5", this.a) < 0))) {
             yield* this.Sound("10");
             if (B(equals(G.Inventory_2.item(2), "戦車"))) {
-              this.rt.soundPlay("d31727a2238a60d2fb11f7e12ed14975.wav");
+              this.rt.soundPlay("206dc0e2c022d31ba8a1e01f26de32cf.wav");
             }
           }
           if (B((B((compare("0.5", this.a) < 0)) || B((compare("0.5", (N(mathop("abs", (N(this.rt.mouse.x) - N(G.Menu.item(54))))) + N(mathop("abs", (N(this.rt.mouse.y) - N(G.Menu.item(55))))))) < 0))))) {
@@ -625,22 +616,28 @@ export class Pen_All extends Pen_All_UI {
               }
               if (B((!B(equals(G.Buff.item((N(this.c) + N(4))), "0"))))) {
                 if (B((B((compare(G.Buff_Debuff.item(this.a), "1") < 0)) || B((compare("0", (N(mathop("floor", (N(this.b) / N(30)))) - N(mathop("floor", (N(G.Buff_Debuff.item(this.a)) / N(30)))))) < 0))))) {
-                  if (B((compare("0", G.Buff.item((N(this.c) + N(4)))) < 0))) {
+                  // 16.9: バフ量を d_2 へ一度だけ読み、Menu[7] は固定 100 から
+                  // 「10×|バフ量|（上限 100）」へ変更。負側の発動条件も Health>0 から Health>1 へ
+                  this.d_2 = G.Buff.item((N(this.c) + N(4)));
+                  if (B((compare("0", this.d_2) < 0))) {
                     G.Menu.replace(6, "2");
-                    G.Health = N(G.Health) + N(G.Buff.item((N(this.c) + N(4))));
+                    G.Health = N(G.Health) + N(this.d_2);
                     if (B((compare(G.Max_health, G.Health) < 0))) {
                       G.Health = G.Max_health;
                     }
                   } else {
                     G.Menu.replace(6, "1");
-                    if (B((compare("0", G.Health) < 0))) {
-                      G.Health = N(G.Health) + N(G.Buff.item((N(this.c) + N(4))));
+                    if (B((compare("1", G.Health) < 0))) {
+                      G.Health = N(G.Health) + N(this.d_2);
                       if (B((compare(G.Health, "1") < 0))) {
                         G.Health = "1";
                       }
                     }
                   }
-                  G.Menu.replace(7, "100");
+                  G.Menu.replace(7, (N(10) * N(mathop("abs", this.d_2))));
+                  if (B((compare("100", G.Menu.item(7)) < 0))) {
+                    G.Menu.replace(7, "100");
+                  }
                   G.Menu.replace(8, "5");
                 }
               }
@@ -939,7 +936,7 @@ export class Pen_All extends Pen_All_UI {
           yield* this.Damage_effect();
           yield* this.Pen_mode();
           // Golden Bot の狙撃センサー警告（点滅スタンプ＋音）
-          if (B((B(equals(G.Character_2.item((N(G.Character) + N(1))), "Golden Bot")) && B((B((!B(equals(G.Sniping_player, "0000")))) && B((compare("400", G.X) < 0))))))) {
+          if (B((B(equals(G.Character_name, "Golden Bot")) && B((B((!B(equals(G.Sniping_player, "0000")))) && B((compare("400", G.X) < 0))))))) {
             this.a = mod(Math.round(N((N(this.rt.timer()) * N(10)))), 8);
             if (B((compare(this.a, "4") < 0))) {
               this.gotoXY(0, 0);
@@ -948,7 +945,7 @@ export class Pen_All extends Pen_All_UI {
               this.size = N(100);
               this.stamp();
               if (B(equals(G.Menu.item(47), "0"))) {
-                this.rt.soundPlay("d0ab963ea363c6a032bab102bc9cdd76.wav");
+                this.rt.soundPlay("10eed3b68e75c3b8655bbd3968e4a14f.wav");
               }
               G.Menu.replace(47, "1");
             } else {

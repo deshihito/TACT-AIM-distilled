@@ -18,7 +18,6 @@ export interface PenAllMethods {
   script14(): ScriptGen;
   script15(): ScriptGen;
   script16(): ScriptGen;
-  script17(): ScriptGen;
   Draw_text(text: any, size: any, position: any, X: any): ScriptGen;
   All(UI_closed: any): ScriptGen;
   Cloud(Save: any): ScriptGen;
@@ -100,4 +99,5 @@ export interface PenAllMethods {
   Add_combat_data(type: any, val1: any, val2: any): ScriptGen;
   Draw_team_point(): ScriptGen;
   Static_data(modificate: any): ScriptGen;
+  Fire(ID: any, Name: any, X: any, Y: any, D: any, temp1: any, temp2: any, temp3: any, temp4: any, temp5: any): ScriptGen;
 }

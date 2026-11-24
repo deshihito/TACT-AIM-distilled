@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """sb3 -> TypeScript トランスパイラ (TACT-AIM-distilled Phase 1)
 
-original/TACT-AIM-16.8-original.sb3 の project.json を読み、
+original/TACT-AIM-16.9-original.sb3 の project.json を読み、
 src/generated/ にターゲットごとの TS クラスと project.ts を生成する。
 
 方針:
@@ -18,7 +18,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SB3 = ROOT / "original" / "TACT-AIM-16.8-original.sb3"
+SB3 = ROOT / "original" / "TACT-AIM-16.9-original.sb3"
 GEN = ROOT / "src" / "generated"
 DOCS = ROOT / "docs"
 

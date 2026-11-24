@@ -1577,7 +1577,7 @@ export class Pen_All_Draw extends Pen_All_Combat {
       }
       this.a = mathop("floor", (N(G.Skill_point) / N(G.Max_skill_point)));
       if (B((compare(G.Menu.item(39), this.a) < 0))) {
-        this.rt.soundPlay("14a56b8ca2eb346d855817e5c1668bac.wav");
+        this.rt.soundPlay("e3f0b80290225024e439f82d7fe85d8d.wav");
       }
       G.Menu.replace(39, this.a);
       this.setPenColor("#7664ff");
@@ -2006,7 +2006,7 @@ export class Pen_All_Draw extends Pen_All_Combat {
             T.replace(10, (N(T.item(10)) - N(G.FPS_temp)));
             if (B(equals(T.item(11), "Cannon"))) {
               if (B(compare(T.item(10), "-60") < 0)) {
-                this.rt.soundPlay("e8c28ed5ac4a2e7c4a12bef8fffcfded.wav");
+                this.rt.soundPlay("1a0664981cae1abcf8aa27d85bd7c19e.wav");
                 G.Bullet_and_effect.add(T.item(4));
                 G.Bullet_and_effect.add("迫撃砲弾");
                 G.Bullet_and_effect.add(T.item(1));
@@ -2032,7 +2032,7 @@ export class Pen_All_Draw extends Pen_All_Combat {
                 const gy = (N((N(T.item(13)) + N((N(mathop("cos", ang)) * N(spread))))) - N(T.item(2)));
                 ang = (N(mathop("sqrt", (N((N(fx) * N(fx))) + N((N(gy) * N(gy)))))) / N(20));
                 if (B(compare("0", (N(phaseA) + N(phaseB))) < 0)) {
-                  this.rt.soundPlay("8d2b27abe3dd60e5d71132e4ecbbbf20.wav");
+                  this.rt.soundPlay("bf6911c79a4d6788bdde9cceee2c821b.wav");
                   G.Bullet_and_effect.add(T.item(4));
                   G.Bullet_and_effect.add("ミサイル");
                   G.Bullet_and_effect.add((N((N(T.item(1)) + N((N(mathop("sin", T.item(3))) * N(15))))) + N((N(mathop("sin", (N(T.item(3)) + N(90)))) * N((N(23) - N((N(phaseB) * N(46)))))))));
@@ -2385,7 +2385,7 @@ export class Pen_All_Draw extends Pen_All_Combat {
         G.Menu.replace(57, (N(G.Menu.item(57)) + N((N(10) * N(G.FPS_temp)))));
         G.Menu.replace(59, (N(G.Menu.item(59)) + N((N(30) * N(G.FPS_temp)))));
         if (B((B((compare(mod(G.Menu.item(59), 180), "90") < 0)) && B((compare("90", mod((N(G.Menu.item(59)) - N((N(30) * N(G.FPS_temp)))), 180)) < 0))))) {
-          this.rt.soundPlay("28ea5ee8bd2da53ecbdf46998c4af6d1.wav");
+          this.rt.soundPlay("19389bc0a610c3bca91a7128d96c4c63.wav");
         }
         if (B((!B(equals(G.Menu.item(56), "OK"))))) {
           G.Menu.replace(56, (N(G.Menu.item(56)) - N(G.FPS_temp)));
@@ -2402,7 +2402,7 @@ export class Pen_All_Draw extends Pen_All_Combat {
         }
         // ヘリが発進位置から 900 進んだら帰還完了として Respawn
         if (B((compare("900", (N(G.Menu.item(57)) - N(G.Menu.item(60)))) < 0))) {
-          this.rt.soundPlay("ca59bd66b9a2dd04c17bd3658227b194.wav");
+          this.rt.soundPlay("7edfcb8723fa4a5c7fa75b34b019756c.wav");
           yield* this.Respawn();
           G.Menu.replace(56, "0");
           yield* this.Add_combat_data("Back", "", "");

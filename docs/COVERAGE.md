@@ -1,60 +1,60 @@
 # 変換カバレッジ（tools/transpile.py の生成レポート）
 
-- 総ブロック数（project.json 実測）: 28135
-- 実行到達可能なブロック: 24288
-- 実行到達不可能なブロック: 3846（下記の内訳参照。Scratch VM でも実行されない）
+- 総ブロック数（project.json 実測）: 28453
+- 実行到達可能なブロック: 23857
+- 実行到達不可能なブロック: 4595（下記の内訳参照。Scratch VM でも実行されない）
 - opcode 種類: 101
 - ブロック対応表: `src/generated/blockmap.json`（メソッド ↔ 元ブロック ID、変数/リスト ↔ 識別子。TS → sb3 逆変換用）
 
 | opcode | 出現 | スタブ（未変換） |
 |---|---:|---:|
-| `data_itemoflist` | 3002 | 0 |
-| `data_setvariableto` | 1619 | 0 |
-| `operator_add` | 1584 | 0 |
-| `operator_equals` | 1535 | 0 |
-| `control_if` | 1416 | 0 |
-| `operator_subtract` | 1053 | 0 |
-| `data_addtolist` | 1039 | 0 |
-| `operator_multiply` | 956 | 0 |
-| `operator_lt` | 941 | 0 |
-| `argument_reporter_string_number` | 891 | 0 |
-| `procedures_call` | 780 | 0 |
-| `data_replaceitemoflist` | 763 | 0 |
-| `control_if_else` | 647 | 0 |
-| `operator_divide` | 545 | 0 |
+| `data_itemoflist` | 3000 | 0 |
+| `data_setvariableto` | 1615 | 0 |
+| `operator_add` | 1578 | 0 |
+| `operator_equals` | 1527 | 0 |
+| `control_if` | 1407 | 0 |
+| `operator_subtract` | 1052 | 0 |
+| `operator_multiply` | 960 | 0 |
+| `operator_lt` | 940 | 0 |
+| `argument_reporter_string_number` | 896 | 0 |
+| `procedures_call` | 821 | 0 |
+| `data_replaceitemoflist` | 777 | 0 |
+| `control_if_else` | 648 | 0 |
+| `data_addtolist` | 602 | 0 |
+| `operator_divide` | 541 | 0 |
 | `operator_join` | 463 | 0 |
-| `operator_mathop` | 454 | 0 |
+| `operator_mathop` | 455 | 0 |
 | `data_changevariableby` | 414 | 0 |
-| `operator_and` | 348 | 0 |
-| `control_repeat` | 319 | 0 |
+| `operator_and` | 346 | 0 |
 | `motion_changexby` | 311 | 0 |
-| `pen_setPenColorToColor` | 270 | 0 |
-| `operator_or` | 253 | 0 |
-| `operator_not` | 253 | 0 |
-| `motion_gotoxy` | 226 | 0 |
+| `control_repeat` | 310 | 0 |
+| `pen_setPenColorToColor` | 272 | 0 |
+| `operator_not` | 251 | 0 |
+| `operator_or` | 243 | 0 |
+| `motion_gotoxy` | 227 | 0 |
 | `operator_letter_of` | 208 | 0 |
-| `pen_penDown` | 205 | 0 |
+| `pen_penDown` | 206 | 0 |
+| `pen_penUp` | 203 | 0 |
 | `motion_changeyby` | 202 | 0 |
-| `pen_penUp` | 202 | 0 |
-| `data_itemnumoflist` | 165 | 0 |
-| `pen_setPenSizeTo` | 162 | 0 |
+| `data_itemnumoflist` | 164 | 0 |
+| `pen_setPenSizeTo` | 163 | 0 |
 | `looks_seteffectto` | 150 | 0 |
 | `data_lengthoflist` | 139 | 0 |
-| `operator_contains` | 135 | 0 |
+| `operator_contains` | 130 | 0 |
 | `operator_round` | 117 | 0 |
 | `pen_menu_colorParam` | 116 | 0 |
 | `operator_random` | 113 | 0 |
 | `sensing_mousex` | 112 | 0 |
 | `data_deletealloflist` | 111 | 0 |
 | `pen_setPenColorParamTo` | 110 | 0 |
-| `control_stop` | 103 | 0 |
+| `control_stop` | 104 | 0 |
 | `motion_xposition` | 102 | 0 |
 | `sensing_mousey` | 100 | 0 |
 | `looks_switchcostumeto` | 86 | 0 |
 | `operator_mod` | 86 | 0 |
 | `sound_play` | 81 | 0 |
 | `sound_sounds_menu` | 80 | 0 |
-| `data_listcontainsitem` | 77 | 0 |
+| `data_listcontainsitem` | 78 | 0 |
 | `motion_yposition` | 74 | 0 |
 | `operator_length` | 73 | 0 |
 | `sensing_keypressed` | 65 | 0 |
@@ -62,8 +62,8 @@
 | `motion_pointindirection` | 57 | 0 |
 | `control_repeat_until` | 55 | 0 |
 | `looks_costume` | 55 | 0 |
-| `data_deleteoflist` | 45 | 0 |
-| `motion_movesteps` | 41 | 0 |
+| `data_deleteoflist` | 44 | 0 |
+| `motion_movesteps` | 42 | 0 |
 | `argument_reporter_boolean` | 40 | 0 |
 | `event_whenflagclicked` | 38 | 0 |
 | `control_forever` | 35 | 0 |
@@ -71,9 +71,9 @@
 | `control_wait_until` | 33 | 0 |
 | `looks_costumenumbername` | 29 | 0 |
 | `sensing_dayssince2000` | 29 | 0 |
-| `sensing_username` | 28 | 0 |
 | `motion_setx` | 26 | 0 |
 | `pen_stamp` | 22 | 0 |
+| `sensing_username` | 21 | 0 |
 | `sensing_current` | 21 | 0 |
 | `looks_setsizeto` | 18 | 0 |
 | `sensing_timer` | 16 | 0 |
@@ -133,8 +133,8 @@ fisheye / whirl / pixelate / mosaic は WebGL シェーダ効果のため値は�
 大半は procedures_prototype にぶら下がる引数レポーターのメタデータ複製と、
 ハットに接続されていない切り離された断片（作者の残したデッドコード）であり、原作でも実行されない。
 
-- `argument_reporter_string_number`: 3395
-- `argument_reporter_boolean`: 225
+- `argument_reporter_string_number`: 4100
+- `argument_reporter_boolean`: 270
 - `event_whenflagclicked`: 38
 - `looks_costume`: 31
 - `data_itemoflist`: 25
@@ -157,7 +157,7 @@ fisheye / whirl / pixelate / mosaic は WebGL シェーダ効果のため値は�
 - `control_wait_until`: 4
 - `operator_not`: 4
 - `event_whenkeypressed`: 3
-- `data_setvariableto`: 3
+- `data_setvariableto`: 2
 - `sound_sounds_menu`: 1
 - `data_listcontainsitem`: 1
 - `operator_letter_of`: 1
@@ -168,7 +168,6 @@ fisheye / whirl / pixelate / mosaic は WebGL シェーダ効果のため値は�
 
 ## 変換時の注記
 
-- Pen/All: topLevel の非ハットブロック data_setvariableto はスクリプトとして登録した（hatKey なし）
 - Pen/All: topLevel の非ハットブロック control_if はスクリプトとして登録した（hatKey なし）
 - Title: topLevel の非ハットブロック data_hidelist はスクリプトとして登録した（hatKey なし）
 - 開発者ツール: topLevel の非ハットブロック procedures_call はスクリプトとして登録した（hatKey なし）

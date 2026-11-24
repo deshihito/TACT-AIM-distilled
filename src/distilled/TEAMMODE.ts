@@ -71,13 +71,13 @@ export class TEAMMODE extends Sprite {
   constructor(rt: Runtime) {
     super(rt, "TEAMMODE");
     this.costumes = [
-      { name: "costume1", assetFile: "576aeb8905e0b5685794e01ca28d417a.svg", rotationCenterX: 0, rotationCenterY: 0 },
+      { name: "costume1", assetFile: "828fc65528880b4fa33ebc1c0fc4ac1d.svg", rotationCenterX: 0, rotationCenterY: 0 },
     ];
     this.loadCostumeImages();
     this.sounds = [
-      { name: "ワープ", assetFile: "ca59bd66b9a2dd04c17bd3658227b194.wav" },
-      { name: "WIN", assetFile: "35b7f0e706d7ba8dd3305fd3c8146e7d.wav" },
-      { name: "LOSE", assetFile: "fbaceb32264a17763bddb893240ff754.wav" },
+      { name: "ワープ", assetFile: "7edfcb8723fa4a5c7fa75b34b019756c.wav" },
+      { name: "WIN", assetFile: "d141ba6c25323489e1af62c929e4d49c.wav" },
+      { name: "LOSE", assetFile: "6dcae9b6255c45dfa98120fd329ec444.wav" },
     ];
     this.x = 36;
     this.y = 28;
@@ -222,7 +222,7 @@ export class TEAMMODE extends Sprite {
   *Respawn(): ScriptGen {
     this.rt.pushWarp();
     try {
-        this.rt.soundPlay("ca59bd66b9a2dd04c17bd3658227b194.wav");
+        this.rt.soundPlay("7edfcb8723fa4a5c7fa75b34b019756c.wav");
         G.X = "0";
         G.Y = "0";
         G.Speed_x = "0";
@@ -366,7 +366,7 @@ export class TEAMMODE extends Sprite {
       G.TEAMMODE_2.replace(5, "2");
       if (B((B((compare("100", (N(G.TEAMMODE_2.item(3)) + N(G.TEAMMODE_2.item(4)))) < 0)) && B((compare("1", G.Active_players) < 0))))) {
         if (B((B((B(equals(letterOf(G.Team_ID, 1), "1")) && B((compare(G.TEAMMODE_2.item(4), G.TEAMMODE_2.item(3)) < 0)))) || B((B(equals(letterOf(G.Team_ID, 1), "2")) && B((compare(G.TEAMMODE_2.item(3), G.TEAMMODE_2.item(4)) < 0))))))) {
-          this.rt.soundPlay("35b7f0e706d7ba8dd3305fd3c8146e7d.wav");
+          this.rt.soundPlay("d141ba6c25323489e1af62c929e4d49c.wav");
           const _cnt6 = Math.max(0, Math.floor(N(25)));
           for (let _rep6 = 0; _rep6 < _cnt6; _rep6++) {
             G.Bullet_and_effect.add("0000");
@@ -396,7 +396,7 @@ export class TEAMMODE extends Sprite {
             if (!this.rt.warpActive) yield;
           }
         } else {
-          this.rt.soundPlay("fbaceb32264a17763bddb893240ff754.wav");
+          this.rt.soundPlay("6dcae9b6255c45dfa98120fd329ec444.wav");
         }
       }
   }

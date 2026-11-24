@@ -440,16 +440,7 @@ export class Pen_All_Cloud extends Pen_All_State {
                   this.f = "240";
                 }
                 for (let k = 0; k < 5; k++) {
-                  G.Bullet_and_effect.add(senderId);
-                  G.Bullet_and_effect.add("Gobo spike");
-                  G.Bullet_and_effect.add(this.Pickupped.item(3));
-                  G.Bullet_and_effect.add(this.Pickupped.item(4));
-                  G.Bullet_and_effect.add(this.f);
-                  G.Bullet_and_effect.add("0");
-                  G.Bullet_and_effect.add("0");
-                  G.Bullet_and_effect.add("0");
-                  G.Bullet_and_effect.add("0");
-                  G.Bullet_and_effect.add("0");
+                  yield* this.Fire(senderId, "Gobo spike", this.Pickupped.item(3), this.Pickupped.item(4), this.f, "0", "0", "0", "0", "0");
                   this.f = N(this.f) + 72;
                   if (!this.rt.warpActive) yield;
                 }
@@ -464,7 +455,7 @@ export class Pen_All_Cloud extends Pen_All_State {
                 // キルされた。ただし IDX（送信者の名前フィールド）と自分のユーザー名が
                 // 一致する場合はブロック全体が無効（原作の判定のまま）
                 if (!B(equals(this.rt.username, this.IDX))) {
-                  this.rt.soundPlay("39f57240772a731b293252916f63c4b2.wav");
+                  this.rt.soundPlay("0b8ed98175d929eae66ddd33fc818870.wav");
                   if (B(equals(G.TEAMMODE_2.item(5), "1"))) {
                     G.MVPpoint.add(G.ID);
                     G.MVPpoint.add(G.TEAMMODE_2.item(21));
@@ -514,43 +505,16 @@ export class Pen_All_Cloud extends Pen_All_State {
                     }
                   }
                   G.Menu.replace(72, "150");
-                  G.Bullet_and_effect.add("0000");
-                  G.Bullet_and_effect.add("My kill");
-                  G.Bullet_and_effect.add(this.Pickupped.item(3));
-                  G.Bullet_and_effect.add(this.Pickupped.item(4));
-                  G.Bullet_and_effect.add("120");
-                  G.Bullet_and_effect.add("300");
-                  G.Bullet_and_effect.add("100");
-                  G.Bullet_and_effect.add("0");
-                  G.Bullet_and_effect.add("0");
-                  G.Bullet_and_effect.add("0");
+                  yield* this.Fire("0000", "My kill", this.Pickupped.item(3), this.Pickupped.item(4), "120", "300", "100", "0", "0", "0");
                   // 12 月限定: 在席 4 人以上で 1/2 の確率でプレゼントを落とす
                   if (B(equals(this.rt.current("MONTH"), "12")) && B(compare("3", G.Active_players) < 0) && B(equals(random(1, 2), "1"))) {
-                    G.Bullet_and_effect.add("0000");
-                    G.Bullet_and_effect.add("Present");
-                    G.Bullet_and_effect.add(this.Pickupped.item(3));
-                    G.Bullet_and_effect.add(this.Pickupped.item(4));
-                    G.Bullet_and_effect.add(random(0, 360));
-                    G.Bullet_and_effect.add(random(5, 10));
-                    G.Bullet_and_effect.add("0");
-                    G.Bullet_and_effect.add("0");
-                    G.Bullet_and_effect.add("0");
-                    G.Bullet_and_effect.add("0");
+                    yield* this.Fire("0000", "Present", this.Pickupped.item(3), this.Pickupped.item(4), random(0, 360), random(5, 10), "0", "0", "0", "0");
                   }
                   // お金ドロップ（Menu[67] はドロップ倍率の逆数）
                   const moneyDrops = Math.max(0, Math.floor(N(mathop("ceiling", random(6, 8) / N(G.Menu.item(67))))));
                   for (let k = 0; k < moneyDrops; k++) {
                     yield* this.Get_mission_point("Money", "1");
-                    G.Bullet_and_effect.add("0000");
-                    G.Bullet_and_effect.add("Money");
-                    G.Bullet_and_effect.add(this.Pickupped.item(3));
-                    G.Bullet_and_effect.add(this.Pickupped.item(4));
-                    G.Bullet_and_effect.add(random(0, 360));
-                    G.Bullet_and_effect.add(random(5, 10));
-                    G.Bullet_and_effect.add("0");
-                    G.Bullet_and_effect.add("0");
-                    G.Bullet_and_effect.add("0");
-                    G.Bullet_and_effect.add("0");
+                    yield* this.Fire("0000", "Money", this.Pickupped.item(3), this.Pickupped.item(4), random(0, 360), random(5, 10), "0", "0", "0", "0");
                     if (!this.rt.warpActive) yield;
                   }
                   // 特殊武器キル、または相手の 45 番が "1" なら追加ドロップ + テクタイト
@@ -560,29 +524,11 @@ export class Pen_All_Cloud extends Pen_All_State {
                       const bonusDrops = Math.max(0, Math.floor(N(random(2, 3))));
                       for (let k = 0; k < bonusDrops; k++) {
                         yield* this.Get_mission_point("Money", "1");
-                        G.Bullet_and_effect.add("0000");
-                        G.Bullet_and_effect.add("Money");
-                        G.Bullet_and_effect.add(this.Pickupped.item(3));
-                        G.Bullet_and_effect.add(this.Pickupped.item(4));
-                        G.Bullet_and_effect.add(random(0, 360));
-                        G.Bullet_and_effect.add(random(5, 10));
-                        G.Bullet_and_effect.add("0");
-                        G.Bullet_and_effect.add("0");
-                        G.Bullet_and_effect.add("0");
-                        G.Bullet_and_effect.add("0");
+                        yield* this.Fire("0000", "Money", this.Pickupped.item(3), this.Pickupped.item(4), random(0, 360), random(5, 10), "0", "0", "0", "0");
                         if (!this.rt.warpActive) yield;
                       }
                     }
-                    G.Bullet_and_effect.add("0000");
-                    G.Bullet_and_effect.add("Tektite");
-                    G.Bullet_and_effect.add(this.Pickupped.item(3));
-                    G.Bullet_and_effect.add(this.Pickupped.item(4));
-                    G.Bullet_and_effect.add(random(0, 360));
-                    G.Bullet_and_effect.add(random(5, 10));
-                    G.Bullet_and_effect.add("0");
-                    G.Bullet_and_effect.add("0");
-                    G.Bullet_and_effect.add("0");
-                    G.Bullet_and_effect.add("0");
+                    yield* this.Fire("0000", "Tektite", this.Pickupped.item(3), this.Pickupped.item(4), random(0, 360), random(5, 10), "0", "0", "0", "0");
                   }
                   this.Screen_effect.add("0000");
                   this.Screen_effect.add("Kill message");
@@ -600,7 +546,7 @@ export class Pen_All_Cloud extends Pen_All_State {
                 if (B(compare(this.e, "0") < 0)) {
                   // ダメージが負なら何もしない（音は if(false) で無効化済み）
                   if (B(false)) {
-                    this.rt.soundPlay("c1a66603b7751884a0220e1cfec89054.wav");
+                    this.rt.soundPlay("568fa8eb57430cb7dc92bc739232cc6a.wav");
                   }
                 } else {
                   G.Menu.replace(99, "1");
@@ -615,21 +561,12 @@ export class Pen_All_Cloud extends Pen_All_State {
                     if (B(compare("400", this.g) < 0)) {
                       yield* this.Get_mission_point("Snipe", "1");
                     }
-                    this.rt.soundPlay("d62555f0390e0fd6615da150e06d21bc.wav");
+                    this.rt.soundPlay("20a40630e19e70105292e1e6dc699898.wav");
                   } else {
-                    this.rt.soundPlay("576e79476fa71386cccbb6752c87d2f7.wav");
+                    this.rt.soundPlay("d4f6cc1fdcbb15f1fd1c16c0499ffbeb.wav");
                   }
                   if (B(equals(G.Lag_cutter, "0"))) {
-                    G.Bullet_and_effect.add("0");
-                    G.Bullet_and_effect.add("Damage val");
-                    G.Bullet_and_effect.add(this.Pickupped.item(3));
-                    G.Bullet_and_effect.add(this.Pickupped.item(4));
-                    G.Bullet_and_effect.add("90");
-                    G.Bullet_and_effect.add(this.e);
-                    G.Bullet_and_effect.add(70 + N(this.e) / 10);
-                    G.Bullet_and_effect.add(random(80, 100) / 10);
-                    G.Bullet_and_effect.add(random(-20, 20) / 10);
-                    G.Bullet_and_effect.add("0");
+                    yield* this.Fire("0", "Damage val", this.Pickupped.item(3), this.Pickupped.item(4), "90", this.e, 70 + N(this.e) / 10, random(80, 100) / 10, random(-20, 20) / 10, "0");
                   }
                 }
                 if (B(compare("1", G.Menu.item(67)) < 0)) {
@@ -649,16 +586,7 @@ export class Pen_All_Cloud extends Pen_All_State {
                     const mateDrops = Math.max(0, Math.floor(N(mathop("ceiling", random(4, 6) / N(G.Menu.item(67))))));
                     for (let k = 0; k < mateDrops; k++) {
                       yield* this.Get_mission_point("Money", "1");
-                      G.Bullet_and_effect.add("0000");
-                      G.Bullet_and_effect.add("Money");
-                      G.Bullet_and_effect.add(this.Pickupped.item(3));
-                      G.Bullet_and_effect.add(this.Pickupped.item(4));
-                      G.Bullet_and_effect.add(random(0, 360));
-                      G.Bullet_and_effect.add(random(5, 10));
-                      G.Bullet_and_effect.add("0");
-                      G.Bullet_and_effect.add("0");
-                      G.Bullet_and_effect.add("0");
-                      G.Bullet_and_effect.add("0");
+                      yield* this.Fire("0000", "Money", this.Pickupped.item(3), this.Pickupped.item(4), random(0, 360), random(5, 10), "0", "0", "0", "0");
                       if (!this.rt.warpActive) yield;
                     }
                   } else {
@@ -927,7 +855,7 @@ export class Pen_All_Cloud extends Pen_All_State {
           if (!B(G.Team.contains(S("2") + S(G.Team_ID)))) {
             if (!B(G.Ignored_invitation.contains(senderId))) {
               if (!B(equals(G.Menu.item(112), senderId))) {
-                this.rt.soundPlay("0bf59908f1bb1b945feca0669f19dbb1.wav");
+                this.rt.soundPlay("edf0e0878677104c978aac619e9589e9.wav");
                 G.Menu.replace(112, senderId);
               }
             }
@@ -1288,6 +1216,23 @@ export class Pen_All_Cloud extends Pen_All_State {
         this.Pickupped.add(N(this.Temp1_2.item(1)) + N(modificate));
       }
       this.Temp1_2.delete(1);
+  }
+
+  // procedure: "Fire %s %s %s %s %s %s %s %s %s %s"
+  *Fire(ID: any, Name: any, X: any, Y: any, D: any, temp1: any, temp2: any, temp3: any, temp4: any, temp5: any): ScriptGen {
+      // 16.9 で新設された共通手順: Bullet_and_effect へ10フィールドの
+      // レコード [ID, Name, X, Y, D, temp1..temp5] を追加する。
+      // 16.8 で各所に直書きされていた add 10 連がこの手順へ集約された。
+      G.Bullet_and_effect.add(ID);
+      G.Bullet_and_effect.add(Name);
+      G.Bullet_and_effect.add(X);
+      G.Bullet_and_effect.add(Y);
+      G.Bullet_and_effect.add(D);
+      G.Bullet_and_effect.add(temp1);
+      G.Bullet_and_effect.add(temp2);
+      G.Bullet_and_effect.add(temp3);
+      G.Bullet_and_effect.add(temp4);
+      G.Bullet_and_effect.add(temp5);
   }
 
 }

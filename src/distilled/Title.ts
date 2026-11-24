@@ -32,7 +32,7 @@ export class Title extends Sprite {
     super(rt, "Title");
     this.costumes = [
       { name: "Title", assetFile: "5c6bed87f34944b7f75b76f6d9a7a7a7e0.svg", rotationCenterX: 265.090565, rotationCenterY: 253.3112938745556 },
-      { name: "Xmas Title", assetFile: "ef6d9b72a6c3e88d95ae8ec8c44b296c.svg", rotationCenterX: 265.090565, rotationCenterY: 253.3112994372778 },
+      { name: "Xmas Title", assetFile: "2ec1e0d6a23006885210311cfc86e393.svg", rotationCenterX: 265.090565, rotationCenterY: 253.3112994372778 },
       { name: "Logo", assetFile: "c67bcfe40aed8715fceeec4bd809e.svg", rotationCenterX: 152, rotationCenterY: 22.761066178179533 },
     ];
     this.loadCostumeImages();
@@ -64,7 +64,7 @@ export class Title extends Sprite {
   // 起動時: バージョン表記とタイトル画像を日付で切り替え、ダメージ表を構築する。
   // 後半はモニター表示の切替と待機のみ（モニター未実装のランタイムでは no-op）。
   *script1(): ScriptGen {
-      G.Version_name = "v16.8";
+      G.Version_name = "v16.9";
       if (B(equals(this.rt.current("MONTH"), "12"))) {
         this.switchCostume("Xmas Title");
         G.Version_name = (S(G.Version_name) + S(" Xmas"));

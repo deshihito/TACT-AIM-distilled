@@ -147,6 +147,14 @@ export class Pen_All_Combat extends Pen_All_World {
       // ===== ダメージ決済 =====
       // b = バフ前の合計、a = バフ後の合計。差分は Block damage ミッションへ
       G.Menu.replace(44, "0");
+      // 16.9 で上限クランプがここへ集約（Shield は Max_health/4、Health_timer は
+      // キャラの回復上限×40）。旧来は All / Bullet action の各加算箇所に散っていた
+      if (B(compare(N(G.Max_health) / 4, G.Shield) < 0)) {
+        G.Shield = N(G.Max_health) / 4;
+      }
+      if (B(compare(G.Health_timer, N(G.Character_2.item(N(G.Character) + 8)) * 40) < 0)) {
+        G.Health_timer = N(G.Character_2.item(N(G.Character) + 8)) * 40;
+      }
       this.b = (N(this.Bullet_damage) + N(this.Bomb_damage));
       if (B(compare("0", this.Bullet_damage) < 0)) {
         this.Bullet_damage = (N(this.Bullet_damage) * N(G.Buff_effect.item(3)));
@@ -178,21 +186,17 @@ export class Pen_All_Combat extends Pen_All_World {
             }
             if (B(compare("0", G.Shield) < 0) && B(compare("0", this.a) < 0)) {
               // シールドが全量吸収する（体力は減らない）
-              this.rt.soundPlay("2ac5bac411c5e9188ea18a37bc2cffca.wav");
+              this.rt.soundPlay("635ae409e71a531266fe63acc4b4629f.wav");
               G.Menu.replace(98, "0");
               G.Shield = N(G.Shield) + N((N(0) - N(this.a)));
               if (B(compare(G.Shield, "0") < 0)) {
                 G.Shield = "0";
               }
-              G.Health_timer = N(G.Health_timer) + N(this.a);
-              if (B(compare("0", G.Health_timer) < 0)) {
-                G.Health_timer = "450";
-              }
             } else {
               G.Health = N(G.Health) + N((N(0) - N(this.Bullet_damage)));
               G.Health = N(G.Health) + N((N(0) - N(this.Bomb_damage)));
               if (B(compare("0", this.a) < 0)) {
-                this.rt.soundPlay("93d6d2b73d6779247a2eb6a5011deb8a.wav");
+                this.rt.soundPlay("f9d7c0281414d973eb610d451b5f0057.wav");
                 G.Bush_buff = N(G.Bush_buff) + N((N(this.a) * N(-5)));
                 if (B(compare(G.Health, "0") < 0)) {
                   G.Health = "0";
@@ -205,10 +209,18 @@ export class Pen_All_Combat extends Pen_All_World {
                 }
               } else {
                 // 回復側: Max_health で頭打ち
-                this.rt.soundPlay("88c767230588cfacd395d32a7f633994.wav");
+                this.rt.soundPlay("ded43f9689c20dc131459c3d712b8b32.wav");
                 if (B(compare(G.Max_health, G.Health) < 0)) {
                   G.Health = G.Max_health;
                 }
+              }
+            }
+            // 16.9 で新設: ダメージを受けた分は分岐を問わず Health_timer へ積む
+            // （被弾の回復プール。ダメージ分岐では内部の加算と合わせて二重に積まれる原作仕様）
+            if (B(compare("0", this.a) < 0)) {
+              G.Health_timer = N(G.Health_timer) + N(this.a);
+              if (B(compare("0", G.Health_timer) < 0)) {
+                G.Health_timer = "450";
               }
             }
             if (B(compare("699", this.a) < 0)) {
@@ -220,7 +232,7 @@ export class Pen_All_Combat extends Pen_All_World {
             if (B(compare(G.Health, "1") < 0)) {
               if (B(compare(G.Menu.item(15), "100") < 0)) {
                 // 死亡: 撃破記録・戦績・（SURVIVAL なら）武器ドロップ抽選
-                this.rt.soundPlay("bcd300c69fdc64936c3c55eb90bca3c0.wav");
+                this.rt.soundPlay("27a4ce867c2ed8d17aa61411838bd238.wav");
                 G.My_hit.add((S(this.Hit_ID) + S((S((N(Math.round(N(this.a))) + N(300))) + S("00")))));
                 G.Menu.replace(15, "150");
                 G.Menu.replace(16, this.Hit_ID);
@@ -616,12 +628,6 @@ export class Pen_All_Combat extends Pen_All_World {
           if (S(create_type).toLowerCase().includes(S("ガス").toLowerCase())) {
             yield* this.Make_sound(this.Temp1_2.item(3), this.Temp1_2.item(4), "噴霧");
           }
-          const addRecord = (owner: any, type: any, x: any, y: any, dir: any, v1: any, v2: any, v3: any, v4: any, v5: any) => {
-            G.Bullet_and_effect.add(owner); G.Bullet_and_effect.add(type);
-            G.Bullet_and_effect.add(x); G.Bullet_and_effect.add(y); G.Bullet_and_effect.add(dir);
-            G.Bullet_and_effect.add(v1); G.Bullet_and_effect.add(v2); G.Bullet_and_effect.add(v3);
-            G.Bullet_and_effect.add(v4); G.Bullet_and_effect.add(v5);
-          };
           const ox = this.Temp1_2.item(3), oy = this.Temp1_2.item(4), odir = this.Temp1_2.item(5), owner = this.Temp1_2.item(1);
           if (B(equals(create_type, "BSガード"))) {
             yield* this.Make_sound(ox, oy, "BSガード");
@@ -646,7 +652,7 @@ export class Pen_All_Combat extends Pen_All_World {
             yield* this.Make_sound(ox, oy, "シールドファンネル");
             this.Temp1 = N(Math.round(N(N(odir) / 45))) * 45;
             for (let i = 0; i < 2; i++) {
-              addRecord(owner, "シールドファンネル",
+              yield* this.Fire(owner, "シールドファンネル",
                 N(ox) + N(mathop("sin", this.Temp1)) * 36, N(oy) + N(mathop("cos", this.Temp1)) * 36,
                 this.Temp1, this.Temp1, "0", "0", "0", "0");
               this.Temp1 = N(this.Temp1) + 180;
@@ -657,7 +663,7 @@ export class Pen_All_Combat extends Pen_All_World {
           if (B(equals(create_type, "ガード破壊"))) {
             if (B(equals(G.Lag_cutter, "0"))) {
               for (let i = 0; i < 5; i++) {
-                addRecord(owner, "ガード欠片",
+                yield* this.Fire(owner, "ガード欠片",
                   N(ox) + N(N(mathop("sin", odir)) * 15 + N(random(-8, 8))),
                   N(oy) + N(N(mathop("cos", odir)) * 15 + N(random(-8, 8))),
                   random(0, 360), random(0, 360), random(8, 12), "0", random(90, 110), this.Temp2_2.item(8));
@@ -668,33 +674,33 @@ export class Pen_All_Combat extends Pen_All_World {
           }
           if (B(equals(create_type, "ガードレーザー"))) {
             yield* this.Make_sound(ox, oy, "反撃レーザー");
-            addRecord(owner, "ガードレーザー",
+            yield* this.Fire(owner, "ガードレーザー",
               N(ox) + N(mathop("sin", odir)) * 36, N(oy) + N(mathop("cos", odir)) * 36,
               N(odir) + N(random(-15, 15)), "15", "0", "0", "0", "0");
             return;
           }
           if (B(equals(create_type, "BPレーザー"))) {
-            addRecord(owner, "BPレーザー",
+            yield* this.Fire(owner, "BPレーザー",
               N(ox) + N(mathop("sin", odir)) * 36, N(oy) + N(mathop("cos", odir)) * 36,
               odir, temp1, "0", "0", "0", "0");
             return;
           }
           if (B(equals(create_type, "トリック"))) {
             yield* this.Make_sound(ox, oy, "爆発");
-            addRecord(owner, "フラッシュ爆発",
+            yield* this.Fire(owner, "フラッシュ爆発",
               N(ox) + N(random(-100, 100)), N(oy) + N(random(-100, 100)),
               "0", temp1, temp2, "0", "0", "0");
             return;
           }
           if (B(equals(create_type, "Money"))) {
-            addRecord("0000", "Money", ox, oy, random(0, 360), random(5, 10), "0", "0", "0", "0");
+            yield* this.Fire("0000", "Money", ox, oy, random(0, 360), random(5, 10), "0", "0", "0", "0");
             return;
           }
           if (B(equals(create_type, "拡散爆発"))) {
             this.Temp1 = odir;
             const cnt = Math.max(0, Math.floor(N(temp2)));
             for (let i = 0; i < cnt; i++) {
-              addRecord(owner, temp1,
+              yield* this.Fire(owner, temp1,
                 N(ox) + N(mathop("sin", this.Temp1)) * 20, N(oy) + N(mathop("cos", this.Temp1)) * 20,
                 this.Temp1, "0", "0", "0", "0", "0");
               this.Temp1 = N(this.Temp1) + 360 / N(temp2);
@@ -705,7 +711,7 @@ export class Pen_All_Combat extends Pen_All_World {
           if (B(equals(create_type, "スパイク爆発"))) {
             this.Temp1 = odir;
             for (let i = 0; i < 5; i++) {
-              addRecord(owner, "Gobo spike", ox, oy, this.Temp1, "0", "0", "0", "0", "0");
+              yield* this.Fire(owner, "Gobo spike", ox, oy, this.Temp1, "0", "0", "0", "0", "0");
               this.Temp1 = N(this.Temp1) + 72;
               if (!this.rt.warpActive) yield;
             }
@@ -714,7 +720,7 @@ export class Pen_All_Combat extends Pen_All_World {
           if (B(equals(create_type, "クレイモア爆発"))) {
             for (let i = 0; i < 10; i++) {
               this.Temp1 = N(odir) + N(random(-30, 30));
-              addRecord(owner, "鉄球", ox, oy, this.Temp1, temp1, temp2,
+              yield* this.Fire(owner, "鉄球", ox, oy, this.Temp1, temp1, temp2,
                 N(temp3) + N(random(-20, 20)) / 10, temp4, "0");
               if (!this.rt.warpActive) yield;
             }
@@ -724,30 +730,30 @@ export class Pen_All_Combat extends Pen_All_World {
             const cnt = Math.max(0, Math.floor(N(temp5)));
             for (let i = 0; i < cnt; i++) {
               this.Temp1 = random(1, 360);
-              addRecord(owner, "鉄球", ox, oy, this.Temp1, temp1, temp2,
+              yield* this.Fire(owner, "鉄球", ox, oy, this.Temp1, temp1, temp2,
                 N(temp3) + N(random(-20, 20)) / 10, temp4, "0");
               if (!this.rt.warpActive) yield;
             }
             return;
           }
           if (B(equals(create_type, "飛び散り爆発"))) {
-            addRecord(owner, "爆発", ox, oy, odir, temp1, temp2, temp3, temp4, temp5);
+            yield* this.Fire(owner, "爆発", ox, oy, odir, temp1, temp2, temp3, temp4, temp5);
             for (let i = 0; i < 6; i++) {
               this.Temp1 = random(1, 360);
-              addRecord(owner, "飛び散りボム", ox, oy, this.Temp1, this.Temp1, "2", "8", "10", "0");
+              yield* this.Fire(owner, "飛び散りボム", ox, oy, this.Temp1, this.Temp1, "2", "8", "10", "0");
               if (!this.rt.warpActive) yield;
             }
             return;
           }
           if (B(equals(create_type, "ラピッドレーザーの光"))) {
             // X と Y で別々に乱数を振る（原作通り）
-            addRecord(owner, "ラピッドレーザーの光",
+            yield* this.Fire(owner, "ラピッドレーザーの光",
               N(ox) + N(mathop("sin", N(odir) + N(random(-120, 120)))) * N(random(-75, -10)),
               N(oy) + N(mathop("cos", N(odir) + N(random(-120, 120)))) * N(random(-75, -10)),
               odir, temp1, temp2, temp3, temp4, temp5);
             return;
           }
-          addRecord(owner, create_type, ox, oy, odir, temp1, temp2, temp3, temp4, temp5);
+          yield* this.Fire(owner, create_type, ox, oy, odir, temp1, temp2, temp3, temp4, temp5);
         }
       }
   }
@@ -820,16 +826,7 @@ export class Pen_All_Combat extends Pen_All_World {
           }
           if (B(compare(this.Temp2, "10") < 0)) {
             yield* this.Make_sound(this.Pickupped.item(3), this.Pickupped.item(4), "スキル使用");
-            G.Bullet_and_effect.add(this.Pickupped.item(1));
-            G.Bullet_and_effect.add("スキル発動");
-            G.Bullet_and_effect.add(N(this.Pickupped.item(3)) + N(random(-20, 20)));
-            G.Bullet_and_effect.add(N(this.Pickupped.item(4)) + N(random(-20, 20)));
-            G.Bullet_and_effect.add(random(1, 360));
-            G.Bullet_and_effect.add("100");
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
+            yield* this.Fire(this.Pickupped.item(1), "スキル発動", N(this.Pickupped.item(3)) + N(random(-20, 20)), N(this.Pickupped.item(4)) + N(random(-20, 20)), random(1, 360), "100", "0", "0", "0", "0");
             // Skill_2 は1スキル15フィールド。偶数オフセットに効果名、奇数に値
             this.c = N(N(this.c) - 900) * 15;
             this.Temp2 = "2";
@@ -903,14 +900,12 @@ export class Pen_All_Combat extends Pen_All_World {
                 G.Bullet_and_effect.add(this.h);
               }
               G.Bullet_and_effect.add(G.Wall___object.item(N(this.c) + 4));
+              // 16.9 で if 連鎖から else 入れ子へ再編（20/21/22 以外は 0,0。旧 24/28 の個別分岐は消滅）
               if (B(equals(this.Temp1, "20"))) { G.Bullet_and_effect.add("25"); G.Bullet_and_effect.add("170"); }
-              if (B(equals(this.Temp1, "21"))) { G.Bullet_and_effect.add("-10"); G.Bullet_and_effect.add("140"); }
-              if (B(equals(this.Temp1, "22"))) { G.Bullet_and_effect.add("30"); G.Bullet_and_effect.add("0"); }
-              if (B(equals(this.Temp1, "24"))) { G.Bullet_and_effect.add("0"); G.Bullet_and_effect.add("0"); }
-              if (B(equals(this.Temp1, "28"))) { G.Bullet_and_effect.add("0"); G.Bullet_and_effect.add("0"); }
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
+              else if (B(equals(this.Temp1, "21"))) { G.Bullet_and_effect.add("-10"); G.Bullet_and_effect.add("140"); }
+              else if (B(equals(this.Temp1, "22"))) { G.Bullet_and_effect.add("30"); G.Bullet_and_effect.add("0"); }
+              else { G.Bullet_and_effect.add("0"); G.Bullet_and_effect.add("0"); }
+              for (let z = 0; z < 3; z++) { G.Bullet_and_effect.add("0"); if (!this.rt.warpActive) yield; }
             }
           }
         }
@@ -932,16 +927,7 @@ export class Pen_All_Combat extends Pen_All_World {
           }
         } else {
           // アイテムドロップ
-          G.Bullet_and_effect.add(this.Pickupped.item(1));
-          G.Bullet_and_effect.add("Drop item");
-          G.Bullet_and_effect.add(this.Pickupped.item(3));
-          G.Bullet_and_effect.add(this.Pickupped.item(4));
-          G.Bullet_and_effect.add(360 / (100 / N(S(letterOf(G.Charge, 2)) + S(letterOf(G.Charge, 3)))));
-          G.Bullet_and_effect.add(G.Charge);
-          G.Bullet_and_effect.add(this.c);
-          G.Bullet_and_effect.add(7 / (9 / N(letterOf(G.Charge, 1))) + 3);
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
+          yield* this.Fire(this.Pickupped.item(1), "Drop item", this.Pickupped.item(3), this.Pickupped.item(4), 360 / (100 / N(S(letterOf(G.Charge, 2)) + S(letterOf(G.Charge, 3)))), G.Charge, this.c, 7 / (9 / N(letterOf(G.Charge, 1))) + 3, "0", "0");
         }
       } else {
         // ---- 通常発射: 音が届く/見える範囲か（g）で生成を間引く ----
@@ -1338,6 +1324,24 @@ export class Pen_All_Combat extends Pen_All_World {
       }
       if (B(equals(v_name, "ELSE"))) {
         this.IF_T_F = B(equals(this.IF_T_F, "T")) ? "F" : "T";
+        return;
+      }
+      if (B(equals(v_name, "Draw bullet"))) {
+        // 16.9 で新設された命令: IDX/IDY から色 V[1]（"-" は #ff6b00）・
+        // 太さ V[3]×Zoom_temp で、長さ V[2] だけ後方（-Zoom）へ線を引く
+        yield* this.Set_bullet_val("3");
+        if (B(equals(this.IF_ACT, "1"))) {
+          this.gotoXY(this.IDX, this.IDY);
+          if (B(equals(V.item(1), "-"))) {
+            this.setPenColor("#ff6b00");
+          } else {
+            this.setPenColor(V.item(1));
+          }
+          this.setPenSize(N(V.item(3)) * N(G.Zoom_temp));
+          this.penDown();
+          this.moveSteps(N(V.item(2)) * N(N(G.Zoom_temp) * -1));
+          this.penUp();
+        }
         return;
       }
       if (B(equals(v_name, "Distance IF"))) {
@@ -1833,8 +1837,6 @@ export class Pen_All_Combat extends Pen_All_World {
           yield* this.Search_first__b("T", "-1");
           if (B(equals(T.item(1), G.ID))) {
             G.Shield = N(G.Shield) + N(V.item(1));
-            const cap = N(G.Character_2.item(N(G.Character) + 4)) / 4;
-            if (B(compare(cap, G.Shield) < 0)) G.Shield = cap;
           }
         }
         return;
@@ -1854,8 +1856,6 @@ export class Pen_All_Combat extends Pen_All_World {
             }
             if (B(compare(this.e, "0") < 0)) {
               G.Health_timer = N(G.Health_timer) + N(this.e) * 0.15;
-              const cap = N(G.Character_2.item(N(G.Character) + 8)) * 40;
-              if (B(compare(G.Health_timer, cap) < 0)) G.Health_timer = cap;
             }
           }
         }
@@ -1893,13 +1893,13 @@ export class Pen_All_Combat extends Pen_All_World {
             this.e = mathop("sqrt", N(N(G.X) - N(T.item(3))) * N(N(G.X) - N(T.item(3))) + N(N(G.Y) - N(T.item(4))) * N(N(G.Y) - N(T.item(4))));
             if (B(compare(this.e, "25") < 0)) {
               if (B(equals(v_name, "About money"))) {
-                this.rt.soundPlay("05eb8cce38b1e1449ade186a8e10c489.wav");
+                this.rt.soundPlay("65f288cceaea2acbefc24b6fcf26328c.wav");
                 G.Money = N(G.Money) + 1;
               } else if (B(equals(v_name, "About tektite"))) {
-                this.rt.soundPlay("a9cc64d36bbf56f761c68197351d68e4.wav");
+                this.rt.soundPlay("dbd2ab018683b851fca684d1b1300b08.wav");
                 G.Tektite = N(G.Tektite) + 1;
               } else {
-                this.rt.soundPlay("cd16a3c1d3f80a53e4251b72d8fb515a.wav");
+                this.rt.soundPlay("bd0b008d0333fa780e214df904586806.wav");
                 this.f = B(equals(T.item(1), "0000")) ? random(1, 10) : random(1, 9);
                 if (B(equals(this.f, "10"))) {
                   yield* this.Create("サンタ", "0", "0", "0", "0", "0");
@@ -2025,19 +2025,45 @@ export class Pen_All_Combat extends Pen_All_World {
       // レコードは Create と同じ10フィールド。Pickupped は発射者レコード。
       // マズル位置は「向き方向へ dist、横へ side」が基本形。
       const P = this.Pickupped;
-      const addRecord = (type: any, x: any, y: any, dir: any, v1: any, v2: any, v3: any, v4: any, v5: any) => {
-        G.Bullet_and_effect.add(P.item(1)); G.Bullet_and_effect.add(type);
-        G.Bullet_and_effect.add(x); G.Bullet_and_effect.add(y); G.Bullet_and_effect.add(dir);
-        G.Bullet_and_effect.add(v1); G.Bullet_and_effect.add(v2); G.Bullet_and_effect.add(v3);
-        G.Bullet_and_effect.add(v4); G.Bullet_and_effect.add(v5);
-      };
       const muzzle = (dist: number, side: number) => [
         N(P.item(3)) + N(mathop("sin", P.item(5))) * dist + N(mathop("sin", N(P.item(5)) + 90)) * side,
         N(P.item(4)) + N(mathop("cos", P.item(5))) * dist + N(mathop("cos", N(P.item(5)) + 90)) * side,
       ];
       const isMagic = S(create_type).toLowerCase().includes(S("魔法").toLowerCase());
-      // ---- 設置・中央（魔法でないもの）: その場に置く ----
-      if (!isMagic && (S(create_type).toLowerCase().includes(S("中央").toLowerCase()) || S(create_type).toLowerCase().includes(S("設置").toLowerCase()))) {
+      // ---- 魔法: 体力をコスト（末尾3桁-100）として払う ----
+      // 16.9 で分岐順が先頭へ移動（中央・設置・通常より先に判定され、return する）
+      if (isMagic) {
+        this.Temp1 = N(S(letterOf(create_type, N(S(create_type).length) - 2)) + S(S(letterOf(create_type, N(S(create_type).length) - 1)) + S(letterOf(create_type, S(create_type).length)))) - 100;
+        this.Temp2 = B(equals(G.ID, P.item(1))) ? G.Health : G.CLOUD.item(N(G.ID_num.item(G.IDs.itemNum(P.item(1)))) + 20);
+        if (B(compare(this.Temp1, this.Temp2) < 0)) {
+          if (B(equals(G.ID, P.item(1)))) {
+            G.Health = N(G.Health) - N(this.Temp1);
+            if (B(compare(G.Health, "1") < 0)) G.Health = "1";
+            if (S(create_type).toLowerCase().includes(S("呪い").toLowerCase()) && B(equals(weapon, "JJ-100"))) {
+              yield* this.Put_buff("リジェネカース", "150");
+            }
+          }
+          if (S(create_type).toLowerCase().includes(S("中央").toLowerCase())) {
+            yield* this.Fire(P.item(1), weapon, P.item(3), P.item(4), direction, "0", "0", "0", "0", "0");
+          }
+          if (S(create_type).toLowerCase().includes(S("普通").toLowerCase()) || S(create_type).toLowerCase().includes(S("回転").toLowerCase())) {
+            const [mx, my] = muzzle(50, 0);
+            const spin = S(create_type).toLowerCase().includes(S("回転").toLowerCase()) ? direction : "0";
+            yield* this.Fire(P.item(1), weapon, mx, my, direction, spin, "0", "0", "0", "0");
+          }
+          if (S(create_type).toLowerCase().includes(S("背面").toLowerCase())) {
+            for (let i = 0; i < 2; i++) {
+              const bx = N(P.item(3)) + N(N(mathop("sin", P.item(5))) * -50 + N(random(N(mathop("abs", mathop("cos", P.item(5)))) * 20, N(mathop("abs", mathop("cos", P.item(5)))) * -20)));
+              const by = N(P.item(4)) + N(N(mathop("cos", P.item(5))) * -50 + N(random(N(mathop("abs", mathop("sin", P.item(5)))) * 20, N(mathop("abs", mathop("sin", P.item(5)))) * -20)));
+              yield* this.Fire(P.item(1), weapon, bx, by, direction, "0", "0", "0", "0", "0");
+              if (!this.rt.warpActive) yield;
+            }
+          }
+        }
+        return;
+      }
+      // ---- 設置・中央: その場に置く ----
+      if (S(create_type).toLowerCase().includes(S("中央").toLowerCase()) || S(create_type).toLowerCase().includes(S("設置").toLowerCase())) {
         let x = P.item(3), y = P.item(4);
         if (S(create_type).toLowerCase().includes(S("方眼").toLowerCase())) {
           this.Temp2 = Math.round(N(N(P.item(3)) / 50));
@@ -2063,21 +2089,21 @@ export class Pen_All_Combat extends Pen_All_World {
         }
         return;
       }
-      // ---- 通常射撃（魔法でないもの）: 反動・呪い・煙つき ----
-      const isNormalShot = !isMagic &&
+      // ---- 呪い: 16.9 で通常射撃分岐から独立（種別に「呪い」を含めば自機へバフ） ----
+      if (S(create_type).toLowerCase().includes(S("呪い").toLowerCase())) {
+        if (B(equals(G.ID, P.item(1)))) {
+          if (B(equals(weapon, "US-144"))) yield* this.Put_buff("疲労", "90");
+          if (B(equals(weapon, "TM-016"))) yield* this.Put_buff("呪詛", "150");
+        }
+      }
+      // ---- 通常射撃: 反動・煙つき（16.9 で条件は 普通/反動/ランチャー/シールドキャノンへ集約） ----
+      const isNormalShot =
         (S(create_type).toLowerCase().includes(S("普通").toLowerCase()) ||
-          S(create_type).toLowerCase().includes(S("片手反動").toLowerCase()) ||
-          S(create_type).toLowerCase().includes(S("呪い").toLowerCase()) ||
-          S(create_type).toLowerCase().includes(S("戦車反動").toLowerCase()) ||
-          S(create_type).toLowerCase().includes(S("近接反動").toLowerCase()) ||
+          S(create_type).toLowerCase().includes(S("反動").toLowerCase()) ||
           S(create_type).toLowerCase().includes(S("ランチャー").toLowerCase()) ||
           B(equals(create_type, "シールドキャノン")));
       if (isNormalShot) {
         if (B(equals(P.item(1), G.ID))) {
-          if (S(create_type).toLowerCase().includes(S("呪い").toLowerCase())) {
-            if (B(equals(weapon, "US-144"))) yield* this.Put_buff("疲労", "90");
-            if (B(equals(weapon, "TM-016"))) yield* this.Put_buff("呪詛", "150");
-          }
           if (S(create_type).toLowerCase().includes(S("反動").toLowerCase())) {
             // 反動値は種別名の数字（ランチャーは8-9文字目、他は5-6文字目）-50 の逆向き
             if (S(create_type).toLowerCase().includes(S("ランチャー").toLowerCase())) {
@@ -2105,19 +2131,19 @@ export class Pen_All_Combat extends Pen_All_World {
         } else {
           [mx, my] = muzzle(50, 0);
         }
-        addRecord(weapon, mx, my, direction, "0", "0", "0", "0", "0");
+        yield* this.Fire(P.item(1), weapon, mx, my, direction, "0", "0", "0", "0", "0");
         // 煙（Lag_cutter 有効時は省略）
         if (B(equals(create_type, "シールドキャノン")) && B(equals(G.Lag_cutter, "0"))) {
           for (let i = 0; i < 8; i++) {
             const [sx, sy] = muzzle(30, 23);
-            addRecord("煙", sx, sy, N(direction) + N(random(160, 200)), N(random(120, 150)) / 10, "0", "0", "0", "0");
+            yield* this.Fire(P.item(1), "煙", sx, sy, N(direction) + N(random(160, 200)), N(random(120, 150)) / 10, "0", "0", "0", "0");
             if (!this.rt.warpActive) yield;
           }
         }
         if (B(equals(create_type, "煙ランチャー")) && B(equals(G.Lag_cutter, "0"))) {
           for (let i = 0; i < 5; i++) {
             const [sx, sy] = muzzle(30, 15);
-            addRecord("煙", sx, sy, N(direction) + N(random(160, 200)), N(random(110, 140)) / 10, "0", "0", "0", "0");
+            yield* this.Fire(P.item(1), "煙", sx, sy, N(direction) + N(random(160, 200)), N(random(110, 140)) / 10, "0", "0", "0", "0");
             if (!this.rt.warpActive) yield;
           }
         }
@@ -2138,7 +2164,7 @@ export class Pen_All_Combat extends Pen_All_World {
           }
           const [mx, my] = B(equals(G.Charge, "01")) ? muzzle(50, N(this.Temp1)) : muzzle(50, -N(this.Temp1));
           const dir = B(equals(this.Temp2, "1")) ? direction : N(P.item(5)) + N(random(0 - N(this.e), this.e));
-          addRecord(name, mx, my, dir, "0", "0", "0", "0", "0");
+          yield* this.Fire(P.item(1), name, mx, my, dir, "0", "0", "0", "0", "0");
           if (!this.rt.warpActive) yield;
         }
         return;
@@ -2181,7 +2207,7 @@ export class Pen_All_Combat extends Pen_All_World {
       }
       if (B(equals(create_type, "戦車重機関銃"))) {
         const [mx, my] = muzzle(10, -2);
-        addRecord(weapon, mx, my, direction, "0", "0", "0", "0", "0");
+        yield* this.Fire(P.item(1), weapon, mx, my, direction, "0", "0", "0", "0", "0");
         return;
       }
       if (B(equals(create_type, "戦車発火弾"))) {
@@ -2190,9 +2216,9 @@ export class Pen_All_Combat extends Pen_All_World {
         this.Temp2 = "戦車発煙弾";
         for (let i = 0; i < 2; i++) {
           const [lx, ly] = muzzle(15, 12);
-          addRecord(this.Temp2, lx, ly, N(direction) + N(this.Temp1), "0", "0", "0", "0", "0");
+          yield* this.Fire(P.item(1), this.Temp2, lx, ly, N(direction) + N(this.Temp1), "0", "0", "0", "0", "0");
           const [rx, ry] = muzzle(15, -12);
-          addRecord(this.Temp2, rx, ry, N(direction) - N(this.Temp1), "0", "0", "0", "0", "0");
+          yield* this.Fire(P.item(1), this.Temp2, rx, ry, N(direction) - N(this.Temp1), "0", "0", "0", "0", "0");
           this.Temp1 = "20";
           this.Temp2 = "戦車火炎弾";
           if (!this.rt.warpActive) yield;
@@ -2219,44 +2245,13 @@ export class Pen_All_Combat extends Pen_All_World {
         }
         return;
       }
-      // ---- 魔法: 体力をコスト（末尾3桁-100）として払う ----
-      if (isMagic) {
-        this.Temp1 = N(S(letterOf(create_type, N(S(create_type).length) - 2)) + S(S(letterOf(create_type, N(S(create_type).length) - 1)) + S(letterOf(create_type, S(create_type).length)))) - 100;
-        this.Temp2 = B(equals(G.ID, P.item(1))) ? G.Health : G.CLOUD.item(N(G.ID_num.item(G.IDs.itemNum(P.item(1)))) + 20);
-        if (B(compare(this.Temp1, this.Temp2) < 0)) {
-          if (B(equals(G.ID, P.item(1)))) {
-            G.Health = N(G.Health) - N(this.Temp1);
-            if (B(compare(G.Health, "1") < 0)) G.Health = "1";
-            if (S(create_type).toLowerCase().includes(S("呪い").toLowerCase()) && B(equals(weapon, "JJ-100"))) {
-              yield* this.Put_buff("リジェネカース", "150");
-            }
-          }
-          if (S(create_type).toLowerCase().includes(S("中央").toLowerCase())) {
-            addRecord(weapon, P.item(3), P.item(4), direction, "0", "0", "0", "0", "0");
-          }
-          if (S(create_type).toLowerCase().includes(S("普通").toLowerCase()) || S(create_type).toLowerCase().includes(S("回転").toLowerCase())) {
-            const [mx, my] = muzzle(50, 0);
-            const spin = S(create_type).toLowerCase().includes(S("回転").toLowerCase()) ? direction : "0";
-            addRecord(weapon, mx, my, direction, spin, "0", "0", "0", "0");
-          }
-          if (S(create_type).toLowerCase().includes(S("背面").toLowerCase())) {
-            for (let i = 0; i < 2; i++) {
-              const bx = N(P.item(3)) + N(N(mathop("sin", P.item(5))) * -50 + N(random(N(mathop("abs", mathop("cos", P.item(5)))) * 20, N(mathop("abs", mathop("cos", P.item(5)))) * -20)));
-              const by = N(P.item(4)) + N(N(mathop("cos", P.item(5))) * -50 + N(random(N(mathop("abs", mathop("sin", P.item(5)))) * 20, N(mathop("abs", mathop("sin", P.item(5)))) * -20)));
-              addRecord(weapon, bx, by, direction, "0", "0", "0", "0", "0");
-              if (!this.rt.warpActive) yield;
-            }
-          }
-        }
-        return;
-      }
       // ---- 左右: 横へ40ずらして2発 ----
       if (S(create_type).toLowerCase().includes(S("左右").toLowerCase())) {
-        addRecord(weapon,
+        yield* this.Fire(P.item(1), weapon,
           N(P.item(3)) + N(mathop("sin", N(P.item(5)) + 90)) * 40,
           N(P.item(4)) + N(mathop("cos", N(P.item(5)) + 90)) * 40,
           direction, "0", "0", "0", "0", "0");
-        addRecord(weapon,
+        yield* this.Fire(P.item(1), weapon,
           N(P.item(3)) + N(mathop("sin", N(P.item(5)) - 90)) * 40,
           N(P.item(4)) + N(mathop("cos", N(P.item(5)) - 90)) * 40,
           direction, "0", "0", "0", "0", "0");
@@ -2264,11 +2259,10 @@ export class Pen_All_Combat extends Pen_All_World {
       }
       // ---- ショット: 「ショットNN」の NN-10 発を拡散 e でばらまく ----
       if (S(create_type).toLowerCase().includes(S("ショット").toLowerCase())) {
-        this.Temp1 = N(S(letterOf(create_type, 5)) + S(letterOf(create_type, 6))) - 10;
-        const cnt = Math.max(0, Math.floor(N(this.Temp1)));
+        const cnt = Math.max(0, Math.floor(N(S(letterOf(create_type, 5)) + S(letterOf(create_type, 6))) - 10));
         for (let i = 0; i < cnt; i++) {
           const [mx, my] = muzzle(50, 0);
-          addRecord(weapon, mx, my, N(P.item(5)) + N(random(0 - N(this.e), this.e)), "0", "0", "0", "0", "0");
+          yield* this.Fire(P.item(1), weapon, mx, my, N(P.item(5)) + N(random(0 - N(this.e), this.e)), "0", "0", "0", "0", "0");
           if (!this.rt.warpActive) yield;
         }
         return;
@@ -2324,35 +2318,32 @@ export class Pen_All_Combat extends Pen_All_World {
       if (B(equals(create_type, "ばらまき"))) {
         this.Temp1 = direction;
         for (let i = 0; i < 5; i++) {
-          addRecord(weapon, P.item(3), P.item(4), this.Temp1, this.Temp1, "10", "0", "0", "0");
+          yield* this.Fire(P.item(1), weapon, P.item(3), P.item(4), this.Temp1, this.Temp1, "10", "0", "0", "0");
           this.Temp1 = N(this.Temp1) + 72;
           if (!this.rt.warpActive) yield;
         }
         return;
       }
       if (S(create_type).toLowerCase().includes(S("回転投げ").toLowerCase())) {
-        if (B(equals(G.ID, P.item(1))) && B(equals(weapon, "TM-016"))) {
-          yield* this.Put_buff("呪詛", "300");
-        }
         const [mx, my] = muzzle(50, 0);
-        addRecord(weapon, mx, my, direction, direction, "0", "0", "0", "0");
+        yield* this.Fire(P.item(1), weapon, mx, my, direction, direction, "0", "0", "0", "0");
         return;
       }
       if (S(create_type).toLowerCase().includes(S("特殊投げ").toLowerCase())) {
         const [mx, my] = muzzle(50, 0);
-        addRecord(weapon, mx, my, direction, direction, "20", "-20", "0", "0");
+        yield* this.Fire(P.item(1), weapon, mx, my, direction, direction, "20", "-20", "0", "0");
         return;
       }
       if (B(equals(create_type, "シェア投げ"))) {
-        addRecord(weapon, P.item(3), P.item(4), direction, "0", "0", "0", "0", "0");
+        yield* this.Fire(P.item(1), weapon, P.item(3), P.item(4), direction, "0", "0", "0", "0", "0");
         const [mx, my] = muzzle(50, 0);
-        addRecord(S("S") + S(weapon), mx, my, direction, B(equals(weapon, "シェアバリア")) ? "15" : "0", "0", "0", "0", "0");
+        yield* this.Fire(P.item(1), S("S") + S(weapon), mx, my, direction, B(equals(weapon, "シェアバリア")) ? "15" : "0", "0", "0", "0", "0");
         return;
       }
       if (B(equals(create_type, "自分"))) {
         if (B(equals(P.item(1), G.ID))) {
           const [mx, my] = muzzle(50, 0);
-          addRecord(weapon, mx, my, direction, "0", "0", "0", "0", "0");
+          yield* this.Fire(P.item(1), weapon, mx, my, direction, "0", "0", "0", "0", "0");
         }
         return;
       }

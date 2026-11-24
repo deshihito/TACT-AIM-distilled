@@ -26,7 +26,7 @@ export class 開発者ツール extends Sprite {
   /** 共有カーソル（原作の a）。文字位置・レコード位置・itemNum の結果置き場を兼ねる。
    *  Pen/All が varByName("a") で読み、"0" かどうかを判定しているため分割しない。
    *  初期値 1650 は作者の保存値の残り。 */
-  cursor: any = 1650;
+  cursor: any = 695;
   /** 対象レコードの種別（原作の c）: "Item" | "Bullet"。AS アイテムが先頭フィールドで決める。 */
   recordKind: any = "Item";
   /** パース中のフィールド番号（原作の d、1 始まり）。初期値 15 は保存値の残り。 */
@@ -40,8 +40,9 @@ export class 開発者ツール extends Sprite {
   fieldLabels = new SList(["アイテムタイプ", "リロード時間（フレーム）", "コスト", "捜索力（構えてないときのカメラ）", "スコープパワー（ズーム、カメラ）", "スコープの有無", "ブレ（角度）", "重さ（0-100）", "音（0-100）", "弾丸名", "弾丸作成タイプ", "弾丸生成時のサウンド", "他のアクション名", "引数1　引数2...", "＜空白＞"]);
   /** 編集バッファ（原作のリスト「開発者ツール」）。比較・表示の結果が入り、
    *  変更系の手順はここを編集済みの値として読み戻す。
-   *  初期値は作者のサンプル（武器「テラァシューター」の定義 36 項目）。 */
-  editBuffer = new SList(["テラァシューター", "Mine stamp", "テラァシューター見た目", 100, "Step", 20, "Damage", 12, 20, 0, "-", "-", "-", "-", "-", "-", "Put buff", "耐爆減少", "150", "60", "Length", 6, 40, "-", "-", "-", "-", "-", "-", "Break wall", "-", "-", "-", "-", "-", "-"]);
+   *  初期値は作者の保存時の残り（16.9 では武器「ウージー」の定義 33 項目。
+   *  16.8 は「テラァシューター」36 項目だった）。 */
+  editBuffer = new SList(["ウージー", "Draw bullet", "-", 9, 6, "Step", 15, "Damage", 13, 18, 0, "-", "-", "-", "-", "-", "-", "Break wall", "-", "-", "-", "-", "-", "-", "Length", 6, 25, "-", "-", "-", "-", "-", "-"]);
   /** 生成した定義コード / セーブコードの置き場（item 1 に 1 本の文字列）。 */
   saveCode = new SList([]);
   /** マップエディタのパレット（種別番号と名前。Wall レコードの type 対応表）。 */
@@ -52,7 +53,7 @@ export class 開発者ツール extends Sprite {
   constructor(rt: Runtime) {
     super(rt, "開発者ツール");
     this.costumes = [
-      { name: "開発者ツール", assetFile: "efa1619ec67239448c717a57422130f3.svg", rotationCenterX: 0, rotationCenterY: 0 },
+      { name: "開発者ツール", assetFile: "91dac11021510de0e6187f8507732b8c.svg", rotationCenterX: 0, rotationCenterY: 0 },
     ];
     this.loadCostumeImages();
     this.x = 0;

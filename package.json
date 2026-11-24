@@ -9,9 +9,9 @@
     "check": "tsc --noEmit",
     "test": "tsc && node tests/boot.test.mjs && node tests/combat-rating.test.mjs && node tests/title.test.mjs && node tests/april-idea.test.mjs && node tests/map.test.mjs && node tests/dev-tools.test.mjs && node tests/teammode.test.mjs && node tests/tutorial-others.test.mjs && node tests/pen-cloud.test.mjs && node tests/pen-init.test.mjs && node tests/pen-combat.test.mjs && node tests/pen-shot.test.mjs && node tests/pen-draw.test.mjs && node tests/pen-ui.test.mjs && node tests/pen-main.test.mjs && node tests/pen-draw2.test.mjs && node tests/pen-misc.test.mjs",
     "detranspile:check": "node tools/detranspile.mjs --check",
-    "detranspile:build": "node tools/detranspile.mjs --build out/TACT-AIM-16.8-from-ts.sb3",
+    "detranspile:build": "node tools/detranspile.mjs --build out/TACT-AIM-16.9-from-ts.sb3",
     "detranspile:check-distilled": "node tools/detranspile.mjs --check-distilled",
-    "detranspile:build-distilled": "node tools/detranspile.mjs --build-distilled out/TACT-AIM-16.8-from-distilled.sb3",
+    "detranspile:build-distilled": "node tools/detranspile.mjs --build-distilled out/TACT-AIM-16.9-from-distilled.sb3",
     "verify-distilled": "bash tools/verify-distilled.sh"
   },
   "devDependencies": {

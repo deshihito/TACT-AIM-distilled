@@ -53,9 +53,9 @@ function spriteLists(sprite) {
 }
 // 編集バッファ（旧リスト名「開発者ツール」）: 中身が文字列のリストのうち、
 // アイテム比較で [番号, "〜の比較", ...] になるものを内容で特定する代わりに、
-// 初期サンプル（テラァシューター）を持つリストとして引く。
+// 初期サンプル（16.9 ではウージー。16.8 はテラァシューターだった）を持つリストとして引く。
 function editBufferOf(dev) {
-  return spriteLists(dev).find(l => l.length > 0 && String(l.item(1)) === 'テラァシューター')
+  return spriteLists(dev).find(l => l.length > 0 && String(l.item(1)) === 'ウージー')
     || spriteLists(dev).find(l => l.length === 0 && !spriteLists(dev).some(x => x.length === 14));
 }
 // Item_list のレコード: 13 フィールド + "" 終端 = 14 刻み（実データで実測）。
@@ -74,8 +74,8 @@ function itemRec(name, f4) {
   expectEq('map palette', palette.items.map(String).join('|'),
     '1 壁|3 茂み|6 トゲ壁|7 復活地点|18 格子|19 ダッシュ|20 爆破|21 回復|22 光線|23 ワープ|24 エネルギー|25 シールド|27 泥|28 チームジェム');
   const buf = editBufferOf(dev);
-  expectEq('edit buffer sample head', buf.items.slice(0, 5).map(String).join(','), 'テラァシューター,Mine stamp,テラァシューター見た目,100,Step');
-  expectEq('edit buffer sample length', buf.length, 36);
+  expectEq('edit buffer sample head', buf.items.slice(0, 5).map(String).join(','), 'ウージー,Draw bullet,-,9,6');
+  expectEq('edit buffer sample length', buf.length, 33);
 }
 
 // ---- script4: 起動時に開発者モード（G.開発者ツール）を 0 へ ----

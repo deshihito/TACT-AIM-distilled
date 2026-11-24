@@ -54,7 +54,7 @@ export class Map extends Sprite {
   constructor(rt: Runtime) {
     super(rt, "Map");
     this.costumes = [
-      { name: "map", assetFile: "576aeb8905e0b5685794e01ca28d417a.svg", rotationCenterX: 0, rotationCenterY: 0 },
+      { name: "map", assetFile: "828fc65528880b4fa33ebc1c0fc4ac1d.svg", rotationCenterX: 0, rotationCenterY: 0 },
     ];
     this.loadCostumeImages();
     this.x = 0;

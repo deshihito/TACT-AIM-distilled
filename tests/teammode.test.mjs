@@ -64,7 +64,7 @@ function playerRec(fields) {
 {
   const { tm } = freshTM();
   G.TEAMMODE_2.items = ['junk'];
-  G.Version_name = '16.8';
+  G.Version_name = '16.9';
   const gen = tm.script1();
   let sawWaitUntil = false;
   for (let i = 0; i < 500 && !sawWaitUntil; i++) {
@@ -75,7 +75,7 @@ function playerRec(fields) {
   expectTrue('script1 reaches the date gate', sawWaitUntil);
   expectEq('TEAMMODE_2 layout', G.TEAMMODE_2.items.map(String).join(','), INIT23.join(','));
   expectEq('TEAMMODE stays 0 before the gate', G.TEAMMODE, '0');
-  expectEq('Version_name untouched before the gate', G.Version_name, '16.8');
+  expectEq('Version_name untouched before the gate', G.Version_name, '16.9');
 }
 
 // ---- script3: 開催日以外は Respawn して終了する（期間限定イベント） ----

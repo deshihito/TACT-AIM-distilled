@@ -110,7 +110,16 @@ if (alive === 0) failures.push('all threads finished before the end');
 //       リスト「osamepurinフェス開催中！」を globals から削除したことで G のキーが
 //       減りハッシュ入力が変わったのみ。Title script1 の表示分岐も削除。
 //       penLines/stamps は不変で、ゲーム挙動への影響なし。
-const EXPECTED_DIGESTS = { 9000: '65ba91e6', 12000: '3f7fbe3c', 14999: '9302e85a' };
+//       2026-11-24 原作 16.9 へ更新したため再基準化。
+//       新旧 G 状態（frame 14999 のダイジェスト入力）を項目別に全比較し、差分は
+//       次の3点だけであることを確認済み: (1) Bullet_list 初期値 6,123→6,203 件
+//       （先頭レコードの命令が Step→Draw bullet へ変更を含む）、(2) Blocked_player
+//       先頭のクラウド由来 ID 文字列（CLOUD 初期スナップショットの差）、
+//       (3) Version_name "v16.8"→"v16.9"。penLines 5,308,362 / stamps 1,935,089 /
+//       All 14,974 / threads 34 は 16.8 基準値と完全一致（描画挙動は不変）。
+//       純生成版（蒸留フックなし）の 16.9 起動は Festival 有効の原作挙動になるため
+//       値が異なるが、それは従来どおり蒸留側の意図的乖離によるもの。
+const EXPECTED_DIGESTS = { 9000: '648883ff', 12000: '51648265', 14999: '42afe643' };
 for (const [frame, expected] of Object.entries(EXPECTED_DIGESTS)) {
   if (digests[frame] !== expected) {
     failures.push(`digest mismatch at frame ${frame}: got ${digests[frame]}, expected ${expected}`);

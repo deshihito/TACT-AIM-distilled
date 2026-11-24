@@ -294,11 +294,13 @@ expectEq('bullet: combat record type', G.Combat_data.item(1), 'Damage');
 expectEq('bullet: combat record amount', G.Combat_data.item(4), 40);
 expectEq('bullet: damage consumed', pen.Bullet_damage, '0');
 // シールド吸収: 体力は減らず、シールドとタイマーだけ動く
+// 16.9 で決済冒頭に Shield 上限クランプ（Max_health/4 = 37.5）が入ったため、
+// 吸収前の 50 は 37.5 へ切り下げられ、30 吸収後は 7.5 になる（16.8 では 20）
 drawBulletSetup();
 G.Health = '100'; G.Max_health = '150'; G.Shield = '50';
 pen.Bullet_damage = '30';
 drawBullet();
-expectEq('bullet: shield absorbs', G.Shield, 20);
+expectEq('bullet: shield absorbs', G.Shield, 7.5);
 expectEq('bullet: shield keeps health', G.Health, '100');
 expectEq('bullet: shield timer quirk', G.Health_timer, '450');
 // 死亡: My_hit へ記録し Menu[15]=150、Death レコード

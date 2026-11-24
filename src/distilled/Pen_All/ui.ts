@@ -74,7 +74,7 @@ export class Pen_All_UI extends Pen_All_Draw {
         if (B((!B(equals(this.Drag_touch, ""))))) {
           if (B(equals(this.Mouse_touch, "Inventory weapon"))) {
             if (B((!B(equals(this.Drag_x, ""))))) {
-              this.rt.soundPlay("dd9e476450d39ece7af0777414c13cd7.wav");
+              this.rt.soundPlay("77317fc38b8f78f1799eca90ab2177ec.wav");
               if (B(equals(this.Drag_touch, "Inventory weapon"))) {
                 if (B((!B(equals(G.Inventory_2.item(this.Touch), ""))))) {
                   yield* this.Set_inventory__T1__T2__T3((N(this.Drag_y) - N(1)), G.Inventory_2.item(this.Touch));
@@ -118,7 +118,7 @@ export class Pen_All_UI extends Pen_All_Draw {
       }
       if (B((B((B(equals(this.Clicking, "1")) && B(equals(this.Mouse_touch, "First UI next")))) || B((compare("0", mathop("abs", this.Mouse_wheel)) < 0))))) {
         if (B((compare(G.Menu.item(50), "2") < 0))) {
-          this.rt.soundPlay("3a89da68f158134b2d8d9672d6345026.wav");
+          this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
           G.Menu.replace(50, (N(G.Menu.item(50)) + N(1)));
           if (B(equals(G.Menu.item(50), "2"))) {
             if (B((B((compare(this.Starter.item((N(this.Starter.length) - N(1))), "4") < 0)) && B((compare(this.Starter.item("last"), (N(this.Starter.itemNum("")) + N(4))) < 0))))) {
@@ -160,7 +160,7 @@ export class Pen_All_UI extends Pen_All_Draw {
           // スポーン確定: ワープ先へ移動してリスポーン扱い（体力・記録リセット）
           if (B(equals(this.Mouse_touch, "Spawn area"))) {
             if (B((compare(G.Menu.item(92), "0") < 0))) {
-              this.rt.soundPlay("ca59bd66b9a2dd04c17bd3658227b194.wav");
+              this.rt.soundPlay("7edfcb8723fa4a5c7fa75b34b019756c.wav");
               this.rt.broadcast(S("Warp"));
               G.X = G.Menu.item(3);
               G.Y = G.Menu.item(4);
@@ -179,12 +179,12 @@ export class Pen_All_UI extends Pen_All_Draw {
           }
           if (B(equals(this.Mouse_touch, "Turret shot"))) {
             if (B(equals(G.Object_trigger, "0000000"))) {
-              this.rt.soundPlay("afa5096b7ff0fdfd493c56f5ac46aed5.wav");
+              this.rt.soundPlay("d4d1282f008d30e72e5c441b5b6861d1.wav");
               G.Object_trigger = this.Touch;
             }
           }
           if (B(S(this.Mouse_touch).toLowerCase().includes(S("Inventory mode").toLowerCase()))) {
-            this.rt.soundPlay("34573c1f70d1d62826c1eefde526d9fd.wav");
+            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
             G.Shield = "0";
             G.Health_timer = "0";
             this.a = letterOf(this.Mouse_touch, S(this.Mouse_touch).length);
@@ -204,12 +204,12 @@ export class Pen_All_UI extends Pen_All_Draw {
           }
           if (B(equals(this.Mouse_touch, "Player profile"))) {
             if (B(equals(G.Menu.item(19), "0"))) {
-              this.rt.soundPlay("3a89da68f158134b2d8d9672d6345026.wav");
+              this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
               G.Menu.replace(19, this.Touch);
             }
           }
           if (B(equals(this.Mouse_touch, "Close profile"))) {
-            this.rt.soundPlay("3a89da68f158134b2d8d9672d6345026.wav");
+            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
             G.Menu.replace(19, "0");
           }
           if (B(equals(this.Mouse_touch, "Mobile stick"))) {
@@ -224,7 +224,7 @@ export class Pen_All_UI extends Pen_All_Draw {
             }
           }
           if (B(equals(this.Mouse_touch, "Mobile on/off"))) {
-            this.rt.soundPlay("34573c1f70d1d62826c1eefde526d9fd.wav");
+            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
             if (B(equals(G.Mobile, "0"))) {
               G.Mobile = "1";
             } else {
@@ -232,7 +232,7 @@ export class Pen_All_UI extends Pen_All_Draw {
             }
           }
           if (B(equals(this.Mouse_touch, "Chat menu"))) {
-            this.rt.soundPlay("3a89da68f158134b2d8d9672d6345026.wav");
+            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
             G.Menu.replace(63, (N(this.Touch) - N(1)));
             G.Menu.replace(91, "0");
           }
@@ -241,7 +241,7 @@ export class Pen_All_UI extends Pen_All_Draw {
             this.Chat = (S(G.Menu.item(63)) + S(this.Touch));
           }
           if (B(equals(this.Mouse_touch, "Chat page"))) {
-            this.rt.soundPlay("3a89da68f158134b2d8d9672d6345026.wav");
+            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
             if (B(equals(G.Menu.item(91), "0"))) {
               G.Menu.replace(91, "1");
             } else {
@@ -256,7 +256,7 @@ export class Pen_All_UI extends Pen_All_Draw {
             }
           }
           if (B(equals(this.Mouse_touch, "Pet page right"))) {
-            this.rt.soundPlay("3a89da68f158134b2d8d9672d6345026.wav");
+            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
             if (B((compare(G.Menu.item(25), (N(G.Menu.item(88)) - N(1))) < 0))) {
               G.Menu.replace(25, (N(G.Menu.item(25)) + N(1)));
               if (B((B((!B(equals(G.Menu.item(89), "0")))) && B(equals((N(G.Menu.item(25)) + N(1)), G.Menu.item(88)))))) {
@@ -267,7 +267,7 @@ export class Pen_All_UI extends Pen_All_Draw {
             }
           }
           if (B(equals(this.Mouse_touch, "Pet page left"))) {
-            this.rt.soundPlay("3a89da68f158134b2d8d9672d6345026.wav");
+            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
             if (B((compare("0", G.Menu.item(25)) < 0))) {
               if (B((B((!B(equals(G.Menu.item(89), "0")))) && B(equals(G.Menu.item(25), G.Menu.item(89)))))) {
                 G.Menu.replace(25, (N(G.Menu.item(88)) - N(2)));
@@ -283,38 +283,38 @@ export class Pen_All_UI extends Pen_All_Draw {
             }
           }
           if (B(equals(this.Mouse_touch, "Pet page button"))) {
-            this.rt.soundPlay("3a89da68f158134b2d8d9672d6345026.wav");
+            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
             G.Menu.replace(25, this.Touch);
           }
           if (B(equals(this.Mouse_touch, "Pet buy"))) {
-            this.rt.soundPlay("d3d5c269f9e37590ac35c76640452f6d.wav");
+            this.rt.soundPlay("b05e2939fcd2f2fb2a5eee8402013191.wav");
             G.Money = N(G.Money) + N((N(0) - N(G.Pet_data.item((N((N(G.Menu.item(25)) * N(10))) + N(2))))));
             G.Pet_data.replace((N((N(G.Menu.item(25)) * N(10))) + N(3)), "1");
           }
           if (B(equals(this.Mouse_touch, "Pet remove"))) {
-            this.rt.soundPlay("34573c1f70d1d62826c1eefde526d9fd.wav");
+            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
             G.Select_pet = "-1";
           }
           if (B(equals(this.Mouse_touch, "Pet set"))) {
-            this.rt.soundPlay("34573c1f70d1d62826c1eefde526d9fd.wav");
+            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
             G.Select_pet = G.Menu.item(25);
           }
           if (B(equals(this.Mouse_touch, "Computer right"))) {
-            this.rt.soundPlay("3a89da68f158134b2d8d9672d6345026.wav");
+            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
             G.Menu.replace(96, (N(G.Menu.item(96)) + N(1)));
             if (B((compare("4", G.Menu.item(96)) < 0))) {
               G.Menu.replace(96, "0");
             }
           }
           if (B(equals(this.Mouse_touch, "Computer left"))) {
-            this.rt.soundPlay("3a89da68f158134b2d8d9672d6345026.wav");
+            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
             G.Menu.replace(96, (N(G.Menu.item(96)) - N(1)));
             if (B((compare(G.Menu.item(96), "0") < 0))) {
               G.Menu.replace(96, "4");
             }
           }
           if (B(equals(this.Mouse_touch, "First UI weapon"))) {
-            this.rt.soundPlay("34573c1f70d1d62826c1eefde526d9fd.wav");
+            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
             if (B((compare(this.Touch, this.Starter.itemNum("")) < 0))) {
               this.Starter.replace((N(this.Starter.length) - N(1)), this.Touch);
             } else {
@@ -322,11 +322,11 @@ export class Pen_All_UI extends Pen_All_Draw {
             }
           }
           if (B(equals(this.Mouse_touch, "Character info start"))) {
-            this.rt.soundPlay("3a89da68f158134b2d8d9672d6345026.wav");
+            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
             G.Menu.replace(76, "1");
           }
           if (B(equals(this.Mouse_touch, "Character info"))) {
-            this.rt.soundPlay("3a89da68f158134b2d8d9672d6345026.wav");
+            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
             if (B((compare("0", this.rt.mouse.x) < 0))) {
               G.Menu.replace(76, (N(G.Menu.item(76)) + N(1)));
             } else {
@@ -340,7 +340,7 @@ export class Pen_All_UI extends Pen_All_Draw {
             }
           }
           if (B(equals(this.Mouse_touch, "Character change page"))) {
-            this.rt.soundPlay("3a89da68f158134b2d8d9672d6345026.wav");
+            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
             if (B(equals(G.Menu.item(25), "1"))) {
               G.Menu.replace(25, "2");
             } else {
@@ -348,7 +348,7 @@ export class Pen_All_UI extends Pen_All_Draw {
             }
           }
           if (B(equals(this.Mouse_touch, "Character special skin"))) {
-            this.rt.soundPlay("34573c1f70d1d62826c1eefde526d9fd.wav");
+            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
             if (B(equals(G.Special_skin, "0"))) {
               G.Special_skin = "1";
             } else {
@@ -356,7 +356,7 @@ export class Pen_All_UI extends Pen_All_Draw {
             }
           }
           if (B(equals(this.Mouse_touch, "Character set"))) {
-            this.rt.soundPlay("34573c1f70d1d62826c1eefde526d9fd.wav");
+            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
             G.Character = (N((N(this.Touch) / N(10))) * N(15));
             G.Special_skin = "0";
             G.Shield = "0";
@@ -373,7 +373,7 @@ export class Pen_All_UI extends Pen_All_Draw {
                 this.Temp1 = (N(G.Money) + N(1));
               }
               if (B((compare(this.Touch, this.Temp1) < 0))) {
-                this.rt.soundPlay("d3d5c269f9e37590ac35c76640452f6d.wav");
+                this.rt.soundPlay("b05e2939fcd2f2fb2a5eee8402013191.wav");
                 if (B(equals(G.Menu.item(19), "6"))) {
                   G.Tektite = N(G.Tektite) + N((N(0) - N(this.Touch)));
                 } else {
@@ -388,7 +388,7 @@ export class Pen_All_UI extends Pen_All_Draw {
           // 装備中（Inventory_2 に同名がある）なら 6 フィールドを消して外し、
           // 未装備なら this.c に名前を置いて Set weapon で装備する
           if (B(equals(this.Mouse_touch, "Shop set"))) {
-            this.rt.soundPlay("34573c1f70d1d62826c1eefde526d9fd.wav");
+            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
             this.a = G.Shop_menu.item(G.Menu.item(26));
             if (B(G.Inventory_2.contains(this.a))) {
               this.a = G.Inventory_2.itemNum(this.a);
@@ -408,14 +408,14 @@ export class Pen_All_UI extends Pen_All_Draw {
             G.Menu.replace(34, G.Menu.item(28));
           }
           if (B(equals(this.Mouse_touch, "Shop weapon"))) {
-            this.rt.soundPlay("34573c1f70d1d62826c1eefde526d9fd.wav");
+            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
             G.Menu.replace(26, this.Touch);
           }
           // ページ切替: ページ番号を Touch に変えた後、そのページの先頭項目を
           // Menu[26]/[27] にそろえる。先頭の探し方は武器店（"1"）が Shop_menu 先頭から
           // "Bomb" までの "" の数、サブ店は "Bomb" 以降の "" の数で数える
           if (B(equals(this.Mouse_touch, "Shop page button"))) {
-            this.rt.soundPlay("3a89da68f158134b2d8d9672d6345026.wav");
+            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
             G.Menu.replace(25, this.Touch);
             if (B(equals(G.Menu.item(19), "1"))) {
               this.a = "0";
@@ -450,7 +450,7 @@ export class Pen_All_UI extends Pen_All_Draw {
             G.Menu.replace(28, "0");
           }
           if (B((B(equals(this.Mouse_touch, "Shop page right")) || B(equals(this.Mouse_touch, "Shop page left"))))) {
-            this.rt.soundPlay("3a89da68f158134b2d8d9672d6345026.wav");
+            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
             // ページ送り（右/左）: 番号を進めて範囲外は巻き戻し（武器店は Menu[29]、
             // サブ店は Menu[30] がページ数）、先頭項目の探し方はページ切替と同じ
             if (B(equals(this.Mouse_touch, "Shop page right"))) {
@@ -511,7 +511,7 @@ export class Pen_All_UI extends Pen_All_Draw {
           // チーム設定の値エンコーディングは bit0=Private、bit1=スキルON。
           // Touch == "1" が自チーム（Team_menu）、それ以外は Menu[42]（他チーム/作成中）
           if (B(equals(this.Mouse_touch, "Turn on team skill"))) {
-            this.rt.soundPlay("6fcd835bc0a7b83947a54e7ce3392b04.wav");
+            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
             if (B(equals(this.Touch, "1"))) {
               if (B(equals(mod(G.Team_menu, 2), "0"))) {
                 G.Team_menu = "2";
@@ -527,7 +527,7 @@ export class Pen_All_UI extends Pen_All_Draw {
             }
           }
           if (B(equals(this.Mouse_touch, "Turn off team skill"))) {
-            this.rt.soundPlay("6fcd835bc0a7b83947a54e7ce3392b04.wav");
+            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
             if (B(equals(this.Touch, "1"))) {
               if (B(equals(mod(G.Team_menu, 2), "0"))) {
                 G.Team_menu = "0";
@@ -543,7 +543,7 @@ export class Pen_All_UI extends Pen_All_Draw {
             }
           }
           if (B(equals(this.Mouse_touch, "Change team type"))) {
-            this.rt.soundPlay("6fcd835bc0a7b83947a54e7ce3392b04.wav");
+            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
             if (B(equals(this.Touch, "1"))) {
               if (B((compare(G.Team_menu, "2") < 0))) {
                 if (B(equals(mod(G.Team_menu, 2), "0"))) {
@@ -575,15 +575,15 @@ export class Pen_All_UI extends Pen_All_Draw {
             }
           }
           if (B((B(equals(this.Mouse_touch, "About team")) || B(equals(this.Mouse_touch, "Change color"))))) {
-            this.rt.soundPlay("6fcd835bc0a7b83947a54e7ce3392b04.wav");
+            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
             G.Menu.replace(40, this.Touch);
           }
           if (B(equals(this.Mouse_touch, "Back team"))) {
-            this.rt.soundPlay("6fcd835bc0a7b83947a54e7ce3392b04.wav");
+            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
             G.Menu.replace(40, "0");
           }
           if (B(equals(this.Mouse_touch, "Make team"))) {
-            this.rt.soundPlay("6fcd835bc0a7b83947a54e7ce3392b04.wav");
+            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
             G.Team_color = G.Menu.item(40);
             G.Team_menu = G.Menu.item(42);
             G.Menu.replace(40, "0");
@@ -591,9 +591,9 @@ export class Pen_All_UI extends Pen_All_Draw {
           }
           if (B((B(equals(this.Mouse_touch, "Join team")) || B(equals(this.Mouse_touch, "Confirm invitation"))))) {
             if (B(equals(this.Mouse_touch, "Join team"))) {
-              this.rt.soundPlay("6fcd835bc0a7b83947a54e7ce3392b04.wav");
+              this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
             } else {
-              this.rt.soundPlay("3a89da68f158134b2d8d9672d6345026.wav");
+              this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
             }
             G.Team_ID = G.CLOUD.item((N(this.Touch) + N(11)));
             G.Team_color = G.CLOUD.item((N(this.Touch) + N(27)));
@@ -601,16 +601,16 @@ export class Pen_All_UI extends Pen_All_Draw {
             G.Menu.replace(112, "0");
           }
           if (B(equals(this.Mouse_touch, "Send invitation"))) {
-            this.rt.soundPlay("0bf59908f1bb1b945feca0669f19dbb1.wav");
+            this.rt.soundPlay("edf0e0878677104c978aac619e9589e9.wav");
             G.Menu.replace(111, G.Menu.item(19));
           }
           if (B(equals(this.Mouse_touch, "Ignore invitation"))) {
-            this.rt.soundPlay("3a89da68f158134b2d8d9672d6345026.wav");
+            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
             G.Ignored_invitation.add(G.Menu.item(112));
             G.Menu.replace(112, "0");
           }
           if (B(equals(this.Mouse_touch, "Leave team"))) {
-            this.rt.soundPlay("6fcd835bc0a7b83947a54e7ce3392b04.wav");
+            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
             G.Team_ID = G.ID;
             G.Team_color = "0";
             G.Menu.replace(40, "0");
@@ -618,7 +618,7 @@ export class Pen_All_UI extends Pen_All_Draw {
           // 作成開始: チーム一覧（5 件組）のリーダー行から各チームのカラー
           // （相手レコード field 27）を Temp1_2 に印し、空いている最初のカラーを Menu[40] へ
           if (B(equals(this.Mouse_touch, "New team"))) {
-            this.rt.soundPlay("6fcd835bc0a7b83947a54e7ce3392b04.wav");
+            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
             this.Temp1_2.deleteAll();
             for (let i = 0; i < 8; i++) {
               this.Temp1_2.add("0");
@@ -635,20 +635,20 @@ export class Pen_All_UI extends Pen_All_Draw {
             G.Menu.replace(40, this.Temp1_2.itemNum("0"));
           }
           if (B(equals(this.Mouse_touch, "Red team"))) {
-            this.rt.soundPlay("6fcd835bc0a7b83947a54e7ce3392b04.wav");
+            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
             G.TEAMMODE_2.replace(6, "1");
           }
           if (B(equals(this.Mouse_touch, "Blue team"))) {
-            this.rt.soundPlay("6fcd835bc0a7b83947a54e7ce3392b04.wav");
+            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
             G.TEAMMODE_2.replace(6, "2");
           }
           if (B(equals(this.Mouse_touch, "Report player"))) {
-            this.rt.soundPlay("34573c1f70d1d62826c1eefde526d9fd.wav");
+            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
             G.Menu.replace(85, G.Menu.item(16));
           }
           // ブロック切替: Menu[85] が "0000" なら対象（Menu[16]）を入れ、他は "0000" に戻す
           if (B(equals(this.Mouse_touch, "Player block"))) {
-            this.rt.soundPlay("34573c1f70d1d62826c1eefde526d9fd.wav");
+            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
             if (B(equals(G.Menu.item(85), "0000"))) {
               G.Menu.replace(85, G.Menu.item(16));
             } else {

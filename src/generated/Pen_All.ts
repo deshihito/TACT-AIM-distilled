@@ -77,7 +77,7 @@ export class Pen_All extends Sprite {
   Clicking: any = 0;
   IDX: any = 18;
   IDY: any = 99999;
-  Mouse_wheel: any = "-1";
+  Mouse_wheel: any = -1;
   FPS_counter: any = 15;
   Hold_click: any = 0;
   d: any = 94;
@@ -154,1198 +154,1178 @@ export class Pen_All extends Sprite {
   Player_wall = new SList(["-2/-2", "-2/-3", "2/-2", "2/-3", "-6/-3", "-6/-2", "2/3", "2/4", "-2/3", "-2/4", "-6/4", "-6/3", "8/1", "1/-4", "0/-4", "-1/-4", "-2/-4", "7/2", "6/2", "2/2", "1/4", "0/4", "-1/4", "-2/2", "-3/4", "-4/4", "-5/4", "-6/2", "-6/-4", "-5/-4", "-4/-4", "-3/-4", "5/2", "-13/2", "-13/-1", "-13/-2", "-13/-3", "-6/-5", "-6/-6", "-13/-5", "-13/-4", "5/4", "-13/9", "-13/8", "-13/7", "-13/5", "-13/4", "-11/2", "-12/2", "6/4", "8/4", "8/5", "8/6", "8/7", "8/8", "8/9", "8/12", "4/12", "3/12", "2/12", "0/12", "1/12", "-5/12", "-13/12", "-13/11", "8/11", "8/-4", "8/-5", "8/-6", "8/-7", "8/-8", "8/-9", "8/-10", "7/-10", "6/-10", "5/-10", "4/-10", "3/-10", "2/-10", "1/-10", "0/-10", "-1/-10", "-2/-10", "-3/-10", "-4/-10", "-5/-10", "-6/-10", "-7/-10", "-8/-10", "-9/-10", "-6/-7", "-5/-7", "-4/-7", "-13/-6", "-13/-7", "-13/-10", "-12/-10", "-11/-10", "-10/-10", "-10/-4", "-9/-4", "-9/-5", "-10/-5", "-15/0", "-15/1", "-15/2", "-15/3", "-15/4", "-14/4", "-13/0", "-14/0", "3/4", "4/4", "-15/-1", "-15/-2", "-15/-3", "-15/-4", "-15/-5", "-15/-6", "-15/-7", "-14/-6", "-14/-5", "-14/-4", "-14/-3", "-14/-2", "-14/-1", "-14/-10", "-15/-10", "-16/-10", "-17/-10", "-18/-10", "-19/-10", "-20/-10", "-21/-10", "-22/-10", "-23/-10", "-24/-10", "-25/-10", "-26/-10", "-27/-10", "-28/-10", "-29/-10", "-29/-9", "-22/-7", "-23/-7", "-21/-7", "-29/-8", "-29/-7", "-29/-6", "-29/-5", "-29/-4", "-29/-3", "-29/-2", "-29/-1", "-29/0", "-29/1", "-29/2", "-29/3", "-29/4", "-29/5", "-29/6", "-29/7", "-29/8", "-29/10", "-29/9", "-29/11", "-29/12", "-28/12", "-27/12", "-26/12", "-25/12", "-24/12", "-23/12", "-22/12", "-21/12", "-20/12", "-19/12", "-18/12", "-16/12", "-17/12", "-15/12", "-15/11", "-15/10", "-15/9", "-15/8", "-15/7", "-15/6", "-15/5", "-14/5", "-14/6", "-14/7", "-14/8", "-14/9", "-14/10", "-14/11", "-14/12", "-17/1", "-22/1", "-23/9", "-22/9", "-21/9", "-27/1", "-25/-3", "-19/-3", "-19/5", "-25/5", "-7/4", "-7/3", "-8/3", "-10/3", "-10/4", "-12/4", "5/8", "5/7", "2/5", "-15/-9", "-14/-7", "8/0", "8/-3", "-26/1", "-18/1", "-15/-8", "-8/2", "-9/2", "-10/2", "-7/2", "8/-2", "-9/-6", "-9/-3", "-4/12", "-6/12", "-7/12", "7/12", "5/12", "-12/12", "5/-2", "7/0", "6/-2", "7/-2", "6/-4", "7/-4", "7/-3", "6/-3", "-9/-2", "-10/-2", "2/-4", "5/-6", "6/-6", "7/-6", "7/-5", "-5/-5", "-10/-3", "1/10", "8/2", "8/3", "1/11", "0/8", "-11/12", "-10/12", "-8/12", "-9/4", "-8/4", "-9/3", "-9/12", "-13/6", "-13/10", "6/12", "8/10", "5/-4", "8/-1", "-1/12", "-2/12", "-3/12", "7/11", "-2/-2", "-2/-3", "2/-2", "2/-3", "-6/-3", "-6/-2", "2/3", "2/4", "-2/3", "-2/4", "-6/4", "-6/3", "8/1", "1/-4", "0/-4", "-1/-4", "-2/-4", "7/2", "6/2", "2/2", "1/4", "0/4", "-1/4", "-2/2", "-3/4", "-4/4", "-5/4", "-6/2", "-6/-4", "-5/-4", "-4/-4", "-3/-4", "5/2", "-13/2", "-13/-1", "-13/-2", "-13/-3", "-6/-5", "-6/-6", "-13/-5", "-13/-4", "5/4", "-13/9", "-13/8", "-13/7", "-13/5", "-13/4", "-11/2", "-12/2", "6/4", "8/4", "8/5", "8/6", "8/7", "8/8", "8/9", "8/12", "4/12", "3/12", "2/12", "0/12", "1/12", "-5/12", "-13/12", "-13/11", "8/11", "8/-4", "8/-5", "8/-6", "8/-7", "8/-8", "8/-9", "8/-10", "7/-10", "6/-10", "5/-10", "4/-10", "3/-10", "2/-10", "1/-10", "0/-10", "-1/-10", "-2/-10", "-3/-10", "-4/-10", "-5/-10", "-6/-10", "-7/-10", "-8/-10", "-9/-10", "-6/-7", "-5/-7", "-4/-7", "-13/-6", "-13/-7", "-13/-10", "-12/-10", "-11/-10", "-10/-10", "-10/-4", "-9/-4", "-9/-5", "-10/-5", "-15/0", "-15/1", "-15/2", "-15/3", "-15/4", "-14/4", "-13/0", "-14/0", "3/4", "4/4", "-15/-1", "-15/-2", "-15/-3", "-15/-4", "-15/-5", "-15/-6", "-15/-7", "-14/-6", "-14/-5", "-14/-4", "-14/-3", "-14/-2", "-14/-1", "-14/-10", "-15/-10", "-16/-10", "-17/-10", "-18/-10", "-19/-10", "-20/-10", "-21/-10", "-22/-10", "-23/-10", "-24/-10", "-25/-10", "-26/-10", "-27/-10", "-28/-10", "-29/-10", "-29/-9", "-22/-7", "-23/-7", "-21/-7", "-29/-8", "-29/-7", "-29/-6", "-29/-5", "-29/-4", "-29/-3", "-29/-2", "-29/-1", "-29/0", "-29/1", "-29/2", "-29/3", "-29/4", "-29/5", "-29/6", "-29/7", "-29/8", "-29/10", "-29/9", "-29/11", "-29/12", "-28/12", "-27/12", "-26/12", "-25/12", "-24/12", "-23/12", "-22/12", "-21/12", "-20/12", "-19/12", "-18/12", "-16/12", "-17/12", "-15/12", "-15/11", "-15/10", "-15/9", "-15/8", "-15/7", "-15/6", "-15/5", "-14/5", "-14/6", "-14/7", "-14/8", "-14/9", "-14/10", "-14/11", "-14/12", "-17/1", "-22/1", "-23/9", "-22/9", "-21/9", "-27/1", "-25/-3", "-19/-3", "-19/5", "-25/5", "-7/4", "-7/3", "-8/3", "-10/3", "-10/4", "-12/4", "5/8", "5/7", "2/5", "-15/-9", "-14/-7", "8/0", "8/-3", "-26/1", "-18/1", "-15/-8", "-8/2", "-9/2", "-10/2", "-7/2", "8/-2", "-9/-6", "-9/-3", "-4/12", "-6/12", "-7/12", "7/12", "5/12", "-12/12", "5/-2", "7/0", "6/-2", "7/-2", "6/-4", "7/-4", "7/-3", "6/-3", "-9/-2", "-10/-2", "2/-4", "5/-6", "6/-6", "7/-6", "7/-5", "-5/-5", "-10/-3", "1/10", "8/2", "8/3", "1/11", "0/8", "-11/12", "-10/12", "-8/12", "-9/4", "-8/4", "-9/3", "-9/12", "-13/6", "-13/10", "6/12", "8/10", "5/-4", "8/-1", "-1/12", "-2/12", "-3/12", "-2/-2", "-2/-3", "2/-2", "2/-3", "-6/-3", "-6/-2", "2/3", "2/4", "-2/3", "-2/4", "-6/4", "-6/3", "8/1", "1/-4", "0/-4", "-1/-4", "-2/-4", "7/2", "6/2", "2/2", "1/4", "0/4", "-1/4", "-2/2", "-3/4", "-4/4", "-5/4", "-6/2", "-6/-4", "-5/-4", "-4/-4", "-3/-4", "5/2", "-13/2", "-13/-1", "-13/-2", "-13/-3", "-6/-5", "-6/-6", "-13/-5", "-13/-4", "5/4", "-13/9", "-13/8", "-13/7", "-13/5", "-13/4", "-11/2", "-12/2", "6/4", "8/4", "8/5", "8/6", "8/7", "8/8", "8/9", "8/12", "4/12", "3/12", "2/12", "0/12", "1/12", "-1/12", "-2/12", "-5/12", "-13/12", "-13/11", "8/11", "8/-4", "8/-5", "8/-6", "8/-7", "8/-8", "8/-9", "8/-10", "7/-10", "6/-10", "5/-10", "4/-10", "3/-10", "2/-10", "1/-10", "0/-10", "-1/-10", "-2/-10", "-3/-10", "-4/-10", "-5/-10", "-6/-10", "-7/-10", "-8/-10", "-9/-10", "-6/-7", "-5/-7", "-4/-7", "-13/-6", "-13/-7", "-13/-10", "-12/-10", "-11/-10", "-10/-10", "-10/-4", "-9/-4", "-9/-5", "-10/-5", "-15/0", "-15/1", "-15/2", "-15/3", "-15/4", "-14/4", "-13/0", "-14/0", "3/4", "4/4", "-15/-1", "-15/-2", "-15/-3", "-15/-4", "-15/-5", "-15/-6", "-15/-7", "-14/-6", "-14/-5", "-14/-4", "-14/-3", "-14/-2", "-14/-1", "-14/-10", "-15/-10", "-16/-10", "-17/-10", "-18/-10", "-19/-10", "-20/-10", "-21/-10", "-22/-10", "-23/-10", "-24/-10", "-25/-10", "-26/-10", "-27/-10", "-28/-10", "-29/-10", "-29/-9", "-22/-7", "-23/-7", "-21/-7", "-29/-8", "-29/-7", "-29/-6", "-29/-5", "-29/-4", "-29/-3", "-29/-2", "-29/-1", "-29/0", "-29/1", "-29/2", "-29/3", "-29/4", "-29/5", "-29/6", "-29/7", "-29/8", "-29/10", "-29/9", "-29/11", "-29/12", "-28/12", "-27/12", "-26/12", "-25/12", "-24/12", "-23/12", "-22/12", "-21/12", "-20/12", "-19/12", "-18/12", "-16/12", "-17/12", "-15/12", "-15/11", "-15/10", "-15/9", "-15/8", "-15/7", "-15/6", "-15/5", "-14/5", "-14/6", "-14/7", "-14/8", "-14/9", "-14/10", "-14/11", "-14/12", "-17/1", "-22/1", "-23/9", "-22/9", "-21/9", "-27/1", "-25/-3", "-19/-3", "-19/5", "-25/5", "-7/4", "-7/3", "-8/3", "-10/3", "-10/4", "-12/4", "4/8", "5/8", "5/7", "2/5", "-15/-9", "93/0", "93/1", "93/2", "-14/-7", "8/0", "8/-3", "-26/1", "-18/1", "-15/-8", "-8/2", "-9/2", "-10/2", "-7/2", "8/-2", "35/4", "35/-4", "35/-10", "35/-6", "35/-11", "35/5", "93/-9", "93/-10", "93/-12", "-9/-6", "-9/-3", "-3/12", "-4/12", "-6/12", "-7/12", "7/12", "5/12", "-12/12", "5/-2", "7/0", "6/-2", "7/-2", "6/-4", "7/-4", "7/-3", "6/-3", "-9/-2", "-10/-2", "2/-4", "5/-6", "6/-6", "7/-6", "7/-5", "-5/-5", "-10/-3", "1/10", "35/2", "35/-5", "8/2", "8/3", "35/3", "93/-11", "1/11", "0/8", "-11/12", "-10/12", "-8/12", "-9/4", "-8/4", "-9/3", "-9/12", "-13/6", "-13/10", "6/12", "8/10", "5/-4", "8/-1", "35/-3", "35/-12", "35/-13", "35/-14", "35/-15", "35/-16", "35/-17", "35/-18", "93/-8", "93/-7", "93/-5", "93/-6", "93/3", "93/4", "93/6", "93/5", "93/7", "93/8", "93/9", "93/10", "93/11", "93/12", "93/13", "93/14", "93/15", "93/16", "35/-19", "35/-20", "36/-20", "37/-20", "61/-20", "64/-20", "63/-20", "62/-20", "60/-20", "59/-20", "58/-20", "57/-20", "56/-20", "44/-20", "43/-20", "42/-20", "41/-20", "40/-20", "39/-20", "38/-20", "52/20", "54/20", "55/20", "56/20", "58/20", "59/20", "60/20", "62/20", "64/20", "65/20", "67/20", "68/20", "80/20", "76/20", "75/20", "51/20", "53/20", "57/20", "61/20", "63/20", "66/20", "69/20", "77/20", "78/20", "79/20", "81/20", "81/-20", "80/-20", "78/-20", "77/-20", "72/-20", "71/-20", "67/-20", "66/-20", "65/-20", "68/-20", "73/-20", "70/-20", "69/-20", "79/-20", "59/-3", "61/-5", "67/-5", "69/-3", "69/3", "67/5", "61/5", "59/3", "58/-7", "57/-7", "57/-6", "57/-5", "57/-4", "57/-3", "59/-7", "61/-7", "60/-7", "57/3", "57/5", "57/6", "57/4", "59/7", "61/7", "60/7", "58/7", "67/7", "68/7", "69/7", "70/7", "71/7", "71/6", "71/4", "71/3", "71/5", "71/-3", "71/-4", "71/-5", "70/-7", "71/-6", "69/-7", "67/-7", "68/-7", "68/-5", "68/-4", "69/-4", "59/-4", "60/-4", "60/-5", "59/4", "60/4", "60/5", "68/5", "68/4", "69/4", "69/-13", "67/-18", "69/-18", "65/-18", "69/-12", "62/-18", "68/-18", "66/-18", "70/-18", "64/-18", "62/-19", "57/-14", "56/-15", "56/-14", "57/-13", "56/-13", "61/-19", "60/-18", "58/-15", "61/-18", "59/-17", "60/-17", "59/-16", "58/-16", "57/-15", "52/-13", "52/-14", "52/-18", "52/-17", "53/-18", "56/-18", "54/-18", "55/-18", "56/-19", "45/-20", "45/-19", "45/-18", "37/-10", "36/-10", "38/-10", "38/-9", "45/-17", "46/-17", "47/-17", "48/-17", "48/-14", "49/-14", "49/-13", "50/-13", "51/-13", "38/-6", "38/-8", "38/-7", "39/-16", "41/-16", "40/-16", "39/-14", "39/-15", "40/-15", "39/-10", "41/-10", "40/-10", "45/-14", "47/-14", "48/-15", "48/-16", "52/-15", "52/-16", "49/-17", "50/-17", "46/-14", "35/-7", "35/-9", "35/-8", "36/-3", "39/-6", "39/-3", "39/-5", "39/-4", "36/-2", "36/-1", "36/0", "36/1", "37/1", "52/-5", "50/-7", "48/-7", "52/-4", "52/-3", "49/-4", "51/-6", "49/-7", "47/-7", "46/-7", "45/-7", "48/-3", "45/-6", "47/-3", "40/-4", "44/-6", "46/-3", "45/-3", "44/-3", "40/1", "46/9", "43/12", "48/7", "47/8", "48/8", "47/7", "50/4", "51/5", "40/5", "39/5", "38/5", "36/5", "37/5", "35/1", "40/6", "40/8", "40/9", "40/10", "39/10", "39/11", "38/12", "38/11", "38/13", "38/15", "38/17", "38/14", "38/16", "40/17", "39/17", "41/17", "42/17", "43/17", "44/17", "44/16", "45/15", "45/16", "46/15", "47/15", "48/15", "49/15", "49/16", "49/17", "50/17", "51/18", "51/17", "51/19", "38/1", "39/1", "70/-13", "70/-12", "55/16", "55/14", "55/15", "56/16", "55/12", "56/12", "57/12", "57/13", "57/14", "57/16", "58/16", "59/16", "60/16", "61/14", "62/14", "62/16", "66/16", "66/14", "70/14", "70/16", "69/16", "71/14", "71/16", "72/16", "72/14", "73/14", "69/17", "60/14", "59/14", "58/14", "68/14", "67/14", "69/14", "71/-7", "57/7", "75/16", "75/14", "74/18", "74/20", "84/16", "82/20", "84/18", "85/16", "86/16", "86/19", "84/20", "83/20", "85/20", "86/20", "86/18", "87/18", "88/17", "88/18", "88/16", "89/16", "90/16", "91/16", "92/16", "89/12", "89/11", "86/14", "87/14", "81/18", "80/18", "79/18", "82/18", "66/15", "86/15", "78/18", "77/18", "83/18", "84/17", "76/18", "74/17", "74/16", "73/16", "73/20", "72/20", "71/20", "70/20", "69/19", "74/19", "74/14", "82/3", "78/7", "86/3", "87/3", "88/3", "89/4", "89/5", "89/6", "78/11", "81/14", "80/14", "78/13", "78/12", "79/14", "88/14", "89/13", "78/6", "78/5", "78/4", "79/3", "80/3", "81/3", "80/5", "81/5", "80/6", "87/12", "87/5", "80/12", "78/14", "89/14", "89/3", "81/-3", "78/-6", "79/-7", "79/-6", "79/-5", "80/-4", "82/-4", "81/-4", "79/-4", "86/-4", "83/-4", "84/-4", "85/-4", "82/-8", "82/-9", "82/-10", "84/-11", "85/-11", "83/-11", "89/-3", "89/-4", "90/-2", "91/-1", "92/0", "92/-1", "91/-2", "90/-3", "73/-19", "74/-19", "76/-19", "75/-19", "77/-19", "81/-19", "81/-18", "81/-17", "81/-15", "81/-16", "83/-15", "82/-15", "84/-15", "86/-15", "85/-15", "87/-15", "88/-15", "90/-15", "89/-15", "90/-14", "90/-13", "90/-12", "91/-12", "92/-12", "93/-1", "93/-2", "93/-3", "93/-4", "76/-15", "75/-15", "77/-12", "76/-12", "77/-14", "77/-13", "75/-13", "75/-14", "76/-13", "76/-14", "78/3", "51/4", "69/18", "85/-8", "84/9", "42/-13", "43/6", "40/7", "7/11", "7/11", "67/-13", "68/-14", "69/-14", "70/-14", "68/-13", "51/-7", "52/-6", "49/-3", "48/-4", "46/8", "45/9", "47/9", "46/10", "44/12", "45/11", "44/10", "43/11", "43/13", "42/13", "42/12", "82/-7", "78/-7", "82/-3", "82/-11", "86/-11"]);
   Gimmick_wall = new SList(["-11/12", "-8/12", "-9/4", "-13/6", "-13/10", "6/12", "8/10", "-1/12", "-2/12", "-3/12", "-11/12", "-8/12", "-9/4", "-13/6", "-13/10", "6/12", "8/10", "-1/12", "-2/12", "-3/12", "-11/12", "-8/12", "-9/4", "-13/6", "-13/10", "6/12", "8/10", "67/-18", "69/-18", "65/-18", "62/-19", "57/-14", "40/-16", "39/-15", "47/-14", "37/1", "51/-6", "49/-7", "46/9", "43/12", "48/7", "71/-7", "57/7", "66/15", "86/15", "74/17", "87/12", "87/5", "80/12", "78/14", "89/14", "89/3", "79/-4", "92/-1", "91/-2", "90/-3", "76/-13", "76/-14", "78/3", "51/4", "69/18", "40/7"]);
   Quick_chat = new SList([13, 14, "04", 15]);
+  Creator = new SList(["uk-300", "kz-104", "urukazu", "Takomaru-s", "011208tree", "TACT-AIM", "Nichium"]);
 
   constructor(rt: Runtime) {
     super(rt, "Pen/All");
     this.costumes = [
-      { name: "Font a", assetFile: "70c02be05859b3b9fd4d4b85d9debd02.svg", rotationCenterX: 24.999999999999886, rotationCenterY: 25 },
-      { name: "Font b", assetFile: "9f21b99dbc32e697ac9a981ed859e435.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font c", assetFile: "4fbb53a4c6e4174ee99ddf2bc4f2e31d.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font d", assetFile: "5ee82ec80e483da2f9a129e593747ac7.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font e", assetFile: "34f5024a3fee427303446fc09de1ad2d.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font f", assetFile: "79826a63a3d15c77497b60ade419ac49.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font g", assetFile: "0369545839f76cc1ec847d2bd1811659.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font h", assetFile: "53d1108a2ca2de7ff9f0ec45b4043988.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font i", assetFile: "3dd6493feb32678a5196f55ba1522b36.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font j", assetFile: "28eb590a5e5dc289824b5dc84ddb35f3.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font k", assetFile: "7049b2766da070b963d6c18c843359b3.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font l", assetFile: "aa006e4296ca9a5c105e95a74fbf20a8.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font m", assetFile: "5a530d2821de3eb76f137c09dacee728.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font n", assetFile: "b8c24aa67e703a40a973cdfae9a07f16.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font o", assetFile: "bdab1fd622cb908a9de34c0abb07262e.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font p", assetFile: "e2cf4d4c4c2403b5791e9a9f8450c2f2.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font q", assetFile: "bbc5474517c0fa3776f389b7fa597b6e.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font r", assetFile: "b401698216f9b52299dd388c540c5a6a.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font s", assetFile: "3b11572aac3127fe792aab2cb1d4f43e.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font t", assetFile: "7075dd0bcf783cf2be105917d3e47704.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font u", assetFile: "f9bf5dbbd918a0045961831c78146276.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font v", assetFile: "bb0d254ab4bf4efa8fca2001d886ebb2.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font w", assetFile: "7973e9d822cd6416fe52fb76d147c1da.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font x", assetFile: "6e46e364be393321821e7480e072a20e.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font y", assetFile: "6c3dd9ac0aaf2bd85fa6fd06974b8b92.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font z", assetFile: "fd92662de63e196d7678d1c70c8b140e.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font A", assetFile: "e77dcfa6830fa4a2834cfcb5824d2cff.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font B", assetFile: "a5a9f08bc730fb2ecbfb922bd8faac47.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font C", assetFile: "940ac0b1f9ec3b2c727b394fac904929.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font D", assetFile: "05d0074dd3a817016ea6ee98a9577b0c.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font E", assetFile: "e5c018afce4bb1fe5de48adaefaa4ce1.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font F", assetFile: "14481e62a5a218b0cf4d2606ca053c30.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font G", assetFile: "73111d20ae2a6681c46ec73a77820fda.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font H", assetFile: "036bf88764e314e7394e6dffe2778d18.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font I", assetFile: "9c339006fbaf3283938281fe4748e9de.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font J", assetFile: "80e55839baa0c4df4920104644882648.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font K", assetFile: "c53afb5b4a14b2307e7a251a35d6f44a.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font L", assetFile: "90d75ac928a34ca16016fd1f2ae76161.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font M", assetFile: "3c2e75b386e39ca0fb228cecba497821.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font N", assetFile: "221294422d3c5de7795bcbec0ddab311.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font O", assetFile: "dec7bf88772e17626e98b6e5a1ed4002.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font P", assetFile: "8e011a1fad4d6023341caecc057aacf5.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font Q", assetFile: "59a4698511737515596e1bf728da16c1.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font R", assetFile: "0a6d03800cc5bb1e4919cc7d3f5376c7.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font S", assetFile: "273c2b993c29a946bf2dffc3b7b4f202.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font T", assetFile: "f445a79a3b7ca97c49cad2bd53a77687.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font U", assetFile: "b4d1bd87baeb27863bba41aa70a9a028.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font V", assetFile: "ed54cefe1a3b5abec1806aa7d64793d9.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font W", assetFile: "14ad69f9b9955ca952bad52e0f6561bb.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font X", assetFile: "f7ed77dc7cdd8aac2cac70f6858cf758.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font Y", assetFile: "695699c6ac92ead86e5a92b2a17b4583.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font Z", assetFile: "d957df83001162b2d87c0334fc1af270.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font 0", assetFile: "04f97d9f7e168aa5a9b0cb3b263e8b83.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font 1", assetFile: "2994a34647075548c5425648f2c28852.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font 2", assetFile: "1f321e940872b463c6338533a5eb91bb.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font 3", assetFile: "f18ae36f839035dc9c295b532e824300.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font 4", assetFile: "aaf15a03dde565bac3474426031d3e30.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font 5", assetFile: "fd9158ee255b1557da30a4541a416918.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font 6", assetFile: "b37ef4354ceb5d221111ba1072ae00d1.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font 7", assetFile: "4c88cba4caf090a292689db6988f50ac.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font 8", assetFile: "e85b6f70c629e1330ff99f59069a2767.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font 9", assetFile: "4a31a497be5e9d08b7ed7d502492011b.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font -", assetFile: "36a560e57fe4b6a89bb8af8ddee22225.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font ?", assetFile: "546a17b4b39929e51af5a23100b42478.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font _", assetFile: "2aae8b5c7b2bd4241ecc1fd70691a3dc.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font !", assetFile: "bf84198e5f35da2efc4bbce88b683536.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font #", assetFile: "9b9e2bcbe8e907b316ae079c96a584b1.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font %", assetFile: "e08f20e7399315e3d4863ae54d6d8534.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font &", assetFile: "80b02e37210a59d78d04eed7c826ac5d.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font '", assetFile: "186d758e9aabc25c96e14ebfda48bdae.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font (", assetFile: "4461a4f7d9896310037b15760f8de0f0.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font )", assetFile: "0598726622f12688a059287fdaa50907.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font \"", assetFile: "b1468689af05b173e4d8570d2794ff33.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font @", assetFile: "6824ce2ca0a0813dcd8ede8294433831.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font [", assetFile: "7062bcd9736a06efbde50a05d3484c30.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font ]", assetFile: "6a67d0cf4298e24d02c4acb137bc3a61.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font *", assetFile: "dcba6f58a2890860c0059a020157d095.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font +", assetFile: "27687028731e1cf6babff8151eb3da31.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font ;", assetFile: "cd5eb2e6c7b0e3ff418ee8d06b157aa2.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font :", assetFile: "c22fc317595e27fd78629f8cbca03573.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font ,", assetFile: "4d3ff3c33deadce50a0bc1ae58d630b6.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font .", assetFile: "e1520ce517a1b34653c5c2f15263a9bd.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font /", assetFile: "bd91ca7dcf95b6dd096b40edc8e014fa.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font \\", assetFile: "cb2b2e4a3eb09f0744ef31a2bd5a9486.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font <", assetFile: "6a3716b4c09173ae5d0764dd9a1c2e52.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font >", assetFile: "4d9bcd6d18c4575dd1e113ef1a1fb83b.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font =", assetFile: "192e66499cb0a670d35a4a78801eb670.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Pen", assetFile: "efa1619ec67239448c717a57422130f3.svg", rotationCenterX: 0, rotationCenterY: 0 },
-      { name: "Small", assetFile: "e91a569e73211abfde05e332f53bbc55.svg", rotationCenterX: 265.5495512162164, rotationCenterY: 197.98198364864868 },
-      { name: "Wall", assetFile: "4be7c2148d7fed2bc1a4e926538855f3.svg", rotationCenterX: 24.928572142857178, rotationCenterY: 24.92857214285712 },
-      { name: "Grid wall", assetFile: "9567f7c6b4d1776904f1320a9aa78a27.svg", rotationCenterX: 24.92857166666667, rotationCenterY: 24.92857166666667 },
-      { name: "Shield", assetFile: "eda1bc0bbfe6879ac3217f2e6780b118.svg", rotationCenterX: 24.303570000000065, rotationCenterY: 24.303570000000008 },
-      { name: "Door", assetFile: "3afff584d20280c684d08fc4d6615072.svg", rotationCenterX: 24.928569999999837, rotationCenterY: 24.92856999999995 },
-      { name: "Bush", assetFile: "153e33a73b4a4929ae1fde2177273efb.svg", rotationCenterX: 24.92857142857187, rotationCenterY: 24.92857035714286 },
-      { name: "Mud", assetFile: "1bc26d1bfd0c61a12bc956014d0274ff.svg", rotationCenterX: 24.92857142857187, rotationCenterY: 24.92857035714283 },
-      { name: "Booster", assetFile: "de79fc420cbe3cbc67c16cbf38032d8b.svg", rotationCenterX: 19.845236548284703, rotationCenterY: 14.869627321428652 },
-      { name: "Map pointer", assetFile: "7ef544b13e1d5c4c07c732248e2edf98.svg", rotationCenterX: 25.0173199999999, rotationCenterY: 25.04334245454544 },
-      { name: "PVP manager", assetFile: "fac25ccd95f89cf5eb31a03d14e2e4c5.svg", rotationCenterX: 25.063859999999977, rotationCenterY: 24.996800000000036 },
-      { name: "Spike wall", assetFile: "ad45bca590a1fd2cfffbb712fb82c115.svg", rotationCenterX: 35.357144285714725, rotationCenterY: 35.35714321428574 },
-      { name: "Warp1", assetFile: "cf197e7414501c7e929b1b415952144a.svg", rotationCenterX: 49.85432, rotationCenterY: 49.85432 },
-      { name: "Auto buffer", assetFile: "905d4e68e78524fa6b246ce73dca2b75.svg", rotationCenterX: 24.428544999999986, rotationCenterY: 24.92855499999999 },
-      { name: "Teaming machine", assetFile: "9a2d8cda506e2571f62e835927c15a58.svg", rotationCenterX: 24.928570000000036, rotationCenterY: 24.928570000000036 },
-      { name: "Information base", assetFile: "a9a58a02f0caa3f3f2b08e69ff30a380.svg", rotationCenterX: 24.996800000000007, rotationCenterY: 25.043340000000057 },
-      { name: "Locker", assetFile: "639026d7af722c7823c20d5ae7396229.svg", rotationCenterX: 24.928570000000008, rotationCenterY: 24.928570000000008 },
-      { name: "Minigame hub1", assetFile: "458880cac2bd303e7e62dcaa6120e909.svg", rotationCenterX: 24.996800000000007, rotationCenterY: 25.043340000000057 },
-      { name: "Minigame hub2", assetFile: "54cc95e355d6e19f32dac2cdd19ae799.svg", rotationCenterX: 24.996800000000007, rotationCenterY: 25.043340000000057 },
-      { name: "Record player", assetFile: "cc380ed4cf4fcb94d8a2e396f269fbb7.svg", rotationCenterX: 25.02500137359661, rotationCenterY: 25.02500137359658 },
-      { name: "Flash wall0", assetFile: "37190c943cc9ededa60456f1768b82ef.svg", rotationCenterX: 24.928570000000008, rotationCenterY: 24.92856999999995 },
-      { name: "Flash wall1", assetFile: "68cdcc827d0a85480cb458d5ca3ec98f.svg", rotationCenterX: 24.928572142857178, rotationCenterY: 24.928572142857064 },
-      { name: "Heal wall0", assetFile: "1604ff1a3e10e195a870727c9274b5d7.svg", rotationCenterX: 24.928570000000008, rotationCenterY: 24.928570000000008 },
-      { name: "Heal wall1", assetFile: "20598a91b22f9c625effa8d99e3a0c85.svg", rotationCenterX: 24.928570000000008, rotationCenterY: 24.92856999999998 },
-      { name: "Laser wall", assetFile: "53d5453e86fd3b082081110986f5802e.svg", rotationCenterX: 35.25432178456708, rotationCenterY: 35.254321784567026 },
-      { name: "Laser wall0", assetFile: "ea51a4290f83e3631b91c9c95bdde974.svg", rotationCenterX: 18.7457, rotationCenterY: 12.550929999999937 },
-      { name: "Laser wall1", assetFile: "6f5eaeb5cc21291e3d32091c72a90a75.svg", rotationCenterX: 18.7457, rotationCenterY: 12.550929999999994 },
-      { name: "Energy wall0", assetFile: "0a8b3d4e861789e434d4d067648e5be4.svg", rotationCenterX: 24.928569822387715, rotationCenterY: 24.92856999999995 },
-      { name: "Energy wall1", assetFile: "673c0693443af5f254cbd58da4a8583e.svg", rotationCenterX: 24.928569822387715, rotationCenterY: 24.928569999999894 },
-      { name: "Warp floor0", assetFile: "d8e00dc92bba35c36525b2d40a8898ee.svg", rotationCenterX: 24.97262333333336, rotationCenterY: 24.972633333333278 },
-      { name: "Warp floor1", assetFile: "57fb4150e17a81207c891101c58d4216.svg", rotationCenterX: 24.972624999999994, rotationCenterY: 24.972634999999997 },
-      { name: "Warp light", assetFile: "38930ef4d61a9e6c8c5b622dfa148aa2.svg", rotationCenterX: 46.655864999999835, rotationCenterY: 46.65586499999995 },
-      { name: "Team gem0", assetFile: "c0aa601b6f3d40d93dcf1da0dcd62c7d.svg", rotationCenterX: 20.107640000000004, rotationCenterY: 20.107639999999975 },
-      { name: "Team gem1", assetFile: "4a1edd8cd62e3bf2718d3cb305ced7d3.svg", rotationCenterX: 24.555555555555515, rotationCenterY: 24.555555555555628 },
-      { name: "Telescope", assetFile: "d04931997ca88072efea06967171b6fd.svg", rotationCenterX: 25.523509421828862, rotationCenterY: 25.468055578171203 },
-      { name: "Skill spot0", assetFile: "551e6bcd857059dce94777abb0a8b6a1.svg", rotationCenterX: 21.8749999999998, rotationCenterY: 21.87500000000003 },
-      { name: "Skill spot1", assetFile: "ccc85c7d891cc7b425d1f72311059892.svg", rotationCenterX: 21.8749999999998, rotationCenterY: 21.87500000000003 },
-      { name: "Skill spot2", assetFile: "ccc85c7d891cc7b425d1f72311059892.svg", rotationCenterX: 21.8749999999998, rotationCenterY: 21.87500000000003 },
-      { name: "Reporter", assetFile: "bed2aae8568c53d0d309e400fb74fd01.svg", rotationCenterX: 25.238718566902065, rotationCenterY: 25.200752053474048 },
-      { name: "Computer", assetFile: "6f0efe39d94dac395383af2ccf9cbdc4.svg", rotationCenterX: 25.0173199999999, rotationCenterY: 25.04334245454544 },
-      { name: "Turret base", assetFile: "2627fe14e4b900efede4c7e09caf72a3.svg", rotationCenterX: 50.14535000000001, rotationCenterY: 50.14535000000001 },
-      { name: "Turret gage1", assetFile: "710e7ae8eacb82cbda9fa27ad9e892c5.svg", rotationCenterX: 45.39535000000001, rotationCenterY: 5.684341886080802e-14 },
-      { name: "Turret gage2", assetFile: "db5df1f79be107164cfd70e63b9149f8.svg", rotationCenterX: 45.39535000000001, rotationCenterY: 0 },
-      { name: "Turret1", assetFile: "54335a6280ab4cdfd47de502046fd334.svg", rotationCenterX: 35.49726000000001, rotationCenterY: 35.447810000000004 },
-      { name: "Turret2", assetFile: "1816b03d9fa93e1ba96c28d46e2c86b2.svg", rotationCenterX: 35.90841499999999, rotationCenterY: 35.447810000000004 },
-      { name: "Dart", assetFile: "3fd7b3ccb7850bb47119769e45fc84c7.svg", rotationCenterX: 24.92857142857187, rotationCenterY: 24.92857035714283 },
-      { name: "Ice", assetFile: "c965e41bda2b6a884bdc9cb8a8b64d24.svg", rotationCenterX: 24.92857142857187, rotationCenterY: 24.928570357142803 },
-      { name: "Poison", assetFile: "8e5fc4f971a8c0a2070bc88789544a3f.svg", rotationCenterX: 24.92857142857187, rotationCenterY: 24.928570357142775 },
-      { name: "Warp2", assetFile: "7b69f97e3b98001a179226739c19bf11.svg", rotationCenterX: 39.802695, rotationCenterY: 39.802695 },
-      { name: "Guy", assetFile: "1bb1b26b4a23adfe43c513e8ff0f7484.svg", rotationCenterX: 15.5, rotationCenterY: 32.499979999999994 },
-      { name: "Schedule1", assetFile: "c1ae4094917b81757cf1a3261dd58a39.svg", rotationCenterX: 15.056350515339489, rotationCenterY: 48.25 },
-      { name: "Schedule2", assetFile: "0191f8f9f0b6cfd93daa4faf02ef270a.svg", rotationCenterX: 15.056351030678968, rotationCenterY: 48.25 },
-      { name: "Schedule3", assetFile: "b8fb026f9304212e269788415fb5482e.svg", rotationCenterX: 15.056351546018448, rotationCenterY: 48.25 },
-      { name: "Display buff", assetFile: "b1e7653aacd8e845cd456360685222c4.svg", rotationCenterX: 12.662959999999998, rotationCenterY: 10.74190249999998 },
-      { name: "Center lock on", assetFile: "abb89affeec25e492cdb7f4c8425a6a2.svg", rotationCenterX: 13.142857142857167, rotationCenterY: 13.142847142857107 },
-      { name: "Center lock on0", assetFile: "f88f8789155ccab179bc7b8a1291de8f.svg", rotationCenterX: 13.142857142857167, rotationCenterY: 13.142847142857079 },
-      { name: "Center lock on1", assetFile: "be90f4e7423002c664774de185800ec0.svg", rotationCenterX: 13.142857142857167, rotationCenterY: 13.142847142857022 },
-      { name: "Center lock on2", assetFile: "b41c26d20263ecfc16aae00a53558951.svg", rotationCenterX: 13.142857142857167, rotationCenterY: 13.142847142857022 },
-      { name: "Center lock on3", assetFile: "3299fc74647f2aa9886b40568aa2c049.svg", rotationCenterX: 13.142857142857167, rotationCenterY: 13.142847142856994 },
-      { name: "Side lock on", assetFile: "c25af8198cecd7ac729cddf15abdbaa1.svg", rotationCenterX: 13.142824999999988, rotationCenterY: 13.142844999999966 },
-      { name: "Buff", assetFile: "dc3d57b8ce2ba224a4c30fa74b30c003.svg", rotationCenterX: -19.875, rotationCenterY: 7.375 },
-      { name: "Debuff", assetFile: "70cfb05d58d6df0206dc3f2ceaccb64d.svg", rotationCenterX: -19.875, rotationCenterY: 7.375000000000085 },
-      { name: "Cat body", assetFile: "fbc02a52ca7b97d6c1828f6b1f75e83e.svg", rotationCenterX: 15.5, rotationCenterY: 21.416656507539926 },
-      { name: "Cat body+", assetFile: "d1e79c50544d8f5eefb7b869c40cd303.svg", rotationCenterX: 23.753104854224915, rotationCenterY: 26.1824504165605 },
-      { name: "Cat hand", assetFile: "5407eccaa6ce59631ab292d664d9f8e0.svg", rotationCenterX: 14.048053962371824, rotationCenterY: 14.048045323037002 },
-      { name: "Cat Bot body", assetFile: "f8876206a0471ffb13456d10255bd4a7.svg", rotationCenterX: 16.8476, rotationCenterY: 23.278670000000005 },
-      { name: "Cat Bot body+", assetFile: "f41a163264ae710c6d4a30232222c8fb.svg", rotationCenterX: 27.196439999999996, rotationCenterY: 23.278670000000005 },
-      { name: "Cat Bot hand", assetFile: "e1c48e4d6ca2629cc504a64eb297ab2f.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
-      { name: "Golden Bot body", assetFile: "8698cc55be79bfb4e840ccc65c7c8fcd.svg", rotationCenterX: 16.8476, rotationCenterY: 23.278670000000005 },
-      { name: "Golden Bot body+", assetFile: "11e2342304a7dfdbf9a749adc6fa983d.svg", rotationCenterX: 19.528141561513763, rotationCenterY: 23.278670000000005 },
-      { name: "Golden Bot hand", assetFile: "54314c10650fc5de1d14629788bb5d48.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
-      { name: "Gobo body", assetFile: "55128909de1df13e2d354196852ee8e5.svg", rotationCenterX: 29.500048333333325, rotationCenterY: 21.41665499999999 },
-      { name: "Gobo body+", assetFile: "471bb0db59bbaad276d7a9d15b9a64b4.svg", rotationCenterX: 29.500050000000073, rotationCenterY: 21.41664499999999 },
-      { name: "Gobo hand", assetFile: "3d1c68f5f2fc129e0026eb12a12242cc.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
-      { name: "Spiky Gobo body", assetFile: "ccfdbb7587dd672e8fcd044e26672953.svg", rotationCenterX: 31.130789127082437, rotationCenterY: 22.2467887625848 },
-      { name: "Spiky Gobo body+", assetFile: "ca56d851736d05d3b8b037f8f79a4695.svg", rotationCenterX: 32.367476742028344, rotationCenterY: 24.1217887625848 },
-      { name: "Spiky Gobo hand", assetFile: "5577d996385340dd1819f30c157a41c8.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
-      { name: "Spiky Gobo hand+", assetFile: "57635f194ba51252a9e7da6a02a0f0d9.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
-      { name: "Lava Gobo body", assetFile: "8c3b8fa33a970bd067b7cf2b39ae51ae.svg", rotationCenterX: 29.500049999999987, rotationCenterY: 21.514049999999997 },
-      { name: "Lava Gobo body+", assetFile: "25a69c780c161eb444fb68b153023c6b.svg", rotationCenterX: 29.500049999999987, rotationCenterY: 21.51406 },
-      { name: "Lava Gobo hand", assetFile: "63b7684198583a1b964a36d32fb65bdd.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
-      { name: "Lava Gobo hand+", assetFile: "7cfa1296c4906617521823548b9f2b82.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
-      { name: "Giga body", assetFile: "cb465c6d50fceba5de25ffeda980eccd.svg", rotationCenterX: 25.40328500000001, rotationCenterY: 21.456050000000005 },
-      { name: "Giga body+", assetFile: "80198b3d2bb5c0ec64c7cba9bffae63c.svg", rotationCenterX: 25.403275000000008, rotationCenterY: 21.456050000000005 },
-      { name: "Giga hand", assetFile: "c3f1687928ca0aa859e70f665bf0bb23.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
-      { name: "Ninja Giga body", assetFile: "e98a7f437b25891362c3fd9542e2a504.svg", rotationCenterX: 29.5, rotationCenterY: 25.216340000000002 },
-      { name: "Ninja Giga body+", assetFile: "755d8d11b65ee0012f900389f456ff9a.svg", rotationCenterX: 29.5, rotationCenterY: 25.216340000000002 },
-      { name: "Ninja Giga hand", assetFile: "17c88a068d911084837e677fde224756.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
-      { name: "Ninja Giga hand+", assetFile: "05dd326bce168cf1547f4adef9b00405.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
-      { name: "Lightning Giga body", assetFile: "622ddb1fe677e9b6af8be38dfe44fa45.svg", rotationCenterX: 25.40321, rotationCenterY: 22.482920000000007 },
-      { name: "Lightning Giga body+", assetFile: "be1964062db8754c96648e05a3a93255.svg", rotationCenterX: 25.40321, rotationCenterY: 22.482920000000007 },
-      { name: "Lightning Giga hand", assetFile: "8576ee9dacbd06eee31ade96661cf8a7.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
-      { name: "Lightning Giga hand+", assetFile: "a055e074e370099809e376c619050d0f.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
-      { name: "Nano body", assetFile: "6458057550ec67addbedabdaf35adfec.svg", rotationCenterX: 17.894342376136734, rotationCenterY: 21.41664499999999 },
-      { name: "Nano body+", assetFile: "5e93322c5f2dd9239d6c9a8766bc3a1e.svg", rotationCenterX: 17.8943463476011, rotationCenterY: 21.41664499999999 },
-      { name: "Nano hand", assetFile: "03cf369c55300ec1bd403feb5bf41c92.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
-      { name: "Dark Nano body", assetFile: "931561ffebdbec3ab440e918f18f3053.svg", rotationCenterX: 20.43356, rotationCenterY: 21.59044 },
-      { name: "Dark Nano body+", assetFile: "b230928f25ad77888fc4eb09a6154e22.svg", rotationCenterX: 20.43356, rotationCenterY: 21.59044 },
-      { name: "Dark Nano hand", assetFile: "03cf369c55300ec1bd403feb5bf41c92.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
-      { name: "Combat Nano body", assetFile: "3b847c1cab131c615c17886a8b5b699d.svg", rotationCenterX: 20.11956357142836, rotationCenterY: 21.616664999999983 },
-      { name: "Combat Nano body+", assetFile: "804e6fcae2ea6114986faa8b078ab98f.svg", rotationCenterX: 20.119544999999988, rotationCenterY: 21.865920008429953 },
-      { name: "Combat Nano hand", assetFile: "c3feb502f8df013db7cf8dda03fcaeaf.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.048050000000018 },
-      { name: "Pico body", assetFile: "f9aca47032784f1c5208f825f029e8e3.svg", rotationCenterX: 21.616404108830835, rotationCenterY: 24.33333166666668 },
-      { name: "Pico body+", assetFile: "f25fd660edd1b1c227c690422e9e0403.svg", rotationCenterX: 21.616411163246255, rotationCenterY: 24.33333166666668 },
-      { name: "Pico hand", assetFile: "8c000d39c67d7520353933dc0cbc754e.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
-      { name: "Cyborg Pico body", assetFile: "b9d7659f30471a1774ef9ca7806e71cf.svg", rotationCenterX: 23.199990000000014, rotationCenterY: 24.33332999999999 },
-      { name: "Cyborg Pico body+", assetFile: "44dd2711f4b9dd9452dc88b212c4300f.svg", rotationCenterX: 29.39999000000003, rotationCenterY: 24.33332999999999 },
-      { name: "Cyborg Pico hand", assetFile: "54124db4067b833d88f08746f6296bdc.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
-      { name: "Shield Pico body", assetFile: "7bc7a253dbd0443ededc832ba5845dd9.svg", rotationCenterX: 21.67183547246728, rotationCenterY: 26.061566430150094 },
-      { name: "Shield Pico body+", assetFile: "b765bd3cf1f8e3a64c9999db48cb1641.svg", rotationCenterX: 21.64153205441545, rotationCenterY: 26.061558215075024 },
-      { name: "Shield Pico hand", assetFile: "6316dbba0eee0fd0ce0be9c118455430.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
-      { name: "Shield Pico hand+", assetFile: "8787dc84a67f7325642dab9f7f18c7b9.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.048050000000018 },
-      { name: "Military Pico body", assetFile: "b21c920affd7b0d594d11f4fe77c3978.svg", rotationCenterX: 21.593917054415414, rotationCenterY: 24.33332999999999 },
-      { name: "Military Pico body+", assetFile: "ef190067290dd14513fa605f4f0496da.svg", rotationCenterX: 21.593907054415467, rotationCenterY: 24.33332999999999 },
-      { name: "Military Pico hand", assetFile: "4d6c7af37cf1ce76f3256f6ea5d31973.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.048050000000046 },
-      { name: "Tera body", assetFile: "00fb42462fbdce21ef310ccaaffd8e99.svg", rotationCenterX: 25.646189487559894, rotationCenterY: 21.866343233582256 },
-      { name: "Tera body+", assetFile: "b3be4d205eff3ed7c01c6734598cdefc.svg", rotationCenterX: 25.099999999999994, rotationCenterY: 26.916664999999995 },
-      { name: "Tera hand", assetFile: "4e27a3a9690c25d3adb8f81ace753afd.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.048050000000018 },
-      { name: "Bio Tera body", assetFile: "9bda55bd44989b2de510274359adf993.svg", rotationCenterX: 25.646189829186596, rotationCenterY: 21.866347744527445 },
-      { name: "Bio Tera body+", assetFile: "1c81813a7dc02bd91ef9bef0f952a03e.svg", rotationCenterX: 27.60650000000001, rotationCenterY: 21.866347744527445 },
-      { name: "Bio Tera hand", assetFile: "c95a7b98a04da98b726dca92700248f1.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
-      { name: "Sacred Tera body", assetFile: "7a5ce60defb1d09c845a806f54cc845d.svg", rotationCenterX: 28.152479999999855, rotationCenterY: 25.352480000000014 },
-      { name: "Sacred Tera body+", assetFile: "935f9d0a7a0a745ae57a1f4d95b1aac5.svg", rotationCenterX: 28.582864999999998, rotationCenterY: 25.352480000000014 },
-      { name: "Sacred Tera hand", assetFile: "3e33733e9f5b60b2fc068b18fcca1a7e.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
-      { name: "Pumpkin body", assetFile: "87758a11d0e0e46fbab209ea7badde6a.svg", rotationCenterX: 52.62178, rotationCenterY: 52.62178 },
-      { name: "Pumpkin body+", assetFile: "119728a4e72baeea69029c4ea1193842.svg", rotationCenterX: 52.62178, rotationCenterY: 52.62178 },
-      { name: "Pumpkin hand", assetFile: "ec793d98a23bd4697bf9ecd11d9527d4.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.048050000000046 },
-      { name: "Snowman body", assetFile: "b1aa91d8ba20d3e180678d87f650c770.svg", rotationCenterX: 25.47204399551262, rotationCenterY: 21.41664499999999 },
-      { name: "Snowman body+", assetFile: "dabf89615e99b1726079dce3d19acd8d.svg", rotationCenterX: 25.47205500000001, rotationCenterY: 21.41664499999999 },
-      { name: "Snowman hand", assetFile: "4391d2fc6b984ad9c5e0318d335c8705.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.048050000000018 },
-      { name: "April Cat body", assetFile: "a180bc7c8f7c10540039d19706b59cef.svg", rotationCenterX: 15.5, rotationCenterY: 21.41664499999999 },
-      { name: "April Cat body+", assetFile: "c1d3fa9a9d5dd046d9b5ae45634c3278.svg", rotationCenterX: 23.547771943750092, rotationCenterY: 21.55949000000001 },
-      { name: "April Cat hand", assetFile: "51d1a1e103b22735a674389886b37c1b.svg", rotationCenterX: 14.048055000000005, rotationCenterY: 14.048045000000002 },
-      { name: "The Player body", assetFile: "61072d35af4beee812c0c464b4769cad.svg", rotationCenterX: 17.07504, rotationCenterY: 17.07504 },
-      { name: "The Player body+", assetFile: "9d34ea8d8d19453d8fcd86a05e142ceb.svg", rotationCenterX: 17.07504, rotationCenterY: 17.07504 },
-      { name: "Shield Cannon body", assetFile: "03cd8bb5181e4063bc28698802a03feb.svg", rotationCenterX: 36.00000000000003, rotationCenterY: 33.161287741935524 },
-      { name: "Shield Cannon", assetFile: "c241b97d35efc81f58c2a6244f012e72.svg", rotationCenterX: 25.038320140584148, rotationCenterY: 30.448049999999995 },
-      { name: "Tank body", assetFile: "8902f2899309cc28689f8ec738565fbc.svg", rotationCenterX: 48.82369, rotationCenterY: 18.8709199999999 },
-      { name: "Tank hand1", assetFile: "78470fad9c54d00ca6263cefa1ee4c37.svg", rotationCenterX: -23.12104999999997, rotationCenterY: 4.774540000000002 },
-      { name: "Tank hand2", assetFile: "00ce3a999a39fa41bbe55f966095c403.svg", rotationCenterX: 49.10944989061616, rotationCenterY: 21.850102838352853 },
-      { name: "Alien body", assetFile: "36e0be55338a7d3bc08588d9f738f70d.svg", rotationCenterX: 16.8476, rotationCenterY: 23.278670000000005 },
-      { name: "Alien hand", assetFile: "54124db4067b833d88f08746f6296bdc.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.048050000000018 },
-      { name: "^平和", assetFile: "efb832fdf01dca913e269a13ff5036de.svg", rotationCenterX: 11.374944999999997, rotationCenterY: 11.375 },
-      { name: "^スタートダッシュ", assetFile: "f0921a5934c4dbbd26198645bfc8da5f.svg", rotationCenterX: 11.374865, rotationCenterY: 11.375 },
-      { name: "^モバイル", assetFile: "93e77551ac62ec2aee99ba863346d29b.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
-      { name: "^ショップ", assetFile: "c399a6ab6399741c7b820195daada1a4.svg", rotationCenterX: 11.374944999999997, rotationCenterY: 11.375 },
-      { name: "^ジェムエネルギー", assetFile: "32fe6835f13ac84fa01d6b0a5a2ecf3c.svg", rotationCenterX: 11.374934999999994, rotationCenterY: 11.375 },
-      { name: "^怒り", assetFile: "7f8bd22ab1b7d90bb4ce595ac5e00d73.svg", rotationCenterX: 11.375, rotationCenterY: 11.375000000000057 },
-      { name: "^落石注意", assetFile: "3e9a71d5ddc168b423ec0bc76a2cab16.svg", rotationCenterX: 11.375, rotationCenterY: 11.375000000000057 },
-      { name: "^ダッシュ", assetFile: "2f1a447f8649b41f861bcbd9a0813529.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
-      { name: "^アサシン", assetFile: "1c20109f0f666cc6462d20a96b05145a.svg", rotationCenterX: 11.375004999999987, rotationCenterY: 11.375 },
-      { name: "^急速充電", assetFile: "102746a038a4ce20bc9c1121e2b46382.svg", rotationCenterX: 11.3749966129744, rotationCenterY: 11.375001019037029 },
-      { name: "^雷の塔", assetFile: "b4c81255ff9d085e604d326d19a5732a.svg", rotationCenterX: 11.3749966129744, rotationCenterY: 11.375001019037029 },
-      { name: "^弾薬箱", assetFile: "ef96c27d6273b4908db922420a892523.svg", rotationCenterX: 11.37498500000001, rotationCenterY: 11.375 },
-      { name: "^オーバークロック", assetFile: "a6aed09c5753a3ee77b83f173cf6aa4e.svg", rotationCenterX: 11.374995000000013, rotationCenterY: 11.375 },
-      { name: "^メイジジェム", assetFile: "a93a9fc97827e46b1f0b69744da5716d.svg", rotationCenterX: 11.374975000000006, rotationCenterY: 11.375 },
-      { name: "^力の塗り薬2", assetFile: "bc7ccb5d880fa13e943cdb52aae0af67.svg", rotationCenterX: 11.374965000000003, rotationCenterY: 11.375 },
-      { name: "^お守り", assetFile: "395598a42e97cb263fac82f557678c10.svg", rotationCenterX: 11.374965000000003, rotationCenterY: 11.375 },
-      { name: "^ブースト", assetFile: "af809f52ff1f723623f66aa95a941548.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
-      { name: "^ライトニングダッシュ", assetFile: "fddb7f431ebeb12b05558cc770111d0f.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
-      { name: "^護身", assetFile: "dedf7c04a3d913ca1e63f586cee3a807.svg", rotationCenterX: 11.374955, rotationCenterY: 11.375 },
-      { name: "^護身+", assetFile: "96c73a4a55444c3abf8f3ba2f078db6b.svg", rotationCenterX: 11.374945000000025, rotationCenterY: 11.375 },
-      { name: "^シェアバリア", assetFile: "b5670fc7763239bd5e6f189e802f556d.svg", rotationCenterX: 11.374945000000025, rotationCenterY: 11.375 },
-      { name: "^スーパーバリア", assetFile: "18e996a2635f6f8f7a45c689d2c16705.svg", rotationCenterX: 11.374945000000025, rotationCenterY: 11.375 },
-      { name: "^耐爆", assetFile: "5d0f6ae75044677b75144e37704a7875.svg", rotationCenterX: 11.374945000000025, rotationCenterY: 11.375 },
-      { name: "^耐弾", assetFile: "c531badf9566cb55e5c1060d141bf33b.svg", rotationCenterX: 11.374944999999997, rotationCenterY: 11.375 },
-      { name: "^シールド3", assetFile: "d52dd92588e22d70bfe6fdb9fba4b208.svg", rotationCenterX: 11.374945000000025, rotationCenterY: 11.375 },
-      { name: "^シールド2", assetFile: "df885451a4f3a39987cc4f223ddf6e56.svg", rotationCenterX: 11.374945000000025, rotationCenterY: 11.375 },
-      { name: "^シールド1", assetFile: "512c59139dfcfa1226b3b1305c14096a.svg", rotationCenterX: 11.374945000000025, rotationCenterY: 11.375 },
-      { name: "^ソード3", assetFile: "4ec26086bead81ece50592784d78dda4.svg", rotationCenterX: 11.374944999999997, rotationCenterY: 11.375 },
-      { name: "^ソード2", assetFile: "785e86aef0f0738d271cf9e1a1b0b531.svg", rotationCenterX: 11.37492499999999, rotationCenterY: 11.375 },
-      { name: "^ソード1", assetFile: "5ffbdf9382785cb92b0a129308b1d4f4.svg", rotationCenterX: 11.37492499999999, rotationCenterY: 11.375 },
-      { name: "^トーテムの加護", assetFile: "b19b92c2b2b9c2418cb6b465fbc89f04.svg", rotationCenterX: 11.374944999999997, rotationCenterY: 11.375 },
-      { name: "^魔改造", assetFile: "02c3a00e4cc02cd23903bbdc1b69e555.svg", rotationCenterX: 11.374945000000025, rotationCenterY: 11.375 },
-      { name: "^リジェネ", assetFile: "dca87d8a8e6d8f6a342fdb3ea28d8600.svg", rotationCenterX: 11.374934999999994, rotationCenterY: 11.375 },
-      { name: "^再生", assetFile: "4680f6ff8e5cc1e661602d738b88c853.svg", rotationCenterX: 11.37492499999999, rotationCenterY: 11.375 },
-      { name: "^羽衣の加護", assetFile: "0197dce2c634e30ff7d98ff151507999.svg", rotationCenterX: 11.374914999999987, rotationCenterY: 11.375 },
-      { name: "^攻撃力アップ", assetFile: "5e39ef1059e15e33355eb23d61a6da8b.svg", rotationCenterX: 11.37492499999999, rotationCenterY: 11.375 },
-      { name: "^力の祭壇", assetFile: "c271a505a9a8164887b12de5697b457d.svg", rotationCenterX: 11.374914999999987, rotationCenterY: 11.375 },
-      { name: "^知覚上昇", assetFile: "2c7ba225934a9e4181dbe27fdf2e196b.svg", rotationCenterX: 11.374905000000012, rotationCenterY: 11.375 },
-      { name: "^灯台", assetFile: "8b29f855af3d5391d0902819a3831f14.svg", rotationCenterX: 11.374905000000012, rotationCenterY: 11.375 },
-      { name: "^爆破の塔", assetFile: "eb445fa941d3aa85d9e9a53ee0518567.svg", rotationCenterX: 11.37489500000001, rotationCenterY: 11.375 },
-      { name: "^トリート", assetFile: "5c28a8134f0e0d3d1c265341c8a64b3b.svg", rotationCenterX: 11.37489499999998, rotationCenterY: 11.375 },
-      { name: "^マップ開発", assetFile: "f37e05f45409cd491b1ab6ff6246238d.svg", rotationCenterX: 11.37489499999998, rotationCenterY: 11.375 },
-      { name: "^クリスマス1", assetFile: "7ea7b2c6fa56168824a96c4adc79c8b4.svg", rotationCenterX: 11.37489499999998, rotationCenterY: 11.375 },
-      { name: "^クリスマス2", assetFile: "11f461e21eded927e2af680af00df43e.svg", rotationCenterX: 11.37489500000001, rotationCenterY: 11.375 },
-      { name: "^クリスマス3", assetFile: "dcb0fbc1f5b8d4f000a4f831708f7860.svg", rotationCenterX: 11.374885000000006, rotationCenterY: 11.375 },
-      { name: "^クリスマス4", assetFile: "9ba6ea961040ba3e967a085c3bf68233.svg", rotationCenterX: 11.37483499999999, rotationCenterY: 11.375 },
-      { name: "^クリスマス5", assetFile: "868cd403a97ef8680c1d08beb7cbfba2.svg", rotationCenterX: 11.374855000000025, rotationCenterY: 11.375 },
-      { name: "^クリスマス6", assetFile: "c182f1adacda706005626434730459a7.svg", rotationCenterX: 11.374855000000025, rotationCenterY: 11.375 },
-      { name: "^クリスマス7", assetFile: "7b49351cfa2bbf443e237fb9b869d492.svg", rotationCenterX: 11.374855000000025, rotationCenterY: 11.375 },
-      { name: "^クリスマス8", assetFile: "6b4c18528de951f25e395d8ecf4f68de.svg", rotationCenterX: 11.374855000000025, rotationCenterY: 11.375 },
-      { name: "^クリスマス9", assetFile: "cd82c6323be701aef87639e5e47db772.svg", rotationCenterX: 11.374855000000025, rotationCenterY: 11.375 },
-      { name: "^アイスブーツ", assetFile: "e905946b72e1d89b7ebb02d45c49fc34.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
-      { name: "^オーバーヒート", assetFile: "52b31bfe4776a9a1e6e2f5282c287bd2.svg", rotationCenterX: 11.374955, rotationCenterY: 11.375 },
-      { name: "^リジェネカース", assetFile: "00174aac18c79fee71e79fea6db988c0.svg", rotationCenterX: 11.374944999999997, rotationCenterY: 11.375 },
-      { name: "^毒", assetFile: "5c8a4a9332a1e7a80e60a4c75042e863.svg", rotationCenterX: 11.375, rotationCenterY: 11.375000000000057 },
-      { name: "^貫通", assetFile: "30adcffe6f89095df1292d10f08c941b.svg", rotationCenterX: 11.375, rotationCenterY: 11.375000000000057 },
-      { name: "^テラ毒", assetFile: "684f707cb6bb21372ca8c7309845ec96.svg", rotationCenterX: 11.375, rotationCenterY: 11.375000000000057 },
-      { name: "^ポイズンチャクラム", assetFile: "652f9739c4fbcde6201ac9c149b5731a.svg", rotationCenterX: 11.375, rotationCenterY: 11.375000000000057 },
-      { name: "^ダークデバフ", assetFile: "2849a84d713f43473192c1e3fb686330.svg", rotationCenterX: 11.375, rotationCenterY: 11.375000000000057 },
-      { name: "^呪詛", assetFile: "0eca45f86322f44b941ad6b8cd941233.svg", rotationCenterX: 11.375, rotationCenterY: 11.375000000000057 },
-      { name: "^BP-080", assetFile: "64d0e9b2f6fee60ce988331c126890fe.svg", rotationCenterX: 11.375, rotationCenterY: 11.375000000000057 },
-      { name: "^火傷", assetFile: "93640b06cc68905cd760bb1397d6c99f.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
-      { name: "^負傷", assetFile: "8c4a22a8ad17553a126db5f8fa05e51a.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
-      { name: "^ネット", assetFile: "8696b4622563e4f29507f5a5780fb2cc.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
-      { name: "^鈍化", assetFile: "ffa212e9e1f833fa5e13572615d2f436.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
-      { name: "^凍傷", assetFile: "0b10448934c6ff3464263e1d484ac3d9.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
-      { name: "^疲労", assetFile: "d49dfa279a0a658f48a3b11465438889.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
-      { name: "^回復中", assetFile: "c44d7ec3baf89bc7108551bf4405b10b.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
-      { name: "^結束の代償", assetFile: "621c8203f7788c4ee4c46e6da9314bb1.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
-      { name: "^結束の代償+", assetFile: "8aba1f1ecf3059c31cb67ff80342e814.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
-      { name: "^負のジェムエネルギー", assetFile: "16d6615f3549caac3e367a0f9027429f.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
-      { name: "^めまい", assetFile: "78d7123d56046b791a62013a6c6272b7.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
-      { name: "^視野ダウン", assetFile: "c9e94a05b10ebe95024eb04cdb88ea85.svg", rotationCenterX: 11.374904999999984, rotationCenterY: 11.375 },
-      { name: "^熱中症", assetFile: "01fbdc2a795b7415c330c17cfd434abd.svg", rotationCenterX: 11.37489500000001, rotationCenterY: 11.375 },
-      { name: "^粉雪", assetFile: "6d44a7136ef767ed9dfa3702d5533e6b.svg", rotationCenterX: 11.37489499999998, rotationCenterY: 11.375 },
-      { name: "^スノードーム", assetFile: "41bb72bafcf8f28cb8768ea709b8ef2c.svg", rotationCenterX: 11.37489499999998, rotationCenterY: 11.375 },
-      { name: "^JJ-100", assetFile: "901b5033dd407913cba76327e78e7598.svg", rotationCenterX: 11.37489500000001, rotationCenterY: 11.375 },
-      { name: "^防御力減少", assetFile: "5b0e36cdf96e1adf2b9a05dd07357626.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
-      { name: "^耐爆減少", assetFile: "e611a04d7eb56717fad0a4b8a8871661.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
-      { name: "^力の塗り薬1", assetFile: "859f14d63b228021425b58e6a30362cb.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
-      { name: "Chat menu1", assetFile: "df3e6030d7cd9a3385b9546a282319d9.svg", rotationCenterX: 0.428001472234115, rotationCenterY: -13.37156108108519 },
-      { name: "Chat menu2", assetFile: "f51b6a2781941b5a333d06cde6d07af3.svg", rotationCenterX: 0.5452844167023443, rotationCenterY: -13.37156108108519 },
-      { name: "Chat 呼びかけ1", assetFile: "c388bcaee6e97185543b83f8b31bd4b9.svg", rotationCenterX: 0.42800999999985834, rotationCenterY: -13.371557162170404 },
-      { name: "Chat 呼びかけ2", assetFile: "9b74b413e1a8548db3a7dbf2331dea4e.svg", rotationCenterX: 0.44713487852743583, rotationCenterY: -13.371556182441708 },
-      { name: "Chat 返事1", assetFile: "364bf1c711ba7a80b16a7d5ce1089f1f.svg", rotationCenterX: 0.42800499999987096, rotationCenterY: -13.3715581418991 },
-      { name: "Chat 返事2", assetFile: "06a746995a6fb587e6f831647bb1e2c9.svg", rotationCenterX: 0.7100908889363495, rotationCenterY: -13.3715581418991 },
-      { name: "Chat チーム1", assetFile: "0234d53dcdf34f5d37860224ba630e27.svg", rotationCenterX: 0.37443857142855563, rotationCenterY: -16.81389112739015 },
-      { name: "Chat チーム2", assetFile: "4358f8e32ed1af725ae2de9664efd88b.svg", rotationCenterX: 0.42800147223394447, rotationCenterY: -13.371563243255594 },
-      { name: "Chat エモート1", assetFile: "988e4cc2eacf1674c9d65b02ce385bce.svg", rotationCenterX: 0.3977866666666898, rotationCenterY: -15.722587625516269 },
-      { name: "Chat エモート2", assetFile: "ac9d67fc11d3ae69e8a3e022e4026842.svg", rotationCenterX: 0.4280014722339729, rotationCenterY: -13.371555202713012 },
-      { name: "Chat こんにちは", assetFile: "dd8bc3c790a952caee36f6dda6212b68.svg", rotationCenterX: 38.27140499999999, rotationCenterY: 11.981410979728679 },
-      { name: "Chat 装備いいね", assetFile: "1b7feb0cd481bf286fe19e5d37ac779e.svg", rotationCenterX: 38.27140499999999, rotationCenterY: 11.981410979728679 },
-      { name: "Chat こっちにきて", assetFile: "e20627579d226825193ad88959d83882.svg", rotationCenterX: 37.85387, rotationCenterY: 9.883770459136997 },
-      { name: "Chat ちょっと待って", assetFile: "6f0a8da95cb770dc51cedf1254ddb23e.svg", rotationCenterX: 37.446060000000045, rotationCenterY: 8.38550677963255 },
-      { name: "Chat 抜けます", assetFile: "f624457dcc4e86065c234da8047433ff.svg", rotationCenterX: 30.655204999999995, rotationCenterY: 11.981410979728707 },
-      { name: "Chat 一旦戻ります", assetFile: "f71005713a9226e33cd84b2e702b2aab.svg", rotationCenterX: 37.85387, rotationCenterY: 9.88377522956847 },
-      { name: "Chat はい", assetFile: "30b29477f3b106e59f4cd310a7efa7d2.svg", rotationCenterX: 15.422800000000024, rotationCenterY: 11.981411959457404 },
-      { name: "Chat いいえ", assetFile: "4dd63a84f1c792be6d1c46b15dc52c4e.svg", rotationCenterX: 23.039005000000003, rotationCenterY: 11.981410979728707 },
-      { name: "Chat ありがとう！", assetFile: "77cfb7fa1c7d0f952c246987a130b38a.svg", rotationCenterX: 38.105715000000004, rotationCenterY: 9.949532822456376 },
-      { name: "Chat ごめんなさい", assetFile: "8f599ae0257c7a49f368b63bc94ae9a5.svg", rotationCenterX: 37.603229999999996, rotationCenterY: 9.818332266311643 },
-      { name: "Chat 間違えました", assetFile: "2a6bfd64587dac059d147f60e3e19de1.svg", rotationCenterX: 37.85387, rotationCenterY: 9.8837752295685 },
-      { name: "Chat チームを組もう", assetFile: "4762941859900c73987e36f3256cece0.svg", rotationCenterX: 38.450639999999964, rotationCenterY: 8.610468225479138 },
-      { name: "Chat チームに入れて", assetFile: "279482f47857ef838ec53f34946ca60f.svg", rotationCenterX: 37.94905, rotationCenterY: 8.498142668914795 },
-      { name: "Chat パーティーしよう", assetFile: "15fc056b8dd88400017e82f5a5374f13.svg", rotationCenterX: 37.97219443872572, rotationCenterY: 7.4095278110503955 },
-      { name: "Chat チーム抜けます", assetFile: "71481c931fc111c436b28883423f58ac.svg", rotationCenterX: 37.697554999999994, rotationCenterY: 8.441827630500796 },
-      { name: "Chat ここを守ろう", assetFile: "68cabc6372f2caeb83d21a2a128a6029.svg", rotationCenterX: 38.356359999999995, rotationCenterY: 10.014970785713189 },
-      { name: "Chat 編成真似して", assetFile: "7df2dacc8de77890026a602fa8572941.svg", rotationCenterX: 38.35635500000001, rotationCenterY: 10.014966571426385 },
-      { name: "Chat ガントリック", assetFile: "a467075596ed0f79155feffdb824a76d.svg", rotationCenterX: 42.83614, rotationCenterY: 10.080418748970033 },
-      { name: "Chat エンジョイ！", assetFile: "e5431ed37036eb435c77dd0c7d6299e5.svg", rotationCenterX: 42.00051704132082, rotationCenterY: 9.88377522956847 },
-      { name: "Chat ワイパー", assetFile: "37ad1c5a53d68923989b107a0a641bef.svg", rotationCenterX: 35.68189583786008, rotationCenterY: 11.981410979728707 },
-      { name: "Chat プロペラ", assetFile: "a2eee2c29281c22d4f81c86f1ceabcec.svg", rotationCenterX: 35.68189583786008, rotationCenterY: 11.981410979728707 },
-      { name: "Chat 拍手！", assetFile: "152f0b23262bddc75d3db8047dcf332f.svg", rotationCenterX: 28.06569583786012, rotationCenterY: 11.981410979728679 },
-      { name: "TACT-AIM record", assetFile: "0b556eac9e874021bc6e9875c9407e3f.svg", rotationCenterX: 46.758890703032506, rotationCenterY: 46.739790703032554 },
-      { name: "Calamity record", assetFile: "d8f52e44acb3d5f424bd77d80c4825e3.svg", rotationCenterX: 46.62514915714661, rotationCenterY: 46.62515035151628 },
-      { name: "Nightmare record", assetFile: "7ac9802e8de55a2c9e7be19fa70de324.svg", rotationCenterX: 46.758888165371104, rotationCenterY: 46.73979123489792 },
-      { name: "TACT-AIM banner", assetFile: "8685a70f817f812b2ed824e37ae64efc.svg", rotationCenterX: 264.308485, rotationCenterY: 327.92708 },
-      { name: "Calamity banner", assetFile: "ddee31dfb086eb48374fb84ede4c3f62.svg", rotationCenterX: 264.308475, rotationCenterY: 327.92708 },
-      { name: "Nightmare banner", assetFile: "a44832effd9cfcfa150666baecbdda3d.svg", rotationCenterX: 235, rotationCenterY: 75.25 },
-      { name: "Status frame", assetFile: "abca44e8971d0fbae14c13729085ac9c.svg", rotationCenterX: 64.84999999999997, rotationCenterY: 85.50713999999995 },
-      { name: "Status background", assetFile: "ab5ac009dd63d2b46c698210edb15542.svg", rotationCenterX: 61.94247999999999, rotationCenterY: 85.17077499999999 },
-      { name: "Character info1", assetFile: "4c5c53e2956313dd61f6487cc85d2107.svg", rotationCenterX: 242.0167916806891, rotationCenterY: 180.85415 },
-      { name: "Character info2", assetFile: "a25b6d00fa8932b2391992cfd44878a4.svg", rotationCenterX: 252.70599365234375, rotationCenterY: 180.85415 },
-      { name: "Character info3", assetFile: "787bb4c9871b029b7393285788c364b2.svg", rotationCenterX: 242.01679356834373, rotationCenterY: 180.85415 },
-      { name: "Character info4", assetFile: "5b4008398b3708598ca595c80031f6ec.svg", rotationCenterX: 242.01679852634376, rotationCenterY: 180.85415 },
-      { name: "Character info5", assetFile: "6cd942bf13dddad08d7e1a5de007b9ad.svg", rotationCenterX: 241.0041841004184, rotationCenterY: 180.85415 },
-      { name: "Character info6", assetFile: "9eaca7693c48f9b64520cc74c4f735e9.svg", rotationCenterX: 241.0041891213184, rotationCenterY: 180.85415 },
-      { name: "Character info7", assetFile: "496d9b73ba42062f65fc2a37f12dd66b.svg", rotationCenterX: 240, rotationCenterY: 180.85415 },
-      { name: "Character info8", assetFile: "c5769c17bc1c23626920c554ebf1d855.svg", rotationCenterX: 240, rotationCenterY: 180.85415 },
-      { name: "Character info9", assetFile: "b50c72c93b10a537e0d039b8a1339e21.svg", rotationCenterX: 240, rotationCenterY: 180.85415 },
-      { name: "Character info10", assetFile: "2f618023b2dc59926260d56d3620c0e9.svg", rotationCenterX: 241.0041891631184, rotationCenterY: 180.85415 },
-      { name: "Character info11", assetFile: "451c9a044dd77d258c8f34c4493660a3.svg", rotationCenterX: 241.00418920491842, rotationCenterY: 180.85415 },
-      { name: "Character info12", assetFile: "b49e2502cf812ee0c83f199ad49d7d1e.svg", rotationCenterX: 241.00418933031844, rotationCenterY: 180.85415 },
-      { name: "キャラUI説明1", assetFile: "fb88603ea8c29192ee6039b5441bfc99.svg", rotationCenterX: 242.0167915966891, rotationCenterY: 180.85415 },
-      { name: "キャラUI説明2", assetFile: "ffab7b4fdedbca5a39fbcafc3f4cd15a.svg", rotationCenterX: 252.70599365234375, rotationCenterY: 180.85415 },
-      { name: "キャラUI説明3", assetFile: "333009f79c79f71f9d9a79bb35a9e0da.svg", rotationCenterX: 242.01679852634376, rotationCenterY: 180.85415 },
-      { name: "キャラUI説明4", assetFile: "44a3b83902d2e2363f5026f16bbcf453.svg", rotationCenterX: 242.01679852634376, rotationCenterY: 180.85415 },
-      { name: "キャラUI説明5", assetFile: "09de72398dd0414c6fd85d4b1e930f7a.svg", rotationCenterX: 241.0041891213184, rotationCenterY: 180.85415 },
-      { name: "キャラUI説明6", assetFile: "4fcf7fbde029f14eb3f1ccabb00e7b66.svg", rotationCenterX: 241.0041891631184, rotationCenterY: 180.85415 },
-      { name: "キャラUI説明7", assetFile: "7ba7efa9a38e50efd4a09fe4472a8c06.svg", rotationCenterX: 240, rotationCenterY: 180.85415 },
-      { name: "キャラUI説明8", assetFile: "acfd45c9c9d28520f71cf7102d89c440.svg", rotationCenterX: 240, rotationCenterY: 180.85415 },
-      { name: "キャラUI説明9", assetFile: "136d56d2d136516b20853969ef8e1e3c.svg", rotationCenterX: 240, rotationCenterY: 180.85415 },
-      { name: "キャラUI説明10", assetFile: "7f846a0be5302797051dc3ef8c279e15.svg", rotationCenterX: 241.00418920491842, rotationCenterY: 180.85415 },
-      { name: "キャラUI説明11", assetFile: "bb968c7e32e3697f96221086c267a292.svg", rotationCenterX: 241.00418924671843, rotationCenterY: 180.85415 },
-      { name: "キャラUI説明12", assetFile: "8fc1d0b4d4dd1f14b7636da6d1983b1e.svg", rotationCenterX: 241.00418937211845, rotationCenterY: 180.85415 },
-      { name: "Weapon shop background", assetFile: "57ceead2b1ce6b462a51fa463fe904a7.svg", rotationCenterX: 235.26990641001484, rotationCenterY: 115.043945 },
-      { name: "Sub weapon shop background", assetFile: "c20c982c0c9d8b55b03a07fbb29e62b9.svg", rotationCenterX: 235.26990641001484, rotationCenterY: 115.043945 },
-      { name: "Cursed shop background", assetFile: "3b8ec5e174c25425b9f215cafb0dd87b.svg", rotationCenterX: 235.26990782002966, rotationCenterY: 115.043945 },
-      { name: "Tektite icon", assetFile: "dcd0fb67716c39f9d07b07934a4b6dc6.svg", rotationCenterX: 18.967230000000086, rotationCenterY: 22.050705153126756 },
-      { name: "*怒り", assetFile: "7059e171d7f477887670b0557c0dc35e.svg", rotationCenterX: 56.25, rotationCenterY: -4.559853152313224 },
-      { name: "*オーバークロック", assetFile: "b940682a28950ca9e5f5944932b6e0b3.svg", rotationCenterX: 54.68642, rotationCenterY: -4.55987271743777 },
-      { name: "*狙撃ワープ", assetFile: "3ab23046b6aee5450ce3d6406c3b771f.svg", rotationCenterX: 56.25, rotationCenterY: -4.55986278320313 },
-      { name: "*落石注意", assetFile: "16795e7723020d421fd4a59126f1555a.svg", rotationCenterX: 56.25, rotationCenterY: -4.559853152313224 },
-      { name: "*トゲトゲブースト", assetFile: "45526ec2f42081b8a994b71cfbc7dd89.svg", rotationCenterX: 56.25, rotationCenterY: -4.559880869750998 },
-      { name: "*スーパーバリア", assetFile: "709a942935c65c695851454107beec16.svg", rotationCenterX: 56.25, rotationCenterY: -4.559867717437726 },
-      { name: "*煙玉", assetFile: "1148f4281064c2b5f591a54f6d25271f.svg", rotationCenterX: 56.25, rotationCenterY: -4.559868152313243 },
-      { name: "*マキビシショット", assetFile: "e52df80a490ed559e6e59ab81f6a5cbe.svg", rotationCenterX: 56.25, rotationCenterY: -4.559875434875494 },
-      { name: "*ライトニングダッシュ", assetFile: "438d9d1085029246946da34641df30c2.svg", rotationCenterX: 56.25, rotationCenterY: -4.559875434875494 },
-      { name: "*アサシン", assetFile: "fe8f8d1e6a22c1173e802c1e597b5c5f.svg", rotationCenterX: 56.25, rotationCenterY: -4.559862717437738 },
-      { name: "*魔改造", assetFile: "1667e2c34487b5fa10f581fc578c5e03.svg", rotationCenterX: 56.25, rotationCenterY: -4.5598727832031045 },
-      { name: "*近接カウンター", assetFile: "3296d6b9c66cecf17cc95af8cc0db4e0.svg", rotationCenterX: 56.25, rotationCenterY: -4.559875935516345 },
-      { name: "*デストロイヤー", assetFile: "fbcded110c8a5d64c8ef23efdf80bd35.svg", rotationCenterX: 56.25, rotationCenterY: -4.559879087829586 },
-      { name: "*ヒーリングゾーン", assetFile: "c48d8577cafe649dca100146618a07e5.svg", rotationCenterX: 56.25, rotationCenterY: -4.5598640220641755 },
-      { name: "*神秘のトーテム", assetFile: "e8d16d2d17aa1a1631e801dc976ba373.svg", rotationCenterX: 56.25, rotationCenterY: -4.559867717437726 },
-      { name: "*羽衣の加護", assetFile: "4fc6a63f9851adb3d4dd2d288247176f.svg", rotationCenterX: 56.25, rotationCenterY: -4.559868587188703 },
-      { name: "*破壊レーザー", assetFile: "bfcd94c205b2c101b895bbc0e7cd8714.svg", rotationCenterX: 54.39168000000001, rotationCenterY: -4.559880434875538 },
-      { name: "*死神の鎌", assetFile: "2c0ad74872663a45720f9075abe9dc32.svg", rotationCenterX: 56.25, rotationCenterY: -4.559877717437757 },
-      { name: "*弾薬箱", assetFile: "d27a2f12d914767553bf27b8cb9ae25c.svg", rotationCenterX: 56.25, rotationCenterY: -4.559880869750998 },
-      { name: "*ハロウィンの魂", assetFile: "1b3f881e92b3d2981dc6bf6ee6142715.svg", rotationCenterX: 56.25, rotationCenterY: -4.559874022064207 },
-      { name: "*スノードーム", assetFile: "0403e2effd54167732b700d0a82b874c.svg", rotationCenterX: 56.25, rotationCenterY: -4.559877609252965 },
-      { name: "*ゴ棒", assetFile: "263166f35ea4eb05dbbfcd9fef5fa08a.svg", rotationCenterX: 54.391650000000055, rotationCenterY: -4.559880761566205 },
-      { name: "*KIPI", assetFile: "2cbe7f57032c396746017093970b9ac8.svg", rotationCenterX: 46.2528650000001, rotationCenterY: -4.559876196441678 },
-      { name: "*Gun", assetFile: "c0acf0888bc1513b18eed6459836e8d2.svg", rotationCenterX: 224.969905, rotationCenterY: 106.5186030280639 },
-      { name: "*ピストル", assetFile: "d5ffefa351a431481e2f81f47f78c5db.svg", rotationCenterX: 224.96991500000001, rotationCenterY: 106.51859988636016 },
-      { name: "*サイレンサ付ピストル", assetFile: "168ffb3c8bf15708f94961c8f8e7decf.svg", rotationCenterX: 224.969905, rotationCenterY: 106.51859977272032 },
-      { name: "*レーザーサイト付ピストル", assetFile: "7957f154ba5ec9f5f6b9909694dce96d.svg", rotationCenterX: 224.96991, rotationCenterY: 106.23352177268981 },
-      { name: "*ハンドガン", assetFile: "d659b694640fc4c0fa5894808c13708a.svg", rotationCenterX: 224.96991, rotationCenterY: 106.51859977272032 },
-      { name: "*テラァシューター", assetFile: "8d59d57e87a5f176823226bcf0a4e8d6.svg", rotationCenterX: 224.96991, rotationCenterY: 106.51859977272032 },
-      { name: "*マシンガン", assetFile: "e8f7337718ebf0d56c76a3ba8da486bb.svg", rotationCenterX: 224.969905, rotationCenterY: 106.51859988636016 },
-      { name: "*リボルバー", assetFile: "e328b5cbb3b0d2211d05b5a26b41fcb6.svg", rotationCenterX: 224.96991, rotationCenterY: 106.51859988636016 },
-      { name: "*早打ち銃", assetFile: "9ed559c07747e839cf34a0893bd55848.svg", rotationCenterX: 224.969905, rotationCenterY: 106.51859818176253 },
-      { name: "*コンパクトサブマシンガン", assetFile: "736be3fd07f638ee761ded749b51cfab.svg", rotationCenterX: 224.96991, rotationCenterY: 106.51859977272032 },
-      { name: "*ウージー", assetFile: "b926fa089265bad14e2f993c602438a0.svg", rotationCenterX: 224.96991, rotationCenterY: 106.51859988636016 },
-      { name: "*スイカSMG", assetFile: "15efd9585303df747a18a6a61ead78ae.svg", rotationCenterX: 224.969905, rotationCenterY: 106.51859931816095 },
-      { name: "*Rifle", assetFile: "b4252ec8a739d3a781aa9f06f53cd427.svg", rotationCenterX: 224.969895, rotationCenterY: 106.51860454544064 },
-      { name: "*アサルトライフル", assetFile: "9f0d444d41ab23f3004e7ef921abf408.svg", rotationCenterX: 224.969895, rotationCenterY: 106.51860488636017 },
-      { name: "*ヘビーアサルトライフル", assetFile: "286db0fbf2bb8f7cc7080710a07585f1.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
-      { name: "*CS-M", assetFile: "489bc7d4e01d9e8264861aca19763f45.svg", rotationCenterX: 224.969885, rotationCenterY: 106.3685628408432 },
-      { name: "*AK-47", assetFile: "e0612f49eea9c4905d79c0c5631e3159.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859954544064 },
-      { name: "*FA-MAS", assetFile: "b772581e745adc4b64805791e94b80a3.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859977272032 },
-      { name: "*ゼンマイ式ライフル", assetFile: "4eed6d36627add96ddfc50b424feb76d.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51860165904998 },
-      { name: "*コインガン", assetFile: "5097948a7a6fb119a44d508afb91d1ed.svg", rotationCenterX: 224.96989, rotationCenterY: 106.23352177268981 },
-      { name: "*火縄銃", assetFile: "810f0e93426d0102eacc8d7f991b2f03.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51860165904998 },
-      { name: "*セミオートライフル", assetFile: "9b9f948535fc2096630e966a4802e32a.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
-      { name: "*コンバットライフル", assetFile: "0ac1514ae8fdc39c3a70012eaa1b1cb3.svg", rotationCenterX: 224.969895, rotationCenterY: 106.51860488636017 },
-      { name: "*ヘキサスコープカスタム", assetFile: "50de094377ee2a32639355ae43502e08.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
-      { name: "*エンジンライフル", assetFile: "63758d06dce21fa1fcfb0dc92c3b0d01.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859977272032 },
-      { name: "*ショットガン", assetFile: "0b267dbf7df096d147131cf3f107a55c.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860488636017 },
-      { name: "*タクティカルショットガン", assetFile: "69715fadbbf8850e9599a08d73f2ff66.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860477272032 },
-      { name: "*ダブルバレルショットガン", assetFile: "c50f8bd545187b9fdc50a049f1f3281d.svg", rotationCenterX: 224.96989, rotationCenterY: 106.36855897724152 },
-      { name: "*Sniper", assetFile: "0434bd57ea1116643acee2fc2d150061.svg", rotationCenterX: 224.969895, rotationCenterY: 106.51860477272032 },
-      { name: "*スナイパーライフル", assetFile: "28d548d6fe605470085e48f0e4e35297.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860477272032 },
-      { name: "*サイレンサ付スナイパーライフル", assetFile: "c4eb10313ec40d12aeac5b0ba5ab2515.svg", rotationCenterX: 224.96989, rotationCenterY: 106.23352177268981 },
-      { name: "*レーザーサイト付スナイパーライフル", assetFile: "777e5abe880b7fec87ee2236d8868d48.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
-      { name: "*シャドウスナイパー", assetFile: "0bb9b05e87b5469f0d43cfaf7b335c12.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
-      { name: "*レーザーキャノン", assetFile: "332bbf034e4cb544aa50e7053b80b4e5.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
-      { name: "*ショットスナイパー", assetFile: "e88ce7d54bdc9604d12119582e11d9eb.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859965908048 },
-      { name: "*銛スナイパー", assetFile: "c3b8eeface412f45f5fee553c3159941.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
-      { name: "*Magic", assetFile: "a3c185c85c52be5f7f98b71a35ec6863.svg", rotationCenterX: 224.969895, rotationCenterY: 106.5186044318008 },
-      { name: "*空の魔導書", assetFile: "b2bb86570ad5b8f108c7621dc9dcb4a2.svg", rotationCenterX: 224.969895, rotationCenterY: 106.51860409088127 },
-      { name: "*炎の魔導書", assetFile: "e8a6384fa3d1a7086930cb89a7e872be.svg", rotationCenterX: 224.969895, rotationCenterY: 106.51860386360158 },
-      { name: "*幻夢のハープ", assetFile: "71a2ce745ae8df2af4a7788d97b6021d.svg", rotationCenterX: 224.9699, rotationCenterY: 106.51859988636016 },
-      { name: "*マジックスティック", assetFile: "831ba7e5e2ce7204d642dd10fac1d492.svg", rotationCenterX: 224.969895, rotationCenterY: 106.51860386360158 },
-      { name: "*自然の奇跡", assetFile: "519622eaf5425e8d685972107d11baad.svg", rotationCenterX: 224.9699, rotationCenterY: 106.51859988636016 },
-      { name: "*ラピッドレーザー", assetFile: "8a18b243e99a899cc4e602f103ecd4ef.svg", rotationCenterX: 224.9699, rotationCenterY: 106.51859477272032 },
-      { name: "*水晶玉", assetFile: "b6a57c916932449e6c6173e547183d87.svg", rotationCenterX: 224.96989, rotationCenterY: 106.23352177268981 },
-      { name: "*大地の杖", assetFile: "2ea4be213a33a12e1adbfb634af3b00e.svg", rotationCenterX: 224.9699, rotationCenterY: 106.51859988636016 },
-      { name: "*魔法の水", assetFile: "fe1ce147a4bdaf39db6f8716e9e049fc.svg", rotationCenterX: 224.9699, rotationCenterY: 106.51859988636016 },
-      { name: "*Launcher", assetFile: "40a0ca7aec3b1f6ec12abd236c969fd2.svg", rotationCenterX: 224.969895, rotationCenterY: 106.51860306812269 },
-      { name: "*ロケットランチャー", assetFile: "460ef5fec811e5a0a5a49bea66b6db5b.svg", rotationCenterX: 224.969895, rotationCenterY: 106.51860488636017 },
-      { name: "*四連ロケットランチャー", assetFile: "e85dca3167badad04db334c25576c02a.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51860165904998 },
-      { name: "*擲弾発射機", assetFile: "eb513cc300e453106b035d273e30008a.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
-      { name: "*ネットランチャー", assetFile: "2f7c62e33a6cfbe571fab9f923582487.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
-      { name: "*バレットミニガン", assetFile: "00f3620484b317746254cb04bacee5e7.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859977272032 },
-      { name: "*ボールバズーカ", assetFile: "69d908e08ed08b2ac8e1d6fc7e871ddc.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859977272032 },
-      { name: "*イオンバズーカ", assetFile: "1a180f8bf98c696a4f5c0b75ad3a9534.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859965908048 },
-      { name: "*スノーボールキャノン", assetFile: "ef404bbdbb59797102d2fc45e0d03165.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859965908048 },
-      { name: "*Strike", assetFile: "9ed1b0aa2c21f0cc3aa7c3c3a1532eb6.svg", rotationCenterX: 224.969895, rotationCenterY: 106.518602840843 },
-      { name: "*大剣", assetFile: "03839728fb6412e43e7a560e15838abc.svg", rotationCenterX: 224.969895, rotationCenterY: 106.51860272720316 },
-      { name: "*騎士の剣", assetFile: "19e1159a5a958999485fa727d383d082.svg", rotationCenterX: 224.9699, rotationCenterY: 106.51859988636016 },
-      { name: "*Dual", assetFile: "0e03c5d563a1365e86c2aba8400f8622.svg", rotationCenterX: 224.9699, rotationCenterY: 106.51859988636016 },
-      { name: "*デュアルピストル", assetFile: "b386e5b29397affac0159e381b8142dc.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859977272032 },
-      { name: "*デュアルショットガン", assetFile: "ff44f4f9996e46ae96d56006f475a141.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859954544064 },
-      { name: "*Bomb", assetFile: "00a6cadf2724b0a4b499c7e18f6ebf0c.svg", rotationCenterX: 224.969895, rotationCenterY: 106.51860488636017 },
-      { name: "*手榴弾", assetFile: "7e86ef11b65a3519447b3486e5bbe5b9.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860488636017 },
-      { name: "*ポテトマッシャー", assetFile: "32080c7f9a4efed03a9d5b244bc21e72.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860409088127 },
-      { name: "*強化型ポテトマッシャー", assetFile: "f1add011636cebc2f13cd734b73b26fa.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
-      { name: "*ミニ手榴弾", assetFile: "f3252d2fd3068964be7d1515d3942301.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860488636017 },
-      { name: "*フラッシュボム", assetFile: "347f7788bb3e0e953aac7be102b8a4d8.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860488636017 },
-      { name: "*モロトフカクテル", assetFile: "f4bb609b1ddb19f9ebb00e0c36c2349a.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860420452111 },
-      { name: "*パワーボム", assetFile: "fbbd5b29747a0fb18ec8580601561bbf.svg", rotationCenterX: 224.96989, rotationCenterY: 106.23352177268981 },
-      { name: "*サンライトボム", assetFile: "71477500c4192427427c92b2b9b213c7.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
-      { name: "*トリック", assetFile: "1f256f625f096961c146267379167ddd.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51860154541014 },
-      { name: "*Throw", assetFile: "57a732ba9f6d357cd870ef2a62c4f7ef.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860477272032 },
-      { name: "*投擲用ナイフ", assetFile: "5ac1310eba81886df750a7bdb07c1769.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860477272032 },
-      { name: "*ポイズンチャクラム", assetFile: "32cad4c002e3037ef057c52d984752ea.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860454544064 },
-      { name: "*追尾ミサイル", assetFile: "219fd3a375885db9b0d5b2892d9ff781.svg", rotationCenterX: 224.969885, rotationCenterY: 106.36856181808471 },
-      { name: "*つらら", assetFile: "dedaadc7580cc37104651e594cf5c7a9.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860477272032 },
-      { name: "*Trap", assetFile: "d5c2e821ca7e24982354b0413af10b44.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860465908048 },
-      { name: "*地雷", assetFile: "4426ef208545cf3af18f90f226c30186.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860488636017 },
-      { name: "*Sマイン", assetFile: "b368602ccbcc452d49925465fd92e069.svg", rotationCenterX: 224.96989, rotationCenterY: 106.23352177268981 },
-      { name: "*ファイヤーマイン", assetFile: "13730ff87932e6b68a9f1b1a085c1d36.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51860165904998 },
-      { name: "*パワーマイン", assetFile: "1c23de7a363148b864cc5b00bc76d757.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859977272032 },
-      { name: "*スモークマイン", assetFile: "351c097b6a8cffce00fa5d65dc1507d1.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51860154541014 },
-      { name: "*クレイモア", assetFile: "87effad13f36d87588aad9b8ee8c8a79.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
-      { name: "*レーザートラップ", assetFile: "ace3c9bc6943d00b1d4c25f30d6fcfca.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51860165904998 },
-      { name: "*かまくら", assetFile: "2c623d1cbbb221a53b6df6fc5092371a.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51860154541014 },
-      { name: "*Heal", assetFile: "2358cd38d51e4bb4d44c6c30f98178a2.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860477272032 },
-      { name: "*包帯", assetFile: "301a43c7f2ba4a0953e0b709c24de9af.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860488636017 },
-      { name: "*救急箱", assetFile: "dc57e85111be602ebdfa4c7088717db6.svg", rotationCenterX: 224.96989, rotationCenterY: 106.36855693172456 },
-      { name: "*リジェネタブレット", assetFile: "b3cf15293343d10ae37c39a775ff7a41.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860454544064 },
-      { name: "*絆創膏", assetFile: "e70461736fc7f8c1db69e2a1adfb2055.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859977272032 },
-      { name: "*Buff", assetFile: "d0649235c80fae6f96060a3aed751440.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860454544064 },
-      { name: "*力の塗り薬", assetFile: "9c19591d72cfbc7b2590807468f9b898.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860420452111 },
-      { name: "*スパークリングドリンク", assetFile: "5a3336243e14186571563260752c7117.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860420452111 },
-      { name: "*ソードポーション", assetFile: "cab560ee1026f09ac7e6a8cb0c7620b2.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860409088127 },
-      { name: "*護身のポーション", assetFile: "c579deac61bf65827d9239f2425f66e6.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860465908048 },
-      { name: "*アーマーポーション", assetFile: "ca0a7206993e49247bb11dd29a3058b5.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
-      { name: "*視界ポーション", assetFile: "edce3189a94c2f0ec4628182a2241e86.svg", rotationCenterX: 224.96989, rotationCenterY: 106.5185994318008 },
-      { name: "*バッテリー", assetFile: "1c3e301b3d4eea4b972240466d63b0d8.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859931816095 },
-      { name: "*トリート", assetFile: "c43d9d305d05bcede4b4ae51ebcfc43d.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859965908048 },
-      { name: "*幸福のポーチ", assetFile: "7068dce5c25973c40e4d0c40bc07068c.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859954544064 },
-      { name: "*アイスブーツ", assetFile: "a9667f41d1bd9340b8eceefcbf7310ea.svg", rotationCenterX: 224.96989, rotationCenterY: 106.5185994318008 },
-      { name: "*Spell", assetFile: "10b014b7a8e4e9806146570bd0d09349.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859704521172 },
-      { name: "*賢者の石", assetFile: "7aa1ac298733062769c37d4a3c51e123.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859477272032 },
-      { name: "*マジックインゴット", assetFile: "ff08f822a1593f27ad80ba21d5db20e7.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859488636016 },
-      { name: "*メイジジェム", assetFile: "7132a86bd4fe2bfa5cd913336de4d7d2.svg", rotationCenterX: 224.96988500000003, rotationCenterY: 106.51858977272029 },
-      { name: "*ダークオーブ", assetFile: "2f14ec656abf8eb8baaf017d47e873cd.svg", rotationCenterX: 224.96989365234373, rotationCenterY: 106.51858735572813 },
-      { name: "*Guard", assetFile: "5a7233200c31bc71d06466e16a14af12.svg", rotationCenterX: 224.969885, rotationCenterY: 106.36855738613124 },
-      { name: "*クイックガード", assetFile: "4f3abc9e4f49c523657c2b5975f5af69.svg", rotationCenterX: 224.969885, rotationCenterY: 106.36855534061428 },
-      { name: "*ラージガード", assetFile: "993f56542d32d75b9ccaf94d753aa4b5.svg", rotationCenterX: 224.969885, rotationCenterY: 106.36855738613124 },
-      { name: "*サークルガード", assetFile: "8e5b88e4ab09346d150a701e4b5110b5.svg", rotationCenterX: 224.969885, rotationCenterY: 106.36856329509732 },
-      { name: "*ウォールガード", assetFile: "a258a442a34019cc94ef70e5500e30fb.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860488636017 },
-      { name: "*レーザーガード", assetFile: "97b79d76d0846b191769f7d409ac7d41.svg", rotationCenterX: 224.969885, rotationCenterY: 106.5186029541778 },
-      { name: "*ポイズンガード", assetFile: "26de608416a343404eaf1fe906a81ca0.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860488636017 },
-      { name: "*ステルスガード", assetFile: "91438f6a4da4314e5e25bcb459105c96.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860488636017 },
-      { name: "*Team", assetFile: "34f8ce2e666549114de5379804e1161e.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859704521172 },
-      { name: "*シェアパック", assetFile: "63f7e289a60cc43a7e06e0cebe44302f.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859488636016 },
-      { name: "*回復スプレー", assetFile: "9d22f938ab5b3bf3cdfa523e6e32097e.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859488636016 },
-      { name: "*力の祭壇", assetFile: "adb7ec8b3fee7ac71cfaeaed9fd133e2.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859488636016 },
-      { name: "*シェアバリア", assetFile: "0e4d38648517c00d0f03e35db70edf6f.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859488636016 },
-      { name: "*灯台", assetFile: "08ccd8ab0a51d22b53c5f9d82d122423.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859488636016 },
-      { name: "*雷の塔", assetFile: "93e84eac32b84be7e83e117c252c393b.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859488636016 },
-      { name: "*爆破の塔", assetFile: "1b29559c2f19d8ca2161eff48e833868.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859465908048 },
-      { name: "*ライフクリスタル", assetFile: "877f378a48af4e123c03c0207b5125e0.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859488636016 },
-      { name: "*お祓い棒", assetFile: "276313f9eab3bff8af82a7e9bcf70e10.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859488636016 },
-      { name: "*Curse", assetFile: "ae05470ecb0f098034d315003e35e9fd.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860488636017 },
-      { name: "*US-144", assetFile: "2df59a5d3ac0275c69ae289758e9c0c8.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860465908048 },
-      { name: "*TM-016", assetFile: "ad08ccc380f95c7f44081160a6943ce7.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860454544064 },
-      { name: "*JJ-100", assetFile: "56943508d4a90afc533ed37205b3bae1.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860409088127 },
-      { name: "*BS-000", assetFile: "d7aab143d38b874d0c26945cf43f9b66.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860488636017 },
-      { name: "*BP-080", assetFile: "ee27a967f2a340b36ce32439f26453dd.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860488636017 },
-      { name: "Cat banner", assetFile: "612e7d3cf1ffda62e9e14e3ca0d4d283.svg", rotationCenterX: 235.5, rotationCenterY: 57.49999 },
-      { name: "*ショルダーファン", assetFile: "3061ba374e539e41d1d6b227671d3b05.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859977272032 },
-      { name: "*ワープボム", assetFile: "9570dd858a13c56fb3803043e17bf5b4.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859977272032 },
-      { name: "*ラバーチャーム", assetFile: "bd4e5bab408d801107dc5f3d32b9c054.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636015 },
-      { name: "*マジックワープ", assetFile: "b03aacb3560e24103b85a34e03160b94.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859454544064 },
-      { name: "Cat Bot banner", assetFile: "f304f7c208984939d5ade22e5eac1b27.svg", rotationCenterX: 240.5, rotationCenterY: 180.5 },
-      { name: "Golden Bot banner", assetFile: "481bcd4a2fc130b18f34586f3feb95d5.svg", rotationCenterX: 235.5, rotationCenterY: 57.61583999999996 },
-      { name: "Gobo banner", assetFile: "2a9239130cd2905b544b21d5d5c243f2.svg", rotationCenterX: 235.50000000000006, rotationCenterY: 57.49999 },
-      { name: "Spiky Gobo banner", assetFile: "e1bb6d70c9b880c2c99f3913e0100e51.svg", rotationCenterX: 235.5, rotationCenterY: 57.9606 },
-      { name: "Lava Gobo banner", assetFile: "f6702464fe844a75deca8de1cd263443.svg", rotationCenterX: 235.83333, rotationCenterY: 58.24401 },
-      { name: "Giga banner", assetFile: "1c1192e7af0f24039d5ed358f4b77916.svg", rotationCenterX: 235.5, rotationCenterY: 57.85740500000004 },
-      { name: "Ninja Giga banner", assetFile: "fb22324e20187035a3a0b661fe24801e.svg", rotationCenterX: 235.5, rotationCenterY: 58.26623107347697 },
-      { name: "Lightning Giga banner", assetFile: "49c3bbf789ffb46f17360e6468454a31.svg", rotationCenterX: 235.2945, rotationCenterY: 57.96556182799226 },
-      { name: "Nano banner", assetFile: "345d88f5ae517d54d14320335720e107.svg", rotationCenterX: 235.5, rotationCenterY: 58.23949497205773 },
-      { name: "Dark Nano banner", assetFile: "d47bfbed525157be4f52589ec76317ef.svg", rotationCenterX: 235.5, rotationCenterY: 58.759739999999994 },
-      { name: "Combat Nano banner", assetFile: "f9ce27d59a19922f78ee71b6007a8534.svg", rotationCenterX: 235.5, rotationCenterY: 57.870090000000005 },
-      { name: "Pico banner", assetFile: "cb6c0abef8e1917335a6fb7da842a1a3.svg", rotationCenterX: 235.5, rotationCenterY: 57.75425378011268 },
-      { name: "Cyborg Pico banner", assetFile: "cedf0ef859b67a20cf74bce606c7025c.svg", rotationCenterX: 235.5, rotationCenterY: 57.54497342057314 },
-      { name: "Shield Pico banner", assetFile: "009e5e90bc582223207df04e26e6ddf5.svg", rotationCenterX: 235.5, rotationCenterY: 57.883335 },
-      { name: "Military Pico banner", assetFile: "ee8ff4fd137f1da9c9195beb54d23324.svg", rotationCenterX: 236.05189611111112, rotationCenterY: 57.750020000000006 },
-      { name: "Tera banner", assetFile: "b8c123aa4039af4c11b1f836e355dfa7.svg", rotationCenterX: 235.5, rotationCenterY: 58.26622994164593 },
-      { name: "Bio Tera banner", assetFile: "94f2fa90849510fe7c133a99a33b5c0e.svg", rotationCenterX: 235.5, rotationCenterY: 57.65490759487719 },
-      { name: "Sacred Tera banner", assetFile: "9902e516484b177d32d7d49313029ca6.svg", rotationCenterX: 235.89563000000007, rotationCenterY: 61.63696500000002 },
-      { name: "Pumpkin banner", assetFile: "4a10803eb7efb606223b23fce6ad68a1.svg", rotationCenterX: 235.5, rotationCenterY: 58.663465 },
-      { name: "Snowman banner", assetFile: "50fa04785e252e81fac2839a66a230c5.svg", rotationCenterX: 235.5, rotationCenterY: 57.70354499999999 },
-      { name: "April Cat banner", assetFile: "f969135d093b89f02837964c8655b97c.svg", rotationCenterX: 235.5, rotationCenterY: 66.33659013385774 },
-      { name: "The Player banner", assetFile: "ddf0ecbc9710ad99e6b282c54b49fd1a.svg", rotationCenterX: 238.91753166666666, rotationCenterY: 63.96954833333329 },
-      { name: "Cheat stopper info", assetFile: "09cc41f80f8f5ef2241466f11cef32fd.svg", rotationCenterX: 89.92847999999998, rotationCenterY: 103.3038400473633 },
-      { name: "What's new", assetFile: "85600f668bd455b9d280b6a648946b33.svg", rotationCenterX: 226.31468756755692, rotationCenterY: 107.0849023692434 },
-      { name: "What's festival", assetFile: "4cb1023786afca242f06d3ad23089bb5.svg", rotationCenterX: 225.18536646060943, rotationCenterY: 102.33122209472657 },
-      { name: "What's maintenancing", assetFile: "ea6897d108e73bfd7b08ab7c1dea67f9.svg", rotationCenterX: 4.645370000000014, rotationCenterY: 114.83644500000008 },
-      { name: "Rank bar", assetFile: "79df4586cd146632a116be102a9d5c90.svg", rotationCenterX: 187.53839000000002, rotationCenterY: 190.127305 },
-      { name: "Rank background", assetFile: "fb8fcb3d243801ec8c22fe31af5f83e3.svg", rotationCenterX: 279.6706180646517, rotationCenterY: 198.627295 },
-      { name: "Rank frame", assetFile: "8d521c833e297a667b7ad67f04b600b6.svg", rotationCenterX: 266.4699080646517, rotationCenterY: 183.127305 },
-      { name: "Rank plate1", assetFile: "7c085929bad33e46756d81e9cf8353ed.svg", rotationCenterX: 66.66310532774347, rotationCenterY: 17.53222500000001 },
-      { name: "Rank plate2", assetFile: "5dfe1e659cf4bd8b1657bcccf17b4647.svg", rotationCenterX: 66.66309565548707, rotationCenterY: 17.53222500000001 },
-      { name: "Rank plate3", assetFile: "d4b96df74e2752f2c76db68c90602677.svg", rotationCenterX: 66.66309565548707, rotationCenterY: 17.53222500000001 },
-      { name: "Rank plate4", assetFile: "657b6bcdd867a298ce6416fb96c58542.svg", rotationCenterX: 66.29807, rotationCenterY: 17.594414999999998 },
-      { name: "Rank plate5", assetFile: "5fe27f4ca621b1e42193b4f784683dff.svg", rotationCenterX: 66.29807500000001, rotationCenterY: 17.558670000000006 },
-      { name: "Rank plate6", assetFile: "ff470733667c331d730d59a473873320.svg", rotationCenterX: 66.29807500000001, rotationCenterY: 17.594414999999998 },
-      { name: "Rank plate7", assetFile: "a167366796ed5b5fde1e445c030143ab.svg", rotationCenterX: 66.66362999999998, rotationCenterY: 17.5 },
-      { name: "Rank plate8", assetFile: "1f8ec3b7abca4b50158bdcf31ac84dc2.svg", rotationCenterX: 66.66363000000001, rotationCenterY: 17.5 },
-      { name: "Rank plate9", assetFile: "41c859e959a668e9b32d2830e7637605.svg", rotationCenterX: 66.66363000000001, rotationCenterY: 17.5 },
-      { name: "Rank plate10", assetFile: "396a0f7eba027ee7f01592486dff4791.svg", rotationCenterX: 66.53827500000003, rotationCenterY: 17.50000000000003 },
-      { name: "Rank plate11", assetFile: "228d4939d9b3dd26885af2310fa70c1e.svg", rotationCenterX: 66.538285, rotationCenterY: 17.50000000000003 },
-      { name: "Rank plate12", assetFile: "099bc2860d085ffeea5533340979fd42.svg", rotationCenterX: 66.538275, rotationCenterY: 17.5 },
-      { name: "Rank plate13", assetFile: "449b7acc0194a56983abb193105b6d72.svg", rotationCenterX: 66.64371499999999, rotationCenterY: 17.60766000000001 },
-      { name: "Rank plate14", assetFile: "994df5159dfc0de92be49d47a8b3b883.svg", rotationCenterX: 66.64370500000001, rotationCenterY: 17.60766000000001 },
-      { name: "Rank plate15", assetFile: "574518098904907b675657ea8c56f778.svg", rotationCenterX: 66.64369500000001, rotationCenterY: 17.60766000000001 },
-      { name: "Tutorial frame", assetFile: "1932f0ebec78e9335fd822641254100e.svg", rotationCenterX: -8.79400499999997, rotationCenterY: -122.14585499999998 },
-      { name: "Tutorial bar", assetFile: "c26b34223b1bffaf9c42685cbbe3e294.svg", rotationCenterX: -8.794004999999999, rotationCenterY: -122.14585499999998 },
-      { name: "Tutorial1", assetFile: "040a4d1b0c691e4341d8be6ff2979c24.svg", rotationCenterX: -15.663669999999968, rotationCenterY: -124.59129679542536 },
-      { name: "Tutorial2", assetFile: "7c7369f472039c90006f0319f72b983e.svg", rotationCenterX: -15.47055760525339, rotationCenterY: -124.59128859085075 },
-      { name: "Tutorial3", assetFile: "fba008bff2a62310a70268c3dd83036f.svg", rotationCenterX: -15.663664999999895, rotationCenterY: -124.59129218170148 },
-      { name: "Tutorial4", assetFile: "e8b47f09705d4fbdf20556c38c626f22.svg", rotationCenterX: -15.663664999999924, rotationCenterY: -124.59128859085075 },
-      { name: "Tutorial5", assetFile: "50de0904889d73b803989e1cc34d2311.svg", rotationCenterX: -15.66366999999994, rotationCenterY: -124.81612717178348 },
-      { name: "Tutorial6", assetFile: "8001cfb4fe4dc4d0c65948c3514d2bb2.svg", rotationCenterX: -15.663669999999911, rotationCenterY: -124.59129038627611 },
-      { name: "Tutorial7", assetFile: "535088ab205fd3c7f2e361dacf11cff3.svg", rotationCenterX: -15.663669999999911, rotationCenterY: -124.59129038627611 },
-      { name: "Tutorial8", assetFile: "a0224b65dbc3458d27640a0c6273c87b.svg", rotationCenterX: -15.663669999999968, rotationCenterY: -124.59129679542536 },
-      { name: "Tutorial9", assetFile: "b6250020f5838af47708f3b2db45e9be.svg", rotationCenterX: -15.663664999999924, rotationCenterY: -124.59128859085075 },
-      { name: "チュートリアル1", assetFile: "207cb121f6169601d2a558794535c392.svg", rotationCenterX: -15.47055760525339, rotationCenterY: -124.59128859085075 },
-      { name: "チュートリアル2", assetFile: "085b2a1a96d056daa69394fa715d1164.svg", rotationCenterX: -15.663664999999924, rotationCenterY: -124.59128859085075 },
-      { name: "チュートリアル3", assetFile: "435899fc0a6d77f9748fdca1effe0e5f.svg", rotationCenterX: -15.663664999999895, rotationCenterY: -124.59129218170148 },
-      { name: "チュートリアル4", assetFile: "4841e6bd6512cb1fb970378c163d6bb5.svg", rotationCenterX: -15.663664999999924, rotationCenterY: -124.59128859085075 },
-      { name: "チュートリアル5", assetFile: "4d21e67ea4e3596dee67c7fbcc65b12e.svg", rotationCenterX: -15.663664999999867, rotationCenterY: -124.8161281532287 },
-      { name: "チュートリアル6", assetFile: "9dfb47689ded9fe7830a8240ced70138.svg", rotationCenterX: -15.663664999999952, rotationCenterY: -124.59128859085075 },
-      { name: "チュートリアル7", assetFile: "4f4a5026a704cc846e07a2a244b4cd7d.svg", rotationCenterX: -15.663664999999924, rotationCenterY: -124.59129218170148 },
-      { name: "チュートリアル8", assetFile: "fec5b807c4e10313a8cd71408692089d.svg", rotationCenterX: -15.663664999999895, rotationCenterY: -124.5912957725522 },
-      { name: "チュートリアル9", assetFile: "2aa18de773e6801b3499ee161518f1aa.svg", rotationCenterX: -15.663664999999952, rotationCenterY: -124.59128859085075 },
-      { name: "Mobile control", assetFile: "c0a95bbd38a3a08212b8df3c809efd48.svg", rotationCenterX: 91.75001, rotationCenterY: 56.19686500000002 },
-      { name: "Mobile cursor", assetFile: "cc0829610d2ae9c91c00a0806407b9ad.svg", rotationCenterX: 15.5, rotationCenterY: 15.499995000000013 },
-      { name: "Mobile command", assetFile: "45e0f814fa19c4ccae7ca7e770a34d89.svg", rotationCenterX: 62.000005000000016, rotationCenterY: 42.19687000000002 },
-      { name: "Mobile", assetFile: "c77df1ce05e8994b1b91078e772521a2.svg", rotationCenterX: 28.58731508791712, rotationCenterY: 38.04754717334657 },
-      { name: "~ウッドポット", assetFile: "e3db613137a83a3cc275f18ab60abf20.svg", rotationCenterX: 12.571394999999967, rotationCenterY: 16.56487333879008 },
-      { name: "~ストーンゴーレム", assetFile: "08140f34b6230749b8ad4a24857947ff.svg", rotationCenterX: 17.598913559031615, rotationCenterY: 18.156220570509646 },
-      { name: "~アイアンロケット", assetFile: "f92276d1f278a3d2a3daf13c7b30e719.svg", rotationCenterX: 19.01432428571428, rotationCenterY: 13.170492527199286 },
-      { name: "~urukazu", assetFile: "529fa5ee79b56a125f70c7c35ef7efcb.svg", rotationCenterX: 20.2858709016958, rotationCenterY: 22.34914999999998 },
-      { name: "~Takomaru-s", assetFile: "cff09a74d0f8bc74ec44bb0c1e938991.svg", rotationCenterX: 15.60987705400845, rotationCenterY: 17.876774164222297 },
-      { name: "~011208tree", assetFile: "91706e3e1e5a0cf2d42aaa59d0f73844.svg", rotationCenterX: 23.510354999999976, rotationCenterY: 24.008137462490538 },
-      { name: "~uk-400*", assetFile: "e80d55e3f0dfeb3348d0a44013a76291.svg", rotationCenterX: 19.72404590873981, rotationCenterY: 19.724045908739782 },
-      { name: "~uk-4001", assetFile: "2a705ccf4bc0f3e69a232a8be56bafdd.svg", rotationCenterX: 19.72404304155478, rotationCenterY: 19.724042822438577 },
-      { name: "~uk-4002", assetFile: "ab34a572ae3282aaca68f87bd31166e1.svg", rotationCenterX: 19.72404304155478, rotationCenterY: 19.724042822438577 },
-      { name: "*ウッドポット", assetFile: "78a5aecba513e669b852936a7b2d3c6f.svg", rotationCenterX: 116.11850661566972, rotationCenterY: 101.99795322658534 },
-      { name: "*ストーンゴーレム", assetFile: "5ecb088c043ddd76e243b6cca0a3f851.svg", rotationCenterX: 116.11850161566971, rotationCenterY: 101.99794496768948 },
-      { name: "*アイアンロケット", assetFile: "d2f60f288b8795b5c7db27122879e2b2.svg", rotationCenterX: 116.11850661566972, rotationCenterY: 101.99794670879362 },
-      { name: "*ゴールドエレメント", assetFile: "986588ffdb4714bb738a25332d6f470f.svg", rotationCenterX: 116.11850661566972, rotationCenterY: 102.46240689979552 },
-      { name: "*ジェットユニコーン", assetFile: "cb4eccc47fe7bf20456cbdd52ff0f676.svg", rotationCenterX: 119.17417161566972, rotationCenterY: 102.46240844989777 },
-      { name: "ピストル", assetFile: "6fd5839ab60ecc454313e8c51567958b.svg", rotationCenterX: 6.4642749999999864, rotationCenterY: 5.25 },
-      { name: "サイレンサ付ピストル", assetFile: "9ade3b09fa2e4d072155cf99b84d464e.svg", rotationCenterX: 6.595237499999911, rotationCenterY: 5.666666666666657 },
-      { name: "レーザーサイト付ピストル", assetFile: "9c222a15c13813c1ddf68f5c612d14c5.svg", rotationCenterX: 6.464229999999986, rotationCenterY: 5.25 },
-      { name: "ハンドガン", assetFile: "8c5457cef8fefd1602a8ead5c19cd167.svg", rotationCenterX: 7.034909999999996, rotationCenterY: 6.467630000000014 },
-      { name: "テラァシューター", assetFile: "92f12720cd0d688f6858ae95d16e25cd.svg", rotationCenterX: 8.888959999999997, rotationCenterY: 10.32038 },
-      { name: "リボルバー", assetFile: "6a8f91f8bc86e33a87313da9a8029c67.svg", rotationCenterX: 12.949669999999998, rotationCenterY: 7.748639999999995 },
-      { name: "早打ち銃", assetFile: "09b7dfdfd2fc3efe9e2269f38c92fc26.svg", rotationCenterX: 9.529082932352082, rotationCenterY: 6.698629363147461 },
-      { name: "コンパクトサブマシンガン", assetFile: "0aa6252c003841612c550ca63eafc130.svg", rotationCenterX: 15.03313, rotationCenterY: 5.813050000000004 },
-      { name: "×コンパクトサブマシンガン", assetFile: "ee5862849325df68db6fe86315b7cb90.svg", rotationCenterX: 14.417929898560146, rotationCenterY: 5.813050000000004 },
-      { name: "ウージー", assetFile: "1a05778cdc125bb5ceb02ceb89ecd981.svg", rotationCenterX: 14.678570000000008, rotationCenterY: 5.813050000000004 },
-      { name: "デュアルピストル", assetFile: "a1306853ec3ab70ac686dbf6adb78c98.svg", rotationCenterX: 6.464259999999996, rotationCenterY: 5.25 },
-      { name: "<デュアルピストル", assetFile: "a1306853ec3ab70ac686dbf6adb78c98.svg", rotationCenterX: 6.464259999999996, rotationCenterY: 5.25 },
-      { name: "デュアルショットガン", assetFile: "8363649011a7716ce3807a68ee7638c2.svg", rotationCenterX: 9.726184999999987, rotationCenterY: 6.357142857142918 },
-      { name: "<デュアルショットガン", assetFile: "8fdd221131fab73e17b5079aae4d9c8f.svg", rotationCenterX: 9.726186428571395, rotationCenterY: 6.357142857142918 },
-      { name: "BS-000", assetFile: "7e5a7d029b0d625f559e34db9205918a.svg", rotationCenterX: 11.851400000000012, rotationCenterY: 8.628387010344767 },
-      { name: "<BS-000", assetFile: "7e5a7d029b0d625f559e34db9205918a.svg", rotationCenterX: 11.851400000000012, rotationCenterY: 8.628387010344767 },
-      { name: "マシンガン", assetFile: "3c4a33d956bd81538cc563d3ac447fa1.svg", rotationCenterX: 6.345234999999917, rotationCenterY: 6.250000833333274 },
-      { name: "スイカSMG", assetFile: "f128f7de23b10afe217f2d3573299158.svg", rotationCenterX: 6.464259999999996, rotationCenterY: 10.807841428580332 },
-      { name: "アサルトライフル", assetFile: "80a5b123f76cbc365c76421d252e3d9e.svg", rotationCenterX: 16.107139999999987, rotationCenterY: 5.666664999999995 },
-      { name: "ヘビーアサルトライフル", assetFile: "75ed266f237cbc6f48a4ef461f264421.svg", rotationCenterX: 23.892860000000013, rotationCenterY: 5.666629999999998 },
-      { name: "CS-M", assetFile: "6212cabded80fc569c65389b48dc0c32.svg", rotationCenterX: 18.345235000000002, rotationCenterY: 5.666654999999963 },
-      { name: "×CS-M", assetFile: "f59c81e96acfcf0acba0cb1395e95954.svg", rotationCenterX: 18.345235000000002, rotationCenterY: 5.666654999999992 },
-      { name: "AK-47", assetFile: "81b4460ba60879d7f1410cda27de53ec.svg", rotationCenterX: 18.75, rotationCenterY: 5.666654999999963 },
-      { name: "FA-MAS", assetFile: "09cd194d541ba1b325844188c999b572.svg", rotationCenterX: 16.728669999999994, rotationCenterY: 5.605169999999987 },
-      { name: "ゼンマイ式ライフル", assetFile: "e8ab38b4b2ca247e3f7c21c7dc9c7e09.svg", rotationCenterX: 16.107139999999987, rotationCenterY: 6.257107502469296 },
-      { name: "コインガン", assetFile: "5b5061f94e10e6f72e0f6632a45e2355.svg", rotationCenterX: 16.02221, rotationCenterY: 8.32958758636002 },
-      { name: "火縄銃", assetFile: "b61fbd2b504965c2395de7dae02d527f.svg", rotationCenterX: 16.107139999999987, rotationCenterY: 5.683269154783176 },
-      { name: "セミオートライフル", assetFile: "665ba138b7a2300e448b35bec71bb53b.svg", rotationCenterX: 18.24484000000001, rotationCenterY: 7.696319999999986 },
-      { name: "コンバットライフル", assetFile: "e164ddce5ba273d72a9ebd84626b330e.svg", rotationCenterX: 16.25, rotationCenterY: 7.625 },
-      { name: "ヘキサスコープカスタム", assetFile: "724c090c659922830427de8fac60835e.svg", rotationCenterX: 16.32670999999999, rotationCenterY: 8.743433816113424 },
-      { name: "エンジンライフル", assetFile: "0964217955be12a1bed8dc200fb54a66.svg", rotationCenterX: 16.337015000000008, rotationCenterY: 10.278013636363625 },
-      { name: "×エンジンライフル", assetFile: "ea2d32a615e16d6c7be6699b023df5a8.svg", rotationCenterX: 16.337005000000005, rotationCenterY: 10.278023636363628 },
-      { name: "スナイパーライフル", assetFile: "c08ffc2c38265ed86ab669518786bc8c.svg", rotationCenterX: 16.148765000000026, rotationCenterY: 5.291654999999878 },
-      { name: "レーザーサイト付スナイパーライフル", assetFile: "77e68f448a9e9eeb03fd50a0937b77ed.svg", rotationCenterX: 16.14874499999999, rotationCenterY: 5.29164499999996 },
-      { name: "サイレンサ付スナイパーライフル", assetFile: "d74d0d4b0c24232055e294464bb0b151.svg", rotationCenterX: 16.134890000000013, rotationCenterY: 5.624959999999987 },
-      { name: "銛スナイパー", assetFile: "4a258e84e24335eaaa3e16666180fe5c.svg", rotationCenterX: 22.45805999999999, rotationCenterY: 6.395679999999999 },
-      { name: "シャドウスナイパー", assetFile: "c9c23ac2f3b0dc8c0bb9d9b9d0a1f2de.svg", rotationCenterX: 17.434480000000008, rotationCenterY: 8.455250000000007 },
-      { name: "ショットスナイパー", assetFile: "af49f45978352dc27603e3176667c76d.svg", rotationCenterX: 20.920605000000023, rotationCenterY: 5.769402708276374 },
-      { name: "レーザーキャノン", assetFile: "90b0a931d5ea37775635f46d55e31c24.svg", rotationCenterX: 22.713985953233504, rotationCenterY: 10.626103333333333 },
-      { name: "US-144", assetFile: "008662d53add93df4a72f6bac83e9eba.svg", rotationCenterX: 26.749365178037976, rotationCenterY: 6.142029788830968 },
-      { name: "ショットガン", assetFile: "bf8989013bc9af09a8417bdf1231b00d.svg", rotationCenterX: 19.440470000000005, rotationCenterY: 6.666659999999979 },
-      { name: "タクティカルショットガン", assetFile: "8040d15a595f897611a29c7f257c9a9c.svg", rotationCenterX: 19.440470000000005, rotationCenterY: 6.8333299999999895 },
-      { name: "ダブルバレルショットガン", assetFile: "8b0f1a281e8d2c74336102e62336959a.svg", rotationCenterX: 19.440470000000005, rotationCenterY: 7.180710000000005 },
-      { name: "ロケットランチャー", assetFile: "eca97d35b0663836f134ff13f017534a.svg", rotationCenterX: 22.161193755356862, rotationCenterY: 10.295907203446632 },
-      { name: "四連ロケットランチャー", assetFile: "cd9b9a46d26bb2f7affdb2741fad2868.svg", rotationCenterX: 18.12428, rotationCenterY: 15.006490000000014 },
-      { name: "擲弾発射機", assetFile: "601fc4bb1a96367d2a991a763525cd46.svg", rotationCenterX: 21.994529999999997, rotationCenterY: 7.201989999999995 },
-      { name: "ネットランチャー", assetFile: "9d6b0323ec47483da1a4c5399553a92a.svg", rotationCenterX: 16.84075999999999, rotationCenterY: 14.187531629438325 },
-      { name: "バレットミニガン", assetFile: "2d6e786e60681152a3cd0ea37ba880ee.svg", rotationCenterX: 17.885088722167126, rotationCenterY: 13.346499999999992 },
-      { name: "×バレットミニガン", assetFile: "8391f8d54a35e59e081765c76601a7ac.svg", rotationCenterX: 17.88508605131767, rotationCenterY: 13.346499999999992 },
-      { name: "ボールバズーカ", assetFile: "1240478132ae799e3d078d55a6ae429e.svg", rotationCenterX: 22.84361000000004, rotationCenterY: 14.177674999999994 },
-      { name: "イオンバズーカ", assetFile: "51760c23a42c8a361b38de50e103152d.svg", rotationCenterX: 15.021590254636635, rotationCenterY: 13.831192142857134 },
-      { name: "スノーボールキャノン", assetFile: "6057ed7067aa9f7aadf037eb6f1bb5b5.svg", rotationCenterX: 14.985175000000083, rotationCenterY: 10.205017809151855 },
-      { name: "×スノーボールキャノン", assetFile: "109acf99a0f887eaf7e2930bc1a121c4.svg", rotationCenterX: 14.985175000000083, rotationCenterY: 10.20501999999999 },
-      { name: "ロケットフィスト", assetFile: "837cf612a288d7dbffcab61f6071419c.svg", rotationCenterX: 18.124281732537014, rotationCenterY: 20.67140051958529 },
-      { name: "大剣", assetFile: "a1e7028cb10d16d458c93e456b0cbddf.svg", rotationCenterX: 15.088636726506536, rotationCenterY: 14.663149468821132 },
-      { name: "騎士の剣", assetFile: "3f0aa5293c9aa7d42690986d80df7cbc.svg", rotationCenterX: 8.297036077553003, rotationCenterY: 10.640444778494043 },
-      { name: "<騎士の剣", assetFile: "7e06b00419135f5d59dd4524e78ea12a.svg", rotationCenterX: 3.8000399999999956, rotationCenterY: 24.029608901082753 },
-      { name: "手榴弾", assetFile: "34d660b325db76616e477dce5dcf618a.svg", rotationCenterX: 4.499932716828198, rotationCenterY: 9.454308333333387 },
-      { name: "包帯", assetFile: "33b5278de17a6df5dd9589aa88f6c178.svg", rotationCenterX: 7.6799237131104405, rotationCenterY: 12.300805714285701 },
-      { name: "救急箱", assetFile: "43daefc1e2fd174ab0148f22f8c147b6.svg", rotationCenterX: 5.067129999999992, rotationCenterY: 12.868509999999986 },
-      { name: "回復スプレー", assetFile: "03dc32f3ef91b4932cd205dcf20144c8.svg", rotationCenterX: 8.80628999999999, rotationCenterY: 8.020559999999989 },
-      { name: "賢者の石", assetFile: "111ff4005e645b77f8fb412a8fcd31db.svg", rotationCenterX: 4.541850000000011, rotationCenterY: 10.129809999999992 },
-      { name: "絆創膏", assetFile: "b0a59e2c581754d94088f1785d8b16e8.svg", rotationCenterX: 12.420310216782923, rotationCenterY: 20.04531021678298 },
-      { name: "マジックインゴット", assetFile: "086110dfdc0839f4d552e05a66f90df6.svg", rotationCenterX: 10.945419042712075, rotationCenterY: 9.426080488264574 },
-      { name: "メイジジェム", assetFile: "9e68fa0ff845eecbb34bf74c76a07de2.svg", rotationCenterX: 10.748318363343571, rotationCenterY: 16.61202465516712 },
-      { name: "ダークオーブ", assetFile: "378bd6998d1227faec6b3cc4a011d017.svg", rotationCenterX: 14.731740000000059, rotationCenterY: 14.731742500000024 },
-      { name: "フラッシュボム", assetFile: "693a8fcaa0633fb8262884e54488a5d0.svg", rotationCenterX: 35.22460000000001, rotationCenterY: 35.22460000000001 },
-      { name: "パワーボム", assetFile: "369cabdfb0b0c5c61825c8c412ff1a7e.svg", rotationCenterX: 16.891250000000014, rotationCenterY: 26.22460000000001 },
-      { name: "ミニ手榴弾", assetFile: "37db25ea4c2b628bc106bf0f0c0e7949.svg", rotationCenterX: 4.133864545134799, rotationCenterY: 8.430421829910642 },
-      { name: "投擲用ナイフ", assetFile: "677ab6020c5f0e17a583322ad0635c1d.svg", rotationCenterX: 6.546670000000006, rotationCenterY: 4.568189999999987 },
-      { name: "ポイズンチャクラム", assetFile: "cd4229a20b02faa7fa5840d6dfd48fb8.svg", rotationCenterX: 7.4231462526118435, rotationCenterY: 14.982098384984539 },
-      { name: "追尾ミサイル", assetFile: "371acfaa62834bb83d33e4b41f1a2692.svg", rotationCenterX: 8.271428571428629, rotationCenterY: 10.560408571428553 },
-      { name: "つらら", assetFile: "31171759665645e8b07c54eb4a1b0767.svg", rotationCenterX: 12.604240353993475, rotationCenterY: 5.693325045617939 },
-      { name: "空の魔導書", assetFile: "2b5336796298a4c1095b90d33c1e175a.svg", rotationCenterX: 6.993225000000024, rotationCenterY: 21.02270500000003 },
-      { name: "炎の魔導書", assetFile: "6ca323c610d9291ded0bb7184f8eb937.svg", rotationCenterX: 33.375, rotationCenterY: 33.375 },
-      { name: "×炎の魔導書", assetFile: "e94d2e683c205494f912e9793acc909c.svg", rotationCenterX: 33.375, rotationCenterY: 33.375 },
-      { name: "水晶玉", assetFile: "cee975996be1208919b258fe468e12fd.svg", rotationCenterX: 4.03225744280482, rotationCenterY: 17.06522000000001 },
-      { name: "マジックスティック", assetFile: "6f83289e97a00b3be2574c00f828123f.svg", rotationCenterX: 10.597264999999993, rotationCenterY: 6.209775000000008 },
-      { name: "大地の杖", assetFile: "dd3c72846496ab29c063429534540ca6.svg", rotationCenterX: 14.501010000000008, rotationCenterY: 11.047650000000004 },
-      { name: "幻夢のハープ", assetFile: "f6300354d4174af4ed30118ec3ff07f3.svg", rotationCenterX: 7.663399999999996, rotationCenterY: 16.970349999999996 },
-      { name: "魔法の水", assetFile: "a11a75932ef3dd6767fa5581c1babfec.svg", rotationCenterX: -5.0851399999999956, rotationCenterY: 16.032610000000005 },
-      { name: "自然の奇跡", assetFile: "8419531f2279ef0501f98f58077b7a60.svg", rotationCenterX: 8.35087999999999, rotationCenterY: 9.497960000000006 },
-      { name: "ラピッドレーザー", assetFile: "3aededb56b4c33aa52a1232d70eeb263.svg", rotationCenterX: 25.17790041494584, rotationCenterY: 12.559452573275792 },
-      { name: "TM-016", assetFile: "40f26541e4299a59a2046151c9c8d79d.svg", rotationCenterX: 13.625325000000004, rotationCenterY: 19.60143299455845 },
-      { name: "JJ-100", assetFile: "7cf68f1d988782a696f1cf5bd75250b2.svg", rotationCenterX: 28.02682999999996, rotationCenterY: 12.53703999999999 },
-      { name: "BP-080", assetFile: "2e2ec8dcb8336b7a8c312bde0885dbc7.svg", rotationCenterX: 8.808485979190607, rotationCenterY: 18.846132599987186 },
-      { name: "モロトフカクテル", assetFile: "5d83d8c2b1b9e880911aeacdb2cabda3.svg", rotationCenterX: 3.744005900687455, rotationCenterY: 5.689578162147569 },
-      { name: "サンライトボム", assetFile: "d7b8eefe1e70f07ec0ec5b64b7026cd3.svg", rotationCenterX: 3.870980000000003, rotationCenterY: 14.412399999999991 },
-      { name: "トリック", assetFile: "ce3af809d4ce0934fa7a7409bd2a5f0c.svg", rotationCenterX: 8.717929999999996, rotationCenterY: 18.52839 },
-      { name: "トリート", assetFile: "445fb15e1bbfbdf9fb2d4c47ca519b40.svg", rotationCenterX: 8.717929447448569, rotationCenterY: 18.528388616873826 },
-      { name: "幸福のポーチ", assetFile: "b596260b941025c9e6c4ed9333595b8f.svg", rotationCenterX: 6.993363005614441, rotationCenterY: 10.02517231608931 },
-      { name: "アイスブーツ", assetFile: "8aefff70c4575728199ce748aa0227b6.svg", rotationCenterX: 5.516737611681975, rotationCenterY: 18.2957846286063 },
-      { name: "ポテトマッシャー", assetFile: "7c9819aebc2c06337bfd4f8dab54147c.svg", rotationCenterX: 11.709724999999992, rotationCenterY: 7.445715000000007 },
-      { name: "強化型ポテトマッシャー", assetFile: "69a9ac1d597886ea88cdfcc2b6ce1dfe.svg", rotationCenterX: 10.092970000000008, rotationCenterY: 14.936388767016524 },
-      { name: "地雷", assetFile: "a7ab5f3bbabad46e0bf0a7eaa89dae7d.svg", rotationCenterX: 9.822149972946391, rotationCenterY: 17.20040870388584 },
-      { name: "Sマイン", assetFile: "80196fd3c9aa5c167b86802449e023a7.svg", rotationCenterX: 8.355193880475781, rotationCenterY: 8.428689999999989 },
-      { name: "ファイヤーマイン", assetFile: "e3e66b5e45b1cb0af7d18a2db3b0137d.svg", rotationCenterX: 10.111023633981006, rotationCenterY: 15.843326869453364 },
-      { name: "パワーマイン", assetFile: "06a1b9dbdd672a9e44dea510ae772533.svg", rotationCenterX: 7.213410000000039, rotationCenterY: 15.284838571428594 },
-      { name: "スモークマイン", assetFile: "e08dc2a8df9ee636f56b0fd10fda5e52.svg", rotationCenterX: 3.277788034145857, rotationCenterY: 13.285119474206908 },
-      { name: "レーザートラップ", assetFile: "2cf5daa854545bf388d67fdc0698328d.svg", rotationCenterX: 9.856349999999992, rotationCenterY: 10.403249467520482 },
-      { name: "かまくら", assetFile: "54a18def42d63cb3c8b878da589613cf.svg", rotationCenterX: 9.069907847409894, rotationCenterY: 17.858621226452385 },
-      { name: "クレイモア", assetFile: "8f05e564606edd3163cba33e42480e74.svg", rotationCenterX: 13.734340000000003, rotationCenterY: 14.558819208040575 },
-      { name: "スイッチボム", assetFile: "8ce7adf7e5dc46bd18ebcb6e18ef752d.svg", rotationCenterX: 9.519278303961045, rotationCenterY: 15.832731552811765 },
-      { name: "護身のポーション", assetFile: "2abb55c3bae025f802f1b5ada000f322.svg", rotationCenterX: 8.495290000000011, rotationCenterY: 15.154403734152936 },
-      { name: "アーマーポーション", assetFile: "184736688879174037a6b41165708ec3.svg", rotationCenterX: 7.256409999999988, rotationCenterY: 13.129953670388232 },
-      { name: "視界ポーション", assetFile: "c08c92b6a6a53044c31c9c074d0f0328.svg", rotationCenterX: 7.775491666666596, rotationCenterY: 12.144815986629226 },
-      { name: "灯台", assetFile: "ebd7a3c072f0400817aa4e54de3664c3.svg", rotationCenterX: 11.366039999999998, rotationCenterY: 10.946850000000012 },
-      { name: "バッテリー", assetFile: "1b3e051a222db28bc3d9a99e818ef991.svg", rotationCenterX: 11.343128571428565, rotationCenterY: 9.768760000000015 },
-      { name: "雷の塔", assetFile: "9ccd1adcb4764014ca921a9661ff2128.svg", rotationCenterX: 9.471205000000026, rotationCenterY: 14.170210959322162 },
-      { name: "爆破の塔", assetFile: "b42657d4facdc9f5814fd0374027f984.svg", rotationCenterX: 4.909879264859313, rotationCenterY: 12.560434999999984 },
-      { name: "ライフクリスタル", assetFile: "20751c26b5c29414799809aa43571f59.svg", rotationCenterX: 18.02513122558591, rotationCenterY: 23.428571428571445 },
-      { name: "お祓い棒", assetFile: "a2fcfb110b933540cf17555623f15201.svg", rotationCenterX: 5.737359999999995, rotationCenterY: 35.17221000000001 },
-      { name: "力のポーション", assetFile: "656bc1c86cb830038dd1de9e335973ad.svg", rotationCenterX: 13.974116136991512, rotationCenterY: 13.225110080653764 },
-      { name: "力の塗り薬", assetFile: "4fdf849d5b439f4da00e184de100e7e3.svg", rotationCenterX: 6.435154534389994, rotationCenterY: 10.222530000000006 },
-      { name: "スパークリングドリンク", assetFile: "f7f2f868997a6d7c4b24aba1caeeeab4.svg", rotationCenterX: 6.141115102209767, rotationCenterY: 15.23433347011354 },
-      { name: "ソードポーション", assetFile: "01e29d850d5de69d1561e22c9dd47988.svg", rotationCenterX: 7.64800377850537, rotationCenterY: 13.257555111634332 },
-      { name: "力の祭壇", assetFile: "a08b704b3a36dfd74533d15e9965418d.svg", rotationCenterX: 9.971790705411678, rotationCenterY: 20.90360361963306 },
-      { name: "リジェネタブレット", assetFile: "942aab16d971d0c933258a9b310aa375.svg", rotationCenterX: 6.555232095199159, rotationCenterY: 10.408156711010491 },
-      { name: "シェアパック", assetFile: "fff56134dd0abfa22489f23069f9d7f9.svg", rotationCenterX: 8.47684000000001, rotationCenterY: 13.324295000000006 },
-      { name: "シェアバリア", assetFile: "dadcaa646044efe6ee2dbf49e3ce845b.svg", rotationCenterX: 10.753620000000012, rotationCenterY: 10.75363999999999 },
-      { name: "クイックガード", assetFile: "e3a76b182dec4b7ff132c98a11767fa7.svg", rotationCenterX: 16.96873429845752, rotationCenterY: 8.143442831364808 },
-      { name: "ラージガード", assetFile: "2d0c725501028cb2b01efe4d2af5e46a.svg", rotationCenterX: 11.438107041902327, rotationCenterY: 11.008187769112766 },
-      { name: "サークルガード", assetFile: "50b02fece07f33d054a20cfe85642ab7.svg", rotationCenterX: 9.619063344888474, rotationCenterY: 20.208395000000024 },
-      { name: "ウォールガード", assetFile: "07c8b711647e5dc95989c641fe52c996.svg", rotationCenterX: 10.074885525430517, rotationCenterY: 15.457917476554456 },
-      { name: "レーザーガード", assetFile: "1e6760b40598396856b08242850aec1f.svg", rotationCenterX: 10.19364185031796, rotationCenterY: 16.350819617439583 },
-      { name: "ポイズンガード", assetFile: "fd4c65de749ae71b7cd40d8ab5ae9d58.svg", rotationCenterX: 8.294842826087006, rotationCenterY: 12.41774745341607 },
-      { name: "ステルスガード", assetFile: "a2d88a871512c42bd812dc51a9d6d275.svg", rotationCenterX: 7.956889999999987, rotationCenterY: 11.916994999999986 },
-      { name: "アキュレートスナイパー", assetFile: "02cd6964621364e1646037e98cac11c3.svg", rotationCenterX: 21.886259097135934, rotationCenterY: 5.416664999999995 },
-      { name: "@ピストル", assetFile: "ba44592fd95fc06454305aa9a4e681ce.svg", rotationCenterX: 14.498945236206055, rotationCenterY: 16.50766944885254 },
-      { name: "@サイレンサ付ピストル", assetFile: "131997c3f0998b9393e1553342ebd036.svg", rotationCenterX: 16.309166578947355, rotationCenterY: 16.73078289473682 },
-      { name: "@レーザーサイト付ピストル", assetFile: "67f3fd3b9963316a43b5d00a88f79d42.svg", rotationCenterX: 15.071879999999993, rotationCenterY: 16.739810000000006 },
-      { name: "@ハンドガン", assetFile: "3340654ae365281e966a080c4f97f04b.svg", rotationCenterX: 18.36819, rotationCenterY: 19.880770000000012 },
-      { name: "@テラァシューター", assetFile: "c8c9168c7bdad349da3d9f2e23cdb653.svg", rotationCenterX: 17.205209999999994, rotationCenterY: 14.532549999999986 },
-      { name: "@リボルバー", assetFile: "ac1896fc5374de465fa2a9370228f198.svg", rotationCenterX: 15.259453647239809, rotationCenterY: 16.8861 },
-      { name: "@早打ち銃", assetFile: "abfd9a1d4da345cf67213204a4daa4f8.svg", rotationCenterX: 17.12066078186035, rotationCenterY: 16.91637420654297 },
-      { name: "@コンパクトサブマシンガン", assetFile: "1b94ec4e0105c13604685018fa965329.svg", rotationCenterX: 17.291251986597842, rotationCenterY: 18.482830000000007 },
-      { name: "@ウージー", assetFile: "2e9bba00e31a55322376f59f65e6e709.svg", rotationCenterX: 16.07480000000001, rotationCenterY: 17.57722000000001 },
-      { name: "@デュアルピストル", assetFile: "c15068f4e8881f087da8104a1c6c2256.svg", rotationCenterX: 19.600580000000008, rotationCenterY: 16.389909999999986 },
-      { name: "@デュアルショットガン", assetFile: "231ae599e960fe4f215c67d2a6fdf2d6.svg", rotationCenterX: 19.373127164132, rotationCenterY: 17.39593919015371 },
-      { name: "@マシンガン", assetFile: "3cd2efda8a4132157a310c35283de2a0.svg", rotationCenterX: 13.118849754333496, rotationCenterY: 15.318229675292969 },
-      { name: "@スイカSMG", assetFile: "ab85534bd21a2156a323b40b3675b5c2.svg", rotationCenterX: 19.160415, rotationCenterY: 18.788105 },
-      { name: "@バーストサブマシンガン", assetFile: "b078acc6882b7e81f7bcc0d556ac3f88.svg", rotationCenterX: 12.579370000000011, rotationCenterY: 13.924433241966597 },
-      { name: "@アサルトライフル", assetFile: "53c1251a78d60ae9ff673f4c0332d95d.svg", rotationCenterX: 16.248205184936523, rotationCenterY: 16.665279388427734 },
-      { name: "@ヘビーアサルトライフル", assetFile: "fc2bf280efa0ea26fbb964bce8cdec08.svg", rotationCenterX: 17.34141645210636, rotationCenterY: 16.933723636363624 },
-      { name: "@CS-M", assetFile: "ddabad1ff8d018e6a408c232d3d0748a.svg", rotationCenterX: 18.188116082892293, rotationCenterY: 18.233589999999992 },
-      { name: "@AK-47", assetFile: "ec3e99a6ed66f8de7d9e023bd9ddf3fe.svg", rotationCenterX: 20.3125, rotationCenterY: 20.3125 },
-      { name: "@FA-MAS", assetFile: "4d4b6afbe88ecc1ef1a0c233f526d0e7.svg", rotationCenterX: 17.79974999999999, rotationCenterY: 16.537080000000003 },
-      { name: "@ゼンマイ式ライフル", assetFile: "bee6798ce6b196968dce00dbef180130.svg", rotationCenterX: 19.75872000000001, rotationCenterY: 20.229379999999992 },
-      { name: "@コインガン", assetFile: "00ab2b4659b822aa4233bdb40046f05d.svg", rotationCenterX: 15.429651543409676, rotationCenterY: 17.868539999999996 },
-      { name: "@火縄銃", assetFile: "7e32bd34a4809538c57583e556ca0eb0.svg", rotationCenterX: 17.19193999999999, rotationCenterY: 15.974670000000003 },
-      { name: "@セミオートライフル", assetFile: "b2da2c752569393f4b02c53eb0cd0472.svg", rotationCenterX: 18.41772922666874, rotationCenterY: 13.745560000000012 },
-      { name: "@コンバットライフル", assetFile: "63b9d984d1b7f702e8b9256d789c7476.svg", rotationCenterX: 17.341304779052734, rotationCenterY: 16.126070022583008 },
-      { name: "@ヘキサスコープカスタム", assetFile: "9d7b06635842ee2b57eb7550b3f45e17.svg", rotationCenterX: 18.034539999999993, rotationCenterY: 16.725420000000014 },
-      { name: "@エンジンライフル", assetFile: "af3d46de224af076d6b92368768fff96.svg", rotationCenterX: 18.952490658522663, rotationCenterY: 16.770285 },
-      { name: "@スナイパーライフル", assetFile: "094f4dfee72f34d5690d5c4297a8aa67.svg", rotationCenterX: 17.53012000000001, rotationCenterY: 15.450377774487293 },
-      { name: "@レーザーサイト付スナイパーライフル", assetFile: "a358b7505552e0e73aac8f8ec5d9403f.svg", rotationCenterX: 17.530120849609375, rotationCenterY: 15.568499565124512 },
-      { name: "@サイレンサ付スナイパーライフル", assetFile: "6254c4d27833bb80b9bfd3e07e3f6b0a.svg", rotationCenterX: 18.46762000000001, rotationCenterY: 15.488409999999988 },
-      { name: "@銛スナイパー", assetFile: "076ccdccedcf2badaaf7c0a0a7e3ea03.svg", rotationCenterX: 18.881741034000413, rotationCenterY: 17.239672822918465 },
-      { name: "@シャドウスナイパー", assetFile: "439d71d181282276e19783d9c731ff44.svg", rotationCenterX: 17.51069000000001, rotationCenterY: 16.112349999999992 },
-      { name: "@ショットスナイパー", assetFile: "f0674318e50c70d71f8dc2fdaa45b564.svg", rotationCenterX: 18.859918291941085, rotationCenterY: 18.72002356685806 },
-      { name: "@レーザーキャノン", assetFile: "a80544bdaf19099fbb85b2a3ac6b409a.svg", rotationCenterX: 19.225638333333336, rotationCenterY: 17.463233333333363 },
-      { name: "@US-144", assetFile: "12c4c2dbabc740d9b1873e43b5b34e20.svg", rotationCenterX: 31.87098499999999, rotationCenterY: 25.308234999999996 },
-      { name: "@ショットガン", assetFile: "7a309933e348b734a543b07c1eaac05c.svg", rotationCenterX: 17.391040802001953, rotationCenterY: 15.481624603271484 },
-      { name: "@タクティカルショットガン", assetFile: "20aef229f039c6e14882889434debe34.svg", rotationCenterX: 15.676240457763669, rotationCenterY: 15.683135032653809 },
-      { name: "@ダブルバレルショットガン", assetFile: "d0edcd2c2b7b1b846b612cf4890f4a08.svg", rotationCenterX: 17.5103, rotationCenterY: 16.81989999999999 },
-      { name: "@ロケットランチャー", assetFile: "0074750f351c5a2bbb166f5ea3bd900b.svg", rotationCenterX: 17.494965000000008, rotationCenterY: 19.096298759927635 },
-      { name: "@四連ロケットランチャー", assetFile: "d5a2e4c09352a531acc1c601b94f3754.svg", rotationCenterX: 18.101010000000002, rotationCenterY: 16.95582999999999 },
-      { name: "@擲弾発射機", assetFile: "52a8afb99dfd5f89ce8cf9a4b31a6ac5.svg", rotationCenterX: 17.15934114910641, rotationCenterY: 16.55967000000001 },
-      { name: "@ネットランチャー", assetFile: "63c52a0930fe8debecb4617ae95b06e3.svg", rotationCenterX: 16.799620000000004, rotationCenterY: 17.751239999999996 },
-      { name: "@バレットミニガン", assetFile: "1f1b404b99fb24579eae4a743ccd180f.svg", rotationCenterX: 18.346179693409027, rotationCenterY: 16.341977823591407 },
-      { name: "@ボールバズーカ", assetFile: "a47b9d8f637b03b5531fabf7e79c7778.svg", rotationCenterX: 19.021244999999993, rotationCenterY: 19.983899999999835 },
-      { name: "@イオンバズーカ", assetFile: "4a292ec0ff6536ae0ea42752fd17a6ef.svg", rotationCenterX: 21.50063499999999, rotationCenterY: 18.800625000000025 },
-      { name: "@スノーボールキャノン", assetFile: "f6b8699753def91f26e45cf0a49888fc.svg", rotationCenterX: 18.704830000000015, rotationCenterY: 17.5796 },
-      { name: "@大剣", assetFile: "85edd98ab5c613144d666f4b388ea98c.svg", rotationCenterX: 18.2272747315985, rotationCenterY: 16.969741862020214 },
-      { name: "@騎士の剣", assetFile: "3b348c86e7fe49ee5cca2c52d9bf8f10.svg", rotationCenterX: 16.3647, rotationCenterY: 16.27546000000001 },
-      { name: "@空の魔導書", assetFile: "dce507bb5e6d76cb9c3872ccf5f58841.svg", rotationCenterX: 14.791665077209473, rotationCenterY: 17.503378123750934 },
-      { name: "@炎の魔導書", assetFile: "1941bdd38a213bd5d020d7700211978a.svg", rotationCenterX: 20.921054999999996, rotationCenterY: 20.921054999999996 },
-      { name: "@水晶玉", assetFile: "2e5ae522f24bc896b7aba4eca8eb3513.svg", rotationCenterX: 17.06519, rotationCenterY: 14.264199999999988 },
-      { name: "@マジックスティック", assetFile: "9c9004d364a3f6af82becc315d490bfc.svg", rotationCenterX: 19.558044999999993, rotationCenterY: 18.268040000000013 },
-      { name: "@幻夢のハープ", assetFile: "7870852f0cee907d61ce7f990f46b57f.svg", rotationCenterX: 18.15351000000001, rotationCenterY: 19.155130000000014 },
-      { name: "@大地の杖", assetFile: "4f96026df882248df6eff751549e5a92.svg", rotationCenterX: 13.428259999999995, rotationCenterY: 14.513530000000003 },
-      { name: "@魔法の水", assetFile: "fd7850ea7d85901660a3cc46e79baa3b.svg", rotationCenterX: 16.032610000000005, rotationCenterY: 16.609289999999987 },
-      { name: "@自然の奇跡", assetFile: "394d451c87fc50bdc9f352f25ba38482.svg", rotationCenterX: 16.79307, rotationCenterY: 16.77668 },
-      { name: "@ラピッドレーザー", assetFile: "e6edc6c7931ea4ac8887078f159e1aa5.svg", rotationCenterX: 15.07189351136509, rotationCenterY: 17.932680766693863 },
-      { name: "@TM-016", assetFile: "6dfde67ea66032732531120d07b0c9c6.svg", rotationCenterX: 21.056975021379714, rotationCenterY: 27.125335000000007 },
-      { name: "@JJ-100", assetFile: "1b99a42cf0a4f836f8a7d4a9e1638b07.svg", rotationCenterX: 24.989292165836417, rotationCenterY: 25.017536349130694 },
-      { name: "@BS-000", assetFile: "95a177678008c08623d04731c600548c.svg", rotationCenterX: 28.37912942535482, rotationCenterY: 22.038464425354846 },
-      { name: "@BP-080", assetFile: "86354f0da1506830bf98788f29374121.svg", rotationCenterX: 17.278384197427727, rotationCenterY: 22.880740000000003 },
-      { name: "@手榴弾", assetFile: "9b50e4491d594b5f109dfea41580f7f3.svg", rotationCenterX: 20.080644607543945, rotationCenterY: 20.080644607543945 },
-      { name: "@ミニ手榴弾", assetFile: "9a22cb18bddf61bfa39f74d63e956086.svg", rotationCenterX: 15.976244926452637, rotationCenterY: 14.855215072631836 },
-      { name: "@フラッシュボム", assetFile: "406e982740d54b8b1b080fcfaecd162e.svg", rotationCenterX: 35.22460000000001, rotationCenterY: 35.22460000000001 },
-      { name: "@パワーボム", assetFile: "0af6dc082fa909d819f0186a3821d546.svg", rotationCenterX: 17.63687999999999, rotationCenterY: 16.654740000000004 },
-      { name: "@ポテトマッシャー", assetFile: "5e4e6df271e69a7bb02931cfc58880b3.svg", rotationCenterX: 17.079315185546875, rotationCenterY: 17.072465896606445 },
-      { name: "@強化型ポテトマッシャー", assetFile: "4880c9f95993b38d96c5f53274c54292.svg", rotationCenterX: 17.688919999999996, rotationCenterY: 18.22236000000001 },
-      { name: "@モロトフカクテル", assetFile: "dfc9b6bf70a50b7545726b6e3646d9b2.svg", rotationCenterX: 17.41131591796875, rotationCenterY: 14.1233549118042 },
-      { name: "@サンライトボム", assetFile: "e291c82d75e1f49ca00474558e8586ec.svg", rotationCenterX: 14.605065000000025, rotationCenterY: 17.16540205395674 },
-      { name: "@トリック", assetFile: "c59a02e3736ab83c81d5d3fd69fb1959.svg", rotationCenterX: 19.77662000000001, rotationCenterY: 20.310587777777755 },
-      { name: "@投擲用ナイフ", assetFile: "a9caaab04e30c5674b8db0b396b4f905.svg", rotationCenterX: 16.979070000000007, rotationCenterY: 14.48911000000001 },
-      { name: "@ポイズンチャクラム", assetFile: "2978b02306ae5380da6301804f36108c.svg", rotationCenterX: 15.01494836861039, rotationCenterY: 14.831122701107688 },
-      { name: "@追尾ミサイル", assetFile: "45cbcd347602ef2dbd45d8b0727419ef.svg", rotationCenterX: 20.493470000000002, rotationCenterY: 20.101074002754643 },
-      { name: "@つらら", assetFile: "a4b42b8354ed8663b2018a14427cd950.svg", rotationCenterX: 17.648817658723686, rotationCenterY: 18.311382588048787 },
-      { name: "@ミニタンク", assetFile: "83d8da50817407b0a7a26034528e2d6a.svg", rotationCenterX: 17.806510000000003, rotationCenterY: 15.180470000000014 },
-      { name: "@地雷", assetFile: "402a871a4be636a5ac381f9a2cf16efc.svg", rotationCenterX: 15.478815078735352, rotationCenterY: 15.478815078735352 },
-      { name: "@Sマイン", assetFile: "41f56c856cf354d1ddbf27a64cbfd9af.svg", rotationCenterX: 15.396852771939848, rotationCenterY: 15.49063000000001 },
-      { name: "@ファイヤーマイン", assetFile: "e85ccf337c39667faa2277fd6e33b4ab.svg", rotationCenterX: 17.345646815236705, rotationCenterY: 18.42463336276427 },
-      { name: "@パワーマイン", assetFile: "e94d38bf75f6c6bf88a059865958b9ff.svg", rotationCenterX: 14.21341000000001, rotationCenterY: 14.21341000000001 },
-      { name: "@スモークマイン", assetFile: "3f7b5d922af714ceb4bd6ca4fc9c5257.svg", rotationCenterX: 13.804699750363511, rotationCenterY: 14.008933031381133 },
-      { name: "@レーザートラップ", assetFile: "53b353a9fb654c655b9394d87c5a242d.svg", rotationCenterX: 15.652810117666974, rotationCenterY: 15.524804999999986 },
-      { name: "@かまくら", assetFile: "258e93e08bfadc0f38c048d3fdd4c58c.svg", rotationCenterX: 17.858621226452442, rotationCenterY: 16.440344338094746 },
-      { name: "@クレイモア", assetFile: "cf44d383cee6d0575c5bf65acc69b3d5.svg", rotationCenterX: 15.037980000000005, rotationCenterY: 17.314790573585356 },
-      { name: "@包帯", assetFile: "d961121612b9f5a230e566323efe4018.svg", rotationCenterX: 24.586559295654297, rotationCenterY: 24.586559295654297 },
-      { name: "@救急箱", assetFile: "e0ddab5624f05108493585efb23f6be6.svg", rotationCenterX: 16.904169999999993, rotationCenterY: 16.44618 },
-      { name: "@シェアパック", assetFile: "beafabd90c9486eb428b71e70e5919ba.svg", rotationCenterX: 15.129449844360352, rotationCenterY: 16.641185760498047 },
-      { name: "@賢者の石", assetFile: "c6ae4caea7595d11ee1557aadb92cd1a.svg", rotationCenterX: 16.012110000000007, rotationCenterY: 17.0539 },
-      { name: "@絆創膏", assetFile: "4c26a66ca48e17b30ddba859ad8afdc5.svg", rotationCenterX: 15.75, rotationCenterY: 15.75 },
-      { name: "@マジックインゴット", assetFile: "acf944f7fc39ba0ff16f36c77f65cc79.svg", rotationCenterX: 19.04302999999993, rotationCenterY: 12.522763670552365 },
-      { name: "@メイジジェム", assetFile: "69ab96c9cc9d5c8a49f27df476e1434a.svg", rotationCenterX: 20.95804082969363, rotationCenterY: 20.95804082969363 },
-      { name: "@ダークオーブ", assetFile: "c1c82f0e1540735ba3924695b8bcff74.svg", rotationCenterX: 20.95804000000001, rotationCenterY: 20.95804000000001 },
-      { name: "@マジックワープ", assetFile: "df6de25a155c8f4e59e4fd115ff68bbf.svg", rotationCenterX: 15.577149999999989, rotationCenterY: 16.64381499999999 },
-      { name: "@シェアバリア", assetFile: "b6635203ccde3567c47945971467d6e8.svg", rotationCenterX: 19.72095999999999, rotationCenterY: 18.999809999999997 },
-      { name: "@回復スプレー", assetFile: "1db4bfa983a37d8314af9c4223ede609.svg", rotationCenterX: 17.956099999999992, rotationCenterY: 18.001193562373118 },
-      { name: "@リジェネタブレット", assetFile: "e5071e1beb4a8a8422caf57fc616833d.svg", rotationCenterX: 11.836729999999989, rotationCenterY: 15.702529999999996 },
-      { name: "@護身のポーション", assetFile: "90b2b676b72ba151a0699d20d0942589.svg", rotationCenterX: 15.867169999999987, rotationCenterY: 15.841285 },
-      { name: "@アーマーポーション", assetFile: "ac2b8abcb770f5a727e19c3a98269e71.svg", rotationCenterX: 14.51163304161156, rotationCenterY: 14.69095999999999 },
-      { name: "@視界ポーション", assetFile: "fa73e90e4c6bb3f282de9dd3501c693b.svg", rotationCenterX: 13.424245000000013, rotationCenterY: 17.108835 },
-      { name: "@灯台", assetFile: "fb6e4c01e8fa122424221078a4b2f365.svg", rotationCenterX: 9.236790000000013, rotationCenterY: 19.82289499999999 },
-      { name: "@バッテリー", assetFile: "f98aa98f79f880d111a62ed92854fa1d.svg", rotationCenterX: 16.76805999999999, rotationCenterY: 16.76805999999999 },
-      { name: "@雷の塔", assetFile: "409934aefd5b3412da30cde3bca2e721.svg", rotationCenterX: 11.454549999999955, rotationCenterY: 19.72118499999999 },
-      { name: "@爆破の塔", assetFile: "3ce755cc51f9868a5408e67ee82ac93e.svg", rotationCenterX: 19.62841457897602, rotationCenterY: 23.084194578975968 },
-      { name: "@ライフクリスタル", assetFile: "315087ab7d464cf990609a91bbe346a7.svg", rotationCenterX: 21.166660000000007, rotationCenterY: 16.656065000000012 },
-      { name: "@お祓い棒", assetFile: "fda9b496675ea370fa2381cbaeedf473.svg", rotationCenterX: 16.776990000000012, rotationCenterY: 16.28979000000001 },
-      { name: "@力の塗り薬", assetFile: "13220d6a201f226bf9bdf53e51bf0cf4.svg", rotationCenterX: 10.923388115092678, rotationCenterY: 16.517390514764628 },
-      { name: "@スパークリングドリンク", assetFile: "5720cd8991b8ba68a128c3e35e75525f.svg", rotationCenterX: 14.368638855383097, rotationCenterY: 15.953460384310745 },
-      { name: "@ソードポーション", assetFile: "9d69945228500e8835bbee83b91b187d.svg", rotationCenterX: 14.511634124834671, rotationCenterY: 14.690960000000047 },
-      { name: "@トリート", assetFile: "03be864bbd7f2ab5ccab4e4a75d19559.svg", rotationCenterX: 20.159445000000034, rotationCenterY: 18.905932777777707 },
-      { name: "@幸福のポーチ", assetFile: "8e3d78c1efb75f0457c9ae265d09b7e6.svg", rotationCenterX: 13.388172935318067, rotationCenterY: 15.43189517833838 },
-      { name: "@アイスブーツ", assetFile: "60b63adb02444fc0d1c395e87dd3d3cd.svg", rotationCenterX: 19.32357863818197, rotationCenterY: 15.849447535315534 },
-      { name: "@力の祭壇", assetFile: "cdff1d08cf2425bdb8bb4316255bf3ef.svg", rotationCenterX: 13.727744288173625, rotationCenterY: 16.196633046992105 },
-      { name: "@クイックガード", assetFile: "c789f29e52d918cfc9ddd38ca5ef2ff9.svg", rotationCenterX: 17.007454999999993, rotationCenterY: 17.007454999999993 },
-      { name: "@ラージガード", assetFile: "16ed6818b31ec84e708a1366059e6fbc.svg", rotationCenterX: 17.856195000000014, rotationCenterY: 17.858859999999993 },
-      { name: "@サークルガード", assetFile: "c22cb1d602f6ffe56f4e41a66cfead10.svg", rotationCenterX: 19.85062460669917, rotationCenterY: 19.97718688410913 },
-      { name: "@ウォールガード", assetFile: "549a7116e5742452d93650ed9e4087d1.svg", rotationCenterX: 18.022019999999998, rotationCenterY: 19.643341030678982 },
-      { name: "@レーザーガード", assetFile: "4525ccd2376298198cbb95734e8eb8b5.svg", rotationCenterX: 18.545905000000005, rotationCenterY: 18.545895 },
-      { name: "@ポイズンガード", assetFile: "7e29de45ee18110558603dc65822deaf.svg", rotationCenterX: 18.413690000000003, rotationCenterY: 18.913689999999974 },
-      { name: "@ステルスガード", assetFile: "eda5a084b5d0eb2970abfdd17626d6fb.svg", rotationCenterX: 17.91659323529413, rotationCenterY: 19.916587828698226 },
-      { name: "@アキュレートスナイパー", assetFile: "20225c2cdfc19cd5d307e7fd06637358.svg", rotationCenterX: 16.902179999999987, rotationCenterY: 19.171359999999993 },
-      { name: "@シールドキャノン", assetFile: "e6d3beea6f69101e91946a0a67d56f45.svg", rotationCenterX: 20.36434602409068, rotationCenterY: 20.911505508770148 },
-      { name: "@シールドバッシュ", assetFile: "1e83f2f73f77b0381bc902a61b6878b5.svg", rotationCenterX: 19.777620000000013, rotationCenterY: 21.259269999999987 },
-      { name: "@シールドファンネル", assetFile: "8798fcb9f7bbe98407da44568367c25c.svg", rotationCenterX: 15.403989999999993, rotationCenterY: 15.020100000000014 },
-      { name: "@戦車主砲", assetFile: "e2fe75d36a8e3aa25a8a47190905cb60.svg", rotationCenterX: 55.17441371468763, rotationCenterY: 20.310024999999996 },
-      { name: "@戦車重機関銃", assetFile: "758d62b4dba2c9c3b7e8282d0f775fff.svg", rotationCenterX: 19.720679999999987, rotationCenterY: 16.201359999999994 },
-      { name: "@戦車発火弾", assetFile: "9034d948724ff944879619c0ff5c581a.svg", rotationCenterX: 20.46658172152209, rotationCenterY: 20.874071651571484 },
-      { name: "@怒り", assetFile: "919a9be508abe4393d4c1b7df17d2c99.svg", rotationCenterX: 18.168415069580078, rotationCenterY: 18.147354125976562 },
-      { name: "@オーバークロック", assetFile: "4e504b57a6e6e0ce94a4d26d7b8a177b.svg", rotationCenterX: 20.349199999999996, rotationCenterY: 20.851519999999994 },
-      { name: "@狙撃ワープ", assetFile: "091b9fc76347e05a3fb8fc0bd12857fe.svg", rotationCenterX: 21.19999999999999, rotationCenterY: 21.19999999999999 },
-      { name: "@落石注意", assetFile: "9c85cf9c61888bf643614511f7b55b96.svg", rotationCenterX: 18.550064086914062, rotationCenterY: 20.57201639811194 },
-      { name: "@トゲトゲブースト", assetFile: "855451b53e13a5909a38424bf2917989.svg", rotationCenterX: 18.503537120764207, rotationCenterY: 20.34145847380225 },
-      { name: "@スーパーバリア", assetFile: "c5e66579cc2df1df131e8e4606bba2aa.svg", rotationCenterX: 18.865022816349068, rotationCenterY: 18.84718972233526 },
-      { name: "@煙玉", assetFile: "619dc93bbe4b2005410d5a1fa1e5989f.svg", rotationCenterX: 18.117666666666764, rotationCenterY: 16.202041782136234 },
-      { name: "@マキビシショット", assetFile: "477c0a8f1bcff89295e1be653d76715d.svg", rotationCenterX: 19.285773463792083, rotationCenterY: 20.41156028200365 },
-      { name: "@ライトニングダッシュ", assetFile: "f7a88fa692564ab86c4d14539390c5fc.svg", rotationCenterX: 20.158972194276686, rotationCenterY: 20.25218000000001 },
-      { name: "@アサシン", assetFile: "c7d528dca69eff9834fa6d14e2de1800.svg", rotationCenterX: 20.84550999999999, rotationCenterY: 20.84550999999999 },
-      { name: "@魔改造", assetFile: "448779738dcd5011927a7db337aca519.svg", rotationCenterX: 20.349189999999993, rotationCenterY: 20.851519999999994 },
-      { name: "@近接カウンター", assetFile: "4e46fd5110648d0d188c3e0c340177ad.svg", rotationCenterX: 21.22057000000001, rotationCenterY: 21.22057000000001 },
-      { name: "@デストロイヤー", assetFile: "811f433b5544d37756574ad3c176f227.svg", rotationCenterX: 21.957314999999994, rotationCenterY: 20.474491666666637 },
-      { name: "@ヒーリングゾーン", assetFile: "abffc984f22b0047c94367bcc08950bc.svg", rotationCenterX: 13.615960000000001, rotationCenterY: 18.56674000000001 },
-      { name: "@神秘のトーテム", assetFile: "85c787d703130614d2dee08520acfe4d.svg", rotationCenterX: 10.057639999999992, rotationCenterY: 19.039449999999988 },
-      { name: "@羽衣の加護", assetFile: "0c741f425a68178ea626c88bc641f328.svg", rotationCenterX: 21.458145000000002, rotationCenterY: 19.924679999999995 },
-      { name: "@破壊レーザー", assetFile: "89c046858fdea6abb4bb88d11bf8f525.svg", rotationCenterX: 17.19825553894043, rotationCenterY: 14.289227749375925 },
-      { name: "@死神の鎌", assetFile: "f4f5b3a397171d383aebf3874a43f42c.svg", rotationCenterX: 18.484049999999996, rotationCenterY: 18.091430000000003 },
-      { name: "@弾薬箱", assetFile: "1c0c0592e16cf4a830ea872c7b11a33c.svg", rotationCenterX: 17.655020000000007, rotationCenterY: 17.314965 },
-      { name: "@ハロウィンの魂", assetFile: "6691ee4fd8cc09b7d63119962f656f0b.svg", rotationCenterX: 14.46085857142856, rotationCenterY: 19.823676843006496 },
-      { name: "@スノードーム", assetFile: "31a5d4baeb73a20441b817b715948d7f.svg", rotationCenterX: 20.424810000000008, rotationCenterY: 20.42480999999998 },
-      { name: "@ゴ棒", assetFile: "1b602a93de4491c44ba21a5be7a9083e.svg", rotationCenterX: 16.1745088667478, rotationCenterY: 19.08930077967767 },
-      { name: "@KIPI", assetFile: "09d436dd49c2f1553089af7cefb0e6d6.svg", rotationCenterX: 15.531695815578047, rotationCenterY: 17.895393533286978 },
-      { name: "+シールドキャノン", assetFile: "e6d3beea6f69101e91946a0a67d56f45.svg", rotationCenterX: 20.36434602409068, rotationCenterY: 20.911505508770148 },
-      { name: "+戦車", assetFile: "3846a0384f92a862078e1e223742e30a.svg", rotationCenterX: 47.13226710174075, rotationCenterY: 21.660204459408817 },
-      { name: ":ピストル", assetFile: "2754e54626791de36dd6990085451c97.svg", rotationCenterX: 25.62227999999999, rotationCenterY: 5.0248650000000055 },
-      { name: ":レーザーサイト付ピストル", assetFile: "a073cac0a813fb639ed5a9ee7e601757.svg", rotationCenterX: 25.62227999999999, rotationCenterY: 5.0248499999999865 },
-      { name: ":ハンドガン", assetFile: "68bb275cd37113ee675ba4e79064886a.svg", rotationCenterX: 36.22537545454543, rotationCenterY: 7.024850000000015 },
+      { name: "Font a", assetFile: "905461b6697e99ca379ed5e613f4985b.svg", rotationCenterX: 24.999999999999886, rotationCenterY: 25 },
+      { name: "Font b", assetFile: "dae20428107f438ebd004f9f8791e4d4.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font c", assetFile: "7f2f40dae9f6343038140bd113b02a51.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font d", assetFile: "aa24a6c467b3064a68c7519032412b5e.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font e", assetFile: "9048cb97c57bdaa106a23413e3977ac8.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font f", assetFile: "632b056c527a84db7da97aca69bfe467.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font g", assetFile: "285887b7d8656c9527a9ce03898804ed.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font h", assetFile: "2967df981196e73d2db75bcb0144b074.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font i", assetFile: "af91a455db0912126fec85fa6c6b02a8.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font j", assetFile: "e11452567d63c9eefb520f1733090d10.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font k", assetFile: "5fad361353dd58a754b9143adb6318ab.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font l", assetFile: "f821c82eebe6bc2dd8ef744175c27842.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font m", assetFile: "17978ad2f80ba88802156457fa5c8933.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font n", assetFile: "ee6970fbbd08fc7426217c1c7dd3ea0c.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font o", assetFile: "11bedb710cf45671b0ee60796c0f050b.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font p", assetFile: "59a9f62fe57f0fbb393f6afba1fb1324.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font q", assetFile: "cb759b4dccdb685a437c2ae2adab79d5.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font r", assetFile: "fcc1a009bf1018d9c47c9f475b806471.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font s", assetFile: "8b1e450b964557176a1455ee748987f4.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font t", assetFile: "5d68f06a8b369b29bb16212b73216f9b.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font u", assetFile: "84732e8def80d20290bd667af5c54f6c.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font v", assetFile: "eb0b0337037603a3bac85b972eeb7629.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font w", assetFile: "fcf75f94c77a65812785feb3ef121b9e.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font x", assetFile: "e97a918d950857b52c72f48be8a50ac6.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font y", assetFile: "8712d3980d9da4dd063f123b8c3dc045.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font z", assetFile: "f03d03fb62b6e2060184b7fe72c2eb48.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font A", assetFile: "8cc328f9dcf3ca557fbaa07d5895e682.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font B", assetFile: "6233e6b2bc8cd8f503fdf859035883e5.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font C", assetFile: "2a754c43f9dcfbedbdb7924a6373c0ee.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font D", assetFile: "a4d3cb17c07289a407deb0538d9b1c91.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font E", assetFile: "d2f152cad9e3327652d5cce85032eef0.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font F", assetFile: "ac65338d3350000508187d9188a82e92.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font G", assetFile: "be109314415e48372c0fc905cb5661db.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font H", assetFile: "39a441d438670922495e3be2d52dfc2f.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font I", assetFile: "64c9750fc805de9b632a94c2a0ea8fa1.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font J", assetFile: "ad9e38141c5800349634a0e2dad93fec.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font K", assetFile: "2f4f3a125364caf243003124db4376a8.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font L", assetFile: "55ad877190bf9b1a6d46ec2b771a2099.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font M", assetFile: "051273d068f858a65c22847666351f1e.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font N", assetFile: "2ea1a12a6d97cd30f5d3fe124ddb8dab.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font O", assetFile: "f681d8172f09f647f2eb7bad0378643d.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font P", assetFile: "c4d31b46f5aa44cf5b5777094c678a66.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font Q", assetFile: "c4cd65cb328fdbd3227a1609a30daccf.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font R", assetFile: "3dbdb6376311711dad4e523c1a559c51.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font S", assetFile: "5de3bb7b5eb5a128a3e908f07f55ca98.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font T", assetFile: "8b606ba902fb79bfd8affed181bca591.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font U", assetFile: "b0997d8c4cf190a752b08e2e90b7a3d9.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font V", assetFile: "216bcfba02341ce790829869ff1e55e3.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font W", assetFile: "2998773537b992668f8b6b09c23c08fe.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font X", assetFile: "59a34ae6ee3e268cee52bd31c79580c4.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font Y", assetFile: "0fe0954b9bf5a7db2d00fb91bd1c9103.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font Z", assetFile: "992510c04ca03bd73b7b9cf3c722827d.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font 0", assetFile: "844b24207cc127383e860b12813385e9.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font 1", assetFile: "0a7ecbc8bb711956a38c19d217b1b51f.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font 2", assetFile: "06a368caee54dd11b444d2f1f8dbf98e.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font 3", assetFile: "3900d52d52052cf52b0a937e86be1a37.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font 4", assetFile: "19568e7c24b6fc14bf00be9a292b5f41.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font 5", assetFile: "5f7053cd282ff99c36dc1b5d7740533d.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font 6", assetFile: "0af74a8ea3ce16e1c0596dcd73ac0402.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font 7", assetFile: "cc540b446de0119843fd529069c3d417.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font 8", assetFile: "d84b2b9dbc9e0b7b5891bac672949217.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font 9", assetFile: "f59b35d7de84ed5e3947793f1943fa34.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font -", assetFile: "81deb42f078dfb880dd1fc0c60379cb6.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font ?", assetFile: "fd027759a630a5b52ac540d774ffae08.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font _", assetFile: "2a9619e668819fd303f4a007bcda5a61.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font !", assetFile: "1d35ca22486494fa2bd53a727697467b.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font #", assetFile: "38a137dfc70e120b21028de79438b1e8.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font %", assetFile: "72fbb0223ba113f96788e787d07d3fbe.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font &", assetFile: "9fc66b99aeec47a1740c492778a2992a.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font '", assetFile: "e9a62fd94f30ada5b14c8e6490e5029a.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font (", assetFile: "b3a2b372a29f15cbfd47532f41d85e76.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font )", assetFile: "2bb4b55d5996898677f29c9867ab7cc1.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font \"", assetFile: "a24d3202db51ca8eba50505c77ebf0ba.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font @", assetFile: "7535af1d34c5302c980e13dab8ebbf4e.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font [", assetFile: "847b852892af6a4d5b3c7b2f5c62c32a.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font ]", assetFile: "e9aa09f495603b037332f0dbaf735239.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font *", assetFile: "5ca15bbd28323f91c743bfcb2885ed23.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font +", assetFile: "11d458f01a81e5e4724d5debf8337a7d.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font ;", assetFile: "4cccb1ba0d7bf8ab936855f66713caa8.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font :", assetFile: "a17dbdb4d379be11c79dfa448877b636.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font ,", assetFile: "c7a01851bcf26105a4231c97212bd1bf.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font .", assetFile: "4ae0abe7aa76d5ed470e6ee0345555e3.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font /", assetFile: "366a05fd83754567df5fc6b3491d07ab.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font \\", assetFile: "0d6aa8c00b8d500c7a25a759970a677c.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font <", assetFile: "407bf974aaf2e4fa36ae94cbc1475a51.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font >", assetFile: "e3bb7cb36af70c4c94ec8829d298bd66.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font =", assetFile: "d0a82bd3aac44db29f844d95d0544aec.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Pen", assetFile: "91dac11021510de0e6187f8507732b8c.svg", rotationCenterX: 0, rotationCenterY: 0 },
+      { name: "Small", assetFile: "bf7a2c04f5b1613ccd2dd83b717d7025.svg", rotationCenterX: 265.5495512162164, rotationCenterY: 197.98198364864868 },
+      { name: "Wall", assetFile: "4e9260e1c50d9a74d57c9561553edc15.svg", rotationCenterX: 24.928572142857178, rotationCenterY: 24.92857214285712 },
+      { name: "Grid wall", assetFile: "65bf2d8f2fdff1f6a1effd2180fc1a5f.svg", rotationCenterX: 24.92857166666667, rotationCenterY: 24.92857166666667 },
+      { name: "Shield", assetFile: "6478e2d3b195e057c285306d3eabc6dc.svg", rotationCenterX: 24.303570000000065, rotationCenterY: 24.303570000000008 },
+      { name: "Door", assetFile: "7ea045e20087a55b75f857a1b0812598.svg", rotationCenterX: 24.928569999999837, rotationCenterY: 24.92856999999995 },
+      { name: "Bush", assetFile: "16fd08f83105b2089a62162fb716765d.svg", rotationCenterX: 24.92857142857187, rotationCenterY: 24.92857035714286 },
+      { name: "Mud", assetFile: "383cfebbceaa095c5f70c52af2abc040.svg", rotationCenterX: 24.92857142857187, rotationCenterY: 24.92857035714283 },
+      { name: "Booster", assetFile: "bde25eea69173189587b901e2d52ec76.svg", rotationCenterX: 19.845236548284703, rotationCenterY: 14.869627321428652 },
+      { name: "Map pointer", assetFile: "c806c5b72aa59d5115180d94f585b17d.svg", rotationCenterX: 25.0173199999999, rotationCenterY: 25.04334245454544 },
+      { name: "PVP manager", assetFile: "fc4427a1e031ca7283226951f1d99d12.svg", rotationCenterX: 25.063859999999977, rotationCenterY: 24.996800000000036 },
+      { name: "Spike wall", assetFile: "cf2fb853f93ec53a839a04aeb6961f0c.svg", rotationCenterX: 35.357144285714725, rotationCenterY: 35.35714321428574 },
+      { name: "Warp1", assetFile: "ec06fe8caa4941aac31b8b2fa45ab6a0.svg", rotationCenterX: 49.85432, rotationCenterY: 49.85432 },
+      { name: "Auto buffer", assetFile: "1c6e80ba1c57b85be0790a9dcda3647e.svg", rotationCenterX: 24.428544999999986, rotationCenterY: 24.92855499999999 },
+      { name: "Teaming machine", assetFile: "a9b438793b61e10262ffb6f111edfe2c.svg", rotationCenterX: 24.928570000000036, rotationCenterY: 24.928570000000036 },
+      { name: "Information base", assetFile: "eb6de3b2d8704690ea6f75f926c711bd.svg", rotationCenterX: 24.996800000000007, rotationCenterY: 25.043340000000057 },
+      { name: "Locker", assetFile: "230e2b797a512c377f6c3827064dcab2.svg", rotationCenterX: 24.928570000000008, rotationCenterY: 24.928570000000008 },
+      { name: "Minigame hub1", assetFile: "466ecef517e96a142071bc703d142a4a.svg", rotationCenterX: 24.996800000000007, rotationCenterY: 25.043340000000057 },
+      { name: "Minigame hub2", assetFile: "90216d219572c2e869f29fb1f0699407.svg", rotationCenterX: 24.996800000000007, rotationCenterY: 25.043340000000057 },
+      { name: "Record player", assetFile: "7223e044f704430b4fa1befbbd28accc.svg", rotationCenterX: 25.02500137359661, rotationCenterY: 25.02500137359658 },
+      { name: "Flash wall0", assetFile: "f2a51a841ebd2dd73cbee98ac08b9cc4.svg", rotationCenterX: 24.928570000000008, rotationCenterY: 24.92856999999995 },
+      { name: "Flash wall1", assetFile: "59f36318645045203289e690774ba799.svg", rotationCenterX: 24.928572142857178, rotationCenterY: 24.928572142857064 },
+      { name: "Heal wall0", assetFile: "8ad7bd34e2446240bafa5f1ecaf7237d.svg", rotationCenterX: 24.928570000000008, rotationCenterY: 24.928570000000008 },
+      { name: "Heal wall1", assetFile: "8c16f68595b8afff404cd4968ca4a2ab.svg", rotationCenterX: 24.928570000000008, rotationCenterY: 24.92856999999998 },
+      { name: "Laser wall", assetFile: "533b8205d3bcb803bb0866d9c61695fd.svg", rotationCenterX: 35.25432178456708, rotationCenterY: 35.254321784567026 },
+      { name: "Laser wall0", assetFile: "66ae77a09344df02b2584b574efb755f.svg", rotationCenterX: 18.7457, rotationCenterY: 12.550929999999937 },
+      { name: "Laser wall1", assetFile: "e3398d0b8271448de03110560853f4ca.svg", rotationCenterX: 18.7457, rotationCenterY: 12.550929999999994 },
+      { name: "Energy wall0", assetFile: "09c957935ed5ccd54774051ecda7961d.svg", rotationCenterX: 24.928569822387715, rotationCenterY: 24.92856999999995 },
+      { name: "Energy wall1", assetFile: "f8e3f61409b16c156d09697da3b5a255.svg", rotationCenterX: 24.928569822387715, rotationCenterY: 24.928569999999894 },
+      { name: "Warp floor0", assetFile: "3a43a520f5ef9a0ac8e99d3c8afb5336.svg", rotationCenterX: 24.97262333333336, rotationCenterY: 24.972633333333278 },
+      { name: "Warp floor1", assetFile: "49ed3df3a2640a8dd5a2014a6e923792.svg", rotationCenterX: 24.972624999999994, rotationCenterY: 24.972634999999997 },
+      { name: "Warp light", assetFile: "e21574d5c3bb9613d670f8bd5d1bdf69.svg", rotationCenterX: 46.655864999999835, rotationCenterY: 46.65586499999995 },
+      { name: "Team gem0", assetFile: "8eb14bd8c76030d1ce6bdf6cce9ca8e4.svg", rotationCenterX: 20.107640000000004, rotationCenterY: 20.107639999999975 },
+      { name: "Team gem1", assetFile: "076379500544b7e4603423f8183eedba.svg", rotationCenterX: 24.555555555555515, rotationCenterY: 24.555555555555628 },
+      { name: "Telescope", assetFile: "ff9dd80d79749414d283d44a23807a07.svg", rotationCenterX: 25.523509421828862, rotationCenterY: 25.468055578171203 },
+      { name: "Skill spot0", assetFile: "8684d4295169db31a0c36c1cc2cff2df.svg", rotationCenterX: 21.8749999999998, rotationCenterY: 21.87500000000003 },
+      { name: "Skill spot1", assetFile: "ffbd6851a0ad01cdeb996180d96a1314.svg", rotationCenterX: 21.8749999999998, rotationCenterY: 21.87500000000003 },
+      { name: "Skill spot2", assetFile: "ffbd6851a0ad01cdeb996180d96a1314.svg", rotationCenterX: 21.8749999999998, rotationCenterY: 21.87500000000003 },
+      { name: "Reporter", assetFile: "585727f8ff4991117660c954c331a0da.svg", rotationCenterX: 25.238718566902065, rotationCenterY: 25.200752053474048 },
+      { name: "Computer", assetFile: "cd81b28d4364a3d05326d886cfa6bc68.svg", rotationCenterX: 25.0173199999999, rotationCenterY: 25.04334245454544 },
+      { name: "Turret base", assetFile: "32bd54fe812d25569493901d842e436d.svg", rotationCenterX: 50.14535000000001, rotationCenterY: 50.14535000000001 },
+      { name: "Turret gage1", assetFile: "27083653bd1e28cc6f0d1fd7eccad099.svg", rotationCenterX: 45.39535000000001, rotationCenterY: 5.684341886080802e-14 },
+      { name: "Turret gage2", assetFile: "6fa39dd95b241fa595b44dfb19407f4f.svg", rotationCenterX: 45.39535000000001, rotationCenterY: 0 },
+      { name: "Turret1", assetFile: "1a49a28b251fedc3fedb5d2a96957982.svg", rotationCenterX: 35.49726000000001, rotationCenterY: 35.447810000000004 },
+      { name: "Turret2", assetFile: "46b1f9534b5d074fd25088210e9215e9.svg", rotationCenterX: 35.90841499999999, rotationCenterY: 35.447810000000004 },
+      { name: "Dart", assetFile: "11339ec0876c003658a0325d7594d2ba.svg", rotationCenterX: 24.92857142857187, rotationCenterY: 24.92857035714283 },
+      { name: "Ice", assetFile: "d7e6780df1023c3834a2909102cf3b92.svg", rotationCenterX: 24.92857142857187, rotationCenterY: 24.928570357142803 },
+      { name: "Poison", assetFile: "2a67eacd6392cb75ff3429cf0c80e246.svg", rotationCenterX: 24.92857142857187, rotationCenterY: 24.928570357142775 },
+      { name: "Warp2", assetFile: "b42ba182bfc9bbe16ca746e2bb478a2f.svg", rotationCenterX: 39.802695, rotationCenterY: 39.802695 },
+      { name: "Guy", assetFile: "d2c8143bf31cf81c9f1a037685644fe6.svg", rotationCenterX: 15.5, rotationCenterY: 32.499979999999994 },
+      { name: "Schedule1", assetFile: "b88cc0b2b0e6fada91f001292e9c194c.svg", rotationCenterX: 15.056350515339489, rotationCenterY: 48.25 },
+      { name: "Schedule2", assetFile: "b8b7fd93fb583b8cadd9f92079268897.svg", rotationCenterX: 15.056351030678968, rotationCenterY: 48.25 },
+      { name: "Schedule3", assetFile: "43efa79c24bfcc1f23fca23261b88d1c.svg", rotationCenterX: 15.056351546018448, rotationCenterY: 48.25 },
+      { name: "Display buff", assetFile: "d62f04295df68af94863df4f0a10d71a.svg", rotationCenterX: 12.662959999999998, rotationCenterY: 10.74190249999998 },
+      { name: "Center lock on", assetFile: "cf8e00ff2f74d8400c78c93a83ccbf5c.svg", rotationCenterX: 13.142857142857167, rotationCenterY: 13.142847142857107 },
+      { name: "Center lock on0", assetFile: "d9bcdbf24a3ea2a5ad2cf80f27b6c351.svg", rotationCenterX: 13.142857142857167, rotationCenterY: 13.142847142857079 },
+      { name: "Center lock on1", assetFile: "b0aed56a058943a471b61cb841f8b539.svg", rotationCenterX: 13.142857142857167, rotationCenterY: 13.142847142857022 },
+      { name: "Center lock on2", assetFile: "fc82566bc42d0fd7ff8447e8998a2e67.svg", rotationCenterX: 13.142857142857167, rotationCenterY: 13.142847142857022 },
+      { name: "Center lock on3", assetFile: "d78ea17b002a01adb37e8d3b4d2aa134.svg", rotationCenterX: 13.142857142857167, rotationCenterY: 13.142847142856994 },
+      { name: "Side lock on", assetFile: "aa295931ad8689ed818e88bce3e08f46.svg", rotationCenterX: 13.142824999999988, rotationCenterY: 13.142844999999966 },
+      { name: "Buff", assetFile: "198ab0db286119d961622e76bed9ceb3.svg", rotationCenterX: -19.875, rotationCenterY: 7.375 },
+      { name: "Debuff", assetFile: "eec5a5581a43c16dd89980314a5ec351.svg", rotationCenterX: -19.875, rotationCenterY: 7.375000000000085 },
+      { name: "Cat body", assetFile: "e7a524bfce1d1a3cf5c86ce8ddc2e3ee.svg", rotationCenterX: 15.5, rotationCenterY: 21.416656507539926 },
+      { name: "Cat body+", assetFile: "1a63604779ee2a658a51132b67f7b415.svg", rotationCenterX: 23.753104854224915, rotationCenterY: 26.1824504165605 },
+      { name: "Cat hand", assetFile: "be776874efda25cc2d7217e8a2e071c1.svg", rotationCenterX: 14.048053962371824, rotationCenterY: 14.048045323037002 },
+      { name: "Cat Bot body", assetFile: "d8c2354e660ddbeb8e8ba7dcb2c3a883.svg", rotationCenterX: 16.8476, rotationCenterY: 23.278670000000005 },
+      { name: "Cat Bot body+", assetFile: "56b644e727aa9cf438ca7d50811912e0.svg", rotationCenterX: 27.196439999999996, rotationCenterY: 23.278670000000005 },
+      { name: "Cat Bot hand", assetFile: "a66e66ddc8d18205b35cd20ae2261cb2.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
+      { name: "Golden Bot body", assetFile: "974e2b47a448cf6d77efa63b1747b131.svg", rotationCenterX: 16.8476, rotationCenterY: 23.278670000000005 },
+      { name: "Golden Bot body+", assetFile: "1385b99b27ccff56037d29c712ccdf7c.svg", rotationCenterX: 19.528141561513763, rotationCenterY: 23.278670000000005 },
+      { name: "Golden Bot hand", assetFile: "704eccab541ca4dcf819b23a6ae735cd.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
+      { name: "Gobo body", assetFile: "316a71e969e9ebdd31181cf238eb347e.svg", rotationCenterX: 29.500048333333325, rotationCenterY: 21.41665499999999 },
+      { name: "Gobo body+", assetFile: "20fe3ed201c45575a8a0f2b23f3ac9c1.svg", rotationCenterX: 29.500050000000073, rotationCenterY: 21.41664499999999 },
+      { name: "Gobo hand", assetFile: "b1724cf5863a2ba6ff7d4d3e4777b933.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
+      { name: "Spiky Gobo body", assetFile: "a082f8fa0754362dff5983510d9301ff.svg", rotationCenterX: 31.130789127082437, rotationCenterY: 22.2467887625848 },
+      { name: "Spiky Gobo body+", assetFile: "712e657143d8c63e7763d61f0b59d646.svg", rotationCenterX: 32.367476742028344, rotationCenterY: 24.1217887625848 },
+      { name: "Spiky Gobo hand", assetFile: "926b15fdf390cd429c9bbe93be5926b2.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
+      { name: "Spiky Gobo hand+", assetFile: "a66adf82597b5609bba6c93f7e79c626.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
+      { name: "Lava Gobo body", assetFile: "dd398efaf7c0d909ffa0d0bf1067ee2b.svg", rotationCenterX: 29.500049999999987, rotationCenterY: 21.514049999999997 },
+      { name: "Lava Gobo body+", assetFile: "41706e8a6870aed971c5f2149f90652e.svg", rotationCenterX: 29.500049999999987, rotationCenterY: 21.51406 },
+      { name: "Lava Gobo hand", assetFile: "20f523d0bb502e946b46dca36c8c93c7.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
+      { name: "Lava Gobo hand+", assetFile: "9f729c4708dcc4c84123744eb510f425.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
+      { name: "Giga body", assetFile: "c04866e0bbca61edd2db51d2b4f3ce4b.svg", rotationCenterX: 25.40328500000001, rotationCenterY: 21.456050000000005 },
+      { name: "Giga body+", assetFile: "b5f992f8b0f6483b7ae83e93f30219eb.svg", rotationCenterX: 25.403275000000008, rotationCenterY: 21.456050000000005 },
+      { name: "Giga hand", assetFile: "01c8d646d1b6c7a1803c968e0aff7775.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
+      { name: "Ninja Giga body", assetFile: "7a2ec7ccf3d11a44d04f6c305ca7514a.svg", rotationCenterX: 29.5, rotationCenterY: 25.216340000000002 },
+      { name: "Ninja Giga body+", assetFile: "79a329ce6b6c43a5f38c9d3e565191a1.svg", rotationCenterX: 29.5, rotationCenterY: 25.216340000000002 },
+      { name: "Ninja Giga hand", assetFile: "6941c06037f3de3f2985c64f7b30c112.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
+      { name: "Ninja Giga hand+", assetFile: "e271e408e6702735973d9ad7e908a4c0.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
+      { name: "Lightning Giga body", assetFile: "b4e820148c643d36a0f1b49e2c7a9fcc.svg", rotationCenterX: 25.40321, rotationCenterY: 22.482920000000007 },
+      { name: "Lightning Giga body+", assetFile: "39168f741874ff1dfc66fe2358b2a9b7.svg", rotationCenterX: 25.40321, rotationCenterY: 22.482920000000007 },
+      { name: "Lightning Giga hand", assetFile: "7257bf5a6cf45af4f46702bad59efab1.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
+      { name: "Lightning Giga hand+", assetFile: "1a821508121a745ad8541f1dc21482f6.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
+      { name: "Nano body", assetFile: "54a379fd126c16756a0d28884337c666.svg", rotationCenterX: 17.894342376136734, rotationCenterY: 21.41664499999999 },
+      { name: "Nano body+", assetFile: "9a19f0b24f9f56aeeb925bcf61ea85e7.svg", rotationCenterX: 17.8943463476011, rotationCenterY: 21.41664499999999 },
+      { name: "Nano hand", assetFile: "a8794611f3c41d0bcec6e6d194fc86c7.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
+      { name: "Dark Nano body", assetFile: "48eeedde4d6192b4834971b61a614667.svg", rotationCenterX: 20.43356, rotationCenterY: 21.59044 },
+      { name: "Dark Nano body+", assetFile: "1978a56e93f0ee4ea9bab40eb58db9ce.svg", rotationCenterX: 20.43356, rotationCenterY: 21.59044 },
+      { name: "Dark Nano hand", assetFile: "a8794611f3c41d0bcec6e6d194fc86c7.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
+      { name: "Combat Nano body", assetFile: "e994f07a73b5545ef9644f83791f2de4.svg", rotationCenterX: 20.11956357142836, rotationCenterY: 21.616664999999983 },
+      { name: "Combat Nano body+", assetFile: "0157e10a0a8182d03574bc3e4eaf6b3c.svg", rotationCenterX: 20.119544999999988, rotationCenterY: 21.865920008429953 },
+      { name: "Combat Nano hand", assetFile: "3595eaa1f7dd0448436b975c5c9855b9.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.048050000000018 },
+      { name: "Pico body", assetFile: "b0f2adf1303d12bc121c701dd5edb213.svg", rotationCenterX: 21.616404108830835, rotationCenterY: 24.33333166666668 },
+      { name: "Pico body+", assetFile: "d094871652cadc220dd3ba411c6f960c.svg", rotationCenterX: 21.616411163246255, rotationCenterY: 24.33333166666668 },
+      { name: "Pico hand", assetFile: "0ea4a6bc7a1dcf3e74c96f1a979c307e.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
+      { name: "Cyborg Pico body", assetFile: "2ffd5a54596a4cd351a489643530c0c0.svg", rotationCenterX: 23.199990000000014, rotationCenterY: 24.33332999999999 },
+      { name: "Cyborg Pico body+", assetFile: "de0d4611d3754f1af73f415fdd5aa928.svg", rotationCenterX: 29.39999000000003, rotationCenterY: 24.33332999999999 },
+      { name: "Cyborg Pico hand", assetFile: "cd52297dead786c9a48dc78cbbb729f1.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
+      { name: "Shield Pico body", assetFile: "9820ac730236b37f087d1aeae084407d.svg", rotationCenterX: 21.67183547246728, rotationCenterY: 26.061566430150094 },
+      { name: "Shield Pico body+", assetFile: "3c1db1e0a8229642ef367bf617fff787.svg", rotationCenterX: 21.64153205441545, rotationCenterY: 26.061558215075024 },
+      { name: "Shield Pico hand", assetFile: "2db72cea881cab37aaa593cb974ea6b1.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
+      { name: "Shield Pico hand+", assetFile: "72406f200ec45d7deca02579cfc6bc79.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.048050000000018 },
+      { name: "Military Pico body", assetFile: "888ad7c5e55b53ebbf457507ca90aed5.svg", rotationCenterX: 21.593917054415414, rotationCenterY: 24.33332999999999 },
+      { name: "Military Pico body+", assetFile: "7adf75f872747d3e05b6e34306eccce5.svg", rotationCenterX: 21.593907054415467, rotationCenterY: 24.33332999999999 },
+      { name: "Military Pico hand", assetFile: "aae6fa9d3de297a505c21540d0f26a2b.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.048050000000046 },
+      { name: "Tera body", assetFile: "2d13fb1c785e7a9b2cf6180c3b4bd6c8.svg", rotationCenterX: 25.646189487559894, rotationCenterY: 21.866343233582256 },
+      { name: "Tera body+", assetFile: "cde85a61a71dc855288ed780897bb85d.svg", rotationCenterX: 25.099999999999994, rotationCenterY: 26.916664999999995 },
+      { name: "Tera hand", assetFile: "3708a09e8e052d1f572d4f17418af89a.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.048050000000018 },
+      { name: "Bio Tera body", assetFile: "0d91f4f4b9defdb5775563704f28ff52.svg", rotationCenterX: 25.646189829186596, rotationCenterY: 21.866347744527445 },
+      { name: "Bio Tera body+", assetFile: "3356117e02f2139d0c00f67a30382053.svg", rotationCenterX: 27.60650000000001, rotationCenterY: 21.866347744527445 },
+      { name: "Bio Tera hand", assetFile: "f1c87021e87bef0fcbee54919ce7d6f2.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
+      { name: "Sacred Tera body", assetFile: "a641d50aaffe82f14ba31b4541cc4aef.svg", rotationCenterX: 28.152479999999855, rotationCenterY: 25.352480000000014 },
+      { name: "Sacred Tera body+", assetFile: "a6adf7990a62332c547aa386ad655c5c.svg", rotationCenterX: 28.582864999999998, rotationCenterY: 25.352480000000014 },
+      { name: "Sacred Tera hand", assetFile: "b513cfd8b0e90993754a16ff32dea71a.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
+      { name: "Pumpkin body", assetFile: "7b1f0d45e31db659d97f6b126a51b5e2.svg", rotationCenterX: 52.62178, rotationCenterY: 52.62178 },
+      { name: "Pumpkin body+", assetFile: "61cc6cbdea7b71919facf731e16be07f.svg", rotationCenterX: 52.62178, rotationCenterY: 52.62178 },
+      { name: "Pumpkin hand", assetFile: "acabd48b760784b733973b11e76b9b91.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.048050000000046 },
+      { name: "Snowman body", assetFile: "eab2143a39d2105b574926da74646f88.svg", rotationCenterX: 25.47204399551262, rotationCenterY: 21.41664499999999 },
+      { name: "Snowman body+", assetFile: "80430d46f0119e84f2828d2d4e66ada6.svg", rotationCenterX: 25.47205500000001, rotationCenterY: 21.41664499999999 },
+      { name: "Snowman hand", assetFile: "c0067b528f41655987f9bce5a8f1d7cb.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.048050000000018 },
+      { name: "April Cat body", assetFile: "c0411e1b1dfbef2a353776eaa6e99868.svg", rotationCenterX: 15.5, rotationCenterY: 21.41664499999999 },
+      { name: "April Cat body+", assetFile: "743af432fed72f4061c57896ee386529.svg", rotationCenterX: 23.547771943750092, rotationCenterY: 21.55949000000001 },
+      { name: "April Cat hand", assetFile: "be776874efda25cc2d7217e8a2e071c1.svg", rotationCenterX: 14.048055000000005, rotationCenterY: 14.048045000000002 },
+      { name: "The Player body", assetFile: "eff2c3546dffaad1d453411637e294c9.svg", rotationCenterX: 17.07504, rotationCenterY: 17.07504 },
+      { name: "The Player body+", assetFile: "60c599570ca1a5de8b6cbd61d3e08236.svg", rotationCenterX: 17.07504, rotationCenterY: 17.07504 },
+      { name: "Shield Cannon body", assetFile: "cc90dc5a4c309b49e74fcc93ba15e186.svg", rotationCenterX: 36.00000000000003, rotationCenterY: 33.161287741935524 },
+      { name: "Shield Cannon", assetFile: "c554138f7c6218fe286ff7cf6e90c25e.svg", rotationCenterX: 25.038320140584148, rotationCenterY: 30.448049999999995 },
+      { name: "Tank body", assetFile: "b8029a5181d26ae10810bb336c5bdcc7.svg", rotationCenterX: 48.82369, rotationCenterY: 18.8709199999999 },
+      { name: "Tank hand1", assetFile: "e658ad6a3f74427aeb82a8ebe8a3f300.svg", rotationCenterX: -23.12104999999997, rotationCenterY: 4.774540000000002 },
+      { name: "Tank hand2", assetFile: "2d03fa9d4e990afbaf9507b63c5563cb.svg", rotationCenterX: 49.10944989061616, rotationCenterY: 21.850102838352853 },
+      { name: "Alien body", assetFile: "47997d9aaf602e5c0bd22ff715c10171.svg", rotationCenterX: 16.8476, rotationCenterY: 23.278670000000005 },
+      { name: "Alien hand", assetFile: "cd52297dead786c9a48dc78cbbb729f1.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.048050000000018 },
+      { name: "^平和", assetFile: "8f301cc9c9f0e6a0883083eaabd51460.svg", rotationCenterX: 11.374944999999997, rotationCenterY: 11.375 },
+      { name: "^スタートダッシュ", assetFile: "c3c765a64a68368085e23d2148e494bb.svg", rotationCenterX: 11.374865, rotationCenterY: 11.375 },
+      { name: "^モバイル", assetFile: "92a030c8dd96279a9d90d6d7d6c32f70.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^ショップ", assetFile: "398eb2953caa60181b9c3c646d789493.svg", rotationCenterX: 11.374944999999997, rotationCenterY: 11.375 },
+      { name: "^ジェムエネルギー", assetFile: "f04e55a9bc619daf4b780cca65a044ae.svg", rotationCenterX: 11.374934999999994, rotationCenterY: 11.375 },
+      { name: "^怒り", assetFile: "f6938396ca5914a6bb3947404989b90e.svg", rotationCenterX: 11.375, rotationCenterY: 11.375000000000057 },
+      { name: "^落石注意", assetFile: "fdbd559ab2f2d8dd2a0f2110b3335de2.svg", rotationCenterX: 11.375, rotationCenterY: 11.375000000000057 },
+      { name: "^ダッシュ", assetFile: "15326019cf96c5f2c38542a3bb91030f.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^アサシン", assetFile: "b0d2e702faf4d53bed543fde0dfa1854.svg", rotationCenterX: 11.375004999999987, rotationCenterY: 11.375 },
+      { name: "^急速充電", assetFile: "b93cfaa3b6d3072aed1ac324b0fcdb01.svg", rotationCenterX: 11.3749966129744, rotationCenterY: 11.375001019037029 },
+      { name: "^雷の塔", assetFile: "6fa486ba680fa5f7beb452b61fd51619.svg", rotationCenterX: 11.3749966129744, rotationCenterY: 11.375001019037029 },
+      { name: "^弾薬箱", assetFile: "416923e314b4952ad8eaf1721a9540c8.svg", rotationCenterX: 11.37498500000001, rotationCenterY: 11.375 },
+      { name: "^オーバークロック", assetFile: "28cfbc9e0b2196b30ce1c88cfbacb822.svg", rotationCenterX: 11.374995000000013, rotationCenterY: 11.375 },
+      { name: "^メイジジェム", assetFile: "aff62c1b52e9f530c488d36dae936b47.svg", rotationCenterX: 11.374975000000006, rotationCenterY: 11.375 },
+      { name: "^力の塗り薬2", assetFile: "1cfc7d38fc721f70b6003713f8e59e19.svg", rotationCenterX: 11.374965000000003, rotationCenterY: 11.375 },
+      { name: "^お守り", assetFile: "8f1e42ca0124a0b58ad6b4cda1947ca2.svg", rotationCenterX: 11.374965000000003, rotationCenterY: 11.375 },
+      { name: "^ブースト", assetFile: "f70ec56c727431927cf2f5bbdbb92bc9.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^ライトニングダッシュ", assetFile: "0626d3f7fe2038cd12c2650eafdd2226.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^護身", assetFile: "1caca76ab191a34a149bafdc316f5f6f.svg", rotationCenterX: 11.374955, rotationCenterY: 11.375 },
+      { name: "^護身+", assetFile: "509dc67a0c4fe365d3b7df187ad497f0.svg", rotationCenterX: 11.374945000000025, rotationCenterY: 11.375 },
+      { name: "^シェアバリア", assetFile: "3c6233fb222557ccdfd0125386898605.svg", rotationCenterX: 11.374945000000025, rotationCenterY: 11.375 },
+      { name: "^スーパーバリア", assetFile: "a3dd44228d99fee31d3a9e86939a26bb.svg", rotationCenterX: 11.374945000000025, rotationCenterY: 11.375 },
+      { name: "^耐爆", assetFile: "33a17696e80531d761428ce15fdc9604.svg", rotationCenterX: 11.374945000000025, rotationCenterY: 11.375 },
+      { name: "^耐弾", assetFile: "baae4b32ef3ad82b91289284c1512032.svg", rotationCenterX: 11.374944999999997, rotationCenterY: 11.375 },
+      { name: "^シールド3", assetFile: "a0bef0d20d0e2ed11f94081b4de3c930.svg", rotationCenterX: 11.374945000000025, rotationCenterY: 11.375 },
+      { name: "^シールド2", assetFile: "7159daec7e4d25fa00525998820809ff.svg", rotationCenterX: 11.374945000000025, rotationCenterY: 11.375 },
+      { name: "^シールド1", assetFile: "428bfbf9ff6624168cd8185c4579fbd9.svg", rotationCenterX: 11.374945000000025, rotationCenterY: 11.375 },
+      { name: "^ソード3", assetFile: "e8204f5c9711505077ab4bb0ccf299a9.svg", rotationCenterX: 11.374944999999997, rotationCenterY: 11.375 },
+      { name: "^ソード2", assetFile: "8b0f6f55f0e2cd3392ed85c87baa9367.svg", rotationCenterX: 11.37492499999999, rotationCenterY: 11.375 },
+      { name: "^ソード1", assetFile: "3fab5061df024bb73ea1e6350ce81da3.svg", rotationCenterX: 11.37492499999999, rotationCenterY: 11.375 },
+      { name: "^トーテムの加護", assetFile: "eeb35d1f59d40690ae606f7974121030.svg", rotationCenterX: 11.374944999999997, rotationCenterY: 11.375 },
+      { name: "^魔改造", assetFile: "2973cf6fff09bc9954b1b11a56504b62.svg", rotationCenterX: 11.374945000000025, rotationCenterY: 11.375 },
+      { name: "^リジェネ", assetFile: "a302de44eb0e8f7931ef4f40b78c41c1.svg", rotationCenterX: 11.374934999999994, rotationCenterY: 11.375 },
+      { name: "^再生", assetFile: "913c1fba9b25a287de0fdb64283d8163.svg", rotationCenterX: 11.37492499999999, rotationCenterY: 11.375 },
+      { name: "^羽衣の加護", assetFile: "c085336e250c13a547dec45e70af26db.svg", rotationCenterX: 11.374914999999987, rotationCenterY: 11.375 },
+      { name: "^攻撃力アップ", assetFile: "c2410d3f4673a7c6cba48dd1c0826a44.svg", rotationCenterX: 11.37492499999999, rotationCenterY: 11.375 },
+      { name: "^力の祭壇", assetFile: "7949300b7b51c1765fd91ca08f3bbee5.svg", rotationCenterX: 11.374914999999987, rotationCenterY: 11.375 },
+      { name: "^知覚上昇", assetFile: "22ce4047f483654d1e2d9943e5e6a562.svg", rotationCenterX: 11.374905000000012, rotationCenterY: 11.375 },
+      { name: "^灯台", assetFile: "64cbf5c42132d086a8e53da89a2c8fca.svg", rotationCenterX: 11.374905000000012, rotationCenterY: 11.375 },
+      { name: "^爆破の塔", assetFile: "01d183c704e4f2f5ef73100fd2b617da.svg", rotationCenterX: 11.37489500000001, rotationCenterY: 11.375 },
+      { name: "^トリート", assetFile: "2a1a51e68c0a37f939edbd9bf215f779.svg", rotationCenterX: 11.37489499999998, rotationCenterY: 11.375 },
+      { name: "^マップ開発", assetFile: "649efbad5917b71d335af06583205f15.svg", rotationCenterX: 11.37489499999998, rotationCenterY: 11.375 },
+      { name: "^クリスマス1", assetFile: "8d6bc2aab68f7232c7c1e56f2ab0b104.svg", rotationCenterX: 11.37489499999998, rotationCenterY: 11.375 },
+      { name: "^クリスマス2", assetFile: "0e6378de85339efb89610392d1438978.svg", rotationCenterX: 11.37489500000001, rotationCenterY: 11.375 },
+      { name: "^クリスマス3", assetFile: "ffa75ab54f948b67f2ce012df4604733.svg", rotationCenterX: 11.374885000000006, rotationCenterY: 11.375 },
+      { name: "^クリスマス4", assetFile: "95d11d86cb3b419208975e86f7dec4cb.svg", rotationCenterX: 11.37483499999999, rotationCenterY: 11.375 },
+      { name: "^クリスマス5", assetFile: "5507c6c7b73fc058ae2247b8920bad74.svg", rotationCenterX: 11.374855000000025, rotationCenterY: 11.375 },
+      { name: "^クリスマス6", assetFile: "504bdc55afed845bab180b202bb30a75.svg", rotationCenterX: 11.374855000000025, rotationCenterY: 11.375 },
+      { name: "^クリスマス7", assetFile: "6d26b4494a94503a9440877bef3f7c90.svg", rotationCenterX: 11.374855000000025, rotationCenterY: 11.375 },
+      { name: "^クリスマス8", assetFile: "ff6e5c0ea30fd3e0ce4e7c68db9233da.svg", rotationCenterX: 11.374855000000025, rotationCenterY: 11.375 },
+      { name: "^クリスマス9", assetFile: "2cf347caf1f34cd5f3701b13063702ca.svg", rotationCenterX: 11.374855000000025, rotationCenterY: 11.375 },
+      { name: "^アイスブーツ", assetFile: "974115deb1f463db2443b7d02d6b1eb2.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^オーバーヒート", assetFile: "d2ce12f99760e15611fd02a0d447442f.svg", rotationCenterX: 11.374955, rotationCenterY: 11.375 },
+      { name: "^リジェネカース", assetFile: "55deb46396b4783db1ebde7b2f2becf6.svg", rotationCenterX: 11.374944999999997, rotationCenterY: 11.375 },
+      { name: "^毒", assetFile: "1337a16b5d8a73c30d4f26fca3c878d1.svg", rotationCenterX: 11.375, rotationCenterY: 11.375000000000057 },
+      { name: "^貫通", assetFile: "1e7d4a79c10db107ba8fa02cc024748f.svg", rotationCenterX: 11.375, rotationCenterY: 11.375000000000057 },
+      { name: "^テラ毒", assetFile: "71254012c0e6ff2abc3c13143cbabc8d.svg", rotationCenterX: 11.375, rotationCenterY: 11.375000000000057 },
+      { name: "^ポイズンチャクラム", assetFile: "7343fbffca6cf2f00c26116f663e6e09.svg", rotationCenterX: 11.375, rotationCenterY: 11.375000000000057 },
+      { name: "^ダークデバフ", assetFile: "55f8da27587a18edf4ffec7536521572.svg", rotationCenterX: 11.375, rotationCenterY: 11.375000000000057 },
+      { name: "^呪詛", assetFile: "27ac94e400b753cb3ea1fba2df2a15a5.svg", rotationCenterX: 11.375, rotationCenterY: 11.375000000000057 },
+      { name: "^BP-080", assetFile: "f3bfa7ae5eee5876a50ccba9f453a452.svg", rotationCenterX: 11.375, rotationCenterY: 11.375000000000057 },
+      { name: "^火傷", assetFile: "548caac534b57949fa5e870bdc376257.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^負傷", assetFile: "b27de212d7f06dcad6db0a8b1f7beb21.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^ネット", assetFile: "c66f09b8f276a684ba7b2768e3909cd2.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^鈍化", assetFile: "9d30c03344a1b9bd07063d6429a70b4c.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^凍傷", assetFile: "6c0ca66f3d59eba77adaa887fa6a62d3.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^疲労", assetFile: "0ad660de26245740b24cdaf31d9704aa.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^回復中", assetFile: "08a793601a031e3a7a9b837de24739b5.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^結束の代償", assetFile: "317caf0f3b97c5b6cabb393200cccc43.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^結束の代償+", assetFile: "82885b656f2115aa7240ef1b30f2d653.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^負のジェムエネルギー", assetFile: "b185a80b9e59dde2e3565218065c9fb2.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^めまい", assetFile: "658f3242ca2a16e417c8a70944df7cc8.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^視野ダウン", assetFile: "1f57baed0416050259df4a012d5f7bd8.svg", rotationCenterX: 11.374904999999984, rotationCenterY: 11.375 },
+      { name: "^熱中症", assetFile: "ef8632d0dd9140ca24dcc32f5d23c002.svg", rotationCenterX: 11.37489500000001, rotationCenterY: 11.375 },
+      { name: "^粉雪", assetFile: "cc31c9a47bd1f2055f6f391bf5cf358e.svg", rotationCenterX: 11.37489499999998, rotationCenterY: 11.375 },
+      { name: "^スノードーム", assetFile: "d7f8f6a28e9561e069776124eebcec4a.svg", rotationCenterX: 11.37489499999998, rotationCenterY: 11.375 },
+      { name: "^JJ-100", assetFile: "df6388e5d0c05ce81ab03ca809762ca9.svg", rotationCenterX: 11.37489500000001, rotationCenterY: 11.375 },
+      { name: "^防御力減少", assetFile: "8b578fe32feeed356091e10bdcfd6b55.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^耐爆減少", assetFile: "ee23effeced2917cb29bda210497387e.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^力の塗り薬1", assetFile: "6725e5583f25c72a560216551d343988.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "Chat menu1", assetFile: "1210adc4aba449999be7fe49467331a1.svg", rotationCenterX: 0.428001472234115, rotationCenterY: -13.37156108108519 },
+      { name: "Chat menu2", assetFile: "68441477639aabec4d396e41748b27fc.svg", rotationCenterX: 0.5452844167023443, rotationCenterY: -13.37156108108519 },
+      { name: "Chat 呼びかけ1", assetFile: "4f905054987a1d4633dacb5f1dd9e2ef.svg", rotationCenterX: 0.42800999999985834, rotationCenterY: -13.371557162170404 },
+      { name: "Chat 呼びかけ2", assetFile: "2848a2055f2db06a90b9ceead960b133.svg", rotationCenterX: 0.44713487852743583, rotationCenterY: -13.371556182441708 },
+      { name: "Chat 返事1", assetFile: "261c6e41fe31b7e7e4ef55237cb01e50.svg", rotationCenterX: 0.42800499999987096, rotationCenterY: -13.3715581418991 },
+      { name: "Chat 返事2", assetFile: "ec420f0714503c977f47084a5cd15bd8.svg", rotationCenterX: 0.7100908889363495, rotationCenterY: -13.3715581418991 },
+      { name: "Chat チーム1", assetFile: "6fc43061d6febfa6a3b43f96350f7426.svg", rotationCenterX: 0.37443857142855563, rotationCenterY: -16.81389112739015 },
+      { name: "Chat チーム2", assetFile: "746aa2616f2b7cc3cb33b4e15cc8b05d.svg", rotationCenterX: 0.42800147223394447, rotationCenterY: -13.371563243255594 },
+      { name: "Chat エモート1", assetFile: "1c512cc5fde1c15bbd6c432ff141972c.svg", rotationCenterX: 0.3977866666666898, rotationCenterY: -15.722587625516269 },
+      { name: "Chat エモート2", assetFile: "8da8ab3ca198d7cd1bb4e67d98c8d3d5.svg", rotationCenterX: 0.4280014722339729, rotationCenterY: -13.371555202713012 },
+      { name: "Chat こんにちは", assetFile: "4a7728db63171067e625cb558c0d7d1c.svg", rotationCenterX: 38.27140499999999, rotationCenterY: 11.981410979728679 },
+      { name: "Chat 装備いいね", assetFile: "160b3b9ac982b7e7dda8c29b009aa96e.svg", rotationCenterX: 38.27140499999999, rotationCenterY: 11.981410979728679 },
+      { name: "Chat こっちにきて", assetFile: "3eb5d76eac25077fd3d732130b6d7b2f.svg", rotationCenterX: 37.85387, rotationCenterY: 9.883770459136997 },
+      { name: "Chat ちょっと待って", assetFile: "a35c5fbd8add29ca293f09e9354a177a.svg", rotationCenterX: 37.446060000000045, rotationCenterY: 8.38550677963255 },
+      { name: "Chat 抜けます", assetFile: "a679ed916e28c6a6951cb3be3ddac956.svg", rotationCenterX: 30.655204999999995, rotationCenterY: 11.981410979728707 },
+      { name: "Chat 一旦戻ります", assetFile: "2f376681d5e9bdfee97f5ae234516f5a.svg", rotationCenterX: 37.85387, rotationCenterY: 9.88377522956847 },
+      { name: "Chat はい", assetFile: "555144be2e05fa5d000ecebc0375c10a.svg", rotationCenterX: 15.422800000000024, rotationCenterY: 11.981411959457404 },
+      { name: "Chat いいえ", assetFile: "5e7c54df90ec0d746bd3723860b39954.svg", rotationCenterX: 23.039005000000003, rotationCenterY: 11.981410979728707 },
+      { name: "Chat ありがとう！", assetFile: "7fdda6e7223940afe3d3b728629be982.svg", rotationCenterX: 38.105715000000004, rotationCenterY: 9.949532822456376 },
+      { name: "Chat ごめんなさい", assetFile: "4866bbd9307b69d0450a89068f1931a0.svg", rotationCenterX: 37.603229999999996, rotationCenterY: 9.818332266311643 },
+      { name: "Chat 間違えました", assetFile: "c119773123566f46d1d66e6b6b97e7fb.svg", rotationCenterX: 37.85387, rotationCenterY: 9.8837752295685 },
+      { name: "Chat チームを組もう", assetFile: "3c29343668e97eaa7444449346693471.svg", rotationCenterX: 38.450639999999964, rotationCenterY: 8.610468225479138 },
+      { name: "Chat チームに入れて", assetFile: "ad5c2fce8a35f8074e3a4db702a8da4d.svg", rotationCenterX: 37.94905, rotationCenterY: 8.498142668914795 },
+      { name: "Chat パーティーしよう", assetFile: "17a2c3926c9de07dd480886be029f7b4.svg", rotationCenterX: 37.97219443872572, rotationCenterY: 7.4095278110503955 },
+      { name: "Chat チーム抜けます", assetFile: "d3b04af3c7d66b760409cf937174d44c.svg", rotationCenterX: 37.697554999999994, rotationCenterY: 8.441827630500796 },
+      { name: "Chat ここを守ろう", assetFile: "31107ab19f243e1fc4cfcb256191c8ce.svg", rotationCenterX: 38.356359999999995, rotationCenterY: 10.014970785713189 },
+      { name: "Chat 編成真似して", assetFile: "6e0fa2bdab20b163d83e880d1783806c.svg", rotationCenterX: 38.35635500000001, rotationCenterY: 10.014966571426385 },
+      { name: "Chat ガントリック", assetFile: "9a621d251dc5967401348b905c94bada.svg", rotationCenterX: 42.83614, rotationCenterY: 10.080418748970033 },
+      { name: "Chat エンジョイ！", assetFile: "2cb7f54a35ace9d2a31a800e3dfea38b.svg", rotationCenterX: 42.00051704132082, rotationCenterY: 9.88377522956847 },
+      { name: "Chat ワイパー", assetFile: "2ae34fc7acdaaa8f52041d5fd23f2873.svg", rotationCenterX: 35.68189583786008, rotationCenterY: 11.981410979728707 },
+      { name: "Chat プロペラ", assetFile: "53a14e6904165b5c98ed40f8c0b83750.svg", rotationCenterX: 35.68189583786008, rotationCenterY: 11.981410979728707 },
+      { name: "Chat 拍手！", assetFile: "265c46f90b34aff0364333f20efeb4c3.svg", rotationCenterX: 28.06569583786012, rotationCenterY: 11.981410979728679 },
+      { name: "TACT-AIM record", assetFile: "77ee833bad5c4fb16d42e73b238b32af.svg", rotationCenterX: 46.758890703032506, rotationCenterY: 46.739790703032554 },
+      { name: "Calamity record", assetFile: "4fc6f6e2bd33ddf287482be62c0d1034.svg", rotationCenterX: 46.62514915714661, rotationCenterY: 46.62515035151628 },
+      { name: "Nightmare record", assetFile: "cef06167429eb3108bbf23762d6f283c.svg", rotationCenterX: 46.758888165371104, rotationCenterY: 46.73979123489792 },
+      { name: "TACT-AIM banner", assetFile: "49d1461975ee3cf7e2331480d949d04b.svg", rotationCenterX: 264.308485, rotationCenterY: 327.92708 },
+      { name: "Calamity banner", assetFile: "d5e4ed17889715d505942721faea1261.svg", rotationCenterX: 264.308475, rotationCenterY: 327.92708 },
+      { name: "Nightmare banner", assetFile: "647159cbbdc5b6711dd6578b66c5c9da.svg", rotationCenterX: 235, rotationCenterY: 75.25 },
+      { name: "Status frame", assetFile: "67c11d97ffb36baca1c35090cec1d5be.svg", rotationCenterX: 64.84999999999997, rotationCenterY: 85.50713999999995 },
+      { name: "Status background", assetFile: "6a3335af81ef0cec1196ad7a7f23d07a.svg", rotationCenterX: 61.94247999999999, rotationCenterY: 85.17077499999999 },
+      { name: "Character info1", assetFile: "549e0f01441594f2ca92d7108db612e2.svg", rotationCenterX: 242.0167916806891, rotationCenterY: 180.85415 },
+      { name: "Character info2", assetFile: "312ac93c1d71f79aa756509b04b743cb.svg", rotationCenterX: 252.70599365234375, rotationCenterY: 180.85415 },
+      { name: "Character info3", assetFile: "27dee1260ae8cf3f5b7a96f2e0e37e8b.svg", rotationCenterX: 242.01679356834373, rotationCenterY: 180.85415 },
+      { name: "Character info4", assetFile: "6fdb2dd3b1471e29c08cb45236417749.svg", rotationCenterX: 242.01679852634376, rotationCenterY: 180.85415 },
+      { name: "Character info5", assetFile: "8892d15cef94223ca588ef3ddd97de09.svg", rotationCenterX: 241.0041841004184, rotationCenterY: 180.85415 },
+      { name: "Character info6", assetFile: "7b2ab45db961f4b265c6fdb08418b8fa.svg", rotationCenterX: 241.0041891213184, rotationCenterY: 180.85415 },
+      { name: "Character info7", assetFile: "3bb911fa6000ada27825d19ccf6a252d.svg", rotationCenterX: 240, rotationCenterY: 180.85415 },
+      { name: "Character info8", assetFile: "678991edce873538539497759ac8d0b3.svg", rotationCenterX: 240, rotationCenterY: 180.85415 },
+      { name: "Character info9", assetFile: "4c5e6da0f85aff105df87500f183bfd5.svg", rotationCenterX: 240, rotationCenterY: 180.85415 },
+      { name: "Character info10", assetFile: "8fa39ed5f277d1727ad59c320432beb2.svg", rotationCenterX: 241.0041891631184, rotationCenterY: 180.85415 },
+      { name: "Character info11", assetFile: "95a101fe851a2b5d599fceee14564d96.svg", rotationCenterX: 241.00418920491842, rotationCenterY: 180.85415 },
+      { name: "Character info12", assetFile: "90d22f33fe59e75a9db2765e77f80eb2.svg", rotationCenterX: 241.00418933031844, rotationCenterY: 180.85415 },
+      { name: "キャラUI説明1", assetFile: "fd08eff337d02477ad3c4060c60fe9af.svg", rotationCenterX: 242.0167915966891, rotationCenterY: 180.85415 },
+      { name: "キャラUI説明2", assetFile: "c7f86a6d54e0f5e8df59136cb782d48f.svg", rotationCenterX: 252.70599365234375, rotationCenterY: 180.85415 },
+      { name: "キャラUI説明3", assetFile: "0e2a9820c95a478b10bbd070ec5f8e9e.svg", rotationCenterX: 242.01679852634376, rotationCenterY: 180.85415 },
+      { name: "キャラUI説明4", assetFile: "451f42137e43fc163f8cbd1315cdbb08.svg", rotationCenterX: 242.01679852634376, rotationCenterY: 180.85415 },
+      { name: "キャラUI説明5", assetFile: "0d11e55acb449d621cf4f6508f71534e.svg", rotationCenterX: 241.0041891213184, rotationCenterY: 180.85415 },
+      { name: "キャラUI説明6", assetFile: "0c2840f06ca778b6dc0e87309c48b74b.svg", rotationCenterX: 241.0041891631184, rotationCenterY: 180.85415 },
+      { name: "キャラUI説明7", assetFile: "b49316d997f8b2c9993cbf8f68774ffd.svg", rotationCenterX: 240, rotationCenterY: 180.85415 },
+      { name: "キャラUI説明8", assetFile: "873a796b602689a3db1e4643a6147434.svg", rotationCenterX: 240, rotationCenterY: 180.85415 },
+      { name: "キャラUI説明9", assetFile: "103390421ec42b0d517756550cba500a.svg", rotationCenterX: 240, rotationCenterY: 180.85415 },
+      { name: "キャラUI説明10", assetFile: "711fae0a1c60c36e168f8445f3547770.svg", rotationCenterX: 241.00418920491842, rotationCenterY: 180.85415 },
+      { name: "キャラUI説明11", assetFile: "140d32688db02df354625c55c7a76654.svg", rotationCenterX: 241.00418924671843, rotationCenterY: 180.85415 },
+      { name: "キャラUI説明12", assetFile: "1b61f88b916485c47d0927415415a2e8.svg", rotationCenterX: 241.00418937211845, rotationCenterY: 180.85415 },
+      { name: "Weapon shop background", assetFile: "9025d7319873099ab949712d9dc4966c.svg", rotationCenterX: 235.26990641001484, rotationCenterY: 115.043945 },
+      { name: "Sub weapon shop background", assetFile: "cd797925ed266b3fa9ea42ae944b9d0c.svg", rotationCenterX: 235.26990641001484, rotationCenterY: 115.043945 },
+      { name: "Cursed shop background", assetFile: "35d719e1d8f8d128422543c45f2be3a4.svg", rotationCenterX: 235.26990782002966, rotationCenterY: 115.043945 },
+      { name: "Tektite icon", assetFile: "8ee2dbb740d662c33d7b784f5f8acc1c.svg", rotationCenterX: 18.967230000000086, rotationCenterY: 22.050705153126756 },
+      { name: "*怒り", assetFile: "73f48f99cc2f5f2b4e75fa87216a5661.svg", rotationCenterX: 56.25, rotationCenterY: -4.559853152313224 },
+      { name: "*オーバークロック", assetFile: "86cf6a17f2cc1941d2bbc866ef1a11a3.svg", rotationCenterX: 54.68642, rotationCenterY: -4.55987271743777 },
+      { name: "*狙撃ワープ", assetFile: "d0b5988fb5fa05ba5098cc001d4c9e36.svg", rotationCenterX: 56.25, rotationCenterY: -4.55986278320313 },
+      { name: "*落石注意", assetFile: "60dec12ab7c482659a119136ba34c6ef.svg", rotationCenterX: 56.25, rotationCenterY: -4.559853152313224 },
+      { name: "*トゲトゲブースト", assetFile: "9e2fffdb5d2690035d361194be05da2d.svg", rotationCenterX: 56.25, rotationCenterY: -4.559880869750998 },
+      { name: "*スーパーバリア", assetFile: "b7d1f402849294ea6772a7d1c504f921.svg", rotationCenterX: 56.25, rotationCenterY: -4.559867717437726 },
+      { name: "*煙玉", assetFile: "b383a6d5e78d563e6543c45e55cc7159.svg", rotationCenterX: 56.25, rotationCenterY: -4.559868152313243 },
+      { name: "*マキビシショット", assetFile: "88d154ffa495b575d2c5fa9fba435ef9.svg", rotationCenterX: 56.25, rotationCenterY: -4.559875434875494 },
+      { name: "*ライトニングダッシュ", assetFile: "8ff62a213a4ea38a22fb2a852fab72fe.svg", rotationCenterX: 56.25, rotationCenterY: -4.559875434875494 },
+      { name: "*アサシン", assetFile: "22b0e549385a872bc58d6e7363589961.svg", rotationCenterX: 56.25, rotationCenterY: -4.559862717437738 },
+      { name: "*魔改造", assetFile: "a16086df286919d9e6f2cca5eabc3775.svg", rotationCenterX: 56.25, rotationCenterY: -4.5598727832031045 },
+      { name: "*近接カウンター", assetFile: "7478456997113c2a4ad2b1ad996e417f.svg", rotationCenterX: 56.25, rotationCenterY: -4.559875935516345 },
+      { name: "*デストロイヤー", assetFile: "e6b42e233a13074cc54d0330490aa24d.svg", rotationCenterX: 56.25, rotationCenterY: -4.559879087829586 },
+      { name: "*ヒーリングゾーン", assetFile: "b92cdf2ee43ddb08fc01c2b1fca23db4.svg", rotationCenterX: 56.25, rotationCenterY: -4.5598640220641755 },
+      { name: "*神秘のトーテム", assetFile: "5352f3a0c18c3cdc5ba3a4b7fbec02be.svg", rotationCenterX: 56.25, rotationCenterY: -4.559867717437726 },
+      { name: "*羽衣の加護", assetFile: "db03a1e01b8d34910f6b67347d3e4054.svg", rotationCenterX: 56.25, rotationCenterY: -4.559868587188703 },
+      { name: "*破壊レーザー", assetFile: "dc131ae7f6d16fc20274cc5d574e8843.svg", rotationCenterX: 54.39168000000001, rotationCenterY: -4.559880434875538 },
+      { name: "*死神の鎌", assetFile: "e989788b0b7f623ba922b50ca8bebcbb.svg", rotationCenterX: 56.25, rotationCenterY: -4.559877717437757 },
+      { name: "*弾薬箱", assetFile: "b6b317636f286fa1b6cf5a2c7bbd39ff.svg", rotationCenterX: 56.25, rotationCenterY: -4.559880869750998 },
+      { name: "*ハロウィンの魂", assetFile: "5bdb7465d35bb115d34ada6dad587f04.svg", rotationCenterX: 56.25, rotationCenterY: -4.559874022064207 },
+      { name: "*スノードーム", assetFile: "ce0662741bc561888c57d80c9ba1a213.svg", rotationCenterX: 56.25, rotationCenterY: -4.559877609252965 },
+      { name: "*ゴ棒", assetFile: "27d54f94207c229ff9d8a315d79297de.svg", rotationCenterX: 54.391650000000055, rotationCenterY: -4.559880761566205 },
+      { name: "*KIPI", assetFile: "ddaaeb798a1810795f14a37328e1b85c.svg", rotationCenterX: 46.2528650000001, rotationCenterY: -4.559876196441678 },
+      { name: "*Gun", assetFile: "c22646c328f13c6994e21e4484856c3b.svg", rotationCenterX: 224.969905, rotationCenterY: 106.5186030280639 },
+      { name: "*ピストル", assetFile: "42cb4f460a70435acfec1c931cd6aca5.svg", rotationCenterX: 224.96991500000001, rotationCenterY: 106.51859988636016 },
+      { name: "*サイレンサ付ピストル", assetFile: "c371cace8028a91546fba53f74b8660d.svg", rotationCenterX: 224.969905, rotationCenterY: 106.51859977272032 },
+      { name: "*レーザーサイト付ピストル", assetFile: "551dd364acffc125e1fcac81b1f9c64f.svg", rotationCenterX: 224.96991, rotationCenterY: 106.23352177268981 },
+      { name: "*ハンドガン", assetFile: "d6b52b262dae8adaa0ff7f720f1cc8a4.svg", rotationCenterX: 224.96991, rotationCenterY: 106.51859977272032 },
+      { name: "*テラァシューター", assetFile: "49201e221a45c1a195c7d68bea8cdfc8.svg", rotationCenterX: 224.96991, rotationCenterY: 106.51859977272032 },
+      { name: "*マシンガン", assetFile: "12b9944df7113877d4a01adc7217b5c2.svg", rotationCenterX: 224.969905, rotationCenterY: 106.51859988636016 },
+      { name: "*リボルバー", assetFile: "0d0cbd4d8f4b87e36688cd08dc856cc2.svg", rotationCenterX: 224.96991, rotationCenterY: 106.51859988636016 },
+      { name: "*早打ち銃", assetFile: "f1fb4648a78c39a30b0e477b1dc218f3.svg", rotationCenterX: 224.969905, rotationCenterY: 106.51859818176253 },
+      { name: "*コンパクトサブマシンガン", assetFile: "6600151fa7e30c4ea5f6c923c1247044.svg", rotationCenterX: 224.96991, rotationCenterY: 106.51859977272032 },
+      { name: "*ウージー", assetFile: "bc931aa5681f1d2364e18ca46ddf2e65.svg", rotationCenterX: 224.96991, rotationCenterY: 106.51859988636016 },
+      { name: "*スイカSMG", assetFile: "da7875fb9c939626c25d9c306539300a.svg", rotationCenterX: 224.969905, rotationCenterY: 106.51859931816095 },
+      { name: "*Rifle", assetFile: "4eb61976fa764842613a2b66f6b71a6f.svg", rotationCenterX: 224.969895, rotationCenterY: 106.51860454544064 },
+      { name: "*アサルトライフル", assetFile: "95153de378865a2b84f65ee3e3cf8556.svg", rotationCenterX: 224.969895, rotationCenterY: 106.51860488636017 },
+      { name: "*ヘビーアサルトライフル", assetFile: "cf40bd5b8795ffdb2a1265565fb13c79.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
+      { name: "*CS-M", assetFile: "75bae1fcc2dcc55fdb42792fddb9c297.svg", rotationCenterX: 224.969885, rotationCenterY: 106.3685628408432 },
+      { name: "*AK-47", assetFile: "6a599e74ab9974e5dd8fcf6f1e627a52.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859954544064 },
+      { name: "*FA-MAS", assetFile: "4a0279227bfb83ba3c0f50d80ab17b56.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859977272032 },
+      { name: "*ゼンマイ式ライフル", assetFile: "28ea4fef7fc2204c0aeb876816560636.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51860165904998 },
+      { name: "*コインガン", assetFile: "e7ec475dfee752197e82a9b58e978925.svg", rotationCenterX: 224.96989, rotationCenterY: 106.23352177268981 },
+      { name: "*火縄銃", assetFile: "0774e0191621bcd534d865ca45dd3d66.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51860165904998 },
+      { name: "*セミオートライフル", assetFile: "56ee0ae9668c96399a938662e91f64fe.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
+      { name: "*コンバットライフル", assetFile: "78f8f710a8c243bd08901fc81c129765.svg", rotationCenterX: 224.969895, rotationCenterY: 106.51860488636017 },
+      { name: "*ヘキサスコープカスタム", assetFile: "5a891692d347fddbf7ef7fd75483ffda.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
+      { name: "*エンジンライフル", assetFile: "434789e456cc9293a1448e91b0d3629a.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859977272032 },
+      { name: "*ショットガン", assetFile: "0f98851d69559524acb739328f71bb7a.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860488636017 },
+      { name: "*タクティカルショットガン", assetFile: "ac8d57e14adfcc96002a4fc25ccdedb2.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860477272032 },
+      { name: "*ダブルバレルショットガン", assetFile: "52fde2c6a907c9b10433ff86ce334545.svg", rotationCenterX: 224.96989, rotationCenterY: 106.36855897724152 },
+      { name: "*Sniper", assetFile: "f964127fd29708e46cec62bb53564ea4.svg", rotationCenterX: 224.969895, rotationCenterY: 106.51860477272032 },
+      { name: "*スナイパーライフル", assetFile: "89a1d605d5829f7d2439bc64b1c8efd3.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860477272032 },
+      { name: "*サイレンサ付スナイパーライフル", assetFile: "337c3eb4451711a50bb4ae7e79dcad35.svg", rotationCenterX: 224.96989, rotationCenterY: 106.23352177268981 },
+      { name: "*レーザーサイト付スナイパーライフル", assetFile: "3cdde3a5982d94ea9bc7eebd295d1918.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
+      { name: "*シャドウスナイパー", assetFile: "9d9062fdb18d104484dc7b1a62cd6e27.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
+      { name: "*レーザーキャノン", assetFile: "ef3ef5bce0825a979aff8849ecfc916f.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
+      { name: "*ショットスナイパー", assetFile: "ad3289e92d0fb4759e2ecd718ed9603f.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859965908048 },
+      { name: "*銛スナイパー", assetFile: "ad2a8a170f1ddbf0f2a364d89753a574.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
+      { name: "*Magic", assetFile: "a48eb8a2cfaaad9aa015a16da052622b.svg", rotationCenterX: 224.969895, rotationCenterY: 106.5186044318008 },
+      { name: "*空の魔導書", assetFile: "a0d54afd88b2a856544803076f3a668a.svg", rotationCenterX: 224.969895, rotationCenterY: 106.51860409088127 },
+      { name: "*炎の魔導書", assetFile: "4b684b6bcd80d5cc73087a03a6b7acf9.svg", rotationCenterX: 224.969895, rotationCenterY: 106.51860386360158 },
+      { name: "*幻夢のハープ", assetFile: "a483b4a895fb98886257bed6018e07ff.svg", rotationCenterX: 224.9699, rotationCenterY: 106.51859988636016 },
+      { name: "*マジックスティック", assetFile: "0ff56909ab24ee15b325d6f369c420a3.svg", rotationCenterX: 224.969895, rotationCenterY: 106.51860386360158 },
+      { name: "*自然の奇跡", assetFile: "6c7f5f9aa698183cbbc5952f2a6baff9.svg", rotationCenterX: 224.9699, rotationCenterY: 106.51859988636016 },
+      { name: "*ラピッドレーザー", assetFile: "00f93bdcaa71ccfd4ef77479da1ba90c.svg", rotationCenterX: 224.9699, rotationCenterY: 106.51859477272032 },
+      { name: "*水晶玉", assetFile: "0256cac14ca9a0b7e464993303069d9e.svg", rotationCenterX: 224.96989, rotationCenterY: 106.23352177268981 },
+      { name: "*大地の杖", assetFile: "66dee7f240290bc795adc7082998c91b.svg", rotationCenterX: 224.9699, rotationCenterY: 106.51859988636016 },
+      { name: "*魔法の水", assetFile: "860dc7d245f7677dae9efb54aaa8d5e9.svg", rotationCenterX: 224.9699, rotationCenterY: 106.51859988636016 },
+      { name: "*Launcher", assetFile: "22be75fa429551cef67ea937be8c6d34.svg", rotationCenterX: 224.969895, rotationCenterY: 106.51860306812269 },
+      { name: "*ロケットランチャー", assetFile: "77fb9bb5f0c57b68a8f2d7216177df1a.svg", rotationCenterX: 224.969895, rotationCenterY: 106.51860488636017 },
+      { name: "*四連ロケットランチャー", assetFile: "056ae2f45676e205e0cbfd1c12d796a2.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51860165904998 },
+      { name: "*擲弾発射機", assetFile: "c3c28ea8283289db5ea20be2a1c61bc7.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
+      { name: "*ネットランチャー", assetFile: "8e62d42dd92b3d2f34bf3f1138bc5624.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
+      { name: "*バレットミニガン", assetFile: "016e7ce21449f79a8480800d1bb2a7f7.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859977272032 },
+      { name: "*ボールバズーカ", assetFile: "a2a01935ad65e2af12d05916375d5660.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859977272032 },
+      { name: "*イオンバズーカ", assetFile: "07c1fae9032deb35b029e1516319f63c.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859965908048 },
+      { name: "*スノーボールキャノン", assetFile: "09f2528f6c80a98d1add3213db666137.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859965908048 },
+      { name: "*Strike", assetFile: "0640d71f9c63f454c26282ac49ab6256.svg", rotationCenterX: 224.969895, rotationCenterY: 106.518602840843 },
+      { name: "*大剣", assetFile: "dceb6506d2e1bc0f8bf4b24f99b6b3dd.svg", rotationCenterX: 224.969895, rotationCenterY: 106.51860272720316 },
+      { name: "*騎士の剣", assetFile: "055adc3054a58f01e2cdc5e369d5c677.svg", rotationCenterX: 224.9699, rotationCenterY: 106.51859988636016 },
+      { name: "*Dual", assetFile: "96b1e4141b6a3162b5274159d2251010.svg", rotationCenterX: 224.9699, rotationCenterY: 106.51859988636016 },
+      { name: "*デュアルピストル", assetFile: "ab005b4676e22560b976214607a55ff1.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859977272032 },
+      { name: "*デュアルショットガン", assetFile: "5e0a2b50f5e9b0799ad0ffaf27692131.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859954544064 },
+      { name: "*Bomb", assetFile: "b4026efa6197dd2340e14b3bde57d6e2.svg", rotationCenterX: 224.969895, rotationCenterY: 106.51860488636017 },
+      { name: "*手榴弾", assetFile: "93d06f591cd73277bdabbc66490421f4.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860488636017 },
+      { name: "*ポテトマッシャー", assetFile: "db4f0b3a77cb674ab9cf0ad58daed384.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860409088127 },
+      { name: "*強化型ポテトマッシャー", assetFile: "23e5c0c4f560e84e3b5a6c0e7e2ca9bd.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
+      { name: "*ミニ手榴弾", assetFile: "48d10fae02f6efa857719b289102f9a3.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860488636017 },
+      { name: "*フラッシュボム", assetFile: "f3ea272d067c57c0c89be04f68859663.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860488636017 },
+      { name: "*モロトフカクテル", assetFile: "358bdd69fa822fa8097655cb47649bc3.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860420452111 },
+      { name: "*パワーボム", assetFile: "e25def14a4b08e65ad1b5efb55cb2ae8.svg", rotationCenterX: 224.96989, rotationCenterY: 106.23352177268981 },
+      { name: "*サンライトボム", assetFile: "ff064004a18d71c63b7fe0979029a296.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
+      { name: "*トリック", assetFile: "37e10d26d4c8a0ad8c735b4716bf3f36.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51860154541014 },
+      { name: "*Throw", assetFile: "0ec24698df900b19e72efa433c325387.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860477272032 },
+      { name: "*投擲用ナイフ", assetFile: "ae01ce0e46af48f8d4be26cee150608c.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860477272032 },
+      { name: "*ポイズンチャクラム", assetFile: "831e5c16b364e0cb6a37782b97b33e5f.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860454544064 },
+      { name: "*追尾ミサイル", assetFile: "33ae4ede0dc194b6a31a85f659c90391.svg", rotationCenterX: 224.969885, rotationCenterY: 106.36856181808471 },
+      { name: "*つらら", assetFile: "5d391c1232b43359788e95758e763174.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860477272032 },
+      { name: "*Trap", assetFile: "9c904e11736fc056791215fe0bf41967.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860465908048 },
+      { name: "*地雷", assetFile: "7545824402a1822d47bf44dd5148a41c.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860488636017 },
+      { name: "*Sマイン", assetFile: "00019361be24eea76941666e5de08287.svg", rotationCenterX: 224.96989, rotationCenterY: 106.23352177268981 },
+      { name: "*ファイヤーマイン", assetFile: "097cc66aafd17a6e64e5635897423224.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51860165904998 },
+      { name: "*パワーマイン", assetFile: "6155109db15ac554439cfa4668b248ea.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859977272032 },
+      { name: "*スモークマイン", assetFile: "764dfbdafd072936c16edc33fd85a450.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51860154541014 },
+      { name: "*クレイモア", assetFile: "c03389fff6227bd2e3212c9897fc8347.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
+      { name: "*レーザートラップ", assetFile: "9e0a163edf1298b5479df32df2d52f4a.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51860165904998 },
+      { name: "*かまくら", assetFile: "beb88029347379079a518224dbe94038.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51860154541014 },
+      { name: "*Heal", assetFile: "96737fb97347e172514faf24f34f9f06.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860477272032 },
+      { name: "*包帯", assetFile: "a899b8488edf5b3c3098e1710540ea41.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860488636017 },
+      { name: "*救急箱", assetFile: "2c4b87245bde2a4a2522917b25b0073c.svg", rotationCenterX: 224.96989, rotationCenterY: 106.36855693172456 },
+      { name: "*リジェネタブレット", assetFile: "77e7bc3fb4b489dcd08d63d7e3112b17.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860454544064 },
+      { name: "*絆創膏", assetFile: "15662a596629ec785d87637a6bcc9c26.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859977272032 },
+      { name: "*Buff", assetFile: "7365865fd054558e1dc6172da267a714.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860454544064 },
+      { name: "*力の塗り薬", assetFile: "34f641b66eae6b1cfa8edf1c4ab6ef80.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860420452111 },
+      { name: "*スパークリングドリンク", assetFile: "960647268a43985546759aced046905e.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860420452111 },
+      { name: "*ソードポーション", assetFile: "e8e324fee966cd89b236616ae1170266.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860409088127 },
+      { name: "*護身のポーション", assetFile: "66fa521328e79ec04a9991444155c17c.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860465908048 },
+      { name: "*アーマーポーション", assetFile: "5e20192ae96fda6433cf8c074b494e8b.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
+      { name: "*視界ポーション", assetFile: "98ee4971bc0370353b43ce410730b683.svg", rotationCenterX: 224.96989, rotationCenterY: 106.5185994318008 },
+      { name: "*バッテリー", assetFile: "7aae18e90f690e6d1b1b54e14de65d6a.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859931816095 },
+      { name: "*トリート", assetFile: "b8fda0c516ac7f0e11915357b6cecd77.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859965908048 },
+      { name: "*幸福のポーチ", assetFile: "682c2bef2143341a1f97ab65dc4f220c.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859954544064 },
+      { name: "*アイスブーツ", assetFile: "20dddd025c7bc30f56fe480c3db4b0b1.svg", rotationCenterX: 224.96989, rotationCenterY: 106.5185994318008 },
+      { name: "*Spell", assetFile: "c28c0859d0ac18d8582c09cc7edf3bea.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859704521172 },
+      { name: "*賢者の石", assetFile: "0ddb5a37dd3b6e65a0da96a1b1c25f89.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859477272032 },
+      { name: "*マジックインゴット", assetFile: "d8621715a059a26b768733142259d10e.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859488636016 },
+      { name: "*メイジジェム", assetFile: "32e8563ff4d5d0d4ebf0444bb3e66158.svg", rotationCenterX: 224.96988500000003, rotationCenterY: 106.51858977272029 },
+      { name: "*ダークオーブ", assetFile: "35670257a4f49ba1140d47784dc2a855.svg", rotationCenterX: 224.96989365234373, rotationCenterY: 106.51858735572813 },
+      { name: "*Guard", assetFile: "aece98436970aafbc47ebafd23cc4074.svg", rotationCenterX: 224.969885, rotationCenterY: 106.36855738613124 },
+      { name: "*クイックガード", assetFile: "0e64b9e3d82f8269a4b4046d88b437ab.svg", rotationCenterX: 224.969885, rotationCenterY: 106.36855534061428 },
+      { name: "*ラージガード", assetFile: "174d3312dd986215971e16f4fa83dc3a.svg", rotationCenterX: 224.969885, rotationCenterY: 106.36855738613124 },
+      { name: "*サークルガード", assetFile: "a01d4606bc067e3a4e2e5f3a8fae431d.svg", rotationCenterX: 224.969885, rotationCenterY: 106.36856329509732 },
+      { name: "*ウォールガード", assetFile: "2033fd02d9cf03f16c7ff31da4b917fd.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860488636017 },
+      { name: "*レーザーガード", assetFile: "43f8a81c6261549d621ee7dcef32626c.svg", rotationCenterX: 224.969885, rotationCenterY: 106.5186029541778 },
+      { name: "*ポイズンガード", assetFile: "1a0c1c9ba93c73f95f3a3ca152929935.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860488636017 },
+      { name: "*ステルスガード", assetFile: "02d981f181e43c83d979371798093a13.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860488636017 },
+      { name: "*Team", assetFile: "2bea5510ff62f7ab2d293892973e5b07.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859704521172 },
+      { name: "*シェアパック", assetFile: "58be4d868e1bed8a57cc92a700e4b199.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859488636016 },
+      { name: "*回復スプレー", assetFile: "d82ef53d644671558f1d56ed5e1b35b0.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859488636016 },
+      { name: "*力の祭壇", assetFile: "1c65fd9e7415d344920992332ce66ce5.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859488636016 },
+      { name: "*シェアバリア", assetFile: "46380aca6d7d79ed46f9a624cfd9189d.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859488636016 },
+      { name: "*灯台", assetFile: "add1b74c112b67492e17affa0cad4c33.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859488636016 },
+      { name: "*雷の塔", assetFile: "72fa87d1c91388bd41b94ca2ccd95796.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859488636016 },
+      { name: "*爆破の塔", assetFile: "149a0d70d8b770393310e65361a456c7.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859465908048 },
+      { name: "*ライフクリスタル", assetFile: "84a6b1d88045f8fd2948e1104ddbc827.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859488636016 },
+      { name: "*お祓い棒", assetFile: "57fc9cb875b0841127359ffc180fc187.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859488636016 },
+      { name: "*Curse", assetFile: "d401b755dc123eafaa8f2aa50cd90684.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860488636017 },
+      { name: "*US-144", assetFile: "e892e1fa29772d97cc0fa198f44ab48a.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860465908048 },
+      { name: "*TM-016", assetFile: "85ffda1b660170951511920147f484c7.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860454544064 },
+      { name: "*JJ-100", assetFile: "bf8308a5fe0e1121c6a022bc9b912525.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860409088127 },
+      { name: "*BS-000", assetFile: "583fea7c72a59f32a77fe05e2b682c7a.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860488636017 },
+      { name: "*BP-080", assetFile: "f3697141c53030cff4a89b9fae5765fe.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860488636017 },
+      { name: "Cat banner", assetFile: "f6df9377309799135b667bbbdee5022b.svg", rotationCenterX: 235.5, rotationCenterY: 57.49999 },
+      { name: "*ショルダーファン", assetFile: "c4c6e127a212a87b86ed816a2bf704a5.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859977272032 },
+      { name: "*ワープボム", assetFile: "efb75f0e4d9cc37df947e17a3f043d3f.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859977272032 },
+      { name: "*ラバーチャーム", assetFile: "e749250d4048cd19a6cf632328e2f1f0.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636015 },
+      { name: "*マジックワープ", assetFile: "b913a25038e2cc7bd11bfe2d6fdf748a.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859454544064 },
+      { name: "Cat Bot banner", assetFile: "6cd6be8b90b62abf41142bf8d01bb44b.svg", rotationCenterX: 240.5, rotationCenterY: 180.5 },
+      { name: "Golden Bot banner", assetFile: "0b3fa188efc7e197971d386c2da7190b.svg", rotationCenterX: 235.5, rotationCenterY: 57.61583999999996 },
+      { name: "Gobo banner", assetFile: "cdb8dfe88d1f385722919928fef3b7f4.svg", rotationCenterX: 235.50000000000006, rotationCenterY: 57.49999 },
+      { name: "Spiky Gobo banner", assetFile: "d39887e42e32a187fe26696dadd5eca9.svg", rotationCenterX: 235.5, rotationCenterY: 57.9606 },
+      { name: "Lava Gobo banner", assetFile: "ff2515a82c2327fbf54ccf66d46ac9ef.svg", rotationCenterX: 235.83333, rotationCenterY: 58.24401 },
+      { name: "Giga banner", assetFile: "f66f2910887c799b0e432435bfac70e6.svg", rotationCenterX: 235.5, rotationCenterY: 57.85740500000004 },
+      { name: "Ninja Giga banner", assetFile: "45795a3c1659416b8bac68cb7ade9f9e.svg", rotationCenterX: 235.5, rotationCenterY: 58.26623107347697 },
+      { name: "Lightning Giga banner", assetFile: "709aa41a8541e1f3596a678c9dfd402f.svg", rotationCenterX: 235.2945, rotationCenterY: 57.96556182799226 },
+      { name: "Nano banner", assetFile: "9a1b5d0b5a90d9afe0d63f1cbe1b5fb4.svg", rotationCenterX: 235.5, rotationCenterY: 58.23949497205773 },
+      { name: "Dark Nano banner", assetFile: "3f0427c2aa69108c23e23ad37606cca9.svg", rotationCenterX: 235.5, rotationCenterY: 58.759739999999994 },
+      { name: "Combat Nano banner", assetFile: "ffeda05760e160915f2100fafefdf1c4.svg", rotationCenterX: 235.5, rotationCenterY: 57.870090000000005 },
+      { name: "Pico banner", assetFile: "862c59d9c104a7ffb48abaa1a74364d0.svg", rotationCenterX: 235.5, rotationCenterY: 57.75425378011268 },
+      { name: "Cyborg Pico banner", assetFile: "55e707fca9d7f89857b2c927899773a7.svg", rotationCenterX: 235.5, rotationCenterY: 57.54497342057314 },
+      { name: "Shield Pico banner", assetFile: "e8541839ca54543833f167dca4ad2811.svg", rotationCenterX: 235.5, rotationCenterY: 57.883335 },
+      { name: "Military Pico banner", assetFile: "2b3becf6af7d4d19906baf011d0b799a.svg", rotationCenterX: 236.05189611111112, rotationCenterY: 57.750020000000006 },
+      { name: "Tera banner", assetFile: "f8fc2f29855f6f41311ec669dbf4168c.svg", rotationCenterX: 235.5, rotationCenterY: 58.26622994164593 },
+      { name: "Bio Tera banner", assetFile: "5790c7beff4af1b28a3b40645d6722e4.svg", rotationCenterX: 235.5, rotationCenterY: 57.65490759487719 },
+      { name: "Sacred Tera banner", assetFile: "889df4114deee887087a01924b400505.svg", rotationCenterX: 235.89563000000007, rotationCenterY: 61.63696500000002 },
+      { name: "Pumpkin banner", assetFile: "18167c868edd483b35bb318418949c7c.svg", rotationCenterX: 235.5, rotationCenterY: 58.663465 },
+      { name: "Snowman banner", assetFile: "31fc6d4b14fceaa8e61e91253d2d3cdd.svg", rotationCenterX: 235.5, rotationCenterY: 57.70354499999999 },
+      { name: "April Cat banner", assetFile: "69e8325fee5f9aab0ad44294a5d4da59.svg", rotationCenterX: 235.5, rotationCenterY: 66.33659013385774 },
+      { name: "The Player banner", assetFile: "6faa4b2059df2caeb1f65d64b2c0b60b.svg", rotationCenterX: 238.91753166666666, rotationCenterY: 63.96954833333329 },
+      { name: "Cheat stopper info", assetFile: "1c365f4dcedbc27a7890c6673abe56ca.svg", rotationCenterX: 89.92847999999998, rotationCenterY: 103.3038400473633 },
+      { name: "What's new", assetFile: "823b9109b2737997eaf6a1aca574b728.svg", rotationCenterX: 226.37830439673712, rotationCenterY: 107.97670605111534 },
+      { name: "What's festival", assetFile: "5cf63fa9345805f11c73d326629876e7.svg", rotationCenterX: 225.18536646060943, rotationCenterY: 102.33122209472657 },
+      { name: "What's maintenancing", assetFile: "a34d4c8e371b1c05e74c4063563a2a7a.svg", rotationCenterX: 4.645370000000014, rotationCenterY: 114.83644500000008 },
+      { name: "Rank bar", assetFile: "c1a355176f23c507e44585a72ff02c88.svg", rotationCenterX: 187.53839000000002, rotationCenterY: 190.127305 },
+      { name: "Rank background", assetFile: "f8fa16ea74d41d4b403bcac4eac075d2.svg", rotationCenterX: 279.6706180646517, rotationCenterY: 198.627295 },
+      { name: "Rank frame", assetFile: "2499b166a50cd229a7a86663be8b5c18.svg", rotationCenterX: 266.4699080646517, rotationCenterY: 183.127305 },
+      { name: "Rank plate1", assetFile: "ff12991d214d7b866955c816d7f466b5.svg", rotationCenterX: 66.66310532774347, rotationCenterY: 17.53222500000001 },
+      { name: "Rank plate2", assetFile: "d0c70213aaf4ec80533196356dcc561a.svg", rotationCenterX: 66.66309565548707, rotationCenterY: 17.53222500000001 },
+      { name: "Rank plate3", assetFile: "9be1f9d35d18d520b16b1bfb55a7b80b.svg", rotationCenterX: 66.66309565548707, rotationCenterY: 17.53222500000001 },
+      { name: "Rank plate4", assetFile: "98a3eedf3bcb38350afb0646d76c03a8.svg", rotationCenterX: 66.29807, rotationCenterY: 17.594414999999998 },
+      { name: "Rank plate5", assetFile: "8015d2c0079945b97ccd6d25c1cc3e48.svg", rotationCenterX: 66.29807500000001, rotationCenterY: 17.558670000000006 },
+      { name: "Rank plate6", assetFile: "ccd0985cc41a6210cc7d9e02274c7d35.svg", rotationCenterX: 66.29807500000001, rotationCenterY: 17.594414999999998 },
+      { name: "Rank plate7", assetFile: "895a1b3a3a003f21ff9fc5d9933b5041.svg", rotationCenterX: 66.66362999999998, rotationCenterY: 17.5 },
+      { name: "Rank plate8", assetFile: "2c0650881b7f5301225a0ac7cba3c82c.svg", rotationCenterX: 66.66363000000001, rotationCenterY: 17.5 },
+      { name: "Rank plate9", assetFile: "686e549fb187a9c0acfeb41d2148ff72.svg", rotationCenterX: 66.66363000000001, rotationCenterY: 17.5 },
+      { name: "Rank plate10", assetFile: "12f0a577a08afe663f7f28f05646f6ea.svg", rotationCenterX: 66.53827500000003, rotationCenterY: 17.50000000000003 },
+      { name: "Rank plate11", assetFile: "0258ec47e5356793c1155dbe27f68bab.svg", rotationCenterX: 66.538285, rotationCenterY: 17.50000000000003 },
+      { name: "Rank plate12", assetFile: "51214497133efbf15a96b79f7d28d257.svg", rotationCenterX: 66.538275, rotationCenterY: 17.5 },
+      { name: "Rank plate13", assetFile: "27dc6a26bf5ad32bc196359631ece5fa.svg", rotationCenterX: 66.64371499999999, rotationCenterY: 17.60766000000001 },
+      { name: "Rank plate14", assetFile: "c384e9924eb9c06c51c217fecd515e62.svg", rotationCenterX: 66.64370500000001, rotationCenterY: 17.60766000000001 },
+      { name: "Rank plate15", assetFile: "f6e9cce8e3a49cd75ea97ea1d2400c6c.svg", rotationCenterX: 66.64369500000001, rotationCenterY: 17.60766000000001 },
+      { name: "Tutorial frame", assetFile: "a1218ae0f2c948337b114a1ffa8b509a.svg", rotationCenterX: -8.79400499999997, rotationCenterY: -122.14585499999998 },
+      { name: "Tutorial bar", assetFile: "cb945b03da14f395b167f3a6a33d6e58.svg", rotationCenterX: -8.794004999999999, rotationCenterY: -122.14585499999998 },
+      { name: "Tutorial1", assetFile: "972afc2d45b67adb197fff156d7797eb.svg", rotationCenterX: -15.663669999999968, rotationCenterY: -124.59129679542536 },
+      { name: "Tutorial2", assetFile: "672cab9691c9ab1ef02ff0451b4cfce1.svg", rotationCenterX: -15.47055760525339, rotationCenterY: -124.59128859085075 },
+      { name: "Tutorial3", assetFile: "27b1087a4a174266c421c5be35ed392b.svg", rotationCenterX: -15.663664999999895, rotationCenterY: -124.59129218170148 },
+      { name: "Tutorial4", assetFile: "8929f8b86e7b1865bd32436af0d5b5fc.svg", rotationCenterX: -15.663664999999924, rotationCenterY: -124.59128859085075 },
+      { name: "Tutorial5", assetFile: "2403b6a4b65b01d70df4bbd8bf54d07d.svg", rotationCenterX: -15.66366999999994, rotationCenterY: -124.81612717178348 },
+      { name: "Tutorial6", assetFile: "2ad5d9036dfa3dd99c0d6ff8b165ad90.svg", rotationCenterX: -15.663669999999911, rotationCenterY: -124.59129038627611 },
+      { name: "Tutorial7", assetFile: "62e2628a72858be567c3c93f1dd653f6.svg", rotationCenterX: -15.663669999999911, rotationCenterY: -124.59129038627611 },
+      { name: "Tutorial8", assetFile: "32d3ab76fa555e5644478a3a064e52ab.svg", rotationCenterX: -15.663669999999968, rotationCenterY: -124.59129679542536 },
+      { name: "Tutorial9", assetFile: "b2a6c1a25b814eef51e5fc2122f50a32.svg", rotationCenterX: -15.663664999999924, rotationCenterY: -124.59128859085075 },
+      { name: "チュートリアル1", assetFile: "9e12287fa44f540911466a9cf0378a48.svg", rotationCenterX: -15.47055760525339, rotationCenterY: -124.59128859085075 },
+      { name: "チュートリアル2", assetFile: "ca88447ec60f58abeb6cd34df54217ba.svg", rotationCenterX: -15.663664999999924, rotationCenterY: -124.59128859085075 },
+      { name: "チュートリアル3", assetFile: "6a5fe1ebb488eef1e29977f251b1a4d7.svg", rotationCenterX: -15.663664999999895, rotationCenterY: -124.59129218170148 },
+      { name: "チュートリアル4", assetFile: "5946068f77de9b6be1806d96835c2984.svg", rotationCenterX: -15.663664999999924, rotationCenterY: -124.59128859085075 },
+      { name: "チュートリアル5", assetFile: "10a88f644451e382d78e019613ecea5a.svg", rotationCenterX: -15.663664999999867, rotationCenterY: -124.8161281532287 },
+      { name: "チュートリアル6", assetFile: "3f58655e91e2804672bff1da105ef0f9.svg", rotationCenterX: -15.663664999999952, rotationCenterY: -124.59128859085075 },
+      { name: "チュートリアル7", assetFile: "d4787950adc32b8a8aa3021bce885ce7.svg", rotationCenterX: -15.663664999999924, rotationCenterY: -124.59129218170148 },
+      { name: "チュートリアル8", assetFile: "b25a0e57c1319d5baa66b1041349656e.svg", rotationCenterX: -15.663664999999895, rotationCenterY: -124.5912957725522 },
+      { name: "チュートリアル9", assetFile: "57d48c9937d81b27dda3a368ccc6f26f.svg", rotationCenterX: -15.663664999999952, rotationCenterY: -124.59128859085075 },
+      { name: "Mobile control", assetFile: "f07f8eea3e3bf19e1ab3810f544d0d74.svg", rotationCenterX: 91.75001, rotationCenterY: 56.19686500000002 },
+      { name: "Mobile cursor", assetFile: "50417bfc5396b26921417a84c8ca5bfd.svg", rotationCenterX: 15.5, rotationCenterY: 15.499995000000013 },
+      { name: "Mobile command", assetFile: "913abe1833e2e2540b586d6ffefba03e.svg", rotationCenterX: 62.000005000000016, rotationCenterY: 42.19687000000002 },
+      { name: "Mobile", assetFile: "3a27eeb3d4ea118101c7e590c9e00bd2.svg", rotationCenterX: 28.58731508791712, rotationCenterY: 38.04754717334657 },
+      { name: "~ウッドポット", assetFile: "bf46d1b8bab5eaa5084c94ed041b4541.svg", rotationCenterX: 12.571394999999967, rotationCenterY: 16.56487333879008 },
+      { name: "~ストーンゴーレム", assetFile: "9c42c3b7ab78fe14f656bbe62e1767bc.svg", rotationCenterX: 17.598913559031615, rotationCenterY: 18.156220570509646 },
+      { name: "~アイアンロケット", assetFile: "0edc668594269ceaabee77418350ff3f.svg", rotationCenterX: 19.01432428571428, rotationCenterY: 13.170492527199286 },
+      { name: "~urukazu", assetFile: "fae487faf93bcc2008ab233be89d9c50.svg", rotationCenterX: 20.2858709016958, rotationCenterY: 22.34914999999998 },
+      { name: "~Takomaru-s", assetFile: "db36cdb4f23cb8f28654efae9e29d861.svg", rotationCenterX: 15.60987705400845, rotationCenterY: 17.876774164222297 },
+      { name: "~011208tree", assetFile: "ea90006bb6ed718a81b84f3e8c3d197c.svg", rotationCenterX: 23.510354999999976, rotationCenterY: 24.008137462490538 },
+      { name: "~uk-400*", assetFile: "f967359dad9f7dcd701900269013b79d.svg", rotationCenterX: 19.72404590873981, rotationCenterY: 19.724045908739782 },
+      { name: "~uk-4001", assetFile: "b9be82f428916aa6250fdeaeb51377bb.svg", rotationCenterX: 19.72404304155478, rotationCenterY: 19.724042822438577 },
+      { name: "~uk-4002", assetFile: "3344f48d11cd1a95adc15a84cb31a3f1.svg", rotationCenterX: 19.72404304155478, rotationCenterY: 19.724042822438577 },
+      { name: "*ウッドポット", assetFile: "354efe0f8ab150d4aef8c789bbdd9fa9.svg", rotationCenterX: 116.11850661566972, rotationCenterY: 101.99795322658534 },
+      { name: "*ストーンゴーレム", assetFile: "aabfd27746aa8f26a7b59443abea7d6f.svg", rotationCenterX: 116.11850161566971, rotationCenterY: 101.99794496768948 },
+      { name: "*アイアンロケット", assetFile: "7c9c7041d3d15f345ea4c7864afa69ba.svg", rotationCenterX: 116.11850661566972, rotationCenterY: 101.99794670879362 },
+      { name: "*ゴールドエレメント", assetFile: "5a3dc29d8a4b8d939b6a97ff4fb217a0.svg", rotationCenterX: 116.11850661566972, rotationCenterY: 102.46240689979552 },
+      { name: "*ジェットユニコーン", assetFile: "5f6e59d987fe3f491d53a080bef2f20f.svg", rotationCenterX: 119.17417161566972, rotationCenterY: 102.46240844989777 },
+      { name: "ピストル", assetFile: "7e9d458e9572913d9292de3d5eb377a1.svg", rotationCenterX: 6.4642749999999864, rotationCenterY: 5.25 },
+      { name: "サイレンサ付ピストル", assetFile: "ae983778f1d389ccee5cf8e055ac34fe.svg", rotationCenterX: 6.595237499999911, rotationCenterY: 5.666666666666657 },
+      { name: "レーザーサイト付ピストル", assetFile: "103a1bcb827eefb9155153da2f100f00.svg", rotationCenterX: 6.464229999999986, rotationCenterY: 5.25 },
+      { name: "ハンドガン", assetFile: "14b3e3cc231b4b4c2b4b4c37319060d9.svg", rotationCenterX: 7.034909999999996, rotationCenterY: 6.467630000000014 },
+      { name: "テラァシューター", assetFile: "720ecc3dbebe5b4fb8d9062311479c9a.svg", rotationCenterX: 8.888959999999997, rotationCenterY: 10.32038 },
+      { name: "リボルバー", assetFile: "854cb4180ab7789bdab3ee2dcf3dd897.svg", rotationCenterX: 12.949669999999998, rotationCenterY: 7.748639999999995 },
+      { name: "早打ち銃", assetFile: "0a243c88dd5c8b108619f14601a262b1.svg", rotationCenterX: 9.529082932352082, rotationCenterY: 6.698629363147461 },
+      { name: "コンパクトサブマシンガン", assetFile: "0bf1c2c9beecf3bd71e6c4814d15f847.svg", rotationCenterX: 15.03313, rotationCenterY: 5.813050000000004 },
+      { name: "×コンパクトサブマシンガン", assetFile: "3a97542eadb1a9b5a65525d0c13160ed.svg", rotationCenterX: 14.417929898560146, rotationCenterY: 5.813050000000004 },
+      { name: "ウージー", assetFile: "a7fd31b71b7cb628195d21dbe189fb9a.svg", rotationCenterX: 14.678570000000008, rotationCenterY: 5.813050000000004 },
+      { name: "デュアルピストル", assetFile: "7e9d458e9572913d9292de3d5eb377a1.svg", rotationCenterX: 6.464259999999996, rotationCenterY: 5.25 },
+      { name: "<デュアルピストル", assetFile: "7e9d458e9572913d9292de3d5eb377a1.svg", rotationCenterX: 6.464259999999996, rotationCenterY: 5.25 },
+      { name: "デュアルショットガン", assetFile: "ed947d2d97f4fbe3c4e42aaf42386ea6.svg", rotationCenterX: 9.726184999999987, rotationCenterY: 6.357142857142918 },
+      { name: "<デュアルショットガン", assetFile: "ed947d2d97f4fbe3c4e42aaf42386ea6.svg", rotationCenterX: 9.726186428571395, rotationCenterY: 6.357142857142918 },
+      { name: "BS-000", assetFile: "e5a0cf3e5c184df0d5d9a2f87db54897.svg", rotationCenterX: 11.851400000000012, rotationCenterY: 8.628387010344767 },
+      { name: "<BS-000", assetFile: "e5a0cf3e5c184df0d5d9a2f87db54897.svg", rotationCenterX: 11.851400000000012, rotationCenterY: 8.628387010344767 },
+      { name: "マシンガン", assetFile: "e54ed82f2ad6135eebe139d2334468ee.svg", rotationCenterX: 6.345234999999917, rotationCenterY: 6.250000833333274 },
+      { name: "スイカSMG", assetFile: "2906f145840cc4250b9dd881e07d66ec.svg", rotationCenterX: 6.464259999999996, rotationCenterY: 10.807841428580332 },
+      { name: "アサルトライフル", assetFile: "fdc01b478e9a941d364ae49012fbf212.svg", rotationCenterX: 16.107139999999987, rotationCenterY: 5.666664999999995 },
+      { name: "ヘビーアサルトライフル", assetFile: "1c2069f5996673bee00f298df1b3c3df.svg", rotationCenterX: 23.892860000000013, rotationCenterY: 5.666629999999998 },
+      { name: "CS-M", assetFile: "23769f687d0ca787dbd1094b90e8e47d.svg", rotationCenterX: 18.345235000000002, rotationCenterY: 5.666654999999963 },
+      { name: "×CS-M", assetFile: "23769f687d0ca787dbd1094b90e8e47d.svg", rotationCenterX: 18.345235000000002, rotationCenterY: 5.666654999999992 },
+      { name: "AK-47", assetFile: "97ef2baf730bb98d999bce91d9ebc08f.svg", rotationCenterX: 18.75, rotationCenterY: 5.666654999999963 },
+      { name: "FA-MAS", assetFile: "095ac176cd0dfb75fd7aa3174fdc357e.svg", rotationCenterX: 16.728669999999994, rotationCenterY: 5.605169999999987 },
+      { name: "ゼンマイ式ライフル", assetFile: "d1fb6adcdbd4b1414e1b6fc09f7e81c3.svg", rotationCenterX: 16.107139999999987, rotationCenterY: 6.257107502469296 },
+      { name: "コインガン", assetFile: "fea23fe4fc61859b9e6e56efa2054ddc.svg", rotationCenterX: 16.02221, rotationCenterY: 8.32958758636002 },
+      { name: "火縄銃", assetFile: "c03e811587e7b361a099337b8ef43d3f.svg", rotationCenterX: 16.107139999999987, rotationCenterY: 5.683269154783176 },
+      { name: "セミオートライフル", assetFile: "9aab3e87da489f676e690a05b6ce4967.svg", rotationCenterX: 18.24484000000001, rotationCenterY: 7.696319999999986 },
+      { name: "コンバットライフル", assetFile: "cd83ca5ca653cbf638cfe5115012b228.svg", rotationCenterX: 16.25, rotationCenterY: 7.625 },
+      { name: "ヘキサスコープカスタム", assetFile: "6d56ff6eb13424958f59b7ce085315c2.svg", rotationCenterX: 16.32670999999999, rotationCenterY: 8.743433816113424 },
+      { name: "エンジンライフル", assetFile: "e90e572ae8f958489267dfafe175b846.svg", rotationCenterX: 16.337015000000008, rotationCenterY: 10.278013636363625 },
+      { name: "×エンジンライフル", assetFile: "c8c40a2c4a2dbff1e8bbba589b8f4f18.svg", rotationCenterX: 16.337005000000005, rotationCenterY: 10.278023636363628 },
+      { name: "スナイパーライフル", assetFile: "6779e8cd5bedc6188914b63b889720bd.svg", rotationCenterX: 16.148765000000026, rotationCenterY: 5.291654999999878 },
+      { name: "レーザーサイト付スナイパーライフル", assetFile: "f4a05af100efbf2a6561f3b0f36ac67a.svg", rotationCenterX: 16.14874499999999, rotationCenterY: 5.29164499999996 },
+      { name: "サイレンサ付スナイパーライフル", assetFile: "09ce837807bcbec2c40a82d374004e20.svg", rotationCenterX: 16.134890000000013, rotationCenterY: 5.624959999999987 },
+      { name: "銛スナイパー", assetFile: "c9a2815a9f0f299151fd4ac6bcb0bfc3.svg", rotationCenterX: 22.45805999999999, rotationCenterY: 6.395679999999999 },
+      { name: "シャドウスナイパー", assetFile: "26ea005a8bc4ddacedcabbbadc5f9a35.svg", rotationCenterX: 17.434480000000008, rotationCenterY: 8.455250000000007 },
+      { name: "ショットスナイパー", assetFile: "c9901d3594781ba7d19873ac00a800e8.svg", rotationCenterX: 20.920605000000023, rotationCenterY: 5.769402708276374 },
+      { name: "レーザーキャノン", assetFile: "f550a3c9d57651c1dff72ecbb6480ea8.svg", rotationCenterX: 22.713985953233504, rotationCenterY: 10.626103333333333 },
+      { name: "US-144", assetFile: "3c4516ccd95dc46854d9f50069bf9f4e.svg", rotationCenterX: 26.749365178037976, rotationCenterY: 6.142029788830968 },
+      { name: "ショットガン", assetFile: "351d471f00920db4d2f3fadddb7aa9aa.svg", rotationCenterX: 19.440470000000005, rotationCenterY: 6.666659999999979 },
+      { name: "タクティカルショットガン", assetFile: "ad1a9abe9afba60437cbc49e19e62aa0.svg", rotationCenterX: 19.440470000000005, rotationCenterY: 6.8333299999999895 },
+      { name: "ダブルバレルショットガン", assetFile: "ae292d8d9cad47cf3ef5e716adc6ad96.svg", rotationCenterX: 19.440470000000005, rotationCenterY: 7.180710000000005 },
+      { name: "ロケットランチャー", assetFile: "ad1588ddf4196d563f7aac550205affa.svg", rotationCenterX: 22.161193755356862, rotationCenterY: 10.295907203446632 },
+      { name: "四連ロケットランチャー", assetFile: "4f386c23799af69779cf12286c54bca8.svg", rotationCenterX: 18.12428, rotationCenterY: 15.006490000000014 },
+      { name: "擲弾発射機", assetFile: "1382d78ce19bc54857e8bf1ca43e1d70.svg", rotationCenterX: 21.994529999999997, rotationCenterY: 7.201989999999995 },
+      { name: "ネットランチャー", assetFile: "ebd0ea577d24bb060337bcc14a02324e.svg", rotationCenterX: 16.84075999999999, rotationCenterY: 14.187531629438325 },
+      { name: "バレットミニガン", assetFile: "725b80b9a8bec3e194a04a00b91d2fec.svg", rotationCenterX: 17.885088722167126, rotationCenterY: 13.346499999999992 },
+      { name: "×バレットミニガン", assetFile: "f0b098ed4a6d4c7c21db945c3085b059.svg", rotationCenterX: 17.88508605131767, rotationCenterY: 13.346499999999992 },
+      { name: "ボールバズーカ", assetFile: "4d47038d6e8fee3617f63e3ceb6c4431.svg", rotationCenterX: 22.84361000000004, rotationCenterY: 14.177674999999994 },
+      { name: "イオンバズーカ", assetFile: "f051bc9fd5aee2def93ff8abbc4bd759.svg", rotationCenterX: 15.021590254636635, rotationCenterY: 13.831192142857134 },
+      { name: "スノーボールキャノン", assetFile: "9ca1378323adc28e989bd06d18ca5cc3.svg", rotationCenterX: 14.985175000000083, rotationCenterY: 10.205017809151855 },
+      { name: "×スノーボールキャノン", assetFile: "f0cfc061ca3d208af3303e0ca4cf21f7.svg", rotationCenterX: 14.985175000000083, rotationCenterY: 10.20501999999999 },
+      { name: "ロケットフィスト", assetFile: "afc1c1f784c2b39cae3e32b2c3cc94df.svg", rotationCenterX: 18.124281732537014, rotationCenterY: 20.67140051958529 },
+      { name: "大剣", assetFile: "eafe4b51cce251c35bcd4540cb67687e.svg", rotationCenterX: 15.088636726506536, rotationCenterY: 14.663149468821132 },
+      { name: "騎士の剣", assetFile: "7d73f786f287873eeeb3aac6c14525b0.svg", rotationCenterX: 8.297036077553003, rotationCenterY: 10.640444778494043 },
+      { name: "<騎士の剣", assetFile: "f4b30d271952e78da48ea40664e4b689.svg", rotationCenterX: 3.8000399999999956, rotationCenterY: 24.029608901082753 },
+      { name: "手榴弾", assetFile: "ec5aa9112e0f33af20decce3798a927a.svg", rotationCenterX: 4.499932716828198, rotationCenterY: 9.454308333333387 },
+      { name: "包帯", assetFile: "ca6a955d792604a094db5628ec41f88f.svg", rotationCenterX: 7.6799237131104405, rotationCenterY: 12.300805714285701 },
+      { name: "救急箱", assetFile: "23f3bf984a61498f133f3fca59c698dc.svg", rotationCenterX: 5.067129999999992, rotationCenterY: 12.868509999999986 },
+      { name: "回復スプレー", assetFile: "9cca909e208c2ea90304cc6e0b2b7c26.svg", rotationCenterX: 8.80628999999999, rotationCenterY: 8.020559999999989 },
+      { name: "賢者の石", assetFile: "44781b1b6659585dd9da86cd03399557.svg", rotationCenterX: 4.541850000000011, rotationCenterY: 10.129809999999992 },
+      { name: "絆創膏", assetFile: "f70c67c88e686a2a411fd0f98b0f8b82.svg", rotationCenterX: 12.420310216782923, rotationCenterY: 20.04531021678298 },
+      { name: "マジックインゴット", assetFile: "7eeff99617b1582d84a3d2b2bc686072.svg", rotationCenterX: 10.945419042712075, rotationCenterY: 9.426080488264574 },
+      { name: "メイジジェム", assetFile: "3c5c83b8495a3bfd22e2279e16a71bdc.svg", rotationCenterX: 10.748318363343571, rotationCenterY: 16.61202465516712 },
+      { name: "ダークオーブ", assetFile: "d686e5ab41e69a21ee76be3149f5ecb0.svg", rotationCenterX: 14.731740000000059, rotationCenterY: 14.731742500000024 },
+      { name: "フラッシュボム", assetFile: "9178e065f9d9f00d35dbc387f6265870.svg", rotationCenterX: 35.22460000000001, rotationCenterY: 35.22460000000001 },
+      { name: "パワーボム", assetFile: "59ecb30f38d2d7bfa8918b3c868af08d.svg", rotationCenterX: 16.891250000000014, rotationCenterY: 26.22460000000001 },
+      { name: "ミニ手榴弾", assetFile: "ada8988a17ec2c7d0b3e02bf48e9c768.svg", rotationCenterX: 4.133864545134799, rotationCenterY: 8.430421829910642 },
+      { name: "投擲用ナイフ", assetFile: "12b9c5890f0f044a2878403bad8a4e6b.svg", rotationCenterX: 6.546670000000006, rotationCenterY: 4.568189999999987 },
+      { name: "ポイズンチャクラム", assetFile: "2aee6accbaf81954179a0f9f489a79d9.svg", rotationCenterX: 7.4231462526118435, rotationCenterY: 14.982098384984539 },
+      { name: "追尾ミサイル", assetFile: "da6e3facf3569354a044b48891c4e36b.svg", rotationCenterX: 8.271428571428629, rotationCenterY: 10.560408571428553 },
+      { name: "つらら", assetFile: "6eabff17112f901ea09318a8d86b296c.svg", rotationCenterX: 12.604240353993475, rotationCenterY: 5.693325045617939 },
+      { name: "空の魔導書", assetFile: "53b8636ba66a5867c560aa7309277b47.svg", rotationCenterX: 6.993225000000024, rotationCenterY: 21.02270500000003 },
+      { name: "炎の魔導書", assetFile: "662784bf6b1ce3912e216babd25d2a4c.svg", rotationCenterX: 33.375, rotationCenterY: 33.375 },
+      { name: "×炎の魔導書", assetFile: "c69077cee6140307501693e506d001d2.svg", rotationCenterX: 33.375, rotationCenterY: 33.375 },
+      { name: "水晶玉", assetFile: "7e810617d861b64daacde9b7a1571807.svg", rotationCenterX: 4.03225744280482, rotationCenterY: 17.06522000000001 },
+      { name: "マジックスティック", assetFile: "bb23487d548c4b76551b616f672dad2e.svg", rotationCenterX: 10.597264999999993, rotationCenterY: 6.209775000000008 },
+      { name: "大地の杖", assetFile: "13551a4e0fec01fbe8136310e0d3ba25.svg", rotationCenterX: 14.501010000000008, rotationCenterY: 11.047650000000004 },
+      { name: "幻夢のハープ", assetFile: "285d0026300467744822a0a5554a1929.svg", rotationCenterX: 7.663399999999996, rotationCenterY: 16.970349999999996 },
+      { name: "魔法の水", assetFile: "b71c3a36dd310104e8146ce3f466e2c3.svg", rotationCenterX: -5.0851399999999956, rotationCenterY: 16.032610000000005 },
+      { name: "自然の奇跡", assetFile: "e79783bb81c88fa46c5d1e0711342adf.svg", rotationCenterX: 8.35087999999999, rotationCenterY: 9.497960000000006 },
+      { name: "ラピッドレーザー", assetFile: "7e8b8a4c2ba62a77d57483ddd2f4ca68.svg", rotationCenterX: 25.17790041494584, rotationCenterY: 12.559452573275792 },
+      { name: "TM-016", assetFile: "78eb15953c2c3940ed0a0dd1d411e193.svg", rotationCenterX: 13.625325000000004, rotationCenterY: 19.60143299455845 },
+      { name: "JJ-100", assetFile: "9636547f0c648c37bf860375efc4a6d3.svg", rotationCenterX: 28.02682999999996, rotationCenterY: 12.53703999999999 },
+      { name: "BP-080", assetFile: "2901896b010b5a00abbe726962aecb44.svg", rotationCenterX: 8.808485979190607, rotationCenterY: 18.846132599987186 },
+      { name: "モロトフカクテル", assetFile: "d44159765180286bd1ec8917b92b9054.svg", rotationCenterX: 3.744005900687455, rotationCenterY: 5.689578162147569 },
+      { name: "サンライトボム", assetFile: "42c0ecdb707a0ba7c0dbadf60f494702.svg", rotationCenterX: 3.870980000000003, rotationCenterY: 14.412399999999991 },
+      { name: "トリック", assetFile: "503d75b07116b8ff96219635504944da.svg", rotationCenterX: 8.717929999999996, rotationCenterY: 18.52839 },
+      { name: "トリート", assetFile: "35cf49dfd0fddce3f24742f44e23cf0c.svg", rotationCenterX: 8.717929447448569, rotationCenterY: 18.528388616873826 },
+      { name: "幸福のポーチ", assetFile: "6d0e7f2f6d5b3acf1dbc5831d3d26cda.svg", rotationCenterX: 6.993363005614441, rotationCenterY: 10.02517231608931 },
+      { name: "アイスブーツ", assetFile: "8a0a90de9479c1ce9a87b9a90b8ff1a6.svg", rotationCenterX: 5.516737611681975, rotationCenterY: 18.2957846286063 },
+      { name: "ポテトマッシャー", assetFile: "bf70b6ba8ad78e36e0dc072628e60323.svg", rotationCenterX: 11.709724999999992, rotationCenterY: 7.445715000000007 },
+      { name: "強化型ポテトマッシャー", assetFile: "877f0027f7bb9b855e04ef4cfe8e62f0.svg", rotationCenterX: 10.092970000000008, rotationCenterY: 14.936388767016524 },
+      { name: "地雷", assetFile: "06480d66fb8f09494ef93224fea0e3ba.svg", rotationCenterX: 9.822149972946391, rotationCenterY: 17.20040870388584 },
+      { name: "Sマイン", assetFile: "31a2979c7dd5be8a141c9e003637c9c3.svg", rotationCenterX: 8.355193880475781, rotationCenterY: 8.428689999999989 },
+      { name: "ファイヤーマイン", assetFile: "8cef3956ba1ef1ff33a050de022b4c52.svg", rotationCenterX: 10.111023633981006, rotationCenterY: 15.843326869453364 },
+      { name: "パワーマイン", assetFile: "ab259804f60146287e9298207bf1a43c.svg", rotationCenterX: 7.213410000000039, rotationCenterY: 15.284838571428594 },
+      { name: "スモークマイン", assetFile: "4d00d63c84f65f717ae149a4d5307106.svg", rotationCenterX: 3.277788034145857, rotationCenterY: 13.285119474206908 },
+      { name: "レーザートラップ", assetFile: "0aaac1d1eae5370be9aab7d947a67188.svg", rotationCenterX: 9.856349999999992, rotationCenterY: 10.403249467520482 },
+      { name: "かまくら", assetFile: "ee3780e2bbb2d3792095926c3809d6b3.svg", rotationCenterX: 9.069907847409894, rotationCenterY: 17.858621226452385 },
+      { name: "クレイモア", assetFile: "acf5a16a4522f9f3ffeb8b31170ef362.svg", rotationCenterX: 13.734340000000003, rotationCenterY: 14.558819208040575 },
+      { name: "スイッチボム", assetFile: "11fd544542d5b3e42e7475f54d77fa7a.svg", rotationCenterX: 9.519278303961045, rotationCenterY: 15.832731552811765 },
+      { name: "護身のポーション", assetFile: "0cf9870f480065f8d6378c1a5e3a0326.svg", rotationCenterX: 8.495290000000011, rotationCenterY: 15.154403734152936 },
+      { name: "アーマーポーション", assetFile: "7fda7ee26c7809627f258a4434fd33d7.svg", rotationCenterX: 7.256409999999988, rotationCenterY: 13.129953670388232 },
+      { name: "視界ポーション", assetFile: "aa13df242d6d1aab04eb47a5cbb0f059.svg", rotationCenterX: 7.775491666666596, rotationCenterY: 12.144815986629226 },
+      { name: "灯台", assetFile: "a342013f5b2a49d299466e24fd4699d1.svg", rotationCenterX: 11.366039999999998, rotationCenterY: 10.946850000000012 },
+      { name: "バッテリー", assetFile: "3fa7d212b34cc2e83414a4bdfabbe615.svg", rotationCenterX: 11.343128571428565, rotationCenterY: 9.768760000000015 },
+      { name: "雷の塔", assetFile: "e1189db5fefb962b47adc87416dc0e7a.svg", rotationCenterX: 9.471205000000026, rotationCenterY: 14.170210959322162 },
+      { name: "爆破の塔", assetFile: "4c3ca058aa894630032b3a4c0c9c38e2.svg", rotationCenterX: 4.909879264859313, rotationCenterY: 12.560434999999984 },
+      { name: "ライフクリスタル", assetFile: "8631bda0009f6e6ea85843fc346ab500.svg", rotationCenterX: 18.02513122558591, rotationCenterY: 23.428571428571445 },
+      { name: "お祓い棒", assetFile: "9fd5a3d870afeafb9bd563b165c8401c.svg", rotationCenterX: 5.737359999999995, rotationCenterY: 35.17221000000001 },
+      { name: "力のポーション", assetFile: "20c97a50fcf1d9c08553d1dbcf620396.svg", rotationCenterX: 13.974116136991512, rotationCenterY: 13.225110080653764 },
+      { name: "力の塗り薬", assetFile: "6253bb6b666bbd2469e918226774a2f1.svg", rotationCenterX: 6.435154534389994, rotationCenterY: 10.222530000000006 },
+      { name: "スパークリングドリンク", assetFile: "e382821313a3e7e95b5a4226514e02e0.svg", rotationCenterX: 6.141115102209767, rotationCenterY: 15.23433347011354 },
+      { name: "ソードポーション", assetFile: "c444840e2891448cd6ea4d0a925c2740.svg", rotationCenterX: 7.64800377850537, rotationCenterY: 13.257555111634332 },
+      { name: "力の祭壇", assetFile: "16dd3351f8b51fc912004746b0cdc8a1.svg", rotationCenterX: 9.971790705411678, rotationCenterY: 20.90360361963306 },
+      { name: "リジェネタブレット", assetFile: "65743516079d898738f8c99dc43a7624.svg", rotationCenterX: 6.555232095199159, rotationCenterY: 10.408156711010491 },
+      { name: "シェアパック", assetFile: "413a1e85dcd4d93966ece2a8ac84f3fe.svg", rotationCenterX: 8.47684000000001, rotationCenterY: 13.324295000000006 },
+      { name: "シェアバリア", assetFile: "9438747aa1a0980c128ff7911f131a6c.svg", rotationCenterX: 10.753620000000012, rotationCenterY: 10.75363999999999 },
+      { name: "クイックガード", assetFile: "e9001ac5fb767908a09139691cabd85d.svg", rotationCenterX: 16.96873429845752, rotationCenterY: 8.143442831364808 },
+      { name: "ラージガード", assetFile: "5e3bc5660694aeef19870c42ef3a3383.svg", rotationCenterX: 11.438107041902327, rotationCenterY: 11.008187769112766 },
+      { name: "サークルガード", assetFile: "8832a40d0ce4da9c6f0124dd0b1bcbf2.svg", rotationCenterX: 9.619063344888474, rotationCenterY: 20.208395000000024 },
+      { name: "ウォールガード", assetFile: "b95937064db9a16119172ab6c316418e.svg", rotationCenterX: 10.074885525430517, rotationCenterY: 15.457917476554456 },
+      { name: "レーザーガード", assetFile: "974a6fa46aabf21f62090f12449dbd4a.svg", rotationCenterX: 10.19364185031796, rotationCenterY: 16.350819617439583 },
+      { name: "ポイズンガード", assetFile: "9550c44bab88d78b8000abac828ed911.svg", rotationCenterX: 8.294842826087006, rotationCenterY: 12.41774745341607 },
+      { name: "ステルスガード", assetFile: "f1c705c028b2943065bbf482fda4a20a.svg", rotationCenterX: 7.956889999999987, rotationCenterY: 11.916994999999986 },
+      { name: "アキュレートスナイパー", assetFile: "79ab9ccc5f27602bb53104f1c366aa98.svg", rotationCenterX: 21.886259097135934, rotationCenterY: 5.416664999999995 },
+      { name: "@ピストル", assetFile: "23e3ab5fe192790dfa1c375122b70e48.svg", rotationCenterX: 14.498945236206055, rotationCenterY: 16.50766944885254 },
+      { name: "@サイレンサ付ピストル", assetFile: "b3b9676153e95430e9de191f270c2399.svg", rotationCenterX: 16.309166578947355, rotationCenterY: 16.73078289473682 },
+      { name: "@レーザーサイト付ピストル", assetFile: "557a5abf99e5dd1cf9a75096c420a0a6.svg", rotationCenterX: 15.071879999999993, rotationCenterY: 16.739810000000006 },
+      { name: "@ハンドガン", assetFile: "0ee1f946a2fb2659c940c6d2f6c45d44.svg", rotationCenterX: 18.36819, rotationCenterY: 19.880770000000012 },
+      { name: "@テラァシューター", assetFile: "3e19800658fe2db041ee81a6e3ea90f4.svg", rotationCenterX: 17.205209999999994, rotationCenterY: 14.532549999999986 },
+      { name: "@リボルバー", assetFile: "631435417552925ace9728cb7aec9344.svg", rotationCenterX: 15.259453647239809, rotationCenterY: 16.8861 },
+      { name: "@早打ち銃", assetFile: "1ddce6b22a93322969d2f2955ce2786c.svg", rotationCenterX: 17.12066078186035, rotationCenterY: 16.91637420654297 },
+      { name: "@コンパクトサブマシンガン", assetFile: "6903e8205533b5e27f1abc5d9143dedd.svg", rotationCenterX: 17.291251986597842, rotationCenterY: 18.482830000000007 },
+      { name: "@ウージー", assetFile: "89b618c496d19eb87e2c043fc596a71d.svg", rotationCenterX: 16.07480000000001, rotationCenterY: 17.57722000000001 },
+      { name: "@デュアルピストル", assetFile: "ad4e022ee0618eedeb70746d95b3d5a8.svg", rotationCenterX: 19.600580000000008, rotationCenterY: 16.389909999999986 },
+      { name: "@デュアルショットガン", assetFile: "bb4271121031839ec88555c35c5456f9.svg", rotationCenterX: 19.373127164132, rotationCenterY: 17.39593919015371 },
+      { name: "@マシンガン", assetFile: "1a300da569cd607c669d0887fc953f18.svg", rotationCenterX: 13.118849754333496, rotationCenterY: 15.318229675292969 },
+      { name: "@スイカSMG", assetFile: "1d5497c8d5684c9d59b06cd6f7996fd4.svg", rotationCenterX: 19.160415, rotationCenterY: 18.788105 },
+      { name: "@バーストサブマシンガン", assetFile: "e522ddf540a988a8481c70c5e5da4834.svg", rotationCenterX: 12.579370000000011, rotationCenterY: 13.924433241966597 },
+      { name: "@アサルトライフル", assetFile: "050504d3cb384c7a281b7086205145d3.svg", rotationCenterX: 16.248205184936523, rotationCenterY: 16.665279388427734 },
+      { name: "@ヘビーアサルトライフル", assetFile: "eed771ee91273819815e95416de08d7e.svg", rotationCenterX: 17.34141645210636, rotationCenterY: 16.933723636363624 },
+      { name: "@CS-M", assetFile: "1e906b3a56d01938e35d30f0f4d4bce6.svg", rotationCenterX: 18.188116082892293, rotationCenterY: 18.233589999999992 },
+      { name: "@AK-47", assetFile: "b10e4cd98b37b346527bd0a96e07d630.svg", rotationCenterX: 20.3125, rotationCenterY: 20.3125 },
+      { name: "@FA-MAS", assetFile: "6032d1b05d0e25917da753376374ff1a.svg", rotationCenterX: 17.79974999999999, rotationCenterY: 16.537080000000003 },
+      { name: "@ゼンマイ式ライフル", assetFile: "f5aa737d8cbbee7f47a3388b5e1a3c06.svg", rotationCenterX: 19.75872000000001, rotationCenterY: 20.229379999999992 },
+      { name: "@コインガン", assetFile: "9db672cb3ea1161de3e4482f07a80a68.svg", rotationCenterX: 15.429651543409676, rotationCenterY: 17.868539999999996 },
+      { name: "@火縄銃", assetFile: "e775ed1787450614210178e25511d902.svg", rotationCenterX: 17.19193999999999, rotationCenterY: 15.974670000000003 },
+      { name: "@セミオートライフル", assetFile: "4bc1da4a24d7fbc70fc05ac0505eafeb.svg", rotationCenterX: 18.41772922666874, rotationCenterY: 13.745560000000012 },
+      { name: "@コンバットライフル", assetFile: "8a037fc769d4b5b89c6865e2e50f4584.svg", rotationCenterX: 17.341304779052734, rotationCenterY: 16.126070022583008 },
+      { name: "@ヘキサスコープカスタム", assetFile: "c86be828ae7e10396b092c9f88bcc546.svg", rotationCenterX: 18.034539999999993, rotationCenterY: 16.725420000000014 },
+      { name: "@エンジンライフル", assetFile: "5f837f640720d71f7356bc8000286bb3.svg", rotationCenterX: 18.952490658522663, rotationCenterY: 16.770285 },
+      { name: "@スナイパーライフル", assetFile: "1f72d3a58ff104732502fb52abc2f210.svg", rotationCenterX: 17.53012000000001, rotationCenterY: 15.450377774487293 },
+      { name: "@レーザーサイト付スナイパーライフル", assetFile: "3eba6c673879c302902979fa1c143faf.svg", rotationCenterX: 17.530120849609375, rotationCenterY: 15.568499565124512 },
+      { name: "@サイレンサ付スナイパーライフル", assetFile: "d2baea35944fd0c19787b5a5fea56315.svg", rotationCenterX: 18.46762000000001, rotationCenterY: 15.488409999999988 },
+      { name: "@銛スナイパー", assetFile: "878cf697f5f8b3ecf99ed4fe36089021.svg", rotationCenterX: 18.881741034000413, rotationCenterY: 17.239672822918465 },
+      { name: "@シャドウスナイパー", assetFile: "83ab835bd6af4d3f25f317b2bc03eb9a.svg", rotationCenterX: 17.51069000000001, rotationCenterY: 16.112349999999992 },
+      { name: "@ショットスナイパー", assetFile: "a2ec490716a400c476763db769a5779d.svg", rotationCenterX: 18.859918291941085, rotationCenterY: 18.72002356685806 },
+      { name: "@レーザーキャノン", assetFile: "43e9371a1d7ac0a56d3eeac80a7d369f.svg", rotationCenterX: 19.225638333333336, rotationCenterY: 17.463233333333363 },
+      { name: "@US-144", assetFile: "aa4daf538079a87585daecad330c5fb6.svg", rotationCenterX: 31.87098499999999, rotationCenterY: 25.308234999999996 },
+      { name: "@ショットガン", assetFile: "ddca709bbabba3d9481681326741df6c.svg", rotationCenterX: 17.391040802001953, rotationCenterY: 15.481624603271484 },
+      { name: "@タクティカルショットガン", assetFile: "737f87da8fb65e016f701b84020ab02a.svg", rotationCenterX: 15.676240457763669, rotationCenterY: 15.683135032653809 },
+      { name: "@ダブルバレルショットガン", assetFile: "498313b2e71dd1a5a29301584925a2c2.svg", rotationCenterX: 17.5103, rotationCenterY: 16.81989999999999 },
+      { name: "@ロケットランチャー", assetFile: "39b819fba001a2c7077105cb732e30e9.svg", rotationCenterX: 17.494965000000008, rotationCenterY: 19.096298759927635 },
+      { name: "@四連ロケットランチャー", assetFile: "2d2ea97c777140f9df85f31453c4e155.svg", rotationCenterX: 18.101010000000002, rotationCenterY: 16.95582999999999 },
+      { name: "@擲弾発射機", assetFile: "5a77834689e324a4882d285b1ffb8a91.svg", rotationCenterX: 17.15934114910641, rotationCenterY: 16.55967000000001 },
+      { name: "@ネットランチャー", assetFile: "3b17ded87e167eb12fea43726561bf26.svg", rotationCenterX: 16.799620000000004, rotationCenterY: 17.751239999999996 },
+      { name: "@バレットミニガン", assetFile: "d0faf2552ef3cb929f6f45030b4db1ea.svg", rotationCenterX: 18.346179693409027, rotationCenterY: 16.341977823591407 },
+      { name: "@ボールバズーカ", assetFile: "31abcc8ccad7e5c0b0e3352d49b4a9c3.svg", rotationCenterX: 19.021244999999993, rotationCenterY: 19.983899999999835 },
+      { name: "@イオンバズーカ", assetFile: "7758490603acdbe16c380cc72885a3fb.svg", rotationCenterX: 21.50063499999999, rotationCenterY: 18.800625000000025 },
+      { name: "@スノーボールキャノン", assetFile: "d5b58cbdb9c23492e73c01f3b0590541.svg", rotationCenterX: 18.704830000000015, rotationCenterY: 17.5796 },
+      { name: "@大剣", assetFile: "475fb323d1cb63f68514f458a5004298.svg", rotationCenterX: 18.2272747315985, rotationCenterY: 16.969741862020214 },
+      { name: "@騎士の剣", assetFile: "bc4383e75a294eb32beec5f4a7bfdc83.svg", rotationCenterX: 16.3647, rotationCenterY: 16.27546000000001 },
+      { name: "@空の魔導書", assetFile: "14a76de6692f4923ba8c28aa02c3bba2.svg", rotationCenterX: 14.791665077209473, rotationCenterY: 17.503378123750934 },
+      { name: "@炎の魔導書", assetFile: "5d0197e4047693347ca2686e57585d1f.svg", rotationCenterX: 20.921054999999996, rotationCenterY: 20.921054999999996 },
+      { name: "@水晶玉", assetFile: "7731d633c629ce54321c798ef09620e5.svg", rotationCenterX: 17.06519, rotationCenterY: 14.264199999999988 },
+      { name: "@マジックスティック", assetFile: "191c44f1fae8150c1966dc094b7d8c5d.svg", rotationCenterX: 19.558044999999993, rotationCenterY: 18.268040000000013 },
+      { name: "@幻夢のハープ", assetFile: "c981095481c5f09b7f0c046770ec6406.svg", rotationCenterX: 18.15351000000001, rotationCenterY: 19.155130000000014 },
+      { name: "@大地の杖", assetFile: "95a35dd8b8ac2d8ceff2729146a3e3f9.svg", rotationCenterX: 13.428259999999995, rotationCenterY: 14.513530000000003 },
+      { name: "@魔法の水", assetFile: "4c5d13716977191f221e7028bb80ef61.svg", rotationCenterX: 16.032610000000005, rotationCenterY: 16.609289999999987 },
+      { name: "@自然の奇跡", assetFile: "fd8ca5c08bc82f258d29acb9e054a37a.svg", rotationCenterX: 16.79307, rotationCenterY: 16.77668 },
+      { name: "@ラピッドレーザー", assetFile: "345016dad50f59f4bd8d2239b860f6d8.svg", rotationCenterX: 15.07189351136509, rotationCenterY: 17.932680766693863 },
+      { name: "@TM-016", assetFile: "44c07a0ed30bfff52e8461f1e005d173.svg", rotationCenterX: 21.056975021379714, rotationCenterY: 27.125335000000007 },
+      { name: "@JJ-100", assetFile: "f675dc63d72657dcc845c59bb5c69bd5.svg", rotationCenterX: 24.989292165836417, rotationCenterY: 25.017536349130694 },
+      { name: "@BS-000", assetFile: "b6d7008be6adfbf19456eec57e90a6c0.svg", rotationCenterX: 28.37912942535482, rotationCenterY: 22.038464425354846 },
+      { name: "@BP-080", assetFile: "abae8500b7bfbe7d9b9c7158cd32f2e1.svg", rotationCenterX: 17.278384197427727, rotationCenterY: 22.880740000000003 },
+      { name: "@手榴弾", assetFile: "b2ad9235ecdd807d491fca9bec801f43.svg", rotationCenterX: 20.080644607543945, rotationCenterY: 20.080644607543945 },
+      { name: "@ミニ手榴弾", assetFile: "a88d7c0829e0a7e62f3d521d25253a03.svg", rotationCenterX: 15.976244926452637, rotationCenterY: 14.855215072631836 },
+      { name: "@フラッシュボム", assetFile: "7a79dab2298ad5b74279e9641deb963d.svg", rotationCenterX: 35.22460000000001, rotationCenterY: 35.22460000000001 },
+      { name: "@パワーボム", assetFile: "9b6bdec32a75273012e3c7ff3dd5cef9.svg", rotationCenterX: 17.63687999999999, rotationCenterY: 16.654740000000004 },
+      { name: "@ポテトマッシャー", assetFile: "70cc1669f3fcc908bc431129e22d63c7.svg", rotationCenterX: 17.079315185546875, rotationCenterY: 17.072465896606445 },
+      { name: "@強化型ポテトマッシャー", assetFile: "0c1aa3c29691aa022b74c7c9caf29ee0.svg", rotationCenterX: 17.688919999999996, rotationCenterY: 18.22236000000001 },
+      { name: "@モロトフカクテル", assetFile: "cdfc0c4514518683c15f7bfe734f014a.svg", rotationCenterX: 17.41131591796875, rotationCenterY: 14.1233549118042 },
+      { name: "@サンライトボム", assetFile: "523e6377374b0fa1f1c47e5f003b0c34.svg", rotationCenterX: 14.605065000000025, rotationCenterY: 17.16540205395674 },
+      { name: "@トリック", assetFile: "d506fb3cf93cce82956ae5dda309fb43.svg", rotationCenterX: 19.77662000000001, rotationCenterY: 20.310587777777755 },
+      { name: "@投擲用ナイフ", assetFile: "adf46aacfc50d32d8a0c629077c9bf0d.svg", rotationCenterX: 16.979070000000007, rotationCenterY: 14.48911000000001 },
+      { name: "@ポイズンチャクラム", assetFile: "903bd035e2de1ae56b9a92e9f5966708.svg", rotationCenterX: 15.01494836861039, rotationCenterY: 14.831122701107688 },
+      { name: "@追尾ミサイル", assetFile: "4ef78de352e0252091104faeedacdb23.svg", rotationCenterX: 20.493470000000002, rotationCenterY: 20.101074002754643 },
+      { name: "@つらら", assetFile: "2837bb748861cd90b3846e9ad795875a.svg", rotationCenterX: 17.648817658723686, rotationCenterY: 18.311382588048787 },
+      { name: "@ミニタンク", assetFile: "6493fac2d0095e5b0674b0b53b48589f.svg", rotationCenterX: 17.806510000000003, rotationCenterY: 15.180470000000014 },
+      { name: "@地雷", assetFile: "87b7cfa25ebece11f7354e033a53beb7.svg", rotationCenterX: 15.478815078735352, rotationCenterY: 15.478815078735352 },
+      { name: "@Sマイン", assetFile: "c9249165eada81a272cd2e024b478f6d.svg", rotationCenterX: 15.396852771939848, rotationCenterY: 15.49063000000001 },
+      { name: "@ファイヤーマイン", assetFile: "d336021326b961f8a758a4472875993d.svg", rotationCenterX: 17.345646815236705, rotationCenterY: 18.42463336276427 },
+      { name: "@パワーマイン", assetFile: "e08c2ddeae5f616b66402a75d08ee0ff.svg", rotationCenterX: 14.21341000000001, rotationCenterY: 14.21341000000001 },
+      { name: "@スモークマイン", assetFile: "ee53aaed31bff0b74f74635ec1673bd3.svg", rotationCenterX: 13.804699750363511, rotationCenterY: 14.008933031381133 },
+      { name: "@レーザートラップ", assetFile: "434c06af9bc5fd926d27960fad6a59b0.svg", rotationCenterX: 15.652810117666974, rotationCenterY: 15.524804999999986 },
+      { name: "@かまくら", assetFile: "030f46e315244b376417a920e7683383.svg", rotationCenterX: 17.858621226452442, rotationCenterY: 16.440344338094746 },
+      { name: "@クレイモア", assetFile: "87fc49777930c41f3be7beb98d55f15e.svg", rotationCenterX: 15.037980000000005, rotationCenterY: 17.314790573585356 },
+      { name: "@包帯", assetFile: "b885543aa0b8217a0770b3ea2e45c7fb.svg", rotationCenterX: 24.586559295654297, rotationCenterY: 24.586559295654297 },
+      { name: "@救急箱", assetFile: "79e5fea3f5572cbd9dd94fbe21e90d2f.svg", rotationCenterX: 16.904169999999993, rotationCenterY: 16.44618 },
+      { name: "@シェアパック", assetFile: "59da8eb7863b4715b1aa46a93afc8a80.svg", rotationCenterX: 15.129449844360352, rotationCenterY: 16.641185760498047 },
+      { name: "@賢者の石", assetFile: "3f1eea22206b83c23592ce86e1b9e20d.svg", rotationCenterX: 16.012110000000007, rotationCenterY: 17.0539 },
+      { name: "@絆創膏", assetFile: "7652da3e2a5c97257020f429a7971b21.svg", rotationCenterX: 15.75, rotationCenterY: 15.75 },
+      { name: "@マジックインゴット", assetFile: "391d2d529895cdf48ec31555d037ffcd.svg", rotationCenterX: 19.04302999999993, rotationCenterY: 12.522763670552365 },
+      { name: "@メイジジェム", assetFile: "2bf1d5bf362ce19172fc043cb1c96216.svg", rotationCenterX: 20.95804082969363, rotationCenterY: 20.95804082969363 },
+      { name: "@ダークオーブ", assetFile: "3341a0ad6c6d71665ce2167f741a32df.svg", rotationCenterX: 20.95804000000001, rotationCenterY: 20.95804000000001 },
+      { name: "@マジックワープ", assetFile: "31426be46979074940098fe65d54ae41.svg", rotationCenterX: 15.577149999999989, rotationCenterY: 16.64381499999999 },
+      { name: "@シェアバリア", assetFile: "8cd9b16462150767373748ccbdba3b47.svg", rotationCenterX: 19.72095999999999, rotationCenterY: 18.999809999999997 },
+      { name: "@回復スプレー", assetFile: "85df5c81b5277ad8fbbf262fc888f84d.svg", rotationCenterX: 17.956099999999992, rotationCenterY: 18.001193562373118 },
+      { name: "@リジェネタブレット", assetFile: "f4e068b0b997360e5943befdac1f211f.svg", rotationCenterX: 11.836729999999989, rotationCenterY: 15.702529999999996 },
+      { name: "@護身のポーション", assetFile: "9c3b228524bf4ef3fc42d029e2ae7ca4.svg", rotationCenterX: 15.867169999999987, rotationCenterY: 15.841285 },
+      { name: "@アーマーポーション", assetFile: "bbae33d21b0524f76e566772e4b43853.svg", rotationCenterX: 14.51163304161156, rotationCenterY: 14.69095999999999 },
+      { name: "@視界ポーション", assetFile: "3d83f10c8271277fd517ab2b279b3eb5.svg", rotationCenterX: 13.424245000000013, rotationCenterY: 17.108835 },
+      { name: "@灯台", assetFile: "ebc0e56fde61dcf1d76d15f4312941d5.svg", rotationCenterX: 9.236790000000013, rotationCenterY: 19.82289499999999 },
+      { name: "@バッテリー", assetFile: "a3f0fcc62c4dc13671f124dae30f9064.svg", rotationCenterX: 16.76805999999999, rotationCenterY: 16.76805999999999 },
+      { name: "@雷の塔", assetFile: "744c4f6245300726b30d7fb18b748e2d.svg", rotationCenterX: 11.454549999999955, rotationCenterY: 19.72118499999999 },
+      { name: "@爆破の塔", assetFile: "31e57077c7a2ef1a5c61ba7848075959.svg", rotationCenterX: 19.62841457897602, rotationCenterY: 23.084194578975968 },
+      { name: "@ライフクリスタル", assetFile: "9793c8e3a5ff28165ecd3afae1485ffa.svg", rotationCenterX: 21.166660000000007, rotationCenterY: 16.656065000000012 },
+      { name: "@お祓い棒", assetFile: "f129ed2cbaa3059dfd771b18802dcbc7.svg", rotationCenterX: 16.776990000000012, rotationCenterY: 16.28979000000001 },
+      { name: "@力の塗り薬", assetFile: "d0a6e5446b850e44aec392bd76ff5641.svg", rotationCenterX: 10.923388115092678, rotationCenterY: 16.517390514764628 },
+      { name: "@スパークリングドリンク", assetFile: "a6e3fc686a4de6c75c14624a294a6f7a.svg", rotationCenterX: 14.368638855383097, rotationCenterY: 15.953460384310745 },
+      { name: "@ソードポーション", assetFile: "60106f125ca4ee1ec6bbb3721c4573b1.svg", rotationCenterX: 14.511634124834671, rotationCenterY: 14.690960000000047 },
+      { name: "@トリート", assetFile: "092fab71b4efae87ce5e53afda754ac1.svg", rotationCenterX: 20.159445000000034, rotationCenterY: 18.905932777777707 },
+      { name: "@幸福のポーチ", assetFile: "8a2014b41e5ee32b5e3c46c9563a5715.svg", rotationCenterX: 13.388172935318067, rotationCenterY: 15.43189517833838 },
+      { name: "@アイスブーツ", assetFile: "9c83c2d4a0657593ac15def996ed50e4.svg", rotationCenterX: 19.32357863818197, rotationCenterY: 15.849447535315534 },
+      { name: "@力の祭壇", assetFile: "0479ca4aba0bb6fb93715c7db634cbb1.svg", rotationCenterX: 13.727744288173625, rotationCenterY: 16.196633046992105 },
+      { name: "@クイックガード", assetFile: "6016cf620bcc9ce286dbefbb22c57188.svg", rotationCenterX: 17.007454999999993, rotationCenterY: 17.007454999999993 },
+      { name: "@ラージガード", assetFile: "c211410c2520c134a239357fa63714ff.svg", rotationCenterX: 17.856195000000014, rotationCenterY: 17.858859999999993 },
+      { name: "@サークルガード", assetFile: "9413a071bc14ebad1c39dcf4402f98ef.svg", rotationCenterX: 19.85062460669917, rotationCenterY: 19.97718688410913 },
+      { name: "@ウォールガード", assetFile: "002775fad8d69e833c2c01f13fc75fea.svg", rotationCenterX: 18.022019999999998, rotationCenterY: 19.643341030678982 },
+      { name: "@レーザーガード", assetFile: "0820dd702faef1b5199bae500bc555c6.svg", rotationCenterX: 18.545905000000005, rotationCenterY: 18.545895 },
+      { name: "@ポイズンガード", assetFile: "b13a63fa5cb9a3d87af0d0aa63cd814d.svg", rotationCenterX: 18.413690000000003, rotationCenterY: 18.913689999999974 },
+      { name: "@ステルスガード", assetFile: "11677f60d17cbfdd3f0e6dbf85f6d4d3.svg", rotationCenterX: 17.91659323529413, rotationCenterY: 19.916587828698226 },
+      { name: "@アキュレートスナイパー", assetFile: "fb69f3a1da244a3edc5f58454ecbf945.svg", rotationCenterX: 16.902179999999987, rotationCenterY: 19.171359999999993 },
+      { name: "@シールドキャノン", assetFile: "71d9f6ccd0d599c8d671b2c151b26871.svg", rotationCenterX: 20.36434602409068, rotationCenterY: 20.911505508770148 },
+      { name: "@シールドバッシュ", assetFile: "14c3698270862fa2b6b89525fc0b8aae.svg", rotationCenterX: 19.777620000000013, rotationCenterY: 21.259269999999987 },
+      { name: "@シールドファンネル", assetFile: "9d9f06ffc3fa99d2a7c65506c96040c2.svg", rotationCenterX: 15.403989999999993, rotationCenterY: 15.020100000000014 },
+      { name: "@戦車主砲", assetFile: "87c0c7e94f6342fdc7fe47535f56a735.svg", rotationCenterX: 55.17441371468763, rotationCenterY: 20.310024999999996 },
+      { name: "@戦車重機関銃", assetFile: "8ff7f2e8a58348fa8239f2af15784d91.svg", rotationCenterX: 19.720679999999987, rotationCenterY: 16.201359999999994 },
+      { name: "@戦車発火弾", assetFile: "9abf475d0fd5d9f0f4501b7136c46ab4.svg", rotationCenterX: 20.46658172152209, rotationCenterY: 20.874071651571484 },
+      { name: "@怒り", assetFile: "7b2ad0cbaa84c82f6ac33859ba6f2fde.svg", rotationCenterX: 18.168415069580078, rotationCenterY: 18.147354125976562 },
+      { name: "@オーバークロック", assetFile: "ff46aa93f2b3d257e8dbad089769b4b8.svg", rotationCenterX: 20.349199999999996, rotationCenterY: 20.851519999999994 },
+      { name: "@狙撃ワープ", assetFile: "e94406da285a0ea73ea7b251feed41bf.svg", rotationCenterX: 21.19999999999999, rotationCenterY: 21.19999999999999 },
+      { name: "@落石注意", assetFile: "8a55c7f890fa0cf47953a6f6d9497448.svg", rotationCenterX: 18.550064086914062, rotationCenterY: 20.57201639811194 },
+      { name: "@トゲトゲブースト", assetFile: "71cc976718f234f6136cf53a5dd336e1.svg", rotationCenterX: 18.503537120764207, rotationCenterY: 20.34145847380225 },
+      { name: "@スーパーバリア", assetFile: "ecb351e8efac8b36e18d1cd336f83d82.svg", rotationCenterX: 18.865022816349068, rotationCenterY: 18.84718972233526 },
+      { name: "@煙玉", assetFile: "d93ffb3d5eadf6f3f5bed7b50c2449cf.svg", rotationCenterX: 18.117666666666764, rotationCenterY: 16.202041782136234 },
+      { name: "@マキビシショット", assetFile: "155e565b4677e8b8aba5fcbb0c9e46fa.svg", rotationCenterX: 19.285773463792083, rotationCenterY: 20.41156028200365 },
+      { name: "@ライトニングダッシュ", assetFile: "fbc7ea0d1bb36979b0acec7a8420a14e.svg", rotationCenterX: 20.158972194276686, rotationCenterY: 20.25218000000001 },
+      { name: "@アサシン", assetFile: "e77aa5405df43ea3451ea6b7f6124127.svg", rotationCenterX: 20.84550999999999, rotationCenterY: 20.84550999999999 },
+      { name: "@魔改造", assetFile: "43a787398a2137a1848965cd9f5b4e5a.svg", rotationCenterX: 20.349189999999993, rotationCenterY: 20.851519999999994 },
+      { name: "@近接カウンター", assetFile: "210acea5e4a937edd4cf092231d73359.svg", rotationCenterX: 21.22057000000001, rotationCenterY: 21.22057000000001 },
+      { name: "@デストロイヤー", assetFile: "4906584645aabd614308ad9532391420.svg", rotationCenterX: 21.957314999999994, rotationCenterY: 20.474491666666637 },
+      { name: "@ヒーリングゾーン", assetFile: "1f2f133edac4dc126f247995412e81c2.svg", rotationCenterX: 13.615960000000001, rotationCenterY: 18.56674000000001 },
+      { name: "@神秘のトーテム", assetFile: "0c184b0087b5487df19b3b73eb72eb8d.svg", rotationCenterX: 10.057639999999992, rotationCenterY: 19.039449999999988 },
+      { name: "@羽衣の加護", assetFile: "e75aa41d623b74f4839a57ec5f508baa.svg", rotationCenterX: 21.458145000000002, rotationCenterY: 19.924679999999995 },
+      { name: "@破壊レーザー", assetFile: "615b6a22e528d772b1459cba39b67681.svg", rotationCenterX: 17.19825553894043, rotationCenterY: 14.289227749375925 },
+      { name: "@死神の鎌", assetFile: "6c0b0b4d7162c6d4d2e95414e2d5a179.svg", rotationCenterX: 18.484049999999996, rotationCenterY: 18.091430000000003 },
+      { name: "@弾薬箱", assetFile: "a4d2ea646192c407ce3683fc5dc738dc.svg", rotationCenterX: 17.655020000000007, rotationCenterY: 17.314965 },
+      { name: "@ハロウィンの魂", assetFile: "f107a5453e3d66b83d9f965e5326177c.svg", rotationCenterX: 14.46085857142856, rotationCenterY: 19.823676843006496 },
+      { name: "@スノードーム", assetFile: "f5c0098283f0f00f90981c894a5c2c26.svg", rotationCenterX: 20.424810000000008, rotationCenterY: 20.42480999999998 },
+      { name: "@ゴ棒", assetFile: "67be4a44e3d2d910c7f5557dd2fa489c.svg", rotationCenterX: 16.1745088667478, rotationCenterY: 19.08930077967767 },
+      { name: "@KIPI", assetFile: "4f2adeb2354a307dd25b362669f7be86.svg", rotationCenterX: 15.531695815578047, rotationCenterY: 17.895393533286978 },
+      { name: "+シールドキャノン", assetFile: "71d9f6ccd0d599c8d671b2c151b26871.svg", rotationCenterX: 20.36434602409068, rotationCenterY: 20.911505508770148 },
+      { name: "+戦車", assetFile: "21aa07e54bd890f4a2e88d3d82a7ba4a.svg", rotationCenterX: 47.13226710174075, rotationCenterY: 21.660204459408817 },
       { name: "テラァシューター見た目", assetFile: "60a8da88280a99ace5f37ebbf0447dec.svg", rotationCenterX: 20.37227999999999, rotationCenterY: 5.27485999999999 },
-      { name: ":カースバレット", assetFile: "44f41bb568b0e9548bd1fb18e5cae75b.svg", rotationCenterX: 25.62227999999999, rotationCenterY: 5.024855000000002 },
-      { name: ":マシンガン", assetFile: "652d2ffed65847df8980c698beb13e26.svg", rotationCenterX: 18.12227892439938, rotationCenterY: 3.0248629843864308 },
-      { name: ":早打ち銃", assetFile: "ea7864dc192408f12f5069476525d4fa.svg", rotationCenterX: 25.12227999999999, rotationCenterY: 4.524855000000002 },
-      { name: ":コンパクトサブマシンガン", assetFile: "ab0790f4bfa48b0dcf7523059131dd65.svg", rotationCenterX: 13.43692999999999, rotationCenterY: 2.0248599999999897 },
-      { name: ":ウージー", assetFile: "74faebd572b8c64b45d6b82611ba2a7b.svg", rotationCenterX: 11.096069999999997, rotationCenterY: 3.0248599999999897 },
-      { name: ":スイカSMG", assetFile: "26bf10b774ba55954a22e2881289eab0.svg", rotationCenterX: 19.243294482758586, rotationCenterY: 4.20447999999999 },
-      { name: ":キューガン", assetFile: "c2d921e79922353b5e3ce27f318db5e3.svg", rotationCenterX: 20.103250000000003, rotationCenterY: 14.212608200246251 },
-      { name: ":アサルトライフル", assetFile: "63fca3d3021938b702783458ca7796d8.svg", rotationCenterX: 37.12227999999999, rotationCenterY: 5.0248650000000055 },
-      { name: ":ヘビーアサルトライフル", assetFile: "48c235257a78863692374dfc24b0cc18.svg", rotationCenterX: 45.37227999999999, rotationCenterY: 5.7748499999999865 },
-      { name: ":CS-M", assetFile: "4d1ea6b8f54342050e8e50bdf7caa08c.svg", rotationCenterX: 47.12500000000003, rotationCenterY: 2 },
-      { name: ":AK-47", assetFile: "5bfc0a3f28d4388fc163d533549cfb78.svg", rotationCenterX: 55.334489822387724, rotationCenterY: 5.054181388032845 },
-      { name: ":FA-MAS", assetFile: "f89820a01102fbeaa8a0fe3c1c450d20.svg", rotationCenterX: 25.111088059962952, rotationCenterY: 9.9375 },
-      { name: ":コインガン", assetFile: "1d2a05f366fd5db469b4f0f4eb8302c3.svg", rotationCenterX: 10.950423333333305, rotationCenterY: 4.55953161843442 },
-      { name: ":火縄銃", assetFile: "2f001db2ef7391f9970a682cc6109255.svg", rotationCenterX: 17.11739, rotationCenterY: 7.5248499999999865 },
-      { name: ":スナイパーライフル", assetFile: "d370fc0d6f6cea42212a580614c458ff.svg", rotationCenterX: 45.95561333333333, rotationCenterY: 4.5248450000000275 },
-      { name: ":レーザーサイト付スナイパーライフル", assetFile: "d370fc0d6f6cea42212a580614c458ff.svg", rotationCenterX: 45.95561333333333, rotationCenterY: 4.5248450000000275 },
-      { name: ":サイレンサ付スナイパーライフル", assetFile: "e1d905194ad747143ffa5022f8dc6f6e.svg", rotationCenterX: 39.733390000000014, rotationCenterY: 4.5248499999999865 },
-      { name: ":銛スナイパー", assetFile: "dd3bd3e517d6a12d9924ad20aa5a73be.svg", rotationCenterX: 56.19542000000001, rotationCenterY: 7.591810924590305 },
-      { name: ":ショットスナイパー", assetFile: "055be352c794a3cef1586251bf28f58e.svg", rotationCenterX: 29.872278333333355, rotationCenterY: 3.7748650000000055 },
-      { name: ":US-144", assetFile: "c6b738529463d66aedfb7dc82aba337f.svg", rotationCenterX: 3.091199999999958, rotationCenterY: 9.835942499999959 },
-      { name: ":BS-0001", assetFile: "73d6aafb3e24421b307d8373839c3c89.svg", rotationCenterX: 29.87227999999999, rotationCenterY: 6.785717142857152 },
-      { name: "BS-0001エフェクト", assetFile: "4c9c1b5962aabadb5207e96c44813c2f.svg", rotationCenterX: 8.071428571428555, rotationCenterY: 7.285714285714306 },
-      { name: ":BS-0002", assetFile: "7b8b9d4b31201d5f7722412ecdac6c13.svg", rotationCenterX: 9.21428571428575, rotationCenterY: 9.214285714285722 },
-      { name: "BSガード", assetFile: "7156b95050aef176cabc3220473a885e.svg", rotationCenterX: 24.928570000000036, rotationCenterY: 24.928570000000008 },
-      { name: ":ロケット", assetFile: "723ab7bafc7294727217b84b390bb3a2.svg", rotationCenterX: 50.26259726798054, rotationCenterY: 5.199003472891178 },
-      { name: ":四連ロケットランチャー", assetFile: "910c89822382edd245d7faf3607548be.svg", rotationCenterX: 43.50466, rotationCenterY: 5.631930000000011 },
-      { name: ":擲弾発射機", assetFile: "c6e72e7cb0951a2497b4a097a4e7b020.svg", rotationCenterX: 13.479150000000004, rotationCenterY: 12.5 },
-      { name: ":ネットランチャー", assetFile: "a666498c0b1d737fe42b05ccae3124b0.svg", rotationCenterX: 10.979150000000004, rotationCenterY: 10 },
-      { name: ":バレットミニガン", assetFile: "cc617503f54d46d2b57c373299fffd76.svg", rotationCenterX: 41.77198999999996, rotationCenterY: 4.750004999999987 },
-      { name: "ボールバズーカ見た目", assetFile: "4dce7fc5a34a7633845512540658e191.svg", rotationCenterX: 105.74999999999994, rotationCenterY: 105.75 },
-      { name: "イオンバズーカ見た目", assetFile: "cdd04450ae95472d08669c26a1adca09.svg", rotationCenterX: 105.74999999999994, rotationCenterY: 105.75 },
-      { name: ":スノーボールキャノン", assetFile: "8046e66efe9f46880ea1d49849670879.svg", rotationCenterX: 9, rotationCenterY: 9 },
-      { name: ":セミオートライフル", assetFile: "b6302cb63ca575beebab6b90d7b1b68b.svg", rotationCenterX: 37.62227999999999, rotationCenterY: 5.5248499999999865 },
-      { name: ":コンバットライフル", assetFile: "c86fc2559aac39cbbd5ef92dd6b11f3b.svg", rotationCenterX: 21.681483562474142, rotationCenterY: 9.9375 },
-      { name: ":ヘキサスコープカスタム", assetFile: "ed42f5a9113d3ec75fd8485833cc464a.svg", rotationCenterX: 15.969234973316304, rotationCenterY: 5.954780242580057 },
-      { name: ":エンジンライフル", assetFile: "58eef98d250fe698495d4f40bf599344.svg", rotationCenterX: 57.39536777777778, rotationCenterY: 5.350004999999953 },
-      { name: ":ショットガン", assetFile: "c2f266fca150ce92630d4402cdbb5295.svg", rotationCenterX: 24.538945591066067, rotationCenterY: 3.7748629843864308 },
-      { name: ":タクティカルショットガン", assetFile: "e51f0bd5173adb53ee6e3b1baa6ad82f.svg", rotationCenterX: 28.12227892439938, rotationCenterY: 3.0248629843864308 },
+      { name: ":スイカSMG", assetFile: "ccf7c1af87a788ec075397aa61374934.svg", rotationCenterX: 19.243294482758586, rotationCenterY: 4.20447999999999 },
+      { name: ":AK-47", assetFile: "a82ddb276472ff3f627413b3c7c1e643.svg", rotationCenterX: 55.334489822387724, rotationCenterY: 5.054181388032845 },
+      { name: ":FA-MAS", assetFile: "a85457071e33a9c5daf6fa55c3a2d269.svg", rotationCenterX: 25.111088059962952, rotationCenterY: 9.9375 },
+      { name: ":コインガン", assetFile: "4c89ad7080b2e3725cd0885320f727a1.svg", rotationCenterX: 10.950423333333305, rotationCenterY: 4.55953161843442 },
+      { name: ":銛スナイパー", assetFile: "d1b1c83ea4c1b67e3a4f8bfb9dd41c9a.svg", rotationCenterX: 56.19542000000001, rotationCenterY: 7.591810924590305 },
+      { name: ":US-144", assetFile: "1756460a5217a08650d1e9f2dacc4875.svg", rotationCenterX: 3.091199999999958, rotationCenterY: 9.835942499999959 },
+      { name: ":BS-0001", assetFile: "71fc5ba92df022ee5dc97ebe8c97ad9f.svg", rotationCenterX: 29.87227999999999, rotationCenterY: 6.785717142857152 },
+      { name: "BS-0001エフェクト", assetFile: "ba9411b227e702b240887a6f3efc4b58.svg", rotationCenterX: 8.071428571428555, rotationCenterY: 7.285714285714306 },
+      { name: ":BS-0002", assetFile: "e7a8c60b829aff480cd51e33570dda3f.svg", rotationCenterX: 9.21428571428575, rotationCenterY: 9.214285714285722 },
+      { name: "BSガード", assetFile: "35c60d12868eb44a3b6e5d74e7daf4dd.svg", rotationCenterX: 24.928570000000036, rotationCenterY: 24.928570000000008 },
+      { name: ":ロケット", assetFile: "faa1751f4988ed7fdbcd89a302f3393f.svg", rotationCenterX: 50.26259726798054, rotationCenterY: 5.199003472891178 },
+      { name: ":四連ロケットランチャー", assetFile: "b5231b2cb7049234f571ecfde8ad9731.svg", rotationCenterX: 43.50466, rotationCenterY: 5.631930000000011 },
+      { name: ":擲弾発射機", assetFile: "5967084e59f92a34118916a368475c9e.svg", rotationCenterX: 13.479150000000004, rotationCenterY: 12.5 },
+      { name: ":ネットランチャー", assetFile: "d475979563ba5ce924443449c75bdfbf.svg", rotationCenterX: 10.979150000000004, rotationCenterY: 10 },
+      { name: ":バレットミニガン", assetFile: "2b7f2330a3389a07b45f9bb88da0ab1f.svg", rotationCenterX: 41.77198999999996, rotationCenterY: 4.750004999999987 },
+      { name: "ボールバズーカ見た目", assetFile: "bc7fcf869298b2866cf045ae71a8dde2.svg", rotationCenterX: 105.74999999999994, rotationCenterY: 105.75 },
+      { name: "イオンバズーカ見た目", assetFile: "88054872d634720c127e86e8851295a2.svg", rotationCenterX: 105.74999999999994, rotationCenterY: 105.75 },
+      { name: ":スノーボールキャノン", assetFile: "686163e285622656595c5458beb628cc.svg", rotationCenterX: 9, rotationCenterY: 9 },
+      { name: ":コンバットライフル", assetFile: "5c7a3bd9225db442635f8bc5a7aa4ad3.svg", rotationCenterX: 21.681483562474142, rotationCenterY: 9.9375 },
+      { name: ":ヘキサスコープカスタム", assetFile: "1f8c106ff0d0dbce44d4c5bc52333d98.svg", rotationCenterX: 15.969234973316304, rotationCenterY: 5.954780242580057 },
+      { name: ":エンジンライフル", assetFile: "67b077d91e804fbe2c6e4eafef8d2022.svg", rotationCenterX: 57.39536777777778, rotationCenterY: 5.350004999999953 },
       { name: ":ダブルバレルショットガン", assetFile: "71f2d986f0a95197a4c95cdcc7b5d6c1.svg", rotationCenterX: 17.30279999999999, rotationCenterY: 3.7748599999999897 },
-      { name: ":手榴弾", assetFile: "9e7d6bcec3202484242ef88c384dec16.svg", rotationCenterX: 28.1666666666666, rotationCenterY: 16.989197530864203 },
-      { name: ":フラッシュボム", assetFile: "32dc22f20882c4e5d2f9958d9c7f710c.svg", rotationCenterX: 26.22460000000001, rotationCenterY: 26.22459999999998 },
-      { name: ":パワーボム", assetFile: "2bdb558177098f8b7147ac8b6f3cb295.svg", rotationCenterX: 26.22460000000001, rotationCenterY: 26.22460000000001 },
-      { name: ":ミニ手榴弾", assetFile: "04a03b4542a9a4eaccce02893ced3fe3.svg", rotationCenterX: 12.094969163001196, rotationCenterY: 7.808188906456081 },
-      { name: ":モロトフカクテル", assetFile: "85dcd894279a79a7157a22a904b255e2.svg", rotationCenterX: 16.022831717342456, rotationCenterY: 6.2178506614481535 },
-      { name: ":ポテトマッシャー", assetFile: "5391719d3fdeaf2fed75ff6d1a3a4cc8.svg", rotationCenterX: 28.70973657925714, rotationCenterY: 7.445703712612811 },
-      { name: ":強化型ポテトマッシャー", assetFile: "1f48b0710deff3098587ddb980538c50.svg", rotationCenterX: 28.84298000000001, rotationCenterY: 14.936398767016527 },
-      { name: ":サンライトボム", assetFile: "2ccad6da3ecc1c7c2d982feaa30d761f.svg", rotationCenterX: 14.470672860275897, rotationCenterY: 14.41240120552834 },
-      { name: ":トリック", assetFile: "9ed5cdd940d05547304dddba5ab5b3c7.svg", rotationCenterX: 20.778389999999973, rotationCenterY: 20.808983836873693 },
-      { name: ":投擲用ナイフ", assetFile: "0a579574fda672c29793f816f530fd55.svg", rotationCenterX: 21.643357608217713, rotationCenterY: 5.297949869741217 },
-      { name: "ポイズンチャクラム見た目", assetFile: "c891fe70361502477e2c505511a03b7a.svg", rotationCenterX: 17.81694999999999, rotationCenterY: 17.81694999999999 },
-      { name: ":追尾ミサイル", assetFile: "e70ef7ba2b4a96a24df0a5d374b8cd83.svg", rotationCenterX: 44.398463685395114, rotationCenterY: 10.033849511889429 },
-      { name: ":つらら", assetFile: "11caf4fa95f7041e01fe9e55a5a836d9.svg", rotationCenterX: 31.729240353993504, rotationCenterY: 5.693325045617939 },
-      { name: ":回復スプレー", assetFile: "bd50cdcb92ec2d94daf902d45f48ae76.svg", rotationCenterX: 11.606290000000001, rotationCenterY: 8.020559999999989 },
-      { name: "地雷 inv", assetFile: "402a871a4be636a5ac381f9a2cf16efc.svg", rotationCenterX: 15.478815078735352, rotationCenterY: 15.478815078735352 },
-      { name: "Sマイン inv", assetFile: "47d82a853c97c65731c41dc761ddcfd9.svg", rotationCenterX: 11.328272951078247, rotationCenterY: 11.328272951078276 },
-      { name: "ファイヤーマイン見た目", assetFile: "d20700667109e9db8514298cd1bd63b7.svg", rotationCenterX: 14.927969999999988, rotationCenterY: 14.927970000000045 },
-      { name: "パワーマイン見た目", assetFile: "e94d38bf75f6c6bf88a059865958b9ff.svg", rotationCenterX: 14.21341000000001, rotationCenterY: 14.21341000000001 },
-      { name: "スモークマイン見た目", assetFile: "71c3b7215be93950217f079379504470.svg", rotationCenterX: 11.91515950172419, rotationCenterY: 11.584459057595353 },
-      { name: "レーザートラップ見た目", assetFile: "6cc648c272b775d15629618f4a4eb651.svg", rotationCenterX: 12.87059936523437, rotationCenterY: 13.099999999999994 },
-      { name: ":かまくら", assetFile: "ef5b8e7bfd2097bae74d49bb246d8412.svg", rotationCenterX: 23.623740000000083, rotationCenterY: 23.62373999999997 },
-      { name: ":雪玉", assetFile: "58bbfb845094734bb7961564bee44a4c.svg", rotationCenterX: 10.122396562478457, rotationCenterY: 10 },
-      { name: "クレイモア inv", assetFile: "8a8f0a2476d3573484493361bad0c508.svg", rotationCenterX: 11.904560000000004, rotationCenterY: 13.17007000000001 },
-      { name: "スイッチボム inv", assetFile: "b5c8d78baa889b43f4f4009f4b2e310d.svg", rotationCenterX: 12.550600000000003, rotationCenterY: 12.55060499999999 },
-      { name: ":力の祭壇", assetFile: "f6707e38a412dfb9d8918fffbc9d0ae1.svg", rotationCenterX: 132.5, rotationCenterY: 132.5 },
-      { name: ":灯台", assetFile: "1f52145eae456c7078b6f8edf6a9d02d.svg", rotationCenterX: 198.5, rotationCenterY: 198.5 },
-      { name: ":雷の塔", assetFile: "412507e51c702fe0cbfa1888c46059ca.svg", rotationCenterX: 158.56635, rotationCenterY: 158.56635 },
-      { name: ":爆破の塔", assetFile: "cc9c5b464ad0c8bc4c531dcc7e1c2ae2.svg", rotationCenterX: 132.5, rotationCenterY: 132.5 },
-      { name: "Gライフクリスタル", assetFile: "cdcbfd65ea845785cc874f62f5bb393c.svg", rotationCenterX: 35.71427499999999, rotationCenterY: 35.71428499999999 },
-      { name: "不活性クリスタル", assetFile: "dc05e78d1e8d695a83920262a221d4a0.svg", rotationCenterX: 14.775962987678952, rotationCenterY: 14.775962987679009 },
-      { name: ":サイレンサ付ピストル", assetFile: "2754e54626791de36dd6990085451c97.svg", rotationCenterX: 25.62227999999999, rotationCenterY: 5.0248650000000055 },
-      { name: ":ロケットフィスト", assetFile: "d5c0d0d33a7190d6dcca764a04896c2d.svg", rotationCenterX: 25.56396000000001, rotationCenterY: 14.802000555651063 },
-      { name: ":マジックスティック", assetFile: "1b34e4ac20a1e2d4f304b3e29bfb4658.svg", rotationCenterX: 20.156499360259403, rotationCenterY: 4.994117647170441 },
-      { name: ":魔法の水", assetFile: "4c9d521304b9c86050f1ef07cc50432c.svg", rotationCenterX: 17.588208553908856, rotationCenterY: 4.570549999999997 },
-      { name: ":空の魔導書", assetFile: "6fa82e3bf829129c49670a210aa03a0a.svg", rotationCenterX: 21.85119499999999, rotationCenterY: 6.327045785568885 },
-      { name: "大地の杖 inv", assetFile: "01eb7c7af31d37338f08723e96c88025.svg", rotationCenterX: 19.519270000000006, rotationCenterY: 19.519270000000006 },
-      { name: ":水晶玉", assetFile: "b69924f1fbf4b08820ac32feede65275.svg", rotationCenterX: 10.707609999999988, rotationCenterY: 10.707609999999988 },
-      { name: ":幻夢のハープ", assetFile: "dbde1e7127f2ed2e7b65f09eb4cd1879.svg", rotationCenterX: 13.02964, rotationCenterY: 16.336839999999995 },
-      { name: ":自然の奇跡", assetFile: "63b41f01a02d0b0be700fb238f0def9f.svg", rotationCenterX: 23.664330000000007, rotationCenterY: 4.554931205326909 },
-      { name: "ラピッドレーザーの光", assetFile: "817439faa833671f94eada4313a7981f.svg", rotationCenterX: 9.589523720178533, rotationCenterY: 9.589523720178562 },
-      { name: ":ダークオーブ", assetFile: "48de3111cb70c334cdcb609cf98ea316.svg", rotationCenterX: 14.731740000000002, rotationCenterY: 14.731747499999983 },
-      { name: "TM-016 B", assetFile: "8a6bcb31f00ec1a6dd3796fb3fd7dcc9.svg", rotationCenterX: 15.396420000000006, rotationCenterY: 14.89430333333334 },
-      { name: "TM-016 S", assetFile: "4544405c3a82ca5855741c6de041e77d.svg", rotationCenterX: 52.21551500000001, rotationCenterY: 59.884885 },
-      { name: ":JJ-100", assetFile: "c9e4465225cd52b81de5726566de1b41.svg", rotationCenterX: 159.0000000000001, rotationCenterY: 159 },
-      { name: ":GBP-080", assetFile: "e4c37d68f5b353be53dc9676e9ca1181.svg", rotationCenterX: 55.74999999999997, rotationCenterY: 55.74999999999997 },
-      { name: ":Sシェアパック", assetFile: "286969d2bd858489f3d66240e48643e0.svg", rotationCenterX: 10.834275952380949, rotationCenterY: 6.8820547619047545 },
-      { name: ":シェアバリア", assetFile: "43ce16a7fc3746a3edeb30bc24c7ca4a.svg", rotationCenterX: 10.753600000000006, rotationCenterY: 10.753629999999987 },
-      { name: ":Sシェアバリア", assetFile: "43ce16a7fc3746a3edeb30bc24c7ca4a.svg", rotationCenterX: 10.753600000000006, rotationCenterY: 10.753629999999987 },
-      { name: "Cクイックガード", assetFile: "8833a2a67fb1537d813f10b546fe1212.svg", rotationCenterX: -11.562547526343792, rotationCenterY: 26.96453651543706 },
-      { name: "Cラージガード", assetFile: "79001f3831785da6f10596b512b3c0cf.svg", rotationCenterX: -8.46110999999999, rotationCenterY: 28.311300865983384 },
-      { name: "Sラージガード", assetFile: "3723c83609fa03c8444e181cfce5611a.svg", rotationCenterX: -8.46111000000002, rotationCenterY: 28.311300865983384 },
-      { name: "Cサークルガード", assetFile: "772b98fc13f6b0043bd425cd2953945c.svg", rotationCenterX: -15.300940000000196, rotationCenterY: 28.601479985574827 },
-      { name: "1Sサークルガード", assetFile: "426e4aeac9e47978552b42f98257bb33.svg", rotationCenterX: 4.357805000000013, rotationCenterY: 29.456274098990974 },
-      { name: "2Sサークルガード", assetFile: "3a032691c5b3764102fcb96184052cbb.svg", rotationCenterX: 4.358482371328478, rotationCenterY: 37.07173520528329 },
-      { name: "Gウォールガード", assetFile: "43729c785d836ed893a7c0747575f61c.svg", rotationCenterX: 24.972219999999993, rotationCenterY: 24.972219999999993 },
-      { name: "Cレーザーガード", assetFile: "34c88c6fdd91615f5f5ea777aa9008d6.svg", rotationCenterX: -6.568186687917205, rotationCenterY: 31.48028653789754 },
-      { name: "Cポイズンガード", assetFile: "a8943274344701f345a35901ca072236.svg", rotationCenterX: -6.4067346031746695, rotationCenterY: 26.25 },
-      { name: "Cステルスガード", assetFile: "35a242d07bf91b3bf04eba016e8fb856.svg", rotationCenterX: -10.202675, rotationCenterY: 25.027780000000007 },
-      { name: "ガード欠片見た目", assetFile: "3e0bc5b73afa63fa452f9584fefae2c5.svg", rotationCenterX: 7.458691524907863, rotationCenterY: 8.345340749161352 },
-      { name: ":アキュレートスナイパー", assetFile: "37b0ba98088d7a1c1be871497f8953c6.svg", rotationCenterX: 52.19071175374091, rotationCenterY: 7.132787276186633 },
-      { name: "シールドキャノン見た目", assetFile: "7455f99614f083beec6bec4f76789a62.svg", rotationCenterX: 62.61110499999998, rotationCenterY: 10.483150000000023 },
-      { name: "シールドバッシュ見た目", assetFile: "4097e7a4111c9bce5b3901e848fdbf98.svg", rotationCenterX: 129.97550962035515, rotationCenterY: 42.148900000000026 },
-      { name: "シールドバッシュエフェクト見た目", assetFile: "77ca7a4be915edc9543b3d811f7ccb7a.svg", rotationCenterX: 17.60811000000001, rotationCenterY: 40.900000000000006 },
-      { name: "ファンネルポッド", assetFile: "85f23cd05cf0a2fd5f9fac06f3c02057.svg", rotationCenterX: 26.28268, rotationCenterY: 9.630009999999999 },
-      { name: "ファンネルポッドガード", assetFile: "2ffa5d32aef89d84d35d6e4da10bf695.svg", rotationCenterX: 27.30000000000001, rotationCenterY: 27.30000000000001 },
-      { name: ":シールドファンネル", assetFile: "efa1c5884aac631fc3eb9c7f414b0380.svg", rotationCenterX: 26.191331680203717, rotationCenterY: 8.721249999999998 },
-      { name: ":戦車主砲", assetFile: "2110910a0a820ce06e22fc3f988c7ea1.svg", rotationCenterX: 3.750000000000057, rotationCenterY: 3.749994999999984 },
-      { name: "戦車重機関銃見た目", assetFile: "12d27bde1744d99d2f8425d2d59d91db.svg", rotationCenterX: 2.4999999999999716, rotationCenterY: 2.499965000000003 },
-      { name: "戦車発煙弾見た目", assetFile: "a93e3ea500f3dbc4365f1d3a6148842a.svg", rotationCenterX: 18.582759857177734, rotationCenterY: 4.850379943847656 },
-      { name: "戦車火炎弾見た目", assetFile: "9a396bb564bf836293152a39012e941a.svg", rotationCenterX: 18.582759857177734, rotationCenterY: 4.850379943847656 },
-      { name: ":Gobo spike", assetFile: "69a8b1b98ea2b4ce6a936b3db24f8f3c.svg", rotationCenterX: 20.25, rotationCenterY: 9.9375 },
-      { name: ":飛び散りボム", assetFile: "c658c3ad754a2aa6ed7451d146bef3cf.svg", rotationCenterX: 11.541719999999998, rotationCenterY: 7.445709999999991 },
-      { name: ":スパイクボール", assetFile: "353ae34b9e29c2ec54d30bdb88b3f773.svg", rotationCenterX: 18.469233941930412, rotationCenterY: 17.537019392278978 },
-      { name: ":デストロイヤー", assetFile: "96c9a1e1511556e138bd584ac4014324.svg", rotationCenterX: 21.5641149999999, rotationCenterY: 19.357634999999988 },
-      { name: "デストロイヤー光", assetFile: "2ede87279f2050c64e9810e7261e9720.svg", rotationCenterX: -32.82257500000003, rotationCenterY: 6.194784999999939 },
-      { name: ":デストロイヤーレーザー", assetFile: "249d576f4cd457311209b09e63521b52.svg", rotationCenterX: 34.12499166666669, rotationCenterY: 4.666666666666686 },
-      { name: "バリア見た目", assetFile: "eda2aabd6699c61713642e3d74f3ac89.svg", rotationCenterX: 105.9433747310805, rotationCenterY: 105.95964531342422 },
-      { name: "ヒーリングゾーン本体見た目", assetFile: "31eb33728e62e40556a0fb2f5bc84fb2.svg", rotationCenterX: 132.5000000000001, rotationCenterY: 132.49999999999983 },
-      { name: "ヒーリングゾーン見た目", assetFile: "80c81b87c5f89819a1bbd79ec7fe7d34.svg", rotationCenterX: 105.74999999999994, rotationCenterY: 105.74999999999994 },
-      { name: "神秘のトーテム本体見た目", assetFile: "fc30f993e1a730e0d465ba010fa938e8.svg", rotationCenterX: 132.5, rotationCenterY: 132.5 },
-      { name: "神秘のトーテム見た目", assetFile: "3017c1d8a58748ab180d8b3cd2a98a7e.svg", rotationCenterX: 105.75, rotationCenterY: 105.75 },
-      { name: "死神の鎌見た目", assetFile: "c24971453dba6c4da2c2d1a119bcb7ed.svg", rotationCenterX: 34.90599, rotationCenterY: 8.922200000000004 },
-      { name: "マキビシ見た目", assetFile: "70e8c225ec824ba74085324c64372be7.svg", rotationCenterX: 11.31586776369764, rotationCenterY: 13.055581188040577 },
-      { name: "羽衣の加護見た目", assetFile: "4ae6239cdad355c4e7529bbf0180e461.svg", rotationCenterX: 104.79197613336842, rotationCenterY: 105.55799785792433 },
-      { name: ":近接カウンター", assetFile: "9673bf35e36f63fc57b88ed6d927aa9e.svg", rotationCenterX: 54.94394782579772, rotationCenterY: 14.31740429326996 },
-      { name: ":Pumpkin soul", assetFile: "27f4f48cb74ad1a70eb7bba9e104e128.svg", rotationCenterX: 32.979497612174754, rotationCenterY: 9.063864694041087 },
-      { name: ":スノードーム", assetFile: "fb3c98c2943554a64d490be10716f2ce.svg", rotationCenterX: 133.5, rotationCenterY: 133.5 },
-      { name: ":ゴ棒", assetFile: "f2f902679b762ebe6d6bdda832ca271c.svg", rotationCenterX: 31.119414213135855, rotationCenterY: 4.48965814591574 },
-      { name: ":KIPI missile", assetFile: "6abea6fdbacaa2646462c83caf9105ed.svg", rotationCenterX: 48.98633878515966, rotationCenterY: 6.728812846487102 },
-      { name: "迫撃砲弾見た目", assetFile: "c35b18002ce20edd7f26a7d3a86629b8.svg", rotationCenterX: 14.41666333333339, rotationCenterY: 14.41666333333336 },
-      { name: "ミサイル見た目", assetFile: "3c667004daacd2600077ca3dd23c9f70.svg", rotationCenterX: 30.23966980769228, rotationCenterY: 7.334559999999982 },
-      { name: "ジェム波動", assetFile: "99d6a1ea52c5c8df4a581d6c63984c5a.svg", rotationCenterX: 100.814055, rotationCenterY: 100.814055 },
-      { name: "ジェム波動2", assetFile: "7e3f2d431a6cd5206a7845e389ae0692.svg", rotationCenterX: 122.13666499999998, rotationCenterY: 122.13666646071323 },
-      { name: ":Money", assetFile: "4cfbb4aeb5f1440544113df979f88ea1.svg", rotationCenterX: 15.277780000000007, rotationCenterY: 15.277777777777771 },
-      { name: ":Money star", assetFile: "64703942dcd1f81fc3d964ee5b817140.svg", rotationCenterX: 15.277780000000007, rotationCenterY: 15.277777777777771 },
-      { name: ":Tektite", assetFile: "86878290d05de74315c73ff252c31f92.svg", rotationCenterX: 20.25, rotationCenterY: 16.333333333333343 },
-      { name: ":Present", assetFile: "d684417e53b314dc4e7d78c7a45ae637.svg", rotationCenterX: 15.277780000000007, rotationCenterY: 15.277780000000007 },
-      { name: "サンタ見た目", assetFile: "deade38bf33c1e4512b74daf43340de2.svg", rotationCenterX: 5.488024999999993, rotationCenterY: 11.630518022471279 },
-      { name: "爆発見た目", assetFile: "d26ebd8a16aa7e47d3f144389e28f359.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
-      { name: "煙見た目", assetFile: "d62ff88809fde3db901b27382d0251e2.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
-      { name: "スモーク見た目", assetFile: "e41a2ae0971ed8ec1c257659995f14ad.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
-      { name: "フラッシュ爆発見た目", assetFile: "56c4da49d3374b82b6c0470e8ba9e57c.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
-      { name: "粉雪爆発見た目", assetFile: "e92d880bf3a377d09704041b7d5cb7c1.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
-      { name: "火炎爆発見た目", assetFile: "c367e239f77f859b966e37058ed5cb35.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
-      { name: "ダーク爆発見た目", assetFile: "0afd3bef81ef4026569aef9df3af0ed3.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
-      { name: "護身見た目", assetFile: "43c4c01ba3b1f8efa4a65e10b0230973.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
-      { name: "攻撃見た目", assetFile: "26d3e0d53dc4223de9ed3009ffcbb3c4.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
-      { name: "速度見た目", assetFile: "2f04ca33b177272cad2f68c59789ec9f.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
-      { name: "シールドエフェクト見た目", assetFile: "a154f7a8ab8839444067ad92331cff86.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
-      { name: "視野エフェクト見た目", assetFile: "cd0e48f7564ae61eb50f855bc92628df.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
-      { name: "回復エフェクト見た目", assetFile: "291c60edc10d1e621622ae71cc776587.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
-      { name: "自然回復短縮エフェクト見た目", assetFile: "b031fa70583f843ac43f1dfeebb06a4e.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
-      { name: "スパークリングドリンクエフェクト見た目", assetFile: "62780d0f72b9b8dffe4831229276f44b.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
-      { name: "エネルギーエフェクト見た目", assetFile: "6a0f81d6719b9ccf5e8e0c77d3d20f16.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
-      { name: "毒ガス見た目", assetFile: "f650c2b90034e38e37c5ab13e33cd4e3.svg", rotationCenterX: 106, rotationCenterY: 106 },
-      { name: "弱バリア見た目", assetFile: "c739fa2740e15538eaedf1f92d497778.svg", rotationCenterX: 101, rotationCenterY: 101 },
-      { name: "鉄球見た目", assetFile: "c96b5e6388cf7e595614229d387092ad.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
-      { name: "ネット見た目", assetFile: "472342955c54e8e9da849ebd7ffa6f60.svg", rotationCenterX: 105.7868, rotationCenterY: 105.7868 },
-      { name: ":エネルギーボール", assetFile: "0a576b72be272a182048c1d66c3f6f03.svg", rotationCenterX: 14.115345183616398, rotationCenterY: 14.115340000000003 },
-      { name: "自キル", assetFile: "446ecac9d4f4138d2e030919c267554e.svg", rotationCenterX: 23.25, rotationCenterY: 23.25 },
+      { name: ":手榴弾", assetFile: "31b3d39fc573a38ccc914afd1f11ed69.svg", rotationCenterX: 28.1666666666666, rotationCenterY: 16.989197530864203 },
+      { name: ":フラッシュボム", assetFile: "9fbff4d7f9ec3bc602fc3496ffbde74b.svg", rotationCenterX: 26.22460000000001, rotationCenterY: 26.22459999999998 },
+      { name: ":パワーボム", assetFile: "38e2cf4c1929506079c3a2aeca801980.svg", rotationCenterX: 26.22460000000001, rotationCenterY: 26.22460000000001 },
+      { name: ":ミニ手榴弾", assetFile: "53a5b4b2072630998c2a285ce31a1a26.svg", rotationCenterX: 12.094969163001196, rotationCenterY: 7.808188906456081 },
+      { name: ":モロトフカクテル", assetFile: "7494c8f60432c279597d06b0743d94ae.svg", rotationCenterX: 16.022831717342456, rotationCenterY: 6.2178506614481535 },
+      { name: ":ポテトマッシャー", assetFile: "474b61c71182699ea2f6286fd8e07fbe.svg", rotationCenterX: 28.70973657925714, rotationCenterY: 7.445703712612811 },
+      { name: ":強化型ポテトマッシャー", assetFile: "9037e467ace6d122e5dab98eefd769f7.svg", rotationCenterX: 28.84298000000001, rotationCenterY: 14.936398767016527 },
+      { name: ":サンライトボム", assetFile: "a867ccf180293734e599296bd09bb07d.svg", rotationCenterX: 14.470672860275897, rotationCenterY: 14.41240120552834 },
+      { name: ":トリック", assetFile: "594dc1b6401bc31082dc2537e323ea23.svg", rotationCenterX: 20.778389999999973, rotationCenterY: 20.808983836873693 },
+      { name: ":投擲用ナイフ", assetFile: "a141fdbc7b872e7826ed03fee6dba70f.svg", rotationCenterX: 21.643357608217713, rotationCenterY: 5.297949869741217 },
+      { name: "ポイズンチャクラム見た目", assetFile: "dd35eaeabf78850c2a7bb83d11270bd0.svg", rotationCenterX: 17.81694999999999, rotationCenterY: 17.81694999999999 },
+      { name: ":追尾ミサイル", assetFile: "d53e70f03ced724a2c53ee0513d4c589.svg", rotationCenterX: 44.398463685395114, rotationCenterY: 10.033849511889429 },
+      { name: ":つらら", assetFile: "1789447f07f376ac2858a2bdf05d0349.svg", rotationCenterX: 31.729240353993504, rotationCenterY: 5.693325045617939 },
+      { name: ":回復スプレー", assetFile: "3a59fbc9171bec6cbcd02813ef98d8e4.svg", rotationCenterX: 11.606290000000001, rotationCenterY: 8.020559999999989 },
+      { name: "地雷 inv", assetFile: "87b7cfa25ebece11f7354e033a53beb7.svg", rotationCenterX: 15.478815078735352, rotationCenterY: 15.478815078735352 },
+      { name: "Sマイン inv", assetFile: "ee2ec4fc6e235c91b4dc5e8df26a9ec7.svg", rotationCenterX: 11.328272951078247, rotationCenterY: 11.328272951078276 },
+      { name: "ファイヤーマイン見た目", assetFile: "a68738ddd71b8acd826cad58aef2c033.svg", rotationCenterX: 14.927969999999988, rotationCenterY: 14.927970000000045 },
+      { name: "パワーマイン見た目", assetFile: "e08c2ddeae5f616b66402a75d08ee0ff.svg", rotationCenterX: 14.21341000000001, rotationCenterY: 14.21341000000001 },
+      { name: "スモークマイン見た目", assetFile: "3702a014ec3922ac5ca8fe81efa97e59.svg", rotationCenterX: 11.91515950172419, rotationCenterY: 11.584459057595353 },
+      { name: "レーザートラップ見た目", assetFile: "5fd7eda5926ba99b2ba70db5bc59a318.svg", rotationCenterX: 12.87059936523437, rotationCenterY: 13.099999999999994 },
+      { name: ":かまくら", assetFile: "94580b0eebfdaff293e86a47b65b47e8.svg", rotationCenterX: 23.623740000000083, rotationCenterY: 23.62373999999997 },
+      { name: ":雪玉", assetFile: "4c1b7f6a4e107911baa2ea5373f3e527.svg", rotationCenterX: 10.122396562478457, rotationCenterY: 10 },
+      { name: "クレイモア inv", assetFile: "9e06021bcb2966a164dd9280f88966af.svg", rotationCenterX: 11.904560000000004, rotationCenterY: 13.17007000000001 },
+      { name: "スイッチボム inv", assetFile: "a29135ad0a17bfe425d943af4f899c55.svg", rotationCenterX: 12.550600000000003, rotationCenterY: 12.55060499999999 },
+      { name: ":力の祭壇", assetFile: "642c15541fca3527640ba16781c66d99.svg", rotationCenterX: 132.5, rotationCenterY: 132.5 },
+      { name: ":灯台", assetFile: "0b15b672b1bca6b14cd0ce6ed4a0341e.svg", rotationCenterX: 198.5, rotationCenterY: 198.5 },
+      { name: ":雷の塔", assetFile: "bd7c1b974a6d83ec956c2c7aff2da0d1.svg", rotationCenterX: 158.56635, rotationCenterY: 158.56635 },
+      { name: ":爆破の塔", assetFile: "190b46caa8055c45a126947caa2285bf.svg", rotationCenterX: 132.5, rotationCenterY: 132.5 },
+      { name: "Gライフクリスタル", assetFile: "eb1175668c9ec3726b539446a0f88e0e.svg", rotationCenterX: 35.71427499999999, rotationCenterY: 35.71428499999999 },
+      { name: "不活性クリスタル", assetFile: "75109e9c2a7ad353fdf52c5df7a33432.svg", rotationCenterX: 14.775962987678952, rotationCenterY: 14.775962987679009 },
+      { name: ":ロケットフィスト", assetFile: "fe03f4b11c2dca5ab7330b041eba6be3.svg", rotationCenterX: 25.56396000000001, rotationCenterY: 14.802000555651063 },
+      { name: ":マジックスティック", assetFile: "ebca8b4d964d6c68500f7bed55b2a4da.svg", rotationCenterX: 20.156499360259403, rotationCenterY: 4.994117647170441 },
+      { name: ":魔法の水", assetFile: "c948234db666686a30c6660e87c1216c.svg", rotationCenterX: 17.588208553908856, rotationCenterY: 4.570549999999997 },
+      { name: ":空の魔導書", assetFile: "f1fa5671736c3cd78518365fbb9afb97.svg", rotationCenterX: 21.85119499999999, rotationCenterY: 6.327045785568885 },
+      { name: "大地の杖 inv", assetFile: "56faed0f297cf3b4f5b4952d34e31eef.svg", rotationCenterX: 19.519270000000006, rotationCenterY: 19.519270000000006 },
+      { name: ":水晶玉", assetFile: "ce0ef4cf683462e5669cc92a76efc1ec.svg", rotationCenterX: 10.707609999999988, rotationCenterY: 10.707609999999988 },
+      { name: ":幻夢のハープ", assetFile: "c5cdc393e4bf711ee0025787b80da726.svg", rotationCenterX: 13.02964, rotationCenterY: 16.336839999999995 },
+      { name: ":自然の奇跡", assetFile: "ff3b147b38a9279fad651f8258b78f60.svg", rotationCenterX: 23.664330000000007, rotationCenterY: 4.554931205326909 },
+      { name: "ラピッドレーザーの光", assetFile: "74ebee1126dbc4c212ef9688fe531c67.svg", rotationCenterX: 9.589523720178533, rotationCenterY: 9.589523720178562 },
+      { name: ":ダークオーブ", assetFile: "92803764f7a79d10b1122e01d6adbd98.svg", rotationCenterX: 14.731740000000002, rotationCenterY: 14.731747499999983 },
+      { name: "TM-016 B", assetFile: "38043383f54b99e22fb66bc516524040.svg", rotationCenterX: 15.396420000000006, rotationCenterY: 14.89430333333334 },
+      { name: "TM-016 S", assetFile: "d8a211e7866b304bab9506193c9c42d3.svg", rotationCenterX: 52.21551500000001, rotationCenterY: 59.884885 },
+      { name: ":JJ-100", assetFile: "718100da5997697eb44719b21ab911ba.svg", rotationCenterX: 159.0000000000001, rotationCenterY: 159 },
+      { name: ":GBP-080", assetFile: "e9758ee08a71d7f04099fffb9730fe77.svg", rotationCenterX: 55.74999999999997, rotationCenterY: 55.74999999999997 },
+      { name: ":Sシェアパック", assetFile: "4b52a05aa5720b57d194fbfdcfaebd39.svg", rotationCenterX: 10.834275952380949, rotationCenterY: 6.8820547619047545 },
+      { name: ":シェアバリア", assetFile: "9438747aa1a0980c128ff7911f131a6c.svg", rotationCenterX: 10.753600000000006, rotationCenterY: 10.753629999999987 },
+      { name: ":Sシェアバリア", assetFile: "9438747aa1a0980c128ff7911f131a6c.svg", rotationCenterX: 10.753600000000006, rotationCenterY: 10.753629999999987 },
+      { name: "Cクイックガード", assetFile: "b17d1c1a0d5698348a905bab6dd1c6ae.svg", rotationCenterX: -11.562547526343792, rotationCenterY: 26.96453651543706 },
+      { name: "Cラージガード", assetFile: "6616033a5b22c26d706ace66b9afdc90.svg", rotationCenterX: -8.46110999999999, rotationCenterY: 28.311300865983384 },
+      { name: "Sラージガード", assetFile: "122a196920cee0da18dda74735be6d29.svg", rotationCenterX: -8.46111000000002, rotationCenterY: 28.311300865983384 },
+      { name: "Cサークルガード", assetFile: "05080f423a48c1fb207fba12df866a10.svg", rotationCenterX: -15.300940000000196, rotationCenterY: 28.601479985574827 },
+      { name: "1Sサークルガード", assetFile: "16db07c2238ed2b9567d7fb916ab407d.svg", rotationCenterX: 4.357805000000013, rotationCenterY: 29.456274098990974 },
+      { name: "2Sサークルガード", assetFile: "6de228063431910a329d37340173fb6a.svg", rotationCenterX: 4.358482371328478, rotationCenterY: 37.07173520528329 },
+      { name: "Gウォールガード", assetFile: "51e97119a706f5cfe2290bbafe1a362a.svg", rotationCenterX: 24.972219999999993, rotationCenterY: 24.972219999999993 },
+      { name: "Cレーザーガード", assetFile: "4d101944217ad58c40e8eec7096dec65.svg", rotationCenterX: -6.568186687917205, rotationCenterY: 31.48028653789754 },
+      { name: "Cポイズンガード", assetFile: "8119573e979d07cc2269104f4483f2d1.svg", rotationCenterX: -6.4067346031746695, rotationCenterY: 26.25 },
+      { name: "Cステルスガード", assetFile: "a7ee3e6f7077d06164f909216a060091.svg", rotationCenterX: -10.202675, rotationCenterY: 25.027780000000007 },
+      { name: "ガード欠片見た目", assetFile: "c3097544a8e501c64e3af3599a4bbfaa.svg", rotationCenterX: 7.458691524907863, rotationCenterY: 8.345340749161352 },
+      { name: ":アキュレートスナイパー", assetFile: "7592118771b4e5bf2e95219d1cd2cfae.svg", rotationCenterX: 52.19071175374091, rotationCenterY: 7.132787276186633 },
+      { name: "シールドキャノン見た目", assetFile: "f2c602dab2266b654d38aea869e2d8ff.svg", rotationCenterX: 62.61110499999998, rotationCenterY: 10.483150000000023 },
+      { name: "シールドバッシュ見た目", assetFile: "6658d16e07d37c203be267883b4db11b.svg", rotationCenterX: 129.97550962035515, rotationCenterY: 42.148900000000026 },
+      { name: "シールドバッシュエフェクト見た目", assetFile: "e92b0b88a077c389aa07212a5722271c.svg", rotationCenterX: 17.60811000000001, rotationCenterY: 40.900000000000006 },
+      { name: "ファンネルポッド", assetFile: "678a8dc4ddf7c801b87cebed4a63c735.svg", rotationCenterX: 26.28268, rotationCenterY: 9.630009999999999 },
+      { name: "ファンネルポッドガード", assetFile: "fd0e5258f5a68f30f24f387969c0ea45.svg", rotationCenterX: 27.30000000000001, rotationCenterY: 27.30000000000001 },
+      { name: ":シールドファンネル", assetFile: "ac4e52941691be4ed2a864e06402a168.svg", rotationCenterX: 26.191331680203717, rotationCenterY: 8.721249999999998 },
+      { name: ":戦車主砲", assetFile: "669ec0066e57ba871cae7bb63baac794.svg", rotationCenterX: 3.750000000000057, rotationCenterY: 3.749994999999984 },
+      { name: "戦車重機関銃見た目", assetFile: "15cce9999c500c2419b7936ee3a4e735.svg", rotationCenterX: 2.4999999999999716, rotationCenterY: 2.499965000000003 },
+      { name: "戦車発煙弾見た目", assetFile: "4d19f9015a8de8e32f76d995d44fb11e.svg", rotationCenterX: 18.582759857177734, rotationCenterY: 4.850379943847656 },
+      { name: "戦車火炎弾見た目", assetFile: "2750338d905a5565ef03f9a8529b8146.svg", rotationCenterX: 18.582759857177734, rotationCenterY: 4.850379943847656 },
+      { name: ":Gobo spike", assetFile: "55f46bc8fb07f2d0d7b86842fcce5a83.svg", rotationCenterX: 20.25, rotationCenterY: 9.9375 },
+      { name: ":飛び散りボム", assetFile: "b7b9f2b6010708f1dce4124b6728eee4.svg", rotationCenterX: 11.541719999999998, rotationCenterY: 7.445709999999991 },
+      { name: ":スパイクボール", assetFile: "ff96c05038962514fbb90a58c6b270a2.svg", rotationCenterX: 18.469233941930412, rotationCenterY: 17.537019392278978 },
+      { name: ":デストロイヤー", assetFile: "8d4fc849b5a2b1ccfd403926738e20ac.svg", rotationCenterX: 21.5641149999999, rotationCenterY: 19.357634999999988 },
+      { name: "デストロイヤー光", assetFile: "85a1ec45aabd4bbdc02654381ed187d2.svg", rotationCenterX: -32.82257500000003, rotationCenterY: 6.194784999999939 },
+      { name: ":デストロイヤーレーザー", assetFile: "a17b682b614a2f77774abac3f2962391.svg", rotationCenterX: 34.12499166666669, rotationCenterY: 4.666666666666686 },
+      { name: "バリア見た目", assetFile: "22dd22c0056e0a1c6977c67b1c2f2c4d.svg", rotationCenterX: 105.9433747310805, rotationCenterY: 105.95964531342422 },
+      { name: "ヒーリングゾーン本体見た目", assetFile: "e12dd00d41ba41430c8c3d5d954d8b04.svg", rotationCenterX: 132.5000000000001, rotationCenterY: 132.49999999999983 },
+      { name: "ヒーリングゾーン見た目", assetFile: "6622e527820f1f71b135cdc4a1585ca8.svg", rotationCenterX: 105.74999999999994, rotationCenterY: 105.74999999999994 },
+      { name: "神秘のトーテム本体見た目", assetFile: "a0b2eb8240e86d66d172e6d36f38ffdc.svg", rotationCenterX: 132.5, rotationCenterY: 132.5 },
+      { name: "神秘のトーテム見た目", assetFile: "4d7f21481eb19f85f310ac9ccbb2a4ed.svg", rotationCenterX: 105.75, rotationCenterY: 105.75 },
+      { name: "死神の鎌見た目", assetFile: "0b58b7fc1d338e8dbde514fad1e35b06.svg", rotationCenterX: 34.90599, rotationCenterY: 8.922200000000004 },
+      { name: "マキビシ見た目", assetFile: "aad8e971064b08fe56528ca43c38bc29.svg", rotationCenterX: 11.31586776369764, rotationCenterY: 13.055581188040577 },
+      { name: "羽衣の加護見た目", assetFile: "fdc478e94e519d3046dd5b4510be40d2.svg", rotationCenterX: 104.79197613336842, rotationCenterY: 105.55799785792433 },
+      { name: ":近接カウンター", assetFile: "19870c18f406a4a4d5961c1d2518a829.svg", rotationCenterX: 54.94394782579772, rotationCenterY: 14.31740429326996 },
+      { name: ":Pumpkin soul", assetFile: "51da3cc17889378555e5a7847cf558ae.svg", rotationCenterX: 32.979497612174754, rotationCenterY: 9.063864694041087 },
+      { name: ":スノードーム", assetFile: "c7450856514df7aa0c5d809cebeac4b3.svg", rotationCenterX: 133.5, rotationCenterY: 133.5 },
+      { name: ":ゴ棒", assetFile: "712fedf05fd3f9d87f7246bcfd7c9fc0.svg", rotationCenterX: 31.119414213135855, rotationCenterY: 4.48965814591574 },
+      { name: ":KIPI missile", assetFile: "b34965f425d1cd5ab0d1130a0639c9ee.svg", rotationCenterX: 48.98633878515966, rotationCenterY: 6.728812846487102 },
+      { name: "迫撃砲弾見た目", assetFile: "1ee978c9718d3bbf0ba0d82ae3785893.svg", rotationCenterX: 14.41666333333339, rotationCenterY: 14.41666333333336 },
+      { name: "ミサイル見た目", assetFile: "ab5b4dd98fc8114ed872b398157ce9e1.svg", rotationCenterX: 30.23966980769228, rotationCenterY: 7.334559999999982 },
+      { name: "ジェム波動", assetFile: "c7830be0d13d194ac93e6a8c4a019b8f.svg", rotationCenterX: 100.814055, rotationCenterY: 100.814055 },
+      { name: "ジェム波動2", assetFile: "7f80aef36ff65cc67a00fc87c592405e.svg", rotationCenterX: 122.13666499999998, rotationCenterY: 122.13666646071323 },
+      { name: ":Money", assetFile: "b9a0a40c8e4c7abcad72acd0304356db.svg", rotationCenterX: 15.277780000000007, rotationCenterY: 15.277777777777771 },
+      { name: ":Money star", assetFile: "28ab1684d4d7f679efe9db10bd2cdbae.svg", rotationCenterX: 15.277780000000007, rotationCenterY: 15.277777777777771 },
+      { name: ":Tektite", assetFile: "07aef82d92db4238f57cbc9ba34e6fba.svg", rotationCenterX: 20.25, rotationCenterY: 16.333333333333343 },
+      { name: ":Present", assetFile: "e275bd6a4af4db1a708bea27896db375.svg", rotationCenterX: 15.277780000000007, rotationCenterY: 15.277780000000007 },
+      { name: "サンタ見た目", assetFile: "de4c2240840af9c3c392cdd643e6d6b9.svg", rotationCenterX: 5.488024999999993, rotationCenterY: 11.630518022471279 },
+      { name: "爆発見た目", assetFile: "8e510b405a8b4ccd50b804322724233d.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
+      { name: "煙見た目", assetFile: "f8da9bf3fe15e9a0f4b7e4b536ca5c5b.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
+      { name: "スモーク見た目", assetFile: "27ad19a0778342df7112a848471010c6.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
+      { name: "フラッシュ爆発見た目", assetFile: "0076bd2ec873d2572440756e20c11fc6.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
+      { name: "粉雪爆発見た目", assetFile: "84e54a4d1a0b96c8963e8312fe012fa8.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
+      { name: "火炎爆発見た目", assetFile: "82799aab3d96dc0587fa2eed60ea3465.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
+      { name: "ダーク爆発見た目", assetFile: "8621928bf00de552af6321a6d94a854e.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
+      { name: "護身見た目", assetFile: "e08ef381bd87964be6e9550f3932b9b5.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
+      { name: "攻撃見た目", assetFile: "e16d279c38a5071a2ce8ccdd84ae1309.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
+      { name: "速度見た目", assetFile: "e35a1e995d8808686bda07646d4590af.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
+      { name: "シールドエフェクト見た目", assetFile: "571a767cf5eec2c510eeb516d9224bc2.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
+      { name: "視野エフェクト見た目", assetFile: "cd3dfb969b409b2e0eeb0bf08ab71142.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
+      { name: "回復エフェクト見た目", assetFile: "2a95715ca72fcb4d65759b7f8d301fa5.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
+      { name: "自然回復短縮エフェクト見た目", assetFile: "26c5733e818a80caaa1020d0035cded8.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
+      { name: "スパークリングドリンクエフェクト見た目", assetFile: "26794ed47a2563cddd1925a3774b73c4.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
+      { name: "エネルギーエフェクト見た目", assetFile: "68167f2450dd7efbe86951b67eaa32c2.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
+      { name: "毒ガス見た目", assetFile: "f0d3617e737f41b4bcb655679bcc641d.svg", rotationCenterX: 106, rotationCenterY: 106 },
+      { name: "弱バリア見た目", assetFile: "6cdc82599c22da1ba4b524c588bcc425.svg", rotationCenterX: 101, rotationCenterY: 101 },
+      { name: "鉄球見た目", assetFile: "af3fe7123dd253533bb9059c73ed3c95.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
+      { name: "ネット見た目", assetFile: "d235759e3a8ccec1a4e5f7362979970b.svg", rotationCenterX: 105.7868, rotationCenterY: 105.7868 },
+      { name: ":エネルギーボール", assetFile: "814920b76404129040eff3b79d1c715e.svg", rotationCenterX: 14.115345183616398, rotationCenterY: 14.115340000000003 },
+      { name: "自キル", assetFile: "ad9573857bdcdc75758fd45056d85da6.svg", rotationCenterX: 23.25, rotationCenterY: 23.25 },
       { name: "チームキル", assetFile: "7592c484d829180fabd2b25d52cfb96a.svg", rotationCenterX: 23.25, rotationCenterY: 23.25 },
-      { name: "他キル", assetFile: "8c85d0d46b06f8b9e47808c9c99b65c7.svg", rotationCenterX: 23.25, rotationCenterY: 23.25 },
-      { name: "スキル発動", assetFile: "77883af21a214d9ededf1b96e52b8d0b.svg", rotationCenterX: 36.30348587036133, rotationCenterY: 36.30348587036133 },
-      { name: "重心付正三角形", assetFile: "cb4185f88a582beed43ac8960aa0f9ce.svg", rotationCenterX: 17.80769076923073, rotationCenterY: 20.401708076923114 },
-      { name: "帰還用ヘリコプター胴体", assetFile: "863361bb58a7ef637cf761b53d41adea.svg", rotationCenterX: 95.05491794554283, rotationCenterY: 25.526355000000024 },
-      { name: "帰還用ヘリコプター羽", assetFile: "9990a5da5a1f93c79e40e72c9b9624e1.svg", rotationCenterX: 62.01799228333155, rotationCenterY: 60.46927499999998 },
-      { name: "Report bell", assetFile: "0c19370d93b45d359b093dcc70b097ff.svg", rotationCenterX: 14.5, rotationCenterY: 17.16666666666663 },
-      { name: "Kill effect", assetFile: "96f394a35e61cb9a8078f4f8c4936b02.svg", rotationCenterX: 70.92554191489364, rotationCenterY: 15.844017094017119 },
-      { name: "狙撃センサー", assetFile: "4494d602078fe5ac579e43b12e891f30.svg", rotationCenterX: 55.75, rotationCenterY: 168.25 },
-      { name: "スキルゲージアイコン", assetFile: "bdceb83c2dc35ad8b77d8ac07c7d329f.svg", rotationCenterX: 5.604173425748996, rotationCenterY: 8.908004637087515 },
+      { name: "他キル", assetFile: "f02ab126e4b56c2339b55909dbb9677e.svg", rotationCenterX: 23.25, rotationCenterY: 23.25 },
+      { name: "スキル発動", assetFile: "1ba5594e180fbd1ccbe123fbfbfdd667.svg", rotationCenterX: 36.30348587036133, rotationCenterY: 36.30348587036133 },
+      { name: "重心付正三角形", assetFile: "d138488941b22c95f03f7a742f1fe91f.svg", rotationCenterX: 17.80769076923073, rotationCenterY: 20.401708076923114 },
+      { name: "帰還用ヘリコプター胴体", assetFile: "2496aa6c3fe430e34715c7c91506e181.svg", rotationCenterX: 95.05491794554283, rotationCenterY: 25.526355000000024 },
+      { name: "帰還用ヘリコプター羽", assetFile: "6e3ed74d7a825a6e09380b9d4a5092f2.svg", rotationCenterX: 62.01799228333155, rotationCenterY: 60.46927499999998 },
+      { name: "Report bell", assetFile: "0b701058dd3e23dfcccf604021e96e7e.svg", rotationCenterX: 14.5, rotationCenterY: 17.16666666666663 },
+      { name: "Kill effect", assetFile: "a124d6dbb74fb37dfde34fa9d9397eac.svg", rotationCenterX: 70.92554191489364, rotationCenterY: 15.844017094017119 },
+      { name: "狙撃センサー", assetFile: "1adaeef0dbad4e4ec0ce81e665aff3a6.svg", rotationCenterX: 55.75, rotationCenterY: 168.25 },
+      { name: "スキルゲージアイコン", assetFile: "e22da51578570615377d8b1bbb8ce5b2.svg", rotationCenterX: 5.604173425748996, rotationCenterY: 8.908004637087515 },
       { name: ":魔剣", assetFile: "19d3250ac7fe5984a69b8bac9de92094.svg", rotationCenterX: 11.585203953414151, rotationCenterY: 4.025565700697086 },
     ];
     this.loadCostumeImages();
     this.sounds = [
-      { name: "コイン", assetFile: "05eb8cce38b1e1449ade186a8e10c489.wav" },
-      { name: "テクタイト", assetFile: "a9cc64d36bbf56f761c68197351d68e4.wav" },
-      { name: "やられる", assetFile: "bcd300c69fdc64936c3c55eb90bca3c0.wav" },
-      { name: "復活", assetFile: "365672256c97fa7a24e9d154f101cbd7.wav" },
-      { name: "爆発", assetFile: "5f1f5f84028e548a1339c8981b52af71.wav" },
-      { name: "食らう", assetFile: "93d6d2b73d6779247a2eb6a5011deb8a.wav" },
-      { name: "シールド", assetFile: "2ac5bac411c5e9188ea18a37bc2cffca.wav" },
-      { name: "投げる", assetFile: "5609fa84640109e06fdc5b050c70f3a5.wav" },
-      { name: "ワープ", assetFile: "ca59bd66b9a2dd04c17bd3658227b194.wav" },
-      { name: "サブ回復", assetFile: "f177de53591bce5e0f43d3c66eb3b2c9.wav" },
-      { name: "倒す", assetFile: "39f57240772a731b293252916f63c4b2.wav" },
-      { name: "ピストル", assetFile: "bad0ef826c14929e1084ab008f6229c3.wav" },
-      { name: "アサルトライフル", assetFile: "9f13dfa15b0fc5a6c6410c214990582b.wav" },
-      { name: "マシンガン", assetFile: "f0a1b20fad9204165b455943d5b89faf.wav" },
-      { name: "スナイパーライフル", assetFile: "bba407b372a14c44d7ebe37e7a5c1bd2.wav" },
-      { name: "デストロイヤー", assetFile: "412d4e0a2723c4dd3e3eb357399a2ef7.wav" },
-      { name: "ロケットランチャー", assetFile: "153ccc1af27fa4da8656c5c20a93918c.wav" },
-      { name: "シールドキャノン", assetFile: "1474735ec8b358c73bb6e4f7051fe267.wav" },
-      { name: "シールドバッシュ", assetFile: "1fe2cffbf65abf5118aa176bd6ddaa78.wav" },
-      { name: "シールドファンネル", assetFile: "abe24476b09d2584a2a82cc94fcc222d.wav" },
-      { name: "ショットガン", assetFile: "236044ee90552efb2a433439dc22962f.wav" },
-      { name: "ロックオン", assetFile: "d9a269b9ba0a83817ee0d027b1c83948.wav" },
-      { name: "火炎放射器", assetFile: "d644002a1f5dd760194768a56b5d4c99.wav" },
-      { name: "バフ", assetFile: "cd16a3c1d3f80a53e4251b72d8fb515a.wav" },
-      { name: "投てき", assetFile: "718004b99351c21e4e0be6419f840213.wav" },
-      { name: "銛スナイパー", assetFile: "56810bf7311970a9a4db92255766f0be.wav" },
-      { name: "早打ち銃", assetFile: "ee71e135efe1ac2e3d7978962b0e031f.wav" },
-      { name: "迫撃砲", assetFile: "e8c28ed5ac4a2e7c4a12bef8fffcfded.wav" },
-      { name: "購入", assetFile: "d3d5c269f9e37590ac35c76640452f6d.wav" },
-      { name: "回復", assetFile: "88c767230588cfacd395d32a7f633994.wav" },
-      { name: "レーザー", assetFile: "3b97278872059e454b9f687952800376.wav" },
-      { name: "ミサイル", assetFile: "8d2b27abe3dd60e5d71132e4ecbbbf20.wav" },
-      { name: "ショットスナイパー", assetFile: "b69c68168a5f814245ee3ee1a33d4c52.wav" },
-      { name: "ページ移動", assetFile: "3a89da68f158134b2d8d9672d6345026.wav" },
-      { name: "コンバットライフル", assetFile: "626e36a481e1327f8580b6f071b36273.wav" },
-      { name: "セレクト", assetFile: "34573c1f70d1d62826c1eefde526d9fd.wav" },
-      { name: "CS-M", assetFile: "eb4db5875acaaeb78c7e215946c2b2c6.wav" },
-      { name: "狙撃センサー", assetFile: "d0ab963ea363c6a032bab102bc9cdd76.wav" },
-      { name: "重ヒット音", assetFile: "d62555f0390e0fd6615da150e06d21bc.wav" },
-      { name: "軽ヒット音", assetFile: "576e79476fa71386cccbb6752c87d2f7.wav" },
-      { name: "コンパクトサブマシンガン", assetFile: "2abae92132ef2986f086bfb99ea21f95.wav" },
-      { name: "ヘキサスコープカスタム", assetFile: "ed866d1febee62d2e028c9795de28c40.wav" },
-      { name: "FA-MAS", assetFile: "c59fa9a47122c614e543feb218057f02.wav" },
-      { name: "ヘビーアサルトライフル", assetFile: "223ceb3cf4d1e40e496f49188486c9fa.wav" },
-      { name: "セミオートライフル", assetFile: "8726d44564eb66422b1bb9a9f1a7e117.wav" },
-      { name: "ハンドガン", assetFile: "08baacf74b9ddff0c48ced52f83644f4.wav" },
-      { name: "バレットミニガン", assetFile: "5567c65bf0a46a3df9e220ab900f55cb.wav" },
-      { name: "ヘリコプター", assetFile: "28ea5ee8bd2da53ecbdf46998c4af6d1.wav" },
-      { name: "エンジンライフル", assetFile: "aad89f99ace81df994a9ed7cf43f7d68.wav" },
-      { name: "ウージー", assetFile: "b98cb60c956747a07bd44cfca09f8f0c.wav" },
-      { name: "ゼンマイ式ライフル", assetFile: "d960b00a73ee944e8a9d1241576a365f.wav" },
-      { name: "タクティカルショットガン", assetFile: "b4f8b4bbd23a3adaf5c4df635ab6f57d.wav" },
-      { name: "幻夢のハープ", assetFile: "aab3528f5a495860a918243e12a32e29.wav" },
-      { name: "空の魔導書", assetFile: "1028e04757a63b39cdc689dbd7a9eaa8.wav" },
-      { name: "マジックスティック", assetFile: "04243f6c5396942711044c6c9e93c2a1.wav" },
-      { name: "火縄銃", assetFile: "27d668c7b8f5c31490358f7d542b10d4.wav" },
-      { name: "スキル満タン", assetFile: "14a56b8ca2eb346d855817e5c1668bac.wav" },
-      { name: "スキル使用", assetFile: "dc2c19587331ae8077fe126c3dea81da.wav" },
-      { name: "ヒールウェーブ", assetFile: "9365856f46bdb9fc0e06d9e27fa65b11.wav" },
-      { name: "回復ヒット音", assetFile: "c1a66603b7751884a0220e1cfec89054.wav" },
-      { name: "破壊レーザー", assetFile: "6e52fc545d00f75c730416206d21f63a.wav" },
-      { name: "液晶パネル", assetFile: "6fcd835bc0a7b83947a54e7ce3392b04.wav" },
-      { name: "大地の杖", assetFile: "cea38b13d5c53fd7ccafec39328ea086.wav" },
-      { name: "魔法の水", assetFile: "f0974f8f2a6c2b333c0723284908be72.wav" },
-      { name: "自然の奇跡", assetFile: "7b7d143ebbc50b61bc9f665015e15b1c.wav" },
-      { name: "水晶玉", assetFile: "a5fe69f1e240ec6da8c72b5de166e97b.wav" },
-      { name: "バリア", assetFile: "917b71c31a6bc25dbb41008e49b88571.wav" },
-      { name: "戦車主砲", assetFile: "52f4bbe5d49028a5f03f8fc4d86a123e.wav" },
-      { name: "戦車重機関銃", assetFile: "32fe8730c1c0ffc944ff133c6c12fa92.wav" },
-      { name: "戦車発火弾", assetFile: "7dc94a30f68abe266b14734fd0e7775a.wav" },
-      { name: "走行", assetFile: "d31727a2238a60d2fb11f7e12ed14975.wav" },
-      { name: "テラァシューター", assetFile: "22df2f63f7d7df7178fcf9630707e923.wav" },
-      { name: "擲弾発射機", assetFile: "b7ca3eecbefeb7be36140f9598099443.wav" },
-      { name: "斬撃", assetFile: "dbf738d98d4ee8f693803f18c8e84f59.wav" },
-      { name: "設置", assetFile: "3d78eb44b3c268cbff9b55dd7223d3a7.wav" },
-      { name: "シャドウスナイパー", assetFile: "a317811765ecb167af776c8dc7dff2ff.wav" },
-      { name: "Pop", assetFile: "da819c36ddeee5a2a3adc081323c0711.wav" },
-      { name: "迫撃砲ロックオン", assetFile: "afa5096b7ff0fdfd493c56f5ac46aed5.wav" },
-      { name: "インベントリ切り替え", assetFile: "dd9e476450d39ece7af0777414c13cd7.wav" },
-      { name: "US-144", assetFile: "02472eee570e17c7046459c5044e16f8.wav" },
-      { name: "TM-016", assetFile: "f6f3fed0c3181defd748f43d65b6d92a.wav" },
-      { name: "JJ-100", assetFile: "37919820ac92dd52bac6ad6ff7c33705.wav" },
-      { name: "BS-000", assetFile: "54360bcf4722d7dd3b653c2a5e33c9bc.wav" },
-      { name: "BSガード", assetFile: "32144ea85f1a6ee29347df42484ba0c8.wav" },
-      { name: "スイカSMG", assetFile: "86bef2f7bda304080e9c1c157dac661f.wav" },
-      { name: "炎の魔導書", assetFile: "7eda676e4b1a34062b2bb542cfa28a3a.wav" },
-      { name: "ラピッドレーザー", assetFile: "7556b7b170b10b173b892c676ac5286b.wav" },
-      { name: "ラピッドレーザー発射", assetFile: "ed16bdd15ee97e82fc62616458f7f2d4.wav" },
-      { name: "エネルギー", assetFile: "f95bf1e0b72bcca5c5370af234971795.wav" },
-      { name: "スノーボールキャノン", assetFile: "e7cd4d6f5e6ece401924c2b8a30c6d63.wav" },
-      { name: "イオンバズーカ", assetFile: "c1cd499ada76eff981e3bb7fd3459d98.wav" },
-      { name: "インゴット", assetFile: "e63f37908abaadafc710aed08a1628ca.wav" },
-      { name: "ダークオーブ", assetFile: "9e5f75eb46fb6b72ea80083a44daa9a1.wav" },
-      { name: "ブースト", assetFile: "2fb648a0cd07fbef0a8819d8e3bae0d9.wav" },
-      { name: "ガード（小）", assetFile: "cd6f94b5c040697264437c0cf14a5ca1.wav" },
-      { name: "ガード（大）", assetFile: "84198587e2331e0ea1750ddf4222d877.wav" },
-      { name: "ガード破壊", assetFile: "2286f0f888553203c11ba378d93ea1c2.wav" },
-      { name: "反撃レーザー", assetFile: "8bbb466f057660b1ccabcf899c44837b.wav" },
-      { name: "クイックガード", assetFile: "43f0dae60d228bd617afba708b3d91d4.wav" },
-      { name: "ラージガード", assetFile: "18811d4486e881acfa1e5c6f1708b989.wav" },
-      { name: "サークルガード", assetFile: "8fc6c00aed66e80b2e0fb35d068ed563.wav" },
-      { name: "レーザーガード", assetFile: "aaa2b53c3261adf1a3196add632f7498.wav" },
-      { name: "ポイズンガード", assetFile: "cfe01ad48ebee14c42f3bb7b308a57b5.wav" },
-      { name: "ウォールガード", assetFile: "13f2064ee66d11c4996ba18b8f6f5784.wav" },
-      { name: "噴霧", assetFile: "cc0770d22f806814ab693575b5aada92.wav" },
-      { name: "ボールバズーカ", assetFile: "0f61f6d7ea15d6015aa701f39af3ef20.wav" },
-      { name: "レーザーキャノン", assetFile: "fb4b91e7ba6435b4e166667d2b6b6e6c.wav" },
-      { name: "AK-47", assetFile: "8f65fa165dfb959205d4338a1f93ed5a.wav" },
-      { name: "BP-080", assetFile: "2e57d35004d86e87e58e83455725524b.wav" },
-      { name: "BPレーザー", assetFile: "8aae8264a8440ecbbd4ef7fe65a20874.wav" },
-      { name: "アキュレートスナイパー", assetFile: "4912ab1042e85d17dd595528f841d473.wav" },
-      { name: "チャージ完了", assetFile: "a6e6fc72f8ae8041291a30933682b661.wav" },
-      { name: "チャージ中", assetFile: "37613abfa9192f6928021ff88984b2c1.wav" },
-      { name: "起動", assetFile: "2ade7b42da7b72543a5c2d62782ddd13.wav" },
-      { name: "招待", assetFile: "0bf59908f1bb1b945feca0669f19dbb1.wav" },
-      { name: "クイックチャット", assetFile: "d25a124ca8be7240b5133da60ce8962b.wav" },
-      { name: "ジェム破壊", assetFile: "14cc3a7be802dbb31d68119522114ce1.wav" },
+      { name: "コイン", assetFile: "65f288cceaea2acbefc24b6fcf26328c.wav" },
+      { name: "テクタイト", assetFile: "dbd2ab018683b851fca684d1b1300b08.wav" },
+      { name: "やられる", assetFile: "27a4ce867c2ed8d17aa61411838bd238.wav" },
+      { name: "復活", assetFile: "3d385bd20b113e45bb61ebd2f0265353.wav" },
+      { name: "爆発", assetFile: "b85d7878afadd41fde480f403df2118c.wav" },
+      { name: "食らう", assetFile: "f9d7c0281414d973eb610d451b5f0057.wav" },
+      { name: "シールド", assetFile: "635ae409e71a531266fe63acc4b4629f.wav" },
+      { name: "投げる", assetFile: "0a6413759b7af80b13e07460e252f117.wav" },
+      { name: "ワープ", assetFile: "7edfcb8723fa4a5c7fa75b34b019756c.wav" },
+      { name: "サブ回復", assetFile: "0f52dd6c15b191df05e0a7fadc536ffa.wav" },
+      { name: "倒す", assetFile: "0b8ed98175d929eae66ddd33fc818870.wav" },
+      { name: "ピストル", assetFile: "47e26cd0260d4e76cadadcd7b70dc532.wav" },
+      { name: "アサルトライフル", assetFile: "1b2135909c92401b97c5060be6509c9c.wav" },
+      { name: "マシンガン", assetFile: "b9a2e66191518d9cb48f3b3a019af998.wav" },
+      { name: "スナイパーライフル", assetFile: "b3037c156c2f4491e7dae1a4c6857b93.wav" },
+      { name: "デストロイヤー", assetFile: "892a5aac2fb072b3c6f87e52510a13e8.wav" },
+      { name: "ロケットランチャー", assetFile: "69dbc0c1f34cf667431807ff75f19ef7.wav" },
+      { name: "シールドキャノン", assetFile: "7a30e4a0b31216979855b8d0f6d09f88.wav" },
+      { name: "シールドバッシュ", assetFile: "571a3064e2f3e437683ed7385f6a33de.wav" },
+      { name: "シールドファンネル", assetFile: "9718910517afc41bcdea97ccf13043e1.wav" },
+      { name: "ショットガン", assetFile: "7b00f81c9bae12073bb4404e1a42cab7.wav" },
+      { name: "ロックオン", assetFile: "ea4adca7250b36fa19439e4626d0ebb9.wav" },
+      { name: "火炎放射器", assetFile: "b37ef9fd04d2c53c4fbb9103ee5e4f32.wav" },
+      { name: "バフ", assetFile: "bd0b008d0333fa780e214df904586806.wav" },
+      { name: "投てき", assetFile: "c759249042b0bf999134f70169995c81.wav" },
+      { name: "銛スナイパー", assetFile: "db9684e82b0ae960eba101cb0961f742.wav" },
+      { name: "早打ち銃", assetFile: "5f5e8c82bd83a8b9fd9edc32030cbd81.wav" },
+      { name: "迫撃砲", assetFile: "1a0664981cae1abcf8aa27d85bd7c19e.wav" },
+      { name: "購入", assetFile: "b05e2939fcd2f2fb2a5eee8402013191.wav" },
+      { name: "回復", assetFile: "ded43f9689c20dc131459c3d712b8b32.wav" },
+      { name: "レーザー", assetFile: "070bfe69d5c432239f5e2e1d5f805819.wav" },
+      { name: "ミサイル", assetFile: "bf6911c79a4d6788bdde9cceee2c821b.wav" },
+      { name: "ショットスナイパー", assetFile: "86e0f72b04028ed0c046420a84625b87.wav" },
+      { name: "ページ移動", assetFile: "6308239aaeffd4d5fc9f4ab3e142cead.wav" },
+      { name: "コンバットライフル", assetFile: "7783f507c49e24a211160df64b06f98f.wav" },
+      { name: "セレクト", assetFile: "5ae48addb1e7c317b2561171d52991aa.wav" },
+      { name: "CS-M", assetFile: "19e47401480dbd3b8448c086266422da.wav" },
+      { name: "狙撃センサー", assetFile: "10eed3b68e75c3b8655bbd3968e4a14f.wav" },
+      { name: "重ヒット音", assetFile: "20a40630e19e70105292e1e6dc699898.wav" },
+      { name: "軽ヒット音", assetFile: "d4f6cc1fdcbb15f1fd1c16c0499ffbeb.wav" },
+      { name: "コンパクトサブマシンガン", assetFile: "eb3e140654f0f7b49c44d4104c646887.wav" },
+      { name: "ヘキサスコープカスタム", assetFile: "86d3e5cd160a00dd51bc004c7cad7ab2.wav" },
+      { name: "FA-MAS", assetFile: "957b5a95c0be38df03f5cfa4d6aadef6.wav" },
+      { name: "ヘビーアサルトライフル", assetFile: "d8b67c8f4ed0d00b2fc45657a2b5bd4c.wav" },
+      { name: "セミオートライフル", assetFile: "58432fee3a5264dea1afbbfb87302205.wav" },
+      { name: "ハンドガン", assetFile: "20d04937eb66721702a0ae953626805e.wav" },
+      { name: "バレットミニガン", assetFile: "78565c1d8da80d94096909f61b7ea32a.wav" },
+      { name: "ヘリコプター", assetFile: "19389bc0a610c3bca91a7128d96c4c63.wav" },
+      { name: "エンジンライフル", assetFile: "3794ae6a1e1d262dcddd253b7b68461e.wav" },
+      { name: "ウージー", assetFile: "0f8b0a127b394293d4fbb5c16b9e26ac.wav" },
+      { name: "ゼンマイ式ライフル", assetFile: "30176f9fa0b6901814d390ccca0ac438.wav" },
+      { name: "タクティカルショットガン", assetFile: "5683133b5883eb14cf768d0825efc21c.wav" },
+      { name: "幻夢のハープ", assetFile: "13783ed69c5f2dfb13081e48edc3800c.wav" },
+      { name: "空の魔導書", assetFile: "2a6e25a998dae4630cd606ed233b2a8c.wav" },
+      { name: "マジックスティック", assetFile: "048920a5f1e35f158c988e31d49c2fd7.wav" },
+      { name: "火縄銃", assetFile: "02c6f12d025c8d8bbee094884e1bf185.wav" },
+      { name: "スキル満タン", assetFile: "e3f0b80290225024e439f82d7fe85d8d.wav" },
+      { name: "スキル使用", assetFile: "0466ff8af5dd1776f1476dda8225dfb9.wav" },
+      { name: "ヒールウェーブ", assetFile: "917790c687cf4d9c580bf87d95cb7c24.wav" },
+      { name: "回復ヒット音", assetFile: "568fa8eb57430cb7dc92bc739232cc6a.wav" },
+      { name: "破壊レーザー", assetFile: "0879bfff8b3506895e7f2b04c5118947.wav" },
+      { name: "液晶パネル", assetFile: "85820458c1b5f3faf025920dea3b594d.wav" },
+      { name: "大地の杖", assetFile: "24e321f33b545fd96893ea815b00d422.wav" },
+      { name: "魔法の水", assetFile: "018161ccf558ec81ae91ba0f4951a08b.wav" },
+      { name: "自然の奇跡", assetFile: "9d8f2b61ef8fd19e542a4e96f25fea2a.wav" },
+      { name: "水晶玉", assetFile: "0fcbe184b587bc7d79d16338e50fc42e.wav" },
+      { name: "バリア", assetFile: "1683f7cbb51c2c88634be9a2894c77a1.wav" },
+      { name: "戦車主砲", assetFile: "3673c3ade21222a7c21200520b749723.wav" },
+      { name: "戦車重機関銃", assetFile: "d96cd6f6017aaae3b24f002cc5423959.wav" },
+      { name: "戦車発火弾", assetFile: "48d5ef98bef922019c2b1eed70d960a9.wav" },
+      { name: "走行", assetFile: "206dc0e2c022d31ba8a1e01f26de32cf.wav" },
+      { name: "テラァシューター", assetFile: "878ea7b04f1184c99745cf532cc003b2.wav" },
+      { name: "擲弾発射機", assetFile: "98c10c75d5bd89c0c4a290a74ff7c725.wav" },
+      { name: "斬撃", assetFile: "94f459ac8ffe8df18d98e654607f29d9.wav" },
+      { name: "設置", assetFile: "afd0bd7e93aada351617f7a72ec93de2.wav" },
+      { name: "シャドウスナイパー", assetFile: "dec4b1fe551de631326ea7262c54dfc8.wav" },
+      { name: "Pop", assetFile: "78a4ee4e8b06f7125c97db72e82f5e42.wav" },
+      { name: "迫撃砲ロックオン", assetFile: "d4d1282f008d30e72e5c441b5b6861d1.wav" },
+      { name: "インベントリ切り替え", assetFile: "77317fc38b8f78f1799eca90ab2177ec.wav" },
+      { name: "US-144", assetFile: "a287e1b3df6554cb6d023922122ec9b3.wav" },
+      { name: "TM-016", assetFile: "19ba8e097698626d80927345497c1c39.wav" },
+      { name: "JJ-100", assetFile: "136232df8f387ae13c834ba7a90d557d.wav" },
+      { name: "BS-000", assetFile: "aad82248c2d04bf908238122380e3bf1.wav" },
+      { name: "BSガード", assetFile: "9fbc0a7d838bac7111907dcef2dca43e.wav" },
+      { name: "スイカSMG", assetFile: "40289e4beb2ff8a3085d8c3f3ccbe44c.wav" },
+      { name: "炎の魔導書", assetFile: "83c76d69829bf500ab1ab3f3eb7df740.wav" },
+      { name: "ラピッドレーザー", assetFile: "abaa23adb653f72c577ef31aebbaf7c1.wav" },
+      { name: "ラピッドレーザー発射", assetFile: "17e27156be44cf6693d5d4dc416dfc5f.wav" },
+      { name: "エネルギー", assetFile: "27159330580522b1c00afec254c0aa05.wav" },
+      { name: "スノーボールキャノン", assetFile: "265b125d0ac7625a96e8180f3931fc94.wav" },
+      { name: "イオンバズーカ", assetFile: "f4f05f10e42ef24c5a6114c86be004a6.wav" },
+      { name: "インゴット", assetFile: "a0e90b6d04862136acdb307967819711.wav" },
+      { name: "ダークオーブ", assetFile: "e5e69e7711369d553017b261d10e8a21.wav" },
+      { name: "ブースト", assetFile: "1f677c90defb2dac32537b31704c9f29.wav" },
+      { name: "ガード（小）", assetFile: "bd991e670d9314521cd068806aacef9b.wav" },
+      { name: "ガード（大）", assetFile: "f1c45bdf72daec311d469d3dbe75f5a1.wav" },
+      { name: "ガード破壊", assetFile: "ff23decf7b0de671001454ed5c4c27e0.wav" },
+      { name: "反撃レーザー", assetFile: "a88413f5ae969b0a85fc11bbb50db6a7.wav" },
+      { name: "クイックガード", assetFile: "41d34f6d307def7f6a10efa21e9829ef.wav" },
+      { name: "ラージガード", assetFile: "ad03b7f74eb3453a3f1189ee236b5433.wav" },
+      { name: "サークルガード", assetFile: "3d40e040d360c1f187d33ef85d6efad7.wav" },
+      { name: "レーザーガード", assetFile: "67a71970e9532b776dae48c5d2f694cf.wav" },
+      { name: "ポイズンガード", assetFile: "f843ebd243221f86b4a6468fd5b03375.wav" },
+      { name: "ウォールガード", assetFile: "0cbe28306dedf3b3e024a4ff3ede8e17.wav" },
+      { name: "噴霧", assetFile: "3275f2dca423a8911b96f8b9bf94eb26.wav" },
+      { name: "ボールバズーカ", assetFile: "86f425213c91421633c1830621429de1.wav" },
+      { name: "レーザーキャノン", assetFile: "700e7cb01ca819fab5baf6a3ad50d867.wav" },
+      { name: "AK-47", assetFile: "6e054c64e6d9123c10e90e800d4e6d9b.wav" },
+      { name: "BP-080", assetFile: "620c397a21370bf1ffc65721a29f84ad.wav" },
+      { name: "BPレーザー", assetFile: "80efc54a3083ad318f870e1b4e7c007a.wav" },
+      { name: "アキュレートスナイパー", assetFile: "018d5abde9a09653b2f25667588d0c0c.wav" },
+      { name: "チャージ完了", assetFile: "ca5eef450749e5d17ca44e9bbf99d660.wav" },
+      { name: "チャージ中", assetFile: "86a19231efe401389c95e96209a27017.wav" },
+      { name: "起動", assetFile: "0c5509fe65e236eece3c4866b70f9dcc.wav" },
+      { name: "招待", assetFile: "edf0e0878677104c978aac619e9589e9.wav" },
+      { name: "クイックチャット", assetFile: "f3ea94f779760e8ae3413d42751bd52b.wav" },
+      { name: "ジェム破壊", assetFile: "9029c7a2f795011172e3af421b4e4aa9.wav" },
     ];
     this.x = 0;
     this.y = 25;
@@ -1420,8 +1400,9 @@ export class Pen_All extends Sprite {
   registerHats(): void {
     this.rt.registerHat(this, "flag", () => this.script1());
     this.rt.registerHat(this, "flag", () => this.script2());
-    this.rt.registerHat(this, "key:up arrow", () => this.script4());
-    this.rt.registerHat(this, "key:down arrow", () => this.script5());
+    this.rt.registerHat(this, "key:up arrow", () => this.script3());
+    this.rt.registerHat(this, "key:down arrow", () => this.script4());
+    this.rt.registerHat(this, "flag", () => this.script5());
     this.rt.registerHat(this, "flag", () => this.script6());
     this.rt.registerHat(this, "flag", () => this.script7());
     this.rt.registerHat(this, "flag", () => this.script8());
@@ -1432,7 +1413,6 @@ export class Pen_All extends Sprite {
     this.rt.registerHat(this, "flag", () => this.script13());
     this.rt.registerHat(this, "flag", () => this.script14());
     this.rt.registerHat(this, "flag", () => this.script15());
-    this.rt.registerHat(this, "flag", () => this.script16());
   }
 
   // hat: event_whenflagclicked (flag)
@@ -1451,8 +1431,6 @@ export class Pen_All extends Sprite {
   *script2(): ScriptGen {
       this.rt.penLayer.clear();
       yield* this.Set_val();
-      if (B(false)) {
-      }
       if (B(equals(this.Temp2, "0"))) {
         G.ID = "0";
         this.Temp1 = "0";
@@ -1508,12 +1486,8 @@ export class Pen_All extends Sprite {
       }
   }
 
-  // hat: data_setvariableto
-  *script3(): ScriptGen {
-  }
-
   // hat: event_whenkeypressed (key:up arrow)
-  *script4(): ScriptGen {
+  *script3(): ScriptGen {
       if (B((!B(this.rt.keyIsPressed(S("up arrow")))))) {
         this.Mouse_wheel = "1";
       }
@@ -1521,7 +1495,7 @@ export class Pen_All extends Sprite {
   }
 
   // hat: event_whenkeypressed (key:down arrow)
-  *script5(): ScriptGen {
+  *script4(): ScriptGen {
       if (B((!B(this.rt.keyIsPressed(S("down arrow")))))) {
         this.Mouse_wheel = "-1";
       }
@@ -1529,7 +1503,7 @@ export class Pen_All extends Sprite {
   }
 
   // hat: event_whenflagclicked (flag)
-  *script6(): ScriptGen {
+  *script5(): ScriptGen {
       G.FPS = "30";
       const _cnt4 = Math.max(0, Math.floor(N(3)));
       for (let _rep4 = 0; _rep4 < _cnt4; _rep4++) {
@@ -1570,7 +1544,7 @@ export class Pen_All extends Sprite {
   }
 
   // hat: event_whenflagclicked (flag)
-  *script7(): ScriptGen {
+  *script6(): ScriptGen {
       this.FPS_counter = "0";
       while (true) {
         this.FPS_counter = N(this.FPS_counter) + N(1);
@@ -1579,7 +1553,7 @@ export class Pen_All extends Sprite {
   }
 
   // hat: event_whenflagclicked (flag)
-  *script8(): ScriptGen {
+  *script7(): ScriptGen {
       while (true) {
         G.DPS = Math.round(N((N(this.DPS_counter) / N(3))));
         this.DPS_counter = "0";
@@ -1589,7 +1563,7 @@ export class Pen_All extends Sprite {
   }
 
   // hat: event_whenflagclicked (flag)
-  *script9(): ScriptGen {
+  *script8(): ScriptGen {
       G.Scoping = "0";
       while (true) {
         if (B((B(this.rt.keyIsPressed(S("space"))) || B(equals(G.Mobile_2.item(10), "1"))))) {
@@ -1608,7 +1582,7 @@ export class Pen_All extends Sprite {
   }
 
   // hat: event_whenflagclicked (flag)
-  *script10(): ScriptGen {
+  *script9(): ScriptGen {
       G.Lag_cutter = "0";
       while (true) {
         if (B((B(this.rt.keyIsPressed(S("p"))) || B(equals(G.Mobile_2.item(16), "1"))))) {
@@ -1625,7 +1599,7 @@ export class Pen_All extends Sprite {
   }
 
   // hat: event_whenflagclicked (flag)
-  *script11(): ScriptGen {
+  *script10(): ScriptGen {
       this.F_key = "0";
       while (true) {
         if (B((B((B(this.rt.keyIsPressed(S("f"))) || B(this.rt.keyIsPressed(S("0"))))) || B(equals(G.Mobile_2.item(11), "1"))))) {
@@ -1638,7 +1612,7 @@ export class Pen_All extends Sprite {
   }
 
   // hat: event_whenflagclicked (flag)
-  *script12(): ScriptGen {
+  *script11(): ScriptGen {
       G.Object_trigger = "0000000";
       while (true) {
         if (B((!B(equals(G.Object_trigger, "0000000"))))) {
@@ -1650,7 +1624,7 @@ export class Pen_All extends Sprite {
   }
 
   // hat: event_whenflagclicked (flag)
-  *script13(): ScriptGen {
+  *script12(): ScriptGen {
       G.Dummy_damage = "0";
       while (true) {
         yield* this.Reset_dummy_damage(G.Dummy_damage);
@@ -1659,7 +1633,7 @@ export class Pen_All extends Sprite {
   }
 
   // hat: event_whenflagclicked (flag)
-  *script14(): ScriptGen {
+  *script13(): ScriptGen {
       this.Quick_chat.deleteAll();
       this.Quick_chat.add("13");
       this.Quick_chat.add("14");
@@ -1688,19 +1662,19 @@ export class Pen_All extends Sprite {
           for (let _rep5 = 0; _rep5 < _cnt5; _rep5++) {
             if (B((!B(this.Quick_chat.contains(this.Chat))))) {
               if (B((B(this.rt.keyIsPressed(S("z"))) || B(equals(G.Mobile_2.item(17), "1"))))) {
-                this.rt.soundPlay("d25a124ca8be7240b5133da60ce8962b.wav");
+                this.rt.soundPlay("f3ea94f779760e8ae3413d42751bd52b.wav");
                 this.Quick_chat.replace(1, this.Chat);
               }
               if (B((B(this.rt.keyIsPressed(S("x"))) || B(equals(G.Mobile_2.item(18), "1"))))) {
-                this.rt.soundPlay("d25a124ca8be7240b5133da60ce8962b.wav");
+                this.rt.soundPlay("f3ea94f779760e8ae3413d42751bd52b.wav");
                 this.Quick_chat.replace(2, this.Chat);
               }
               if (B((B(this.rt.keyIsPressed(S("c"))) || B(equals(G.Mobile_2.item(19), "1"))))) {
-                this.rt.soundPlay("d25a124ca8be7240b5133da60ce8962b.wav");
+                this.rt.soundPlay("f3ea94f779760e8ae3413d42751bd52b.wav");
                 this.Quick_chat.replace(3, this.Chat);
               }
               if (B((B(this.rt.keyIsPressed(S("v"))) || B(equals(G.Mobile_2.item(20), "1"))))) {
-                this.rt.soundPlay("d25a124ca8be7240b5133da60ce8962b.wav");
+                this.rt.soundPlay("f3ea94f779760e8ae3413d42751bd52b.wav");
                 this.Quick_chat.replace(4, this.Chat);
               }
             }
@@ -1726,7 +1700,7 @@ export class Pen_All extends Sprite {
   }
 
   // hat: event_whenflagclicked (flag)
-  *script15(): ScriptGen {
+  *script14(): ScriptGen {
       while (true) {
         yield* this.Reset_val("Sniping player", "1", G.Menu.item(90));
         if (!this.rt.warpActive || this.rt.warpBudgetExceeded()) yield;
@@ -1734,7 +1708,7 @@ export class Pen_All extends Sprite {
   }
 
   // hat: event_whenflagclicked (flag)
-  *script16(): ScriptGen {
+  *script15(): ScriptGen {
       while (true) {
         yield* this.Reset_val("Team", "2", (N(G.Team.contains((S("1") + S(G.Team_ID)))) - N(0)));
         if (!this.rt.warpActive || this.rt.warpBudgetExceeded()) yield;
@@ -1742,7 +1716,7 @@ export class Pen_All extends Sprite {
   }
 
   // hat: control_if
-  *script17(): ScriptGen {
+  *script16(): ScriptGen {
   }
 
   // procedure: "Draw text %s %s %s %s"
@@ -1879,7 +1853,7 @@ export class Pen_All extends Sprite {
         if (B((compare("0", G.Menu.item(15)) < 0))) {
           yield* this.CSM_menu("15", "-1", "C", "0");
           if (B((compare(G.Menu.item(15), "0.1") < 0))) {
-            this.rt.soundPlay("88c767230588cfacd395d32a7f633994.wav");
+            this.rt.soundPlay("ded43f9689c20dc131459c3d712b8b32.wav");
             yield* this.Respawn();
           }
           if (B((compare(G.Menu.item(15), "135") < 0))) {
@@ -1914,9 +1888,6 @@ export class Pen_All extends Sprite {
             if (B((compare(G.Health_timer, "300") < 0))) {
               if (B(equals(G.Character_name, "Shield Pico"))) {
                 G.Shield = N(G.Shield) + N((N(-0.5) * N((N(this.a) * N(G.FPS_temp)))));
-                if (B((compare((N(G.Max_health) / N(4)), G.Shield) < 0))) {
-                  G.Shield = (N(G.Max_health) / N(4));
-                }
               }
             }
             if (B((compare("0", G.Health_timer) < 0))) {
@@ -1929,9 +1900,6 @@ export class Pen_All extends Sprite {
                 if (B(equals(G.Character_name, "Sacred Tera"))) {
                   if (B((compare((N(G.Character_2.item((N(G.Character) + N(8)))) * N(40)), G.Health_timer) < 0))) {
                     G.Health_timer = N(G.Health_timer) + N((N(0.1) * N((N(this.a) * N(G.FPS_temp)))));
-                    if (B((compare(G.Health_timer, (N(G.Character_2.item((N(G.Character) + N(8)))) * N(40))) < 0))) {
-                      G.Health_timer = (N(G.Character_2.item((N(G.Character) + N(8)))) * N(40));
-                    }
                   }
                 }
                 this.a = (N((N(-0.2) * N(this.a))) * N(G.FPS_temp));
@@ -2045,9 +2013,6 @@ export class Pen_All extends Sprite {
               if (B(equals(mod(this.Frame_cutter, (N(50) + N((N((compare("45", G.FPS) < 0)) * N(50))))), "0"))) {
                 G.Shield = N(G.Shield) + N(4);
               }
-              if (B((compare((N(G.Max_health) / N(4)), G.Shield) < 0))) {
-                G.Shield = (N(G.Max_health) / N(4));
-              }
             } else {
               if (B((!B((B(S(G.Inventory_2.item((N(G.Inventory) + N(2)))).toLowerCase().includes(S("サブ").toLowerCase())) || B(equals(G.Inventory_2.item((N(G.Inventory) + N(1))), ""))))))) {
                 G.Speed = (N(G.Speed) * N(0.7));
@@ -2108,7 +2073,7 @@ export class Pen_All extends Sprite {
           if (B((compare("0.5", this.a) < 0))) {
             yield* this.Sound("10");
             if (B(equals(G.Inventory_2.item(2), "戦車"))) {
-              this.rt.soundPlay("d31727a2238a60d2fb11f7e12ed14975.wav");
+              this.rt.soundPlay("206dc0e2c022d31ba8a1e01f26de32cf.wav");
             }
           }
           if (B((B((compare("0.5", this.a) < 0)) || B((compare("0.5", (N(mathop("abs", (N(this.rt.mouse.x) - N(G.Menu.item(54))))) + N(mathop("abs", (N(this.rt.mouse.y) - N(G.Menu.item(55))))))) < 0))))) {
@@ -2392,22 +2357,26 @@ export class Pen_All extends Sprite {
               }
               if (B((!B(equals(G.Buff.item((N(this.c) + N(4))), "0"))))) {
                 if (B((B((compare(G.Buff_Debuff.item(this.a), "1") < 0)) || B((compare("0", (N(mathop("floor", (N(this.b) / N(30)))) - N(mathop("floor", (N(G.Buff_Debuff.item(this.a)) / N(30)))))) < 0))))) {
-                  if (B((compare("0", G.Buff.item((N(this.c) + N(4)))) < 0))) {
+                  this.d_2 = G.Buff.item((N(this.c) + N(4)));
+                  if (B((compare("0", this.d_2) < 0))) {
                     G.Menu.replace(6, "2");
-                    G.Health = N(G.Health) + N(G.Buff.item((N(this.c) + N(4))));
+                    G.Health = N(G.Health) + N(this.d_2);
                     if (B((compare(G.Max_health, G.Health) < 0))) {
                       G.Health = G.Max_health;
                     }
                   } else {
                     G.Menu.replace(6, "1");
-                    if (B((compare("0", G.Health) < 0))) {
-                      G.Health = N(G.Health) + N(G.Buff.item((N(this.c) + N(4))));
+                    if (B((compare("1", G.Health) < 0))) {
+                      G.Health = N(G.Health) + N(this.d_2);
                       if (B((compare(G.Health, "1") < 0))) {
                         G.Health = "1";
                       }
                     }
                   }
-                  G.Menu.replace(7, "100");
+                  G.Menu.replace(7, (N(10) * N(mathop("abs", this.d_2))));
+                  if (B((compare("100", G.Menu.item(7)) < 0))) {
+                    G.Menu.replace(7, "100");
+                  }
                   G.Menu.replace(8, "5");
                 }
               }
@@ -2693,7 +2662,7 @@ export class Pen_All extends Sprite {
           yield* this.Draw_ship();
           yield* this.Damage_effect();
           yield* this.Pen_mode();
-          if (B((B(equals(G.Character_2.item((N(G.Character) + N(1))), "Golden Bot")) && B((B((!B(equals(G.Sniping_player, "0000")))) && B((compare("400", G.X) < 0))))))) {
+          if (B((B(equals(G.Character_name, "Golden Bot")) && B((B((!B(equals(G.Sniping_player, "0000")))) && B((compare("400", G.X) < 0))))))) {
             this.a = mod(Math.round(N((N(this.rt.timer()) * N(10)))), 8);
             if (B((compare(this.a, "4") < 0))) {
               this.gotoXY(0, 0);
@@ -2702,7 +2671,7 @@ export class Pen_All extends Sprite {
               this.size = N(100);
               this.stamp();
               if (B(equals(G.Menu.item(47), "0"))) {
-                this.rt.soundPlay("d0ab963ea363c6a032bab102bc9cdd76.wav");
+                this.rt.soundPlay("10eed3b68e75c3b8655bbd3968e4a14f.wav");
               }
               G.Menu.replace(47, "1");
             } else {
@@ -3146,7 +3115,7 @@ export class Pen_All extends Sprite {
         if (B((!B(equals(this.Drag_touch, ""))))) {
           if (B(equals(this.Mouse_touch, "Inventory weapon"))) {
             if (B((!B(equals(this.Drag_x, ""))))) {
-              this.rt.soundPlay("dd9e476450d39ece7af0777414c13cd7.wav");
+              this.rt.soundPlay("77317fc38b8f78f1799eca90ab2177ec.wav");
               if (B(equals(this.Drag_touch, "Inventory weapon"))) {
                 if (B((!B(equals(G.Inventory_2.item(this.Touch), ""))))) {
                   yield* this.Set_inventory__T1__T2__T3((N(this.Drag_y) - N(1)), G.Inventory_2.item(this.Touch));
@@ -3190,7 +3159,7 @@ export class Pen_All extends Sprite {
       }
       if (B((B((B(equals(this.Clicking, "1")) && B(equals(this.Mouse_touch, "First UI next")))) || B((compare("0", mathop("abs", this.Mouse_wheel)) < 0))))) {
         if (B((compare(G.Menu.item(50), "2") < 0))) {
-          this.rt.soundPlay("3a89da68f158134b2d8d9672d6345026.wav");
+          this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
           G.Menu.replace(50, (N(G.Menu.item(50)) + N(1)));
           if (B(equals(G.Menu.item(50), "2"))) {
             if (B((B((compare(this.Starter.item((N(this.Starter.length) - N(1))), "4") < 0)) && B((compare(this.Starter.item("last"), (N(this.Starter.itemNum("")) + N(4))) < 0))))) {
@@ -3232,7 +3201,7 @@ export class Pen_All extends Sprite {
         } else {
           if (B(equals(this.Mouse_touch, "Spawn area"))) {
             if (B((compare(G.Menu.item(92), "0") < 0))) {
-              this.rt.soundPlay("ca59bd66b9a2dd04c17bd3658227b194.wav");
+              this.rt.soundPlay("7edfcb8723fa4a5c7fa75b34b019756c.wav");
               this.rt.broadcast(S("Warp"));
               G.X = G.Menu.item(3);
               G.Y = G.Menu.item(4);
@@ -3251,12 +3220,12 @@ export class Pen_All extends Sprite {
           }
           if (B(equals(this.Mouse_touch, "Turret shot"))) {
             if (B(equals(G.Object_trigger, "0000000"))) {
-              this.rt.soundPlay("afa5096b7ff0fdfd493c56f5ac46aed5.wav");
+              this.rt.soundPlay("d4d1282f008d30e72e5c441b5b6861d1.wav");
               G.Object_trigger = this.Touch;
             }
           }
           if (B(S(this.Mouse_touch).toLowerCase().includes(S("Inventory mode").toLowerCase()))) {
-            this.rt.soundPlay("34573c1f70d1d62826c1eefde526d9fd.wav");
+            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
             G.Shield = "0";
             G.Health_timer = "0";
             this.a = letterOf(this.Mouse_touch, S(this.Mouse_touch).length);
@@ -3277,12 +3246,12 @@ export class Pen_All extends Sprite {
           }
           if (B(equals(this.Mouse_touch, "Player profile"))) {
             if (B(equals(G.Menu.item(19), "0"))) {
-              this.rt.soundPlay("3a89da68f158134b2d8d9672d6345026.wav");
+              this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
               G.Menu.replace(19, this.Touch);
             }
           }
           if (B(equals(this.Mouse_touch, "Close profile"))) {
-            this.rt.soundPlay("3a89da68f158134b2d8d9672d6345026.wav");
+            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
             G.Menu.replace(19, "0");
           }
           if (B(equals(this.Mouse_touch, "Mobile stick"))) {
@@ -3297,7 +3266,7 @@ export class Pen_All extends Sprite {
             }
           }
           if (B(equals(this.Mouse_touch, "Mobile on/off"))) {
-            this.rt.soundPlay("34573c1f70d1d62826c1eefde526d9fd.wav");
+            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
             if (B(equals(G.Mobile, "0"))) {
               G.Mobile = "1";
             } else {
@@ -3305,7 +3274,7 @@ export class Pen_All extends Sprite {
             }
           }
           if (B(equals(this.Mouse_touch, "Chat menu"))) {
-            this.rt.soundPlay("3a89da68f158134b2d8d9672d6345026.wav");
+            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
             G.Menu.replace(63, (N(this.Touch) - N(1)));
             G.Menu.replace(91, "0");
           }
@@ -3314,7 +3283,7 @@ export class Pen_All extends Sprite {
             this.Chat = (S(G.Menu.item(63)) + S(this.Touch));
           }
           if (B(equals(this.Mouse_touch, "Chat page"))) {
-            this.rt.soundPlay("3a89da68f158134b2d8d9672d6345026.wav");
+            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
             if (B(equals(G.Menu.item(91), "0"))) {
               G.Menu.replace(91, "1");
             } else {
@@ -3329,7 +3298,7 @@ export class Pen_All extends Sprite {
             }
           }
           if (B(equals(this.Mouse_touch, "Pet page right"))) {
-            this.rt.soundPlay("3a89da68f158134b2d8d9672d6345026.wav");
+            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
             if (B((compare(G.Menu.item(25), (N(G.Menu.item(88)) - N(1))) < 0))) {
               G.Menu.replace(25, (N(G.Menu.item(25)) + N(1)));
               if (B((B((!B(equals(G.Menu.item(89), "0")))) && B(equals((N(G.Menu.item(25)) + N(1)), G.Menu.item(88)))))) {
@@ -3340,7 +3309,7 @@ export class Pen_All extends Sprite {
             }
           }
           if (B(equals(this.Mouse_touch, "Pet page left"))) {
-            this.rt.soundPlay("3a89da68f158134b2d8d9672d6345026.wav");
+            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
             if (B((compare("0", G.Menu.item(25)) < 0))) {
               if (B((B((!B(equals(G.Menu.item(89), "0")))) && B(equals(G.Menu.item(25), G.Menu.item(89)))))) {
                 G.Menu.replace(25, (N(G.Menu.item(88)) - N(2)));
@@ -3356,38 +3325,38 @@ export class Pen_All extends Sprite {
             }
           }
           if (B(equals(this.Mouse_touch, "Pet page button"))) {
-            this.rt.soundPlay("3a89da68f158134b2d8d9672d6345026.wav");
+            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
             G.Menu.replace(25, this.Touch);
           }
           if (B(equals(this.Mouse_touch, "Pet buy"))) {
-            this.rt.soundPlay("d3d5c269f9e37590ac35c76640452f6d.wav");
+            this.rt.soundPlay("b05e2939fcd2f2fb2a5eee8402013191.wav");
             G.Money = N(G.Money) + N((N(0) - N(G.Pet_data.item((N((N(G.Menu.item(25)) * N(10))) + N(2))))));
             G.Pet_data.replace((N((N(G.Menu.item(25)) * N(10))) + N(3)), "1");
           }
           if (B(equals(this.Mouse_touch, "Pet remove"))) {
-            this.rt.soundPlay("34573c1f70d1d62826c1eefde526d9fd.wav");
+            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
             G.Select_pet = "-1";
           }
           if (B(equals(this.Mouse_touch, "Pet set"))) {
-            this.rt.soundPlay("34573c1f70d1d62826c1eefde526d9fd.wav");
+            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
             G.Select_pet = G.Menu.item(25);
           }
           if (B(equals(this.Mouse_touch, "Computer right"))) {
-            this.rt.soundPlay("3a89da68f158134b2d8d9672d6345026.wav");
+            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
             G.Menu.replace(96, (N(G.Menu.item(96)) + N(1)));
             if (B((compare("4", G.Menu.item(96)) < 0))) {
               G.Menu.replace(96, "0");
             }
           }
           if (B(equals(this.Mouse_touch, "Computer left"))) {
-            this.rt.soundPlay("3a89da68f158134b2d8d9672d6345026.wav");
+            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
             G.Menu.replace(96, (N(G.Menu.item(96)) - N(1)));
             if (B((compare(G.Menu.item(96), "0") < 0))) {
               G.Menu.replace(96, "4");
             }
           }
           if (B(equals(this.Mouse_touch, "First UI weapon"))) {
-            this.rt.soundPlay("34573c1f70d1d62826c1eefde526d9fd.wav");
+            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
             if (B((compare(this.Touch, this.Starter.itemNum("")) < 0))) {
               this.Starter.replace((N(this.Starter.length) - N(1)), this.Touch);
             } else {
@@ -3395,11 +3364,11 @@ export class Pen_All extends Sprite {
             }
           }
           if (B(equals(this.Mouse_touch, "Character info start"))) {
-            this.rt.soundPlay("3a89da68f158134b2d8d9672d6345026.wav");
+            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
             G.Menu.replace(76, "1");
           }
           if (B(equals(this.Mouse_touch, "Character info"))) {
-            this.rt.soundPlay("3a89da68f158134b2d8d9672d6345026.wav");
+            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
             if (B((compare("0", this.rt.mouse.x) < 0))) {
               G.Menu.replace(76, (N(G.Menu.item(76)) + N(1)));
             } else {
@@ -3413,7 +3382,7 @@ export class Pen_All extends Sprite {
             }
           }
           if (B(equals(this.Mouse_touch, "Character change page"))) {
-            this.rt.soundPlay("3a89da68f158134b2d8d9672d6345026.wav");
+            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
             if (B(equals(G.Menu.item(25), "1"))) {
               G.Menu.replace(25, "2");
             } else {
@@ -3421,7 +3390,7 @@ export class Pen_All extends Sprite {
             }
           }
           if (B(equals(this.Mouse_touch, "Character special skin"))) {
-            this.rt.soundPlay("34573c1f70d1d62826c1eefde526d9fd.wav");
+            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
             if (B(equals(G.Special_skin, "0"))) {
               G.Special_skin = "1";
             } else {
@@ -3429,7 +3398,7 @@ export class Pen_All extends Sprite {
             }
           }
           if (B(equals(this.Mouse_touch, "Character set"))) {
-            this.rt.soundPlay("34573c1f70d1d62826c1eefde526d9fd.wav");
+            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
             G.Character = (N((N(this.Touch) / N(10))) * N(15));
             G.Special_skin = "0";
             G.Shield = "0";
@@ -3443,7 +3412,7 @@ export class Pen_All extends Sprite {
                 this.Temp1 = (N(G.Money) + N(1));
               }
               if (B((compare(this.Touch, this.Temp1) < 0))) {
-                this.rt.soundPlay("d3d5c269f9e37590ac35c76640452f6d.wav");
+                this.rt.soundPlay("b05e2939fcd2f2fb2a5eee8402013191.wav");
                 if (B(equals(G.Menu.item(19), "6"))) {
                   G.Tektite = N(G.Tektite) + N((N(0) - N(this.Touch)));
                 } else {
@@ -3456,7 +3425,7 @@ export class Pen_All extends Sprite {
             }
           }
           if (B(equals(this.Mouse_touch, "Shop set"))) {
-            this.rt.soundPlay("34573c1f70d1d62826c1eefde526d9fd.wav");
+            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
             this.a = G.Shop_menu.item(G.Menu.item(26));
             if (B(G.Inventory_2.contains(this.a))) {
               this.a = G.Inventory_2.itemNum(this.a);
@@ -3476,11 +3445,11 @@ export class Pen_All extends Sprite {
             G.Menu.replace(34, G.Menu.item(28));
           }
           if (B(equals(this.Mouse_touch, "Shop weapon"))) {
-            this.rt.soundPlay("34573c1f70d1d62826c1eefde526d9fd.wav");
+            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
             G.Menu.replace(26, this.Touch);
           }
           if (B(equals(this.Mouse_touch, "Shop page button"))) {
-            this.rt.soundPlay("3a89da68f158134b2d8d9672d6345026.wav");
+            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
             G.Menu.replace(25, this.Touch);
             if (B(equals(G.Menu.item(19), "1"))) {
               this.a = "0";
@@ -3515,7 +3484,7 @@ export class Pen_All extends Sprite {
             G.Menu.replace(28, "0");
           }
           if (B((B(equals(this.Mouse_touch, "Shop page right")) || B(equals(this.Mouse_touch, "Shop page left"))))) {
-            this.rt.soundPlay("3a89da68f158134b2d8d9672d6345026.wav");
+            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
             if (B(equals(this.Mouse_touch, "Shop page right"))) {
               G.Menu.replace(25, (N(G.Menu.item(25)) + N(1)));
             } else {
@@ -3572,7 +3541,7 @@ export class Pen_All extends Sprite {
             G.Menu.replace(28, "0");
           }
           if (B(equals(this.Mouse_touch, "Turn on team skill"))) {
-            this.rt.soundPlay("6fcd835bc0a7b83947a54e7ce3392b04.wav");
+            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
             if (B(equals(this.Touch, "1"))) {
               if (B(equals(mod(G.Team_menu, 2), "0"))) {
                 G.Team_menu = "2";
@@ -3588,7 +3557,7 @@ export class Pen_All extends Sprite {
             }
           }
           if (B(equals(this.Mouse_touch, "Turn off team skill"))) {
-            this.rt.soundPlay("6fcd835bc0a7b83947a54e7ce3392b04.wav");
+            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
             if (B(equals(this.Touch, "1"))) {
               if (B(equals(mod(G.Team_menu, 2), "0"))) {
                 G.Team_menu = "0";
@@ -3604,7 +3573,7 @@ export class Pen_All extends Sprite {
             }
           }
           if (B(equals(this.Mouse_touch, "Change team type"))) {
-            this.rt.soundPlay("6fcd835bc0a7b83947a54e7ce3392b04.wav");
+            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
             if (B(equals(this.Touch, "1"))) {
               if (B((compare(G.Team_menu, "2") < 0))) {
                 if (B(equals(mod(G.Team_menu, 2), "0"))) {
@@ -3636,15 +3605,15 @@ export class Pen_All extends Sprite {
             }
           }
           if (B((B(equals(this.Mouse_touch, "About team")) || B(equals(this.Mouse_touch, "Change color"))))) {
-            this.rt.soundPlay("6fcd835bc0a7b83947a54e7ce3392b04.wav");
+            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
             G.Menu.replace(40, this.Touch);
           }
           if (B(equals(this.Mouse_touch, "Back team"))) {
-            this.rt.soundPlay("6fcd835bc0a7b83947a54e7ce3392b04.wav");
+            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
             G.Menu.replace(40, "0");
           }
           if (B(equals(this.Mouse_touch, "Make team"))) {
-            this.rt.soundPlay("6fcd835bc0a7b83947a54e7ce3392b04.wav");
+            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
             G.Team_color = G.Menu.item(40);
             G.Team_menu = G.Menu.item(42);
             G.Menu.replace(40, "0");
@@ -3652,9 +3621,9 @@ export class Pen_All extends Sprite {
           }
           if (B((B(equals(this.Mouse_touch, "Join team")) || B(equals(this.Mouse_touch, "Confirm invitation"))))) {
             if (B(equals(this.Mouse_touch, "Join team"))) {
-              this.rt.soundPlay("6fcd835bc0a7b83947a54e7ce3392b04.wav");
+              this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
             } else {
-              this.rt.soundPlay("3a89da68f158134b2d8d9672d6345026.wav");
+              this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
             }
             G.Team_ID = G.CLOUD.item((N(this.Touch) + N(11)));
             G.Team_color = G.CLOUD.item((N(this.Touch) + N(27)));
@@ -3662,22 +3631,22 @@ export class Pen_All extends Sprite {
             G.Menu.replace(112, "0");
           }
           if (B(equals(this.Mouse_touch, "Send invitation"))) {
-            this.rt.soundPlay("0bf59908f1bb1b945feca0669f19dbb1.wav");
+            this.rt.soundPlay("edf0e0878677104c978aac619e9589e9.wav");
             G.Menu.replace(111, G.Menu.item(19));
           }
           if (B(equals(this.Mouse_touch, "Ignore invitation"))) {
-            this.rt.soundPlay("3a89da68f158134b2d8d9672d6345026.wav");
+            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
             G.Ignored_invitation.add(G.Menu.item(112));
             G.Menu.replace(112, "0");
           }
           if (B(equals(this.Mouse_touch, "Leave team"))) {
-            this.rt.soundPlay("6fcd835bc0a7b83947a54e7ce3392b04.wav");
+            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
             G.Team_ID = G.ID;
             G.Team_color = "0";
             G.Menu.replace(40, "0");
           }
           if (B(equals(this.Mouse_touch, "New team"))) {
-            this.rt.soundPlay("6fcd835bc0a7b83947a54e7ce3392b04.wav");
+            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
             this.Temp1_2.deleteAll();
             const _cnt44 = Math.max(0, Math.floor(N(8)));
             for (let _rep44 = 0; _rep44 < _cnt44; _rep44++) {
@@ -3696,19 +3665,19 @@ export class Pen_All extends Sprite {
             G.Menu.replace(40, this.Temp1_2.itemNum("0"));
           }
           if (B(equals(this.Mouse_touch, "Red team"))) {
-            this.rt.soundPlay("6fcd835bc0a7b83947a54e7ce3392b04.wav");
+            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
             G.TEAMMODE_2.replace(6, "1");
           }
           if (B(equals(this.Mouse_touch, "Blue team"))) {
-            this.rt.soundPlay("6fcd835bc0a7b83947a54e7ce3392b04.wav");
+            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
             G.TEAMMODE_2.replace(6, "2");
           }
           if (B(equals(this.Mouse_touch, "Report player"))) {
-            this.rt.soundPlay("34573c1f70d1d62826c1eefde526d9fd.wav");
+            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
             G.Menu.replace(85, G.Menu.item(16));
           }
           if (B(equals(this.Mouse_touch, "Player block"))) {
-            this.rt.soundPlay("34573c1f70d1d62826c1eefde526d9fd.wav");
+            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
             if (B(equals(G.Menu.item(85), "0000"))) {
               G.Menu.replace(85, G.Menu.item(16));
             } else {
@@ -3852,16 +3821,7 @@ export class Pen_All extends Sprite {
                 }
                 const _cnt50 = Math.max(0, Math.floor(N(5)));
                 for (let _rep50 = 0; _rep50 < _cnt50; _rep50++) {
-                  G.Bullet_and_effect.add(this.Pickupped.item(1));
-                  G.Bullet_and_effect.add("Gobo spike");
-                  G.Bullet_and_effect.add(this.Pickupped.item(3));
-                  G.Bullet_and_effect.add(this.Pickupped.item(4));
-                  G.Bullet_and_effect.add(this.f);
-                  G.Bullet_and_effect.add("0");
-                  G.Bullet_and_effect.add("0");
-                  G.Bullet_and_effect.add("0");
-                  G.Bullet_and_effect.add("0");
-                  G.Bullet_and_effect.add("0");
+                  yield* this.Fire(this.Pickupped.item(1), "Gobo spike", this.Pickupped.item(3), this.Pickupped.item(4), this.f, "0", "0", "0", "0", "0");
                   this.f = N(this.f) + N(72);
                   if (!this.rt.warpActive) yield;
                 }
@@ -3873,7 +3833,7 @@ export class Pen_All extends Sprite {
               }
               if (B(equals((S(letterOf(this.c, 8)) + S(letterOf(this.c, 9))), "00"))) {
                 if (B((!B(equals(this.rt.username, this.IDX))))) {
-                  this.rt.soundPlay("39f57240772a731b293252916f63c4b2.wav");
+                  this.rt.soundPlay("0b8ed98175d929eae66ddd33fc818870.wav");
                   if (B(equals(G.TEAMMODE_2.item(5), "1"))) {
                     G.MVPpoint.add(G.ID);
                     G.MVPpoint.add(G.TEAMMODE_2.item(21));
@@ -3922,41 +3882,14 @@ export class Pen_All extends Sprite {
                     }
                   }
                   G.Menu.replace(72, "150");
-                  G.Bullet_and_effect.add("0000");
-                  G.Bullet_and_effect.add("My kill");
-                  G.Bullet_and_effect.add(this.Pickupped.item(3));
-                  G.Bullet_and_effect.add(this.Pickupped.item(4));
-                  G.Bullet_and_effect.add("120");
-                  G.Bullet_and_effect.add("300");
-                  G.Bullet_and_effect.add("100");
-                  G.Bullet_and_effect.add("0");
-                  G.Bullet_and_effect.add("0");
-                  G.Bullet_and_effect.add("0");
+                  yield* this.Fire("0000", "My kill", this.Pickupped.item(3), this.Pickupped.item(4), "120", "300", "100", "0", "0", "0");
                   if (B((B(equals(this.rt.current("MONTH"), "12")) && B((B((compare("3", G.Active_players) < 0)) && B(equals(random(1, 2), "1"))))))) {
-                    G.Bullet_and_effect.add("0000");
-                    G.Bullet_and_effect.add("Present");
-                    G.Bullet_and_effect.add(this.Pickupped.item(3));
-                    G.Bullet_and_effect.add(this.Pickupped.item(4));
-                    G.Bullet_and_effect.add(random(0, 360));
-                    G.Bullet_and_effect.add(random(5, 10));
-                    G.Bullet_and_effect.add("0");
-                    G.Bullet_and_effect.add("0");
-                    G.Bullet_and_effect.add("0");
-                    G.Bullet_and_effect.add("0");
+                    yield* this.Fire("0000", "Present", this.Pickupped.item(3), this.Pickupped.item(4), random(0, 360), random(5, 10), "0", "0", "0", "0");
                   }
                   const _cnt51 = Math.max(0, Math.floor(N(mathop("ceiling", (N(random(6, 8)) / N(G.Menu.item(67)))))));
                   for (let _rep51 = 0; _rep51 < _cnt51; _rep51++) {
                     yield* this.Get_mission_point("Money", "1");
-                    G.Bullet_and_effect.add("0000");
-                    G.Bullet_and_effect.add("Money");
-                    G.Bullet_and_effect.add(this.Pickupped.item(3));
-                    G.Bullet_and_effect.add(this.Pickupped.item(4));
-                    G.Bullet_and_effect.add(random(0, 360));
-                    G.Bullet_and_effect.add(random(5, 10));
-                    G.Bullet_and_effect.add("0");
-                    G.Bullet_and_effect.add("0");
-                    G.Bullet_and_effect.add("0");
-                    G.Bullet_and_effect.add("0");
+                    yield* this.Fire("0000", "Money", this.Pickupped.item(3), this.Pickupped.item(4), random(0, 360), random(5, 10), "0", "0", "0", "0");
                     if (!this.rt.warpActive) yield;
                   }
                   this.f = G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(this.Pickupped.item(1)))) + N(44)));
@@ -3965,29 +3898,11 @@ export class Pen_All extends Sprite {
                       const _cnt52 = Math.max(0, Math.floor(N(random(2, 3))));
                       for (let _rep52 = 0; _rep52 < _cnt52; _rep52++) {
                         yield* this.Get_mission_point("Money", "1");
-                        G.Bullet_and_effect.add("0000");
-                        G.Bullet_and_effect.add("Money");
-                        G.Bullet_and_effect.add(this.Pickupped.item(3));
-                        G.Bullet_and_effect.add(this.Pickupped.item(4));
-                        G.Bullet_and_effect.add(random(0, 360));
-                        G.Bullet_and_effect.add(random(5, 10));
-                        G.Bullet_and_effect.add("0");
-                        G.Bullet_and_effect.add("0");
-                        G.Bullet_and_effect.add("0");
-                        G.Bullet_and_effect.add("0");
+                        yield* this.Fire("0000", "Money", this.Pickupped.item(3), this.Pickupped.item(4), random(0, 360), random(5, 10), "0", "0", "0", "0");
                         if (!this.rt.warpActive) yield;
                       }
                     }
-                    G.Bullet_and_effect.add("0000");
-                    G.Bullet_and_effect.add("Tektite");
-                    G.Bullet_and_effect.add(this.Pickupped.item(3));
-                    G.Bullet_and_effect.add(this.Pickupped.item(4));
-                    G.Bullet_and_effect.add(random(0, 360));
-                    G.Bullet_and_effect.add(random(5, 10));
-                    G.Bullet_and_effect.add("0");
-                    G.Bullet_and_effect.add("0");
-                    G.Bullet_and_effect.add("0");
-                    G.Bullet_and_effect.add("0");
+                    yield* this.Fire("0000", "Tektite", this.Pickupped.item(3), this.Pickupped.item(4), random(0, 360), random(5, 10), "0", "0", "0", "0");
                   }
                   this.Screen_effect.add("0000");
                   this.Screen_effect.add("Kill message");
@@ -4003,7 +3918,7 @@ export class Pen_All extends Sprite {
               } else {
                 if (B((compare(this.e, "0") < 0))) {
                   if (B(false)) {
-                    this.rt.soundPlay("c1a66603b7751884a0220e1cfec89054.wav");
+                    this.rt.soundPlay("568fa8eb57430cb7dc92bc739232cc6a.wav");
                   }
                 } else {
                   G.Menu.replace(99, "1");
@@ -4018,21 +3933,12 @@ export class Pen_All extends Sprite {
                     if (B((compare("400", this.g) < 0))) {
                       yield* this.Get_mission_point("Snipe", "1");
                     }
-                    this.rt.soundPlay("d62555f0390e0fd6615da150e06d21bc.wav");
+                    this.rt.soundPlay("20a40630e19e70105292e1e6dc699898.wav");
                   } else {
-                    this.rt.soundPlay("576e79476fa71386cccbb6752c87d2f7.wav");
+                    this.rt.soundPlay("d4f6cc1fdcbb15f1fd1c16c0499ffbeb.wav");
                   }
                   if (B(equals(G.Lag_cutter, "0"))) {
-                    G.Bullet_and_effect.add("0");
-                    G.Bullet_and_effect.add("Damage val");
-                    G.Bullet_and_effect.add(this.Pickupped.item(3));
-                    G.Bullet_and_effect.add(this.Pickupped.item(4));
-                    G.Bullet_and_effect.add("90");
-                    G.Bullet_and_effect.add(this.e);
-                    G.Bullet_and_effect.add((N(70) + N((N(this.e) / N(10)))));
-                    G.Bullet_and_effect.add((N(random(80, 100)) / N(10)));
-                    G.Bullet_and_effect.add((N(random(-20, 20)) / N(10)));
-                    G.Bullet_and_effect.add("0");
+                    yield* this.Fire("0", "Damage val", this.Pickupped.item(3), this.Pickupped.item(4), "90", this.e, (N(70) + N((N(this.e) / N(10)))), (N(random(80, 100)) / N(10)), (N(random(-20, 20)) / N(10)), "0");
                   }
                 }
                 if (B((compare("1", G.Menu.item(67)) < 0))) {
@@ -4050,16 +3956,7 @@ export class Pen_All extends Sprite {
                     const _cnt53 = Math.max(0, Math.floor(N(mathop("ceiling", (N(random(4, 6)) / N(G.Menu.item(67)))))));
                     for (let _rep53 = 0; _rep53 < _cnt53; _rep53++) {
                       yield* this.Get_mission_point("Money", "1");
-                      G.Bullet_and_effect.add("0000");
-                      G.Bullet_and_effect.add("Money");
-                      G.Bullet_and_effect.add(this.Pickupped.item(3));
-                      G.Bullet_and_effect.add(this.Pickupped.item(4));
-                      G.Bullet_and_effect.add(random(0, 360));
-                      G.Bullet_and_effect.add(random(5, 10));
-                      G.Bullet_and_effect.add("0");
-                      G.Bullet_and_effect.add("0");
-                      G.Bullet_and_effect.add("0");
-                      G.Bullet_and_effect.add("0");
+                      yield* this.Fire("0000", "Money", this.Pickupped.item(3), this.Pickupped.item(4), random(0, 360), random(5, 10), "0", "0", "0", "0");
                       if (!this.rt.warpActive) yield;
                     }
                   } else {
@@ -4309,7 +4206,7 @@ export class Pen_All extends Sprite {
           if (B((!B(G.Team.contains((S("2") + S(G.Team_ID))))))) {
             if (B((!B(G.Ignored_invitation.contains(this.Pickupped.item(1)))))) {
               if (B((!B(equals(G.Menu.item(112), this.Pickupped.item(1)))))) {
-                this.rt.soundPlay("0bf59908f1bb1b945feca0669f19dbb1.wav");
+                this.rt.soundPlay("edf0e0878677104c978aac619e9589e9.wav");
                 G.Menu.replace(112, this.Pickupped.item(1));
               }
             }
@@ -5254,7 +5151,7 @@ export class Pen_All extends Sprite {
                     G.Health = "1";
                   }
                 }
-                this.rt.soundPlay("93d6d2b73d6779247a2eb6a5011deb8a.wav");
+                this.rt.soundPlay("f9d7c0281414d973eb610d451b5f0057.wav");
                 G.Menu.replace(6, "1");
                 G.Menu.replace(7, "100");
                 G.Menu.replace(8, "1");
@@ -5262,7 +5159,7 @@ export class Pen_All extends Sprite {
             }
             if (B(equals(this.c, "19"))) {
               if (B((B((compare(mathop("abs", this.IDX), "25") < 0)) && B((compare(mathop("abs", this.IDY), "25") < 0))))) {
-                this.rt.soundPlay("2fb648a0cd07fbef0a8819d8e3bae0d9.wav");
+                this.rt.soundPlay("1f677c90defb2dac32537b31704c9f29.wav");
                 G.Speed_x = N(G.Speed_x) + N((N(mathop("sin", G.Wall___object.item((N(this.a) + N(5))))) * N((N(10) * N(G.FPS_temp)))));
                 G.Speed_y = N(G.Speed_y) + N((N(mathop("cos", G.Wall___object.item((N(this.a) + N(5))))) * N((N(10) * N(G.FPS_temp)))));
               }
@@ -5279,7 +5176,7 @@ export class Pen_All extends Sprite {
                 if (B(equals(G.Special_weapon, "0"))) {
                   G.Wall___object.replace((N(this.a) + N(5)), (N(G.Wall___object.item((N(this.a) + N(5)))) + N((N(15) * N(G.FPS_temp)))));
                   if (B((compare("2250", G.Wall___object.item((N(this.a) + N(5)))) < 0))) {
-                    this.rt.soundPlay("ca59bd66b9a2dd04c17bd3658227b194.wav");
+                    this.rt.soundPlay("7edfcb8723fa4a5c7fa75b34b019756c.wav");
                     yield* this.Put_buff("平和", "60");
                     this.d = G.Wall___object.item((N(this.a) + N(7)));
                     G.X = (N((N((S(letterOf(this.d, 1)) + S((S(letterOf(this.d, 2)) + S(letterOf(this.d, 3)))))) - N(500))) * N(50));
@@ -5616,9 +5513,9 @@ export class Pen_All extends Sprite {
               if (B((!B(S(G.Inventory_2.item((N(number) + N(2)))).toLowerCase().includes(S("サブ").toLowerCase()))))) {
                 if (B((compare(mod(this.f, 33), mod(this.g, 33)) < 0))) {
                   if (B((compare("99", this.f) < 0))) {
-                    this.rt.soundPlay("a6e6fc72f8ae8041291a30933682b661.wav");
+                    this.rt.soundPlay("ca5eef450749e5d17ca44e9bbf99d660.wav");
                   } else {
-                    this.rt.soundPlay("37613abfa9192f6928021ff88984b2c1.wav");
+                    this.rt.soundPlay("86a19231efe401389c95e96209a27017.wav");
                   }
                 }
               }
@@ -5644,7 +5541,7 @@ export class Pen_All extends Sprite {
         if (B((compare(this.b, G.Inventory_2.item((N(number) + N(3)))) < 0))) {
           G.Inventory_2.replace((N(number) + N(3)), this.b);
           if (B((B(equals(this.a, "0")) && B(S(G.Inventory_2.item((N(number) + N(2)))).toLowerCase().includes(S("サブ").toLowerCase()))))) {
-            this.rt.soundPlay("f177de53591bce5e0f43d3c66eb3b2c9.wav");
+            this.rt.soundPlay("0f52dd6c15b191df05e0a7fadc536ffa.wav");
           }
         }
       }
@@ -5675,97 +5572,44 @@ export class Pen_All extends Sprite {
         G.Ignored_invitation.deleteAll();
         G.My_IDs.deleteAll();
         G.Menu.deleteAll();
-        G.Menu.add("0");
-        G.Menu.add("520");
-        const _cnt100 = Math.max(0, Math.floor(N(17)));
+        const _cnt100 = Math.max(0, Math.floor(N(116)));
         for (let _rep100 = 0; _rep100 < _cnt100; _rep100++) {
           G.Menu.add("0");
           if (!this.rt.warpActive) yield;
         }
-        G.Menu.add("520");
-        const _cnt101 = Math.max(0, Math.floor(N(2)));
-        for (let _rep101 = 0; _rep101 < _cnt101; _rep101++) {
-          G.Menu.add("0");
-          if (!this.rt.warpActive) yield;
-        }
-        G.Menu.add("40");
-        G.Menu.add("-250");
-        const _cnt102 = Math.max(0, Math.floor(N(16)));
-        for (let _rep102 = 0; _rep102 < _cnt102; _rep102++) {
-          G.Menu.add("0");
-          if (!this.rt.warpActive) yield;
-        }
-        G.Menu.add("520");
-        const _cnt103 = Math.max(0, Math.floor(N(9)));
-        for (let _rep103 = 0; _rep103 < _cnt103; _rep103++) {
-          G.Menu.add("0");
-          if (!this.rt.warpActive) yield;
-        }
-        G.Menu.add("160");
-        const _cnt104 = Math.max(0, Math.floor(N(10)));
-        for (let _rep104 = 0; _rep104 < _cnt104; _rep104++) {
-          G.Menu.add("0");
-          if (!this.rt.warpActive) yield;
-        }
-        G.Menu.add("270");
-        G.Menu.add("-");
-        const _cnt105 = Math.max(0, Math.floor(N(5)));
-        for (let _rep105 = 0; _rep105 < _cnt105; _rep105++) {
-          G.Menu.add("0");
-          if (!this.rt.warpActive) yield;
-        }
-        G.Menu.add("520");
-        G.Menu.add("520");
-        const _cnt106 = Math.max(0, Math.floor(N(9)));
-        for (let _rep106 = 0; _rep106 < _cnt106; _rep106++) {
-          G.Menu.add("0");
-          if (!this.rt.warpActive) yield;
-        }
-        const _cnt107 = Math.max(0, Math.floor(N(5)));
-        for (let _rep107 = 0; _rep107 < _cnt107; _rep107++) {
-          G.Menu.add("0");
-          if (!this.rt.warpActive) yield;
-        }
-        G.Menu.add("0000");
-        G.Menu.add("520");
-        const _cnt108 = Math.max(0, Math.floor(N(7)));
-        for (let _rep108 = 0; _rep108 < _cnt108; _rep108++) {
-          G.Menu.add("0");
-          if (!this.rt.warpActive) yield;
-        }
-        G.Menu.add("520");
-        G.Menu.add("520");
-        const _cnt109 = Math.max(0, Math.floor(N(2)));
-        for (let _rep109 = 0; _rep109 < _cnt109; _rep109++) {
-          G.Menu.add("0");
-          if (!this.rt.warpActive) yield;
-        }
-        G.Menu.add("100");
-        G.Menu.add("0");
-        const _cnt110 = Math.max(0, Math.floor(N(4)));
-        for (let _rep110 = 0; _rep110 < _cnt110; _rep110++) {
-          G.Menu.add("-352");
-          if (!this.rt.warpActive) yield;
-        }
-        const _cnt111 = Math.max(0, Math.floor(N(13)));
-        for (let _rep111 = 0; _rep111 < _cnt111; _rep111++) {
-          G.Menu.add("0");
-          if (!this.rt.warpActive) yield;
-        }
+        G.Menu.replace(2, "520");
+        G.Menu.replace(20, "520");
+        G.Menu.replace(23, "40");
+        G.Menu.replace(24, "-250");
+        G.Menu.replace(41, "520");
         G.Menu.replace(49, (N(this.rt.daysSince2000()) * N(86400)));
+        G.Menu.replace(51, "160");
+        G.Menu.replace(62, "270");
+        G.Menu.replace(63, "-");
+        G.Menu.replace(69, "520");
+        G.Menu.replace(70, "520");
         G.Menu.replace(76, "-1");
+        G.Menu.replace(85, "0000");
+        G.Menu.replace(86, "520");
+        G.Menu.replace(94, "520");
+        G.Menu.replace(95, "520");
+        G.Menu.replace(98, "100");
+        G.Menu.replace(100, "-352");
+        G.Menu.replace(101, "-352");
+        G.Menu.replace(102, "-352");
+        G.Menu.replace(103, "-352");
         G.Menu.replace(111, "0000");
         G.Menu.replace(113, "233");
         G.Menu.replace(116, "-");
         this.Inventory_mode.deleteAll();
         this.Inventory_mode.add("1");
-        const _cnt112 = Math.max(0, Math.floor(N(6)));
-        for (let _rep112 = 0; _rep112 < _cnt112; _rep112++) {
+        const _cnt101 = Math.max(0, Math.floor(N(6)));
+        for (let _rep101 = 0; _rep101 < _cnt101; _rep101++) {
           this.Inventory_mode.add("");
           if (!this.rt.warpActive) yield;
         }
-        const _cnt113 = Math.max(0, Math.floor(N(15)));
-        for (let _rep113 = 0; _rep113 < _cnt113; _rep113++) {
+        const _cnt102 = Math.max(0, Math.floor(N(15)));
+        for (let _rep102 = 0; _rep102 < _cnt102; _rep102++) {
           this.Inventory_mode.add("");
           this.Inventory_mode.add("");
           this.Inventory_mode.add("0");
@@ -5782,8 +5626,8 @@ export class Pen_All extends Sprite {
         G.Turrets.add("0");
         G.Turrets.add("戦車");
         G.Turrets.add("0");
-        const _cnt114 = Math.max(0, Math.floor(N(8)));
-        for (let _rep114 = 0; _rep114 < _cnt114; _rep114++) {
+        const _cnt103 = Math.max(0, Math.floor(N(8)));
+        for (let _rep103 = 0; _rep103 < _cnt103; _rep103++) {
           G.Turrets.add("");
           if (!this.rt.warpActive) yield;
         }
@@ -5795,34 +5639,34 @@ export class Pen_All extends Sprite {
         G.Turrets.add("0");
         G.Turrets.add("0");
         G.Turrets.add("-");
-        const _cnt115 = Math.max(0, Math.floor(N(7)));
-        for (let _rep115 = 0; _rep115 < _cnt115; _rep115++) {
+        const _cnt104 = Math.max(0, Math.floor(N(7)));
+        for (let _rep104 = 0; _rep104 < _cnt104; _rep104++) {
           G.Turrets.add("0");
           if (!this.rt.warpActive) yield;
         }
         this.Team_chat.deleteAll();
         G.My_shot.deleteAll();
-        const _cnt116 = Math.max(0, Math.floor(N(9)));
-        for (let _rep116 = 0; _rep116 < _cnt116; _rep116++) {
+        const _cnt105 = Math.max(0, Math.floor(N(9)));
+        for (let _rep105 = 0; _rep105 < _cnt105; _rep105++) {
           G.My_shot.add("0000000");
           if (!this.rt.warpActive) yield;
         }
         this.Players_hit.deleteAll();
         G.My_hit.deleteAll();
-        const _cnt117 = Math.max(0, Math.floor(N(6)));
-        for (let _rep117 = 0; _rep117 < _cnt117; _rep117++) {
+        const _cnt106 = Math.max(0, Math.floor(N(6)));
+        for (let _rep106 = 0; _rep106 < _cnt106; _rep106++) {
           G.My_hit.add("000000000");
           if (!this.rt.warpActive) yield;
         }
         G.DATA.deleteAll();
-        const _cnt118 = Math.max(0, Math.floor(N(10)));
-        for (let _rep118 = 0; _rep118 < _cnt118; _rep118++) {
+        const _cnt107 = Math.max(0, Math.floor(N(10)));
+        for (let _rep107 = 0; _rep107 < _cnt107; _rep107++) {
           G.DATA.add("0");
           if (!this.rt.warpActive) yield;
         }
         G.Motion.deleteAll();
-        const _cnt119 = Math.max(0, Math.floor(N(10)));
-        for (let _rep119 = 0; _rep119 < _cnt119; _rep119++) {
+        const _cnt108 = Math.max(0, Math.floor(N(10)));
+        for (let _rep108 = 0; _rep108 < _cnt108; _rep108++) {
           G.Motion.add("0");
           if (!this.rt.warpActive) yield;
         }
@@ -5833,22 +5677,22 @@ export class Pen_All extends Sprite {
         G.Mobile_2.add("100");
         G.Mobile_2.add("0");
         G.Mobile_2.add("-");
-        const _cnt120 = Math.max(0, Math.floor(N(19)));
-        for (let _rep120 = 0; _rep120 < _cnt120; _rep120++) {
+        const _cnt109 = Math.max(0, Math.floor(N(19)));
+        for (let _rep109 = 0; _rep109 < _cnt109; _rep109++) {
           G.Mobile_2.add("0");
           if (!this.rt.warpActive) yield;
         }
         this.a = "1";
-        const _cnt121 = Math.max(0, Math.floor(N((N(G.Buff.length) / N(20)))));
-        for (let _rep121 = 0; _rep121 < _cnt121; _rep121++) {
+        const _cnt110 = Math.max(0, Math.floor(N((N(G.Buff.length) / N(20)))));
+        for (let _rep110 = 0; _rep110 < _cnt110; _rep110++) {
           this.Buff_name.add(G.Buff.item(this.a));
           this.a = N(this.a) + N(20);
           if (!this.rt.warpActive) yield;
         }
         this.Bullet_name.deleteAll();
         this.a = "0";
-        const _cnt122 = Math.max(0, Math.floor(N(G.Bullet_list.length)));
-        for (let _rep122 = 0; _rep122 < _cnt122; _rep122++) {
+        const _cnt111 = Math.max(0, Math.floor(N(G.Bullet_list.length)));
+        for (let _rep111 = 0; _rep111 < _cnt111; _rep111++) {
           this.a = N(this.a) + N(1);
           if (B(equals(G.Bullet_list.item((N(this.a) - N(1))), ""))) {
             this.Bullet_name.add(G.Bullet_list.item(this.a));
@@ -5857,15 +5701,15 @@ export class Pen_All extends Sprite {
         }
         this.Bullet.deleteAll();
         this.a = "0";
-        const _cnt123 = Math.max(0, Math.floor(N(this.Bullet_name.length)));
-        for (let _rep123 = 0; _rep123 < _cnt123; _rep123++) {
+        const _cnt112 = Math.max(0, Math.floor(N(this.Bullet_name.length)));
+        for (let _rep112 = 0; _rep112 < _cnt112; _rep112++) {
           this.a = N(this.a) + N(1);
           this.Bullet.add(G.Bullet_list.itemNum(this.Bullet_name.item(this.a)));
           if (!this.rt.warpActive) yield;
         }
         this.a = "6";
-        const _cnt124 = Math.max(0, Math.floor(N((N(G.Character_tree.length) / N(10)))));
-        for (let _rep124 = 0; _rep124 < _cnt124; _rep124++) {
+        const _cnt113 = Math.max(0, Math.floor(N((N(G.Character_tree.length) / N(10)))));
+        for (let _rep113 = 0; _rep113 < _cnt113; _rep113++) {
           G.Character_tree.replace(this.a, "0");
           this.a = N(this.a) + N(10);
           if (!this.rt.warpActive) yield;
@@ -5873,8 +5717,8 @@ export class Pen_All extends Sprite {
         G.Weapon_name.deleteAll();
         G.Weapon.deleteAll();
         this.a = "1";
-        const _cnt125 = Math.max(0, Math.floor(N((N(G.Item_list.length) / N(14)))));
-        for (let _rep125 = 0; _rep125 < _cnt125; _rep125++) {
+        const _cnt114 = Math.max(0, Math.floor(N((N(G.Item_list.length) / N(14)))));
+        for (let _rep114 = 0; _rep114 < _cnt114; _rep114++) {
           this.b = G.Item_list.item(this.a);
           G.Weapon_name.add(this.b);
           this.b = G.Item_list.item((N(this.a) + N(3)));
@@ -5899,8 +5743,8 @@ export class Pen_All extends Sprite {
         while (!B((!B(S(this.costumeNumberName("name")).toLowerCase().includes(S("*").toLowerCase()))))) {
           this.a = "1";
           this.b = "";
-          const _cnt126 = Math.max(0, Math.floor(N((N(S(this.costumeNumberName("name")).length) - N(1)))));
-          for (let _rep126 = 0; _rep126 < _cnt126; _rep126++) {
+          const _cnt115 = Math.max(0, Math.floor(N((N(S(this.costumeNumberName("name")).length) - N(1)))));
+          for (let _rep115 = 0; _rep115 < _cnt115; _rep115++) {
             this.a = N(this.a) + N(1);
             this.b = (S(this.b) + S(letterOf(this.costumeNumberName("name"), this.a)));
             if (!this.rt.warpActive) yield;
@@ -5931,19 +5775,6 @@ export class Pen_All extends Sprite {
         }
         G.Menu.replace(29, this.c);
         G.Menu.replace(30, this.d);
-        if (B(equals(this.rt.username, "uk-400"))) {
-          if (B(false)) {
-            G.Character_tree.replace(61, "Spiky Gobo");
-          }
-          G.Character_tree.replace(231, "Crystal Gobo");
-          G.Character_tree.replace(241, "Gem Cat");
-        } else {
-          if (B(false)) {
-            G.Character_tree.replace(61, "-");
-          }
-          G.Character_tree.replace(231, "-");
-          G.Character_tree.replace(241, "-");
-        }
         if (B((!B(equals(this.rt.username, "uk-400"))))) {
           G.Shop_menu.delete(G.Shop_menu.itemNum("コインガン"));
           G.Shop_menu.delete(G.Shop_menu.itemNum("ワープボム"));
@@ -5964,8 +5795,8 @@ export class Pen_All extends Sprite {
         }
         this.b = "0";
         this.Temp1_2.deleteAll();
-        const _cnt127 = Math.max(0, Math.floor(N(G.Weapon_name.length)));
-        for (let _rep127 = 0; _rep127 < _cnt127; _rep127++) {
+        const _cnt116 = Math.max(0, Math.floor(N(G.Weapon_name.length)));
+        for (let _rep116 = 0; _rep116 < _cnt116; _rep116++) {
           this.b = N(this.b) + N(1);
           this.c = G.Weapon_name.item(this.b);
           if (B((!B(equals(this.c, ""))))) {
@@ -6003,8 +5834,8 @@ export class Pen_All extends Sprite {
         }
         this.b = "0";
         this.Temp1_2.deleteAll();
-        const _cnt128 = Math.max(0, Math.floor(N(G.Weapon_name.length)));
-        for (let _rep128 = 0; _rep128 < _cnt128; _rep128++) {
+        const _cnt117 = Math.max(0, Math.floor(N(G.Weapon_name.length)));
+        for (let _rep117 = 0; _rep117 < _cnt117; _rep117++) {
           this.b = N(this.b) + N(1);
           this.c = G.Weapon_name.item(this.b);
           if (B((!B(equals(this.c, ""))))) {
@@ -6015,9 +5846,6 @@ export class Pen_All extends Sprite {
           if (!this.rt.warpActive) yield;
         }
         if (B((!B(0)))) {
-          if (B(false)) {
-            this.Temp1_2.delete(this.Temp1_2.itemNum("賢者の石"));
-          }
           this.Temp1_2.delete(this.Temp1_2.itemNum("ラバーチャーム"));
           this.Temp1_2.delete(this.Temp1_2.itemNum("ワープボム"));
           this.Temp1_2.delete(this.Temp1_2.itemNum("マジックワープ"));
@@ -6029,8 +5857,8 @@ export class Pen_All extends Sprite {
         this.Starter.add(this.a);
         G.Guard.deleteAll();
         this.a = "0";
-        const _cnt129 = Math.max(0, Math.floor(N((N(G.Pet_data.length) / N(10)))));
-        for (let _rep129 = 0; _rep129 < _cnt129; _rep129++) {
+        const _cnt118 = Math.max(0, Math.floor(N((N(G.Pet_data.length) / N(10)))));
+        for (let _rep118 = 0; _rep118 < _cnt118; _rep118++) {
           G.Pet_data.replace((N(this.a) + N(3)), "0");
           G.Pet_data.replace((N(this.a) + N(6)), "0");
           if (B((compare((N(this.a) + N(1)), G.Pet_data.itemNum("uk-400")) < 0))) {
@@ -6049,14 +5877,14 @@ export class Pen_All extends Sprite {
         }
         this.Character_status.deleteAll();
         this.a = "2";
-        const _cnt130 = Math.max(0, Math.floor(N(6)));
-        for (let _rep130 = 0; _rep130 < _cnt130; _rep130++) {
+        const _cnt119 = Math.max(0, Math.floor(N(6)));
+        for (let _rep119 = 0; _rep119 < _cnt119; _rep119++) {
           this.a = N(this.a) + N(1);
           this.b = "0";
           this.c = "99999";
           this.d = "-99999";
-          const _cnt131 = Math.max(0, Math.floor(N((N(G.Character_2.length) / N(15)))));
-          for (let _rep131 = 0; _rep131 < _cnt131; _rep131++) {
+          const _cnt120 = Math.max(0, Math.floor(N((N(G.Character_2.length) / N(15)))));
+          for (let _rep120 = 0; _rep120 < _cnt120; _rep120++) {
             if (B((!B(equals(G.Character_2.item((N((N(mathop("floor", (N((N(this.b) + N(this.a))) / N(15)))) * N(15))) + N(1))), "-"))))) {
               this.e = G.Character_2.item((N(this.b) + N(this.a)));
               if (B((compare(this.e, this.c) < 0))) {
@@ -6074,15 +5902,15 @@ export class Pen_All extends Sprite {
           if (!this.rt.warpActive) yield;
         }
         G.Inventory_2.deleteAll();
-        const _cnt132 = Math.max(0, Math.floor(N(5)));
-        for (let _rep132 = 0; _rep132 < _cnt132; _rep132++) {
-          const _cnt133 = Math.max(0, Math.floor(N(2)));
-          for (let _rep133 = 0; _rep133 < _cnt133; _rep133++) {
+        const _cnt121 = Math.max(0, Math.floor(N(5)));
+        for (let _rep121 = 0; _rep121 < _cnt121; _rep121++) {
+          const _cnt122 = Math.max(0, Math.floor(N(2)));
+          for (let _rep122 = 0; _rep122 < _cnt122; _rep122++) {
             G.Inventory_2.add("");
             if (!this.rt.warpActive) yield;
           }
-          const _cnt134 = Math.max(0, Math.floor(N(4)));
-          for (let _rep134 = 0; _rep134 < _cnt134; _rep134++) {
+          const _cnt123 = Math.max(0, Math.floor(N(4)));
+          for (let _rep123 = 0; _rep123 < _cnt123; _rep123++) {
             G.Inventory_2.add("0");
             if (!this.rt.warpActive) yield;
           }
@@ -6138,7 +5966,7 @@ export class Pen_All extends Sprite {
         G.Select_pet = "-1";
         G.Pet_animation = "0";
         G.Frame = "0";
-        G.Creator = (N((B(S(this.rt.username).toLowerCase().includes(S("k-400").toLowerCase())) || B((B(equals(this.rt.username, "uk-300")) || B((B(equals(this.rt.username, "kz-104")) || B((B(equals(this.rt.username, "urukazu")) || B((B(equals(this.rt.username, "Takomaru-s")) || B((B(equals(this.rt.username, "011208tree")) || B((B(equals(this.rt.username, "TACT-AIM")) || B(equals(this.rt.username, "Nichium")))))))))))))))) - N(0));
+        G.Creator = (N(S(this.rt.username).toLowerCase().includes(S("k-400").toLowerCase())) + N(this.Creator.contains(this.rt.username)));
         if (B(equals(this.rt.language, "日本語"))) {
           G.Language = "1";
         } else {
@@ -6164,12 +5992,12 @@ export class Pen_All extends Sprite {
   *Draw_bullet(size: any, Golden_Bot: any): ScriptGen {
       this.rotationStyle = "all around";
       this.a = "0";
-      const _cnt135 = Math.max(0, Math.floor(N((N(G.Bullet_and_effect.length) / N(10)))));
-      for (let _rep135 = 0; _rep135 < _cnt135; _rep135++) {
+      const _cnt124 = Math.max(0, Math.floor(N((N(G.Bullet_and_effect.length) / N(10)))));
+      for (let _rep124 = 0; _rep124 < _cnt124; _rep124++) {
         this.b = "0";
         this.Temp1_2.deleteAll();
-        const _cnt136 = Math.max(0, Math.floor(N(10)));
-        for (let _rep136 = 0; _rep136 < _cnt136; _rep136++) {
+        const _cnt125 = Math.max(0, Math.floor(N(10)));
+        for (let _rep125 = 0; _rep125 < _cnt125; _rep125++) {
           this.b = N(this.b) + N(1);
           this.Temp1_2.add(G.Bullet_and_effect.item((N(this.a) + N(this.b))));
           if (!this.rt.warpActive) yield;
@@ -6219,8 +6047,8 @@ export class Pen_All extends Sprite {
           this.IF_ACT = "1";
           this.clearEffects();
           this.b = "0";
-          const _cnt137 = Math.max(0, Math.floor(N(10)));
-          for (let _rep137 = 0; _rep137 < _cnt137; _rep137++) {
+          const _cnt126 = Math.max(0, Math.floor(N(10)));
+          for (let _rep126 = 0; _rep126 < _cnt126; _rep126++) {
             this.b = N(this.b) + N(1);
             G.Bullet_and_effect.replace((N(this.a) + N(this.b)), this.Temp1_2.item(this.b));
             if (!this.rt.warpActive) yield;
@@ -6230,10 +6058,10 @@ export class Pen_All extends Sprite {
         if (!this.rt.warpActive) yield;
       }
       this.a = this.Delete_bullet.length;
-      const _cnt138 = Math.max(0, Math.floor(N(this.Delete_bullet.length)));
-      for (let _rep138 = 0; _rep138 < _cnt138; _rep138++) {
-        const _cnt139 = Math.max(0, Math.floor(N(10)));
-        for (let _rep139 = 0; _rep139 < _cnt139; _rep139++) {
+      const _cnt127 = Math.max(0, Math.floor(N(this.Delete_bullet.length)));
+      for (let _rep127 = 0; _rep127 < _cnt127; _rep127++) {
+        const _cnt128 = Math.max(0, Math.floor(N(10)));
+        for (let _rep128 = 0; _rep128 < _cnt128; _rep128++) {
           G.Bullet_and_effect.delete((N(this.Delete_bullet.item(this.a)) + N(1)));
           if (!this.rt.warpActive) yield;
         }
@@ -6242,6 +6070,12 @@ export class Pen_All extends Sprite {
       }
       this.Delete_bullet.deleteAll();
       G.Menu.replace(44, "0");
+      if (B((compare((N(G.Max_health) / N(4)), G.Shield) < 0))) {
+        G.Shield = (N(G.Max_health) / N(4));
+      }
+      if (B((compare(G.Health_timer, (N(G.Character_2.item((N(G.Character) + N(8)))) * N(40))) < 0))) {
+        G.Health_timer = (N(G.Character_2.item((N(G.Character) + N(8)))) * N(40));
+      }
       this.b = (N(this.Bullet_damage) + N(this.Bomb_damage));
       if (B((compare("0", this.Bullet_damage) < 0))) {
         this.Bullet_damage = (N(this.Bullet_damage) * N(G.Buff_effect.item(3)));
@@ -6271,21 +6105,17 @@ export class Pen_All extends Sprite {
               }
             }
             if (B((B((compare("0", G.Shield) < 0)) && B((compare("0", this.a) < 0))))) {
-              this.rt.soundPlay("2ac5bac411c5e9188ea18a37bc2cffca.wav");
+              this.rt.soundPlay("635ae409e71a531266fe63acc4b4629f.wav");
               G.Menu.replace(98, "0");
               G.Shield = N(G.Shield) + N((N(0) - N(this.a)));
               if (B((compare(G.Shield, "0") < 0))) {
                 G.Shield = "0";
               }
-              G.Health_timer = N(G.Health_timer) + N(this.a);
-              if (B((compare("0", G.Health_timer) < 0))) {
-                G.Health_timer = "450";
-              }
             } else {
               G.Health = N(G.Health) + N((N(0) - N(this.Bullet_damage)));
               G.Health = N(G.Health) + N((N(0) - N(this.Bomb_damage)));
               if (B((compare("0", this.a) < 0))) {
-                this.rt.soundPlay("93d6d2b73d6779247a2eb6a5011deb8a.wav");
+                this.rt.soundPlay("f9d7c0281414d973eb610d451b5f0057.wav");
                 G.Bush_buff = N(G.Bush_buff) + N((N(this.a) * N(-5)));
                 if (B((compare(G.Health, "0") < 0))) {
                   G.Health = "0";
@@ -6297,10 +6127,16 @@ export class Pen_All extends Sprite {
                   G.Health_timer = "450";
                 }
               } else {
-                this.rt.soundPlay("88c767230588cfacd395d32a7f633994.wav");
+                this.rt.soundPlay("ded43f9689c20dc131459c3d712b8b32.wav");
                 if (B((compare(G.Max_health, G.Health) < 0))) {
                   G.Health = G.Max_health;
                 }
+              }
+            }
+            if (B((compare("0", this.a) < 0))) {
+              G.Health_timer = N(G.Health_timer) + N(this.a);
+              if (B((compare("0", G.Health_timer) < 0))) {
+                G.Health_timer = "450";
               }
             }
             if (B((compare("699", this.a) < 0))) {
@@ -6311,7 +6147,7 @@ export class Pen_All extends Sprite {
             }
             if (B((compare(G.Health, "1") < 0))) {
               if (B((compare(G.Menu.item(15), "100") < 0))) {
-                this.rt.soundPlay("bcd300c69fdc64936c3c55eb90bca3c0.wav");
+                this.rt.soundPlay("27a4ce867c2ed8d17aa61411838bd238.wav");
                 G.My_hit.add((S(this.Hit_ID) + S((S((N(Math.round(N(this.a))) + N(300))) + S("00")))));
                 G.Menu.replace(15, "150");
                 G.Menu.replace(16, this.Hit_ID);
@@ -6320,8 +6156,8 @@ export class Pen_All extends Sprite {
                 if (B(equals(G.SURVIVAL, "1"))) {
                   this.b = "1";
                   this.Temp1_2.deleteAll();
-                  const _cnt140 = Math.max(0, Math.floor(N(5)));
-                  for (let _rep140 = 0; _rep140 < _cnt140; _rep140++) {
+                  const _cnt129 = Math.max(0, Math.floor(N(5)));
+                  for (let _rep129 = 0; _rep129 < _cnt129; _rep129++) {
                     if (B((!B(equals(G.Inventory_2.item(this.b), ""))))) {
                       this.Temp1_2.add(G.Inventory_2.item(this.b));
                     }
@@ -6332,8 +6168,8 @@ export class Pen_All extends Sprite {
                   if (B((compare("3", this.c) < 0))) {
                     this.c = "3";
                   }
-                  const _cnt141 = Math.max(0, Math.floor(N(this.c)));
-                  for (let _rep141 = 0; _rep141 < _cnt141; _rep141++) {
+                  const _cnt130 = Math.max(0, Math.floor(N(this.c)));
+                  for (let _rep130 = 0; _rep130 < _cnt130; _rep130++) {
                     this.b = random(1, this.Temp1_2.length);
                     G.My_shot.insert((S("7") + S((S(random(0, 9)) + S((S(random(0, 9)) + S((S(random(0, 9)) + S((N(G.Weapon_name.itemNum(this.Temp1_2.item(this.b))) + N(100)))))))))), (N(10) - N(this.c)));
                     this.Temp1_2.delete(this.b);
@@ -6447,8 +6283,8 @@ export class Pen_All extends Sprite {
         this.Temp2_2.add("2");
         this.gotoXY((N((N(-740) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(480) - N(G.All_camera_y))) * N(G.Zoom_temp)));
         this.b = "0";
-        const _cnt142 = Math.max(0, Math.floor(N(8)));
-        for (let _rep142 = 0; _rep142 < _cnt142; _rep142++) {
+        const _cnt131 = Math.max(0, Math.floor(N(8)));
+        for (let _rep131 = 0; _rep131 < _cnt131; _rep131++) {
           this.b = N(this.b) + N(1);
           this.c = G.Buff_effect.item(this.Temp1_2.item(this.b));
           if (B((B(equals(this.Temp2_2.item(this.b), "2")) || B(equals(this.Temp2_2.item(this.b), "4"))))) {
@@ -6577,8 +6413,8 @@ export class Pen_All extends Sprite {
         if (B((B(equals(G.Not_hit, "0")) && B(equals(G.Buff_effect.item(12), "0"))))) {
           this.e = "0";
           this.First_type = type;
-          const _cnt143 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
-          for (let _rep143 = 0; _rep143 < _cnt143; _rep143++) {
+          const _cnt132 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
+          for (let _rep132 = 0; _rep132 < _cnt132; _rep132++) {
             if (B(equals(G.CLOUD.item((N(this.e) + N(16))), "0"))) {
               this.f = (N((N((N(G.CLOUD.item((N(this.e) + N(3)))) - N(this.Temp1_2.item(3)))) * N((N(G.CLOUD.item((N(this.e) + N(3)))) - N(this.Temp1_2.item(3)))))) + N((N((N(G.CLOUD.item((N(this.e) + N(4)))) - N(this.Temp1_2.item(4)))) * N((N(G.CLOUD.item((N(this.e) + N(4)))) - N(this.Temp1_2.item(4)))))));
               if (B((B((compare(this.f, this.First_distance) < 0)) && B((B((B(equals(type, "E")) && B((!B(equals(this.Bullet_team_ID, G.CLOUD.item((N(this.e) + N(12))))))))) || B((B((B(equals(type, "T")) && B((B((!B(equals(this.Temp1_2.item(1), G.CLOUD.item((N(this.e) + N(1))))))) && B(equals(this.Bullet_team_ID, G.CLOUD.item((N(this.e) + N(12))))))))) || B((B(equals(type, "U")) && B(equals(this.Bullet_team_ID, G.CLOUD.item((N(this.e) + N(12)))))))))))))) {
@@ -6687,28 +6523,20 @@ export class Pen_All extends Sprite {
             G.Bullet_and_effect.add((N(this.Temp2) * N(50)));
             G.Bullet_and_effect.add((N(this.Temp3) * N(50)));
             G.Bullet_and_effect.add("90");
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
+            const _cnt133 = Math.max(0, Math.floor(N(4)));
+            for (let _rep133 = 0; _rep133 < _cnt133; _rep133++) {
+              G.Bullet_and_effect.add("0");
+              if (!this.rt.warpActive) yield;
+            }
             yield* this.Create_guard((S(this.Temp2) + S((S("/") + S(this.Temp3)))));
             return;
           }
           if (B(equals(create_type, "シールドファンネル"))) {
             yield* this.Make_sound(this.Temp1_2.item(3), this.Temp1_2.item(4), "シールドファンネル");
             this.Temp1 = (N(Math.round(N((N(this.Temp1_2.item(5)) / N(45))))) * N(45));
-            const _cnt144 = Math.max(0, Math.floor(N(2)));
-            for (let _rep144 = 0; _rep144 < _cnt144; _rep144++) {
-              G.Bullet_and_effect.add(this.Temp1_2.item(1));
-              G.Bullet_and_effect.add("シールドファンネル");
-              G.Bullet_and_effect.add((N(this.Temp1_2.item(3)) + N((N(mathop("sin", this.Temp1)) * N(36)))));
-              G.Bullet_and_effect.add((N(this.Temp1_2.item(4)) + N((N(mathop("cos", this.Temp1)) * N(36)))));
-              G.Bullet_and_effect.add(this.Temp1);
-              G.Bullet_and_effect.add(this.Temp1);
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
+            const _cnt134 = Math.max(0, Math.floor(N(2)));
+            for (let _rep134 = 0; _rep134 < _cnt134; _rep134++) {
+              yield* this.Fire(this.Temp1_2.item(1), "シールドファンネル", (N(this.Temp1_2.item(3)) + N((N(mathop("sin", this.Temp1)) * N(36)))), (N(this.Temp1_2.item(4)) + N((N(mathop("cos", this.Temp1)) * N(36)))), this.Temp1, this.Temp1, "0", "0", "0", "0");
               this.Temp1 = N(this.Temp1) + N(180);
               if (!this.rt.warpActive) yield;
             }
@@ -6716,18 +6544,9 @@ export class Pen_All extends Sprite {
           }
           if (B(equals(create_type, "ガード破壊"))) {
             if (B(equals(G.Lag_cutter, "0"))) {
-              const _cnt145 = Math.max(0, Math.floor(N(5)));
-              for (let _rep145 = 0; _rep145 < _cnt145; _rep145++) {
-                G.Bullet_and_effect.add(this.Temp1_2.item(1));
-                G.Bullet_and_effect.add("ガード欠片");
-                G.Bullet_and_effect.add((N(this.Temp1_2.item(3)) + N((N((N(mathop("sin", this.Temp1_2.item(5))) * N(15))) + N(random(-8, 8))))));
-                G.Bullet_and_effect.add((N(this.Temp1_2.item(4)) + N((N((N(mathop("cos", this.Temp1_2.item(5))) * N(15))) + N(random(-8, 8))))));
-                G.Bullet_and_effect.add(random(0, 360));
-                G.Bullet_and_effect.add(random(0, 360));
-                G.Bullet_and_effect.add(random(8, 12));
-                G.Bullet_and_effect.add("0");
-                G.Bullet_and_effect.add(random(90, 110));
-                G.Bullet_and_effect.add(this.Temp2_2.item(8));
+              const _cnt135 = Math.max(0, Math.floor(N(5)));
+              for (let _rep135 = 0; _rep135 < _cnt135; _rep135++) {
+                yield* this.Fire(this.Temp1_2.item(1), "ガード欠片", (N(this.Temp1_2.item(3)) + N((N((N(mathop("sin", this.Temp1_2.item(5))) * N(15))) + N(random(-8, 8))))), (N(this.Temp1_2.item(4)) + N((N((N(mathop("cos", this.Temp1_2.item(5))) * N(15))) + N(random(-8, 8))))), random(0, 360), random(0, 360), random(8, 12), "0", random(90, 110), this.Temp2_2.item(8));
                 if (!this.rt.warpActive) yield;
               }
             }
@@ -6735,72 +6554,27 @@ export class Pen_All extends Sprite {
           }
           if (B(equals(create_type, "ガードレーザー"))) {
             yield* this.Make_sound(this.Temp1_2.item(3), this.Temp1_2.item(4), "反撃レーザー");
-            G.Bullet_and_effect.add(this.Temp1_2.item(1));
-            G.Bullet_and_effect.add("ガードレーザー");
-            G.Bullet_and_effect.add((N(this.Temp1_2.item(3)) + N((N(mathop("sin", this.Temp1_2.item(5))) * N(36)))));
-            G.Bullet_and_effect.add((N(this.Temp1_2.item(4)) + N((N(mathop("cos", this.Temp1_2.item(5))) * N(36)))));
-            G.Bullet_and_effect.add((N(this.Temp1_2.item(5)) + N(random(-15, 15))));
-            G.Bullet_and_effect.add("15");
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
+            yield* this.Fire(this.Temp1_2.item(1), "ガードレーザー", (N(this.Temp1_2.item(3)) + N((N(mathop("sin", this.Temp1_2.item(5))) * N(36)))), (N(this.Temp1_2.item(4)) + N((N(mathop("cos", this.Temp1_2.item(5))) * N(36)))), (N(this.Temp1_2.item(5)) + N(random(-15, 15))), "15", "0", "0", "0", "0");
             return;
           }
           if (B(equals(create_type, "BPレーザー"))) {
-            G.Bullet_and_effect.add(this.Temp1_2.item(1));
-            G.Bullet_and_effect.add("BPレーザー");
-            G.Bullet_and_effect.add((N(this.Temp1_2.item(3)) + N((N(mathop("sin", this.Temp1_2.item(5))) * N(36)))));
-            G.Bullet_and_effect.add((N(this.Temp1_2.item(4)) + N((N(mathop("cos", this.Temp1_2.item(5))) * N(36)))));
-            G.Bullet_and_effect.add(this.Temp1_2.item(5));
-            G.Bullet_and_effect.add(temp1);
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
+            yield* this.Fire(this.Temp1_2.item(1), "BPレーザー", (N(this.Temp1_2.item(3)) + N((N(mathop("sin", this.Temp1_2.item(5))) * N(36)))), (N(this.Temp1_2.item(4)) + N((N(mathop("cos", this.Temp1_2.item(5))) * N(36)))), this.Temp1_2.item(5), temp1, "0", "0", "0", "0");
             return;
           }
           if (B(equals(create_type, "トリック"))) {
             yield* this.Make_sound(this.Temp1_2.item(3), this.Temp1_2.item(4), "爆発");
-            G.Bullet_and_effect.add(this.Temp1_2.item(1));
-            G.Bullet_and_effect.add("フラッシュ爆発");
-            G.Bullet_and_effect.add((N(this.Temp1_2.item(3)) + N(random(-100, 100))));
-            G.Bullet_and_effect.add((N(this.Temp1_2.item(4)) + N(random(-100, 100))));
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add(temp1);
-            G.Bullet_and_effect.add(temp2);
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
+            yield* this.Fire(this.Temp1_2.item(1), "フラッシュ爆発", (N(this.Temp1_2.item(3)) + N(random(-100, 100))), (N(this.Temp1_2.item(4)) + N(random(-100, 100))), "0", temp1, temp2, "0", "0", "0");
             return;
           }
           if (B(equals(create_type, "Money"))) {
-            G.Bullet_and_effect.add("0000");
-            G.Bullet_and_effect.add("Money");
-            G.Bullet_and_effect.add(this.Temp1_2.item(3));
-            G.Bullet_and_effect.add(this.Temp1_2.item(4));
-            G.Bullet_and_effect.add(random(0, 360));
-            G.Bullet_and_effect.add(random(5, 10));
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
+            yield* this.Fire("0000", "Money", this.Temp1_2.item(3), this.Temp1_2.item(4), random(0, 360), random(5, 10), "0", "0", "0", "0");
             return;
           }
           if (B(equals(create_type, "拡散爆発"))) {
             this.Temp1 = this.Temp1_2.item(5);
-            const _cnt146 = Math.max(0, Math.floor(N(temp2)));
-            for (let _rep146 = 0; _rep146 < _cnt146; _rep146++) {
-              G.Bullet_and_effect.add(this.Temp1_2.item(1));
-              G.Bullet_and_effect.add(temp1);
-              G.Bullet_and_effect.add((N(this.Temp1_2.item(3)) + N((N(mathop("sin", this.Temp1)) * N(20)))));
-              G.Bullet_and_effect.add((N(this.Temp1_2.item(4)) + N((N(mathop("cos", this.Temp1)) * N(20)))));
-              G.Bullet_and_effect.add(this.Temp1);
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
+            const _cnt136 = Math.max(0, Math.floor(N(temp2)));
+            for (let _rep136 = 0; _rep136 < _cnt136; _rep136++) {
+              yield* this.Fire(this.Temp1_2.item(1), temp1, (N(this.Temp1_2.item(3)) + N((N(mathop("sin", this.Temp1)) * N(20)))), (N(this.Temp1_2.item(4)) + N((N(mathop("cos", this.Temp1)) * N(20)))), this.Temp1, "0", "0", "0", "0", "0");
               this.Temp1 = N(this.Temp1) + N((N(360) / N(temp2)));
               if (!this.rt.warpActive) yield;
             }
@@ -6808,110 +6582,47 @@ export class Pen_All extends Sprite {
           }
           if (B(equals(create_type, "スパイク爆発"))) {
             this.Temp1 = this.Temp1_2.item(5);
-            const _cnt147 = Math.max(0, Math.floor(N(5)));
-            for (let _rep147 = 0; _rep147 < _cnt147; _rep147++) {
-              G.Bullet_and_effect.add(this.Temp1_2.item(1));
-              G.Bullet_and_effect.add("Gobo spike");
-              G.Bullet_and_effect.add(this.Temp1_2.item(3));
-              G.Bullet_and_effect.add(this.Temp1_2.item(4));
-              G.Bullet_and_effect.add(this.Temp1);
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
+            const _cnt137 = Math.max(0, Math.floor(N(5)));
+            for (let _rep137 = 0; _rep137 < _cnt137; _rep137++) {
+              yield* this.Fire(this.Temp1_2.item(1), "Gobo spike", this.Temp1_2.item(3), this.Temp1_2.item(4), this.Temp1, "0", "0", "0", "0", "0");
               this.Temp1 = N(this.Temp1) + N(72);
               if (!this.rt.warpActive) yield;
             }
             return;
           }
           if (B(equals(create_type, "クレイモア爆発"))) {
-            const _cnt148 = Math.max(0, Math.floor(N(10)));
-            for (let _rep148 = 0; _rep148 < _cnt148; _rep148++) {
+            const _cnt138 = Math.max(0, Math.floor(N(10)));
+            for (let _rep138 = 0; _rep138 < _cnt138; _rep138++) {
               this.Temp1 = (N(this.Temp1_2.item(5)) + N(random(-30, 30)));
-              G.Bullet_and_effect.add(this.Temp1_2.item(1));
-              G.Bullet_and_effect.add("鉄球");
-              G.Bullet_and_effect.add(this.Temp1_2.item(3));
-              G.Bullet_and_effect.add(this.Temp1_2.item(4));
-              G.Bullet_and_effect.add(this.Temp1);
-              G.Bullet_and_effect.add(temp1);
-              G.Bullet_and_effect.add(temp2);
-              G.Bullet_and_effect.add((N(temp3) + N((N(random(-20, 20)) / N(10)))));
-              G.Bullet_and_effect.add(temp4);
-              G.Bullet_and_effect.add("0");
+              yield* this.Fire(this.Temp1_2.item(1), "鉄球", this.Temp1_2.item(3), this.Temp1_2.item(4), this.Temp1, temp1, temp2, (N(temp3) + N((N(random(-20, 20)) / N(10)))), temp4, "0");
               if (!this.rt.warpActive) yield;
             }
             return;
           }
           if (B(equals(create_type, "鉄球爆発"))) {
-            const _cnt149 = Math.max(0, Math.floor(N(temp5)));
-            for (let _rep149 = 0; _rep149 < _cnt149; _rep149++) {
+            const _cnt139 = Math.max(0, Math.floor(N(temp5)));
+            for (let _rep139 = 0; _rep139 < _cnt139; _rep139++) {
               this.Temp1 = random(1, 360);
-              G.Bullet_and_effect.add(this.Temp1_2.item(1));
-              G.Bullet_and_effect.add("鉄球");
-              G.Bullet_and_effect.add(this.Temp1_2.item(3));
-              G.Bullet_and_effect.add(this.Temp1_2.item(4));
-              G.Bullet_and_effect.add(this.Temp1);
-              G.Bullet_and_effect.add(temp1);
-              G.Bullet_and_effect.add(temp2);
-              G.Bullet_and_effect.add((N(temp3) + N((N(random(-20, 20)) / N(10)))));
-              G.Bullet_and_effect.add(temp4);
-              G.Bullet_and_effect.add("0");
+              yield* this.Fire(this.Temp1_2.item(1), "鉄球", this.Temp1_2.item(3), this.Temp1_2.item(4), this.Temp1, temp1, temp2, (N(temp3) + N((N(random(-20, 20)) / N(10)))), temp4, "0");
               if (!this.rt.warpActive) yield;
             }
             return;
           }
           if (B(equals(create_type, "飛び散り爆発"))) {
-            G.Bullet_and_effect.add(this.Temp1_2.item(1));
-            G.Bullet_and_effect.add("爆発");
-            G.Bullet_and_effect.add(this.Temp1_2.item(3));
-            G.Bullet_and_effect.add(this.Temp1_2.item(4));
-            G.Bullet_and_effect.add(this.Temp1_2.item(5));
-            G.Bullet_and_effect.add(temp1);
-            G.Bullet_and_effect.add(temp2);
-            G.Bullet_and_effect.add(temp3);
-            G.Bullet_and_effect.add(temp4);
-            G.Bullet_and_effect.add(temp5);
-            const _cnt150 = Math.max(0, Math.floor(N(6)));
-            for (let _rep150 = 0; _rep150 < _cnt150; _rep150++) {
+            yield* this.Fire(this.Temp1_2.item(1), "爆発", this.Temp1_2.item(3), this.Temp1_2.item(4), this.Temp1_2.item(5), temp1, temp2, temp3, temp4, temp5);
+            const _cnt140 = Math.max(0, Math.floor(N(6)));
+            for (let _rep140 = 0; _rep140 < _cnt140; _rep140++) {
               this.Temp1 = random(1, 360);
-              G.Bullet_and_effect.add(this.Temp1_2.item(1));
-              G.Bullet_and_effect.add("飛び散りボム");
-              G.Bullet_and_effect.add(this.Temp1_2.item(3));
-              G.Bullet_and_effect.add(this.Temp1_2.item(4));
-              G.Bullet_and_effect.add(this.Temp1);
-              G.Bullet_and_effect.add(this.Temp1);
-              G.Bullet_and_effect.add("2");
-              G.Bullet_and_effect.add("8");
-              G.Bullet_and_effect.add("10");
-              G.Bullet_and_effect.add("0");
+              yield* this.Fire(this.Temp1_2.item(1), "飛び散りボム", this.Temp1_2.item(3), this.Temp1_2.item(4), this.Temp1, this.Temp1, "2", "8", "10", "0");
               if (!this.rt.warpActive) yield;
             }
             return;
           }
           if (B(equals(create_type, "ラピッドレーザーの光"))) {
-            G.Bullet_and_effect.add(this.Temp1_2.item(1));
-            G.Bullet_and_effect.add("ラピッドレーザーの光");
-            G.Bullet_and_effect.add((N(this.Temp1_2.item(3)) + N((N(mathop("sin", (N(this.Temp1_2.item(5)) + N(random(-120, 120))))) * N(random(-75, -10))))));
-            G.Bullet_and_effect.add((N(this.Temp1_2.item(4)) + N((N(mathop("cos", (N(this.Temp1_2.item(5)) + N(random(-120, 120))))) * N(random(-75, -10))))));
-            G.Bullet_and_effect.add(this.Temp1_2.item(5));
-            G.Bullet_and_effect.add(temp1);
-            G.Bullet_and_effect.add(temp2);
-            G.Bullet_and_effect.add(temp3);
-            G.Bullet_and_effect.add(temp4);
-            G.Bullet_and_effect.add(temp5);
+            yield* this.Fire(this.Temp1_2.item(1), "ラピッドレーザーの光", (N(this.Temp1_2.item(3)) + N((N(mathop("sin", (N(this.Temp1_2.item(5)) + N(random(-120, 120))))) * N(random(-75, -10))))), (N(this.Temp1_2.item(4)) + N((N(mathop("cos", (N(this.Temp1_2.item(5)) + N(random(-120, 120))))) * N(random(-75, -10))))), this.Temp1_2.item(5), temp1, temp2, temp3, temp4, temp5);
             return;
           }
-          G.Bullet_and_effect.add(this.Temp1_2.item(1));
-          G.Bullet_and_effect.add(create_type);
-          G.Bullet_and_effect.add(this.Temp1_2.item(3));
-          G.Bullet_and_effect.add(this.Temp1_2.item(4));
-          G.Bullet_and_effect.add(this.Temp1_2.item(5));
-          G.Bullet_and_effect.add(temp1);
-          G.Bullet_and_effect.add(temp2);
-          G.Bullet_and_effect.add(temp3);
-          G.Bullet_and_effect.add(temp4);
-          G.Bullet_and_effect.add(temp5);
+          yield* this.Fire(this.Temp1_2.item(1), create_type, this.Temp1_2.item(3), this.Temp1_2.item(4), this.Temp1_2.item(5), temp1, temp2, temp3, temp4, temp5);
         }
       }
   }
@@ -6977,20 +6688,11 @@ export class Pen_All extends Sprite {
           }
           if (B((compare(this.Temp2, "10") < 0))) {
             yield* this.Make_sound(this.Pickupped.item(3), this.Pickupped.item(4), "スキル使用");
-            G.Bullet_and_effect.add(this.Pickupped.item(1));
-            G.Bullet_and_effect.add("スキル発動");
-            G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N(random(-20, 20))));
-            G.Bullet_and_effect.add((N(this.Pickupped.item(4)) + N(random(-20, 20))));
-            G.Bullet_and_effect.add(random(1, 360));
-            G.Bullet_and_effect.add("100");
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
+            yield* this.Fire(this.Pickupped.item(1), "スキル発動", (N(this.Pickupped.item(3)) + N(random(-20, 20))), (N(this.Pickupped.item(4)) + N(random(-20, 20))), random(1, 360), "100", "0", "0", "0", "0");
             this.c = (N((N(this.c) - N(900))) * N(15));
             this.Temp2 = "2";
-            const _cnt151 = Math.max(0, Math.floor(N(3)));
-            for (let _rep151 = 0; _rep151 < _cnt151; _rep151++) {
+            const _cnt141 = Math.max(0, Math.floor(N(3)));
+            for (let _rep141 = 0; _rep141 < _cnt141; _rep141++) {
               this.Temp2 = N(this.Temp2) + N(2);
               this.Temp1 = G.Skill_2.item((N(this.c) + N(this.Temp2)));
               if (B((!B(equals(this.Temp1, ""))))) {
@@ -7092,26 +6794,25 @@ export class Pen_All extends Sprite {
               if (B(equals(this.Temp1, "20"))) {
                 G.Bullet_and_effect.add("25");
                 G.Bullet_and_effect.add("170");
+              } else {
+                if (B(equals(this.Temp1, "21"))) {
+                  G.Bullet_and_effect.add("-10");
+                  G.Bullet_and_effect.add("140");
+                } else {
+                  if (B(equals(this.Temp1, "22"))) {
+                    G.Bullet_and_effect.add("30");
+                    G.Bullet_and_effect.add("0");
+                  } else {
+                    G.Bullet_and_effect.add("0");
+                    G.Bullet_and_effect.add("0");
+                  }
+                }
               }
-              if (B(equals(this.Temp1, "21"))) {
-                G.Bullet_and_effect.add("-10");
-                G.Bullet_and_effect.add("140");
+              const _cnt142 = Math.max(0, Math.floor(N(3)));
+              for (let _rep142 = 0; _rep142 < _cnt142; _rep142++) {
+                G.Bullet_and_effect.add("0");
+                if (!this.rt.warpActive) yield;
               }
-              if (B(equals(this.Temp1, "22"))) {
-                G.Bullet_and_effect.add("30");
-                G.Bullet_and_effect.add("0");
-              }
-              if (B(equals(this.Temp1, "24"))) {
-                G.Bullet_and_effect.add("0");
-                G.Bullet_and_effect.add("0");
-              }
-              if (B(equals(this.Temp1, "28"))) {
-                G.Bullet_and_effect.add("0");
-                G.Bullet_and_effect.add("0");
-              }
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
             }
           }
         }
@@ -7119,11 +6820,11 @@ export class Pen_All extends Sprite {
         if (B(equals(this.f, "2"))) {
           if (B(equals(this.c, "899"))) {
             this.f = "0";
-            const _cnt152 = Math.max(0, Math.floor(N((N(G.Bullet_and_effect.length) / N(10)))));
-            for (let _rep152 = 0; _rep152 < _cnt152; _rep152++) {
+            const _cnt143 = Math.max(0, Math.floor(N((N(G.Bullet_and_effect.length) / N(10)))));
+            for (let _rep143 = 0; _rep143 < _cnt143; _rep143++) {
               if (B(equals(G.Bullet_and_effect.item((N(this.f) + N(6))), G.Charge))) {
-                const _cnt153 = Math.max(0, Math.floor(N(10)));
-                for (let _rep153 = 0; _rep153 < _cnt153; _rep153++) {
+                const _cnt144 = Math.max(0, Math.floor(N(10)));
+                for (let _rep144 = 0; _rep144 < _cnt144; _rep144++) {
                   G.Bullet_and_effect.delete((N(this.f) + N(1)));
                   if (!this.rt.warpActive) yield;
                 }
@@ -7133,16 +6834,7 @@ export class Pen_All extends Sprite {
               if (!this.rt.warpActive) yield;
             }
           } else {
-            G.Bullet_and_effect.add(this.Pickupped.item(1));
-            G.Bullet_and_effect.add("Drop item");
-            G.Bullet_and_effect.add(this.Pickupped.item(3));
-            G.Bullet_and_effect.add(this.Pickupped.item(4));
-            G.Bullet_and_effect.add((N(360) / N((N(100) / N((S(letterOf(G.Charge, 2)) + S(letterOf(G.Charge, 3))))))));
-            G.Bullet_and_effect.add(G.Charge);
-            G.Bullet_and_effect.add(this.c);
-            G.Bullet_and_effect.add((N((N(7) / N((N(9) / N(letterOf(G.Charge, 1)))))) + N(3)));
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
+            yield* this.Fire(this.Pickupped.item(1), "Drop item", this.Pickupped.item(3), this.Pickupped.item(4), (N(360) / N((N(100) / N((S(letterOf(G.Charge, 2)) + S(letterOf(G.Charge, 3))))))), G.Charge, this.c, (N((N(7) / N((N(9) / N(letterOf(G.Charge, 1)))))) + N(3)), "0", "0");
           }
         } else {
           if (B(G.Remaining_bullet.contains(weapon))) {
@@ -7167,8 +6859,8 @@ export class Pen_All extends Sprite {
                   if (B((compare(G.X, "400") < 0))) {
                     if (B(G.Bullet_damage.contains(weapon))) {
                       this.a = "0";
-                      const _cnt154 = Math.max(0, Math.floor(N((N(G.Bullet_and_effect.length) / N(10)))));
-                      for (let _rep154 = 0; _rep154 < _cnt154; _rep154++) {
+                      const _cnt145 = Math.max(0, Math.floor(N((N(G.Bullet_and_effect.length) / N(10)))));
+                      for (let _rep145 = 0; _rep145 < _cnt145; _rep145++) {
                         if (B(equals(G.Bullet_and_effect.item((N(this.a) + N(2))), "Gライフクリスタル"))) {
                           if (B((B((compare(mathop("abs", (N(this.Pickupped.item(3)) - N(G.Bullet_and_effect.item((N(this.a) + N(3)))))), "350") < 0)) && B((compare(mathop("abs", (N(this.Pickupped.item(4)) - N(G.Bullet_and_effect.item((N(this.a) + N(4)))))), "350") < 0))))) {
                             this.g = "1";
@@ -7435,8 +7127,8 @@ export class Pen_All extends Sprite {
           this.changeYBy(-150);
           this.changeXBy(-140);
           this.changeYBy(150);
-          const _cnt155 = Math.max(0, Math.floor(N(7)));
-          for (let _rep155 = 0; _rep155 < _cnt155; _rep155++) {
+          const _cnt146 = Math.max(0, Math.floor(N(7)));
+          for (let _rep146 = 0; _rep146 < _cnt146; _rep146++) {
             this.changeYBy(-20);
             this.changeXBy(140);
             this.changeXBy(-140);
@@ -7466,8 +7158,8 @@ export class Pen_All extends Sprite {
             this.c = "5";
           }
           this.a = "0";
-          const _cnt156 = Math.max(0, Math.floor(N(this.c)));
-          for (let _rep156 = 0; _rep156 < _cnt156; _rep156++) {
+          const _cnt147 = Math.max(0, Math.floor(N(this.c)));
+          for (let _rep147 = 0; _rep147 < _cnt147; _rep147++) {
             this.a = N(this.a) + N(1);
             if (B((B((B((compare("-10", (N(this.rt.mouse.x) - N(this.x))) < 0)) && B((compare((N(this.rt.mouse.x) - N(this.x)), "90") < 0)))) && B((compare(mathop("abs", (N(this.rt.mouse.y) - N(this.y))), "10") < 0))))) {
               this.Touch = this.a;
@@ -7513,8 +7205,8 @@ export class Pen_All extends Sprite {
           this.changeYBy(-260);
           this.changeXBy(-440);
           this.changeYBy(260);
-          const _cnt157 = Math.max(0, Math.floor(N(8)));
-          for (let _rep157 = 0; _rep157 < _cnt157; _rep157++) {
+          const _cnt148 = Math.max(0, Math.floor(N(8)));
+          for (let _rep148 = 0; _rep148 < _cnt148; _rep148++) {
             this.changeYBy(-30);
             this.changeXBy(440);
             this.changeXBy(-440);
@@ -7594,8 +7286,8 @@ export class Pen_All extends Sprite {
               this.a = "0";
               this.b = "0";
               this.c = "60";
-              const _cnt158 = Math.max(0, Math.floor(N((N(this.Starter.length) - N(3)))));
-              for (let _rep158 = 0; _rep158 < _cnt158; _rep158++) {
+              const _cnt149 = Math.max(0, Math.floor(N((N(this.Starter.length) - N(3)))));
+              for (let _rep149 = 0; _rep149 < _cnt149; _rep149++) {
                 this.a = N(this.a) + N(1);
                 this.gotoXY((N(this.b) - N(222)), this.c);
                 if (B((B(equals(this.Starter.item((N(this.Starter.length) - N(1))), this.a)) || B(equals(this.Starter.item("last"), this.a))))) {
@@ -7618,8 +7310,8 @@ export class Pen_All extends Sprite {
                 this.setPenColor("#29ff00");
                 this.setPenSize(6);
                 this.penDown();
-                const _cnt159 = Math.max(0, Math.floor(N(5)));
-                for (let _rep159 = 0; _rep159 < _cnt159; _rep159++) {
+                const _cnt150 = Math.max(0, Math.floor(N(5)));
+                for (let _rep150 = 0; _rep150 < _cnt150; _rep150++) {
                   this.changeXBy(25);
                   this.changeXBy(-25);
                   this.changeYBy(5);
@@ -7711,8 +7403,8 @@ export class Pen_All extends Sprite {
               }
               this.Temp1_2.deleteAll();
               this.c = "0";
-              const _cnt160 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
-              for (let _rep160 = 0; _rep160 < _cnt160; _rep160++) {
+              const _cnt151 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
+              for (let _rep151 = 0; _rep151 < _cnt151; _rep151++) {
                 this.c = N(this.c) + N(G.Number_of_data);
                 this.d = G.CLOUD.item(this.c);
                 if (B((!B(equals(this.d, ""))))) {
@@ -7772,8 +7464,8 @@ export class Pen_All extends Sprite {
               this.b = "-180";
               this.c = "0";
               this.d = (N(menu) - N(170));
-              const _cnt161 = Math.max(0, Math.floor(N(5)));
-              for (let _rep161 = 0; _rep161 < _cnt161; _rep161++) {
+              const _cnt152 = Math.max(0, Math.floor(N(5)));
+              for (let _rep152 = 0; _rep152 < _cnt152; _rep152++) {
                 this.gotoXY(this.b, this.d);
                 this.setPenColor("#000000");
                 this.setPenSize(5);
@@ -7791,8 +7483,8 @@ export class Pen_All extends Sprite {
                 this.setPenColor("#29ff00");
                 this.setPenSize(6);
                 this.penDown();
-                const _cnt162 = Math.max(0, Math.floor(N(5)));
-                for (let _rep162 = 0; _rep162 < _cnt162; _rep162++) {
+                const _cnt153 = Math.max(0, Math.floor(N(5)));
+                for (let _rep153 = 0; _rep153 < _cnt153; _rep153++) {
                   this.changeXBy(25);
                   this.changeXBy(-25);
                   this.changeYBy(5);
@@ -7815,8 +7507,8 @@ export class Pen_All extends Sprite {
               yield* this.Draw_text("Loadout", "105", "L", "-220");
               this.b = "0";
               this.c = "0";
-              const _cnt163 = Math.max(0, Math.floor(N(G.Shop_menu.length)));
-              for (let _rep163 = 0; _rep163 < _cnt163; _rep163++) {
+              const _cnt154 = Math.max(0, Math.floor(N(G.Shop_menu.length)));
+              for (let _rep154 = 0; _rep154 < _cnt154; _rep154++) {
                 this.b = N(this.b) + N(1);
                 if (B((B((!B(equals(G.Shop_menu.item(this.b), "")))) && B(G.Weapon_name.contains(G.Shop_menu.item(this.b)))))) {
                   this.c = N(this.c) + N(1);
@@ -7853,8 +7545,8 @@ export class Pen_All extends Sprite {
                 if (B(G.Team.contains((S("2") + S(G.ID))))) {
                   this.b = G.Team.itemNum((S("2") + S(G.ID)));
                   this.c = "0";
-                  const _cnt164 = Math.max(0, Math.floor(N(5)));
-                  for (let _rep164 = 0; _rep164 < _cnt164; _rep164++) {
+                  const _cnt155 = Math.max(0, Math.floor(N(5)));
+                  for (let _rep155 = 0; _rep155 < _cnt155; _rep155++) {
                     this.b = N(this.b) + N(1);
                     if (B((!B(equals(G.Team.item(this.b), ""))))) {
                       this.c = N(this.c) + N(1);
@@ -8001,8 +7693,8 @@ export class Pen_All extends Sprite {
               this.a = "0";
               this.b = "-99999";
               this.gotoXY((N((N(G.Menu.item(88)) - N(1))) * N(-7)), (N(menu) - N(317)));
-              const _cnt165 = Math.max(0, Math.floor(N(G.Menu.item(88))));
-              for (let _rep165 = 0; _rep165 < _cnt165; _rep165++) {
+              const _cnt156 = Math.max(0, Math.floor(N(G.Menu.item(88))));
+              for (let _rep156 = 0; _rep156 < _cnt156; _rep156++) {
                 if (B((compare(this.distanceToMouse(), "5") < 0))) {
                   this.setPenColor("#ff7fed");
                   this.b = this.x;
@@ -8039,8 +7731,8 @@ export class Pen_All extends Sprite {
                 this.changeXBy(-40);
                 this.changeYBy(-25);
                 this.changeXBy(20);
-                const _cnt166 = Math.max(0, Math.floor(N(3)));
-                for (let _rep166 = 0; _rep166 < _cnt166; _rep166++) {
+                const _cnt157 = Math.max(0, Math.floor(N(3)));
+                for (let _rep157 = 0; _rep157 < _cnt157; _rep157++) {
                   this.changeYBy(7);
                   this.changeXBy(19);
                   this.changeXBy(-38);
@@ -8091,8 +7783,8 @@ export class Pen_All extends Sprite {
               this.b = "-216";
               this.c = (N(menu) - N(115));
               this.Temp1_2.deleteAll();
-              const _cnt167 = Math.max(0, Math.floor(N(5)));
-              for (let _rep167 = 0; _rep167 < _cnt167; _rep167++) {
+              const _cnt158 = Math.max(0, Math.floor(N(5)));
+              for (let _rep158 = 0; _rep158 < _cnt158; _rep158++) {
                 this.gotoXY(this.b, this.c);
                 this.setPenColor("#000000");
                 this.setPenSize(5);
@@ -8110,8 +7802,8 @@ export class Pen_All extends Sprite {
                 this.setPenColor("#29ff00");
                 this.setPenSize(6);
                 this.penDown();
-                const _cnt168 = Math.max(0, Math.floor(N(5)));
-                for (let _rep168 = 0; _rep168 < _cnt168; _rep168++) {
+                const _cnt159 = Math.max(0, Math.floor(N(5)));
+                for (let _rep159 = 0; _rep159 < _cnt159; _rep159++) {
                   this.changeXBy(25);
                   this.changeXBy(-25);
                   this.changeYBy(5);
@@ -8136,8 +7828,8 @@ export class Pen_All extends Sprite {
               this.a = "0";
               this.b = "-180";
               this.c = (N(menu) - N(215));
-              const _cnt169 = Math.max(0, Math.floor(N(G.Menu.item(25))));
-              for (let _rep169 = 0; _rep169 < _cnt169; _rep169++) {
+              const _cnt160 = Math.max(0, Math.floor(N(G.Menu.item(25))));
+              for (let _rep160 = 0; _rep160 < _cnt160; _rep160++) {
                 this.a = N(this.a) + N(1);
                 this.d = G.Got_weapon.item(this.a);
                 if (B((!B(this.Temp1_2.contains(this.d))))) {
@@ -8156,8 +7848,8 @@ export class Pen_All extends Sprite {
               }
               this.c = N(this.c) + N(-80);
               this.b = "-180";
-              const _cnt170 = Math.max(0, Math.floor(N((N(G.Got_weapon.length) - N(this.a)))));
-              for (let _rep170 = 0; _rep170 < _cnt170; _rep170++) {
+              const _cnt161 = Math.max(0, Math.floor(N((N(G.Got_weapon.length) - N(this.a)))));
+              for (let _rep161 = 0; _rep161 < _cnt161; _rep161++) {
                 this.a = N(this.a) + N(1);
                 this.d = G.Got_weapon.item(this.a);
                 if (B((!B(this.Temp1_2.contains(this.d))))) {
@@ -8277,8 +7969,8 @@ export class Pen_All extends Sprite {
               this.Inventory_mode.replace((N(this.Inventory_mode.item(1)) + N(4)), G.Special_skin);
               this.a = (N(7) + N((N((N(this.Inventory_mode.item(1)) - N(1))) * N(30))));
               this.b = "0";
-              const _cnt171 = Math.max(0, Math.floor(N(30)));
-              for (let _rep171 = 0; _rep171 < _cnt171; _rep171++) {
+              const _cnt162 = Math.max(0, Math.floor(N(30)));
+              for (let _rep162 = 0; _rep162 < _cnt162; _rep162++) {
                 this.a = N(this.a) + N(1);
                 this.b = N(this.b) + N(1);
                 this.Inventory_mode.replace(this.a, G.Inventory_2.item(this.b));
@@ -8286,8 +7978,8 @@ export class Pen_All extends Sprite {
               }
               this.gotoXY(35, (N(menu) - N(70)));
               this.a = "0";
-              const _cnt172 = Math.max(0, Math.floor(N(3)));
-              for (let _rep172 = 0; _rep172 < _cnt172; _rep172++) {
+              const _cnt163 = Math.max(0, Math.floor(N(3)));
+              for (let _rep163 = 0; _rep163 < _cnt163; _rep163++) {
                 this.a = N(this.a) + N(1);
                 if (B(equals(this.Inventory_mode.item(1), this.a))) {
                   this.setPenColor("#ff0000");
@@ -8376,8 +8068,8 @@ export class Pen_All extends Sprite {
               }
               this.a = "102";
               this.b = G.Menu.item(27);
-              const _cnt173 = Math.max(0, Math.floor(N(this.c)));
-              for (let _rep173 = 0; _rep173 < _cnt173; _rep173++) {
+              const _cnt164 = Math.max(0, Math.floor(N(this.c)));
+              for (let _rep164 = 0; _rep164 < _cnt164; _rep164++) {
                 this.a = N(this.a) + N(-48);
                 this.b = N(this.b) + N(1);
                 this.c = (N(this.a) - N(G.Menu.item(28)));
@@ -8411,8 +8103,8 @@ export class Pen_All extends Sprite {
                   this.setPenColor("#29ff00");
                   this.setPenSize(6);
                   this.penDown();
-                  const _cnt174 = Math.max(0, Math.floor(N(5)));
-                  for (let _rep174 = 0; _rep174 < _cnt174; _rep174++) {
+                  const _cnt165 = Math.max(0, Math.floor(N(5)));
+                  for (let _rep165 = 0; _rep165 < _cnt165; _rep165++) {
                     this.changeXBy(25);
                     this.changeXBy(-25);
                     this.changeYBy(5);
@@ -8531,8 +8223,8 @@ export class Pen_All extends Sprite {
                 this.setPenColor("#5a5a5a");
                 this.setPenSize(10);
                 this.b = "0";
-                const _cnt175 = Math.max(0, Math.floor(N(this.a)));
-                for (let _rep175 = 0; _rep175 < _cnt175; _rep175++) {
+                const _cnt166 = Math.max(0, Math.floor(N(this.a)));
+                for (let _rep166 = 0; _rep166 < _cnt166; _rep166++) {
                   this.b = N(this.b) + N(1);
                   if (B((compare(this.distanceToMouse(), "5") < 0))) {
                     this.Mouse_touch = "Shop page button";
@@ -8672,8 +8364,8 @@ export class Pen_All extends Sprite {
                 this.setPenColor("#0a4000");
                 this.setPenSize(31);
                 this.penDown();
-                const _cnt176 = Math.max(0, Math.floor(N(7)));
-                for (let _rep176 = 0; _rep176 < _cnt176; _rep176++) {
+                const _cnt167 = Math.max(0, Math.floor(N(7)));
+                for (let _rep167 = 0; _rep167 < _cnt167; _rep167++) {
                   this.changeYBy(-30);
                   this.changeXBy(440);
                   this.changeXBy(-440);
@@ -8685,8 +8377,8 @@ export class Pen_All extends Sprite {
                 }
                 this.setPenSize(12);
                 this.a = "0";
-                const _cnt177 = Math.max(0, Math.floor(N((N((N(G.Character_tree.length) / N(10))) - N(1)))));
-                for (let _rep177 = 0; _rep177 < _cnt177; _rep177++) {
+                const _cnt168 = Math.max(0, Math.floor(N((N((N(G.Character_tree.length) / N(10))) - N(1)))));
+                for (let _rep168 = 0; _rep168 < _cnt168; _rep168++) {
                   this.a = N(this.a) + N(10);
                   if (B((!B((B(equals(G.Character_tree.item((N(this.a) + N(1))), "-")) || B(equals(letterOf(G.Character_tree.item((N(this.a) + N(7))), 1), "m"))))))) {
                     this.d = G.Character_tree.item((N(this.a) + N(7)));
@@ -8701,8 +8393,8 @@ export class Pen_All extends Sprite {
                     this.c = (N(G.Character_tree.item((N(this.d) + N(3)))) - N(G.Menu.item(31)));
                     this.d = (N(menu) - N(173));
                     this.e = "0";
-                    const _cnt178 = Math.max(0, Math.floor(N(11)));
-                    for (let _rep178 = 0; _rep178 < _cnt178; _rep178++) {
+                    const _cnt169 = Math.max(0, Math.floor(N(11)));
+                    for (let _rep169 = 0; _rep169 < _cnt169; _rep169++) {
                       this.f = (N((N((N(this.IDX) * N(this.e))) + N((N(this.b) * N((N(10) - N(this.e))))))) / N(10));
                       this.g = (N((N((N(this.IDY) * N(this.e))) + N((N(this.c) * N((N(10) - N(this.e))))))) / N(10));
                       if (B((B((compare(mathop("abs", this.f), "220") < 0)) && B((compare(mathop("abs", this.g), "112") < 0))))) {
@@ -8719,8 +8411,8 @@ export class Pen_All extends Sprite {
                   if (!this.rt.warpActive) yield;
                 }
                 this.a = "0";
-                const _cnt179 = Math.max(0, Math.floor(N((N(G.Character_tree.length) / N(10)))));
-                for (let _rep179 = 0; _rep179 < _cnt179; _rep179++) {
+                const _cnt170 = Math.max(0, Math.floor(N((N(G.Character_tree.length) / N(10)))));
+                for (let _rep170 = 0; _rep170 < _cnt170; _rep170++) {
                   if (B((!B(equals(G.Character_tree.item((N(this.a) + N(1))), "-"))))) {
                     this.IDX = (N(G.Character_tree.item((N(this.a) + N(2)))) - N(G.Menu.item(27)));
                     this.IDY = (N(G.Character_tree.item((N(this.a) + N(3)))) - N(G.Menu.item(31)));
@@ -8886,8 +8578,8 @@ export class Pen_All extends Sprite {
                 this.setPenColor("#1d00ff");
                 this.setPenParam(S("saturation"), (N(80) + N((N(mathop("sin", (N(this.rt.timer()) * N(250)))) * N(20)))));
                 this.setPenSize(3);
-                const _cnt180 = Math.max(0, Math.floor(N(18)));
-                for (let _rep180 = 0; _rep180 < _cnt180; _rep180++) {
+                const _cnt171 = Math.max(0, Math.floor(N(18)));
+                for (let _rep171 = 0; _rep171 < _cnt171; _rep171++) {
                   this.penDown();
                   this.changeXBy(31);
                   this.penUp();
@@ -8907,8 +8599,8 @@ export class Pen_All extends Sprite {
                 this.b = G.Skill_2.item((N(G.Skill) + N(3)));
                 if (B((compare("1", this.b) < 0))) {
                   this.changeXBy((N((N(this.b) - N(1))) * N(-6)));
-                  const _cnt181 = Math.max(0, Math.floor(N(this.b)));
-                  for (let _rep181 = 0; _rep181 < _cnt181; _rep181++) {
+                  const _cnt172 = Math.max(0, Math.floor(N(this.b)));
+                  for (let _rep172 = 0; _rep172 < _cnt172; _rep172++) {
                     this.setPenColor("#00ffff");
                     this.setPenSize(10);
                     this.penDown();
@@ -8969,8 +8661,8 @@ export class Pen_All extends Sprite {
             this.setPenParam(S("transparency"), 100);
             this.penDown();
             this.setPenParam(S("transparency"), 5);
-            const _cnt182 = Math.max(0, Math.floor(N(4)));
-            for (let _rep182 = 0; _rep182 < _cnt182; _rep182++) {
+            const _cnt173 = Math.max(0, Math.floor(N(4)));
+            for (let _rep173 = 0; _rep173 < _cnt173; _rep173++) {
               this.changeXBy(430);
               this.changeYBy(-30);
               this.changeXBy(-430);
@@ -9000,8 +8692,8 @@ export class Pen_All extends Sprite {
               this.gotoXY(-177, (N(menu) - N(50)));
               this.setPenSize(36);
               this.a = "1";
-              const _cnt183 = Math.max(0, Math.floor(N(5)));
-              for (let _rep183 = 0; _rep183 < _cnt183; _rep183++) {
+              const _cnt174 = Math.max(0, Math.floor(N(5)));
+              for (let _rep174 = 0; _rep174 < _cnt174; _rep174++) {
                 this.changeYBy(-45);
                 this.setX(-177);
                 if (B((B((compare(mathop("abs", this.rt.mouse.x), "195") < 0)) && B((compare(mathop("abs", (N(this.rt.mouse.y) - N(this.y))), "18") < 0))))) {
@@ -9009,8 +8701,8 @@ export class Pen_All extends Sprite {
                   if (B(equals(letterOf(G.Team.item(this.a), 1), "2"))) {
                     this.Mouse_touch = "About team";
                     this.Touch = (N(G.Team.item(this.a)) - N(20000));
-                    const _cnt184 = Math.max(0, Math.floor(N((N(4) - N(S(this.Touch).length)))));
-                    for (let _rep184 = 0; _rep184 < _cnt184; _rep184++) {
+                    const _cnt175 = Math.max(0, Math.floor(N((N(4) - N(S(this.Touch).length)))));
+                    for (let _rep175 = 0; _rep175 < _cnt175; _rep175++) {
                       this.Touch = (S("0") + S(this.Touch));
                       if (!this.rt.warpActive) yield;
                     }
@@ -9034,8 +8726,8 @@ export class Pen_All extends Sprite {
               this.setEffect("BRIGHTNESS", 0);
               this.a = "1";
               this.b = (N(menu) - N(95));
-              const _cnt185 = Math.max(0, Math.floor(N(5)));
-              for (let _rep185 = 0; _rep185 < _cnt185; _rep185++) {
+              const _cnt176 = Math.max(0, Math.floor(N(5)));
+              for (let _rep176 = 0; _rep176 < _cnt176; _rep176++) {
                 if (B(equals(letterOf(G.Team.item(this.a), 1), "2"))) {
                   this.c = G.ID_num.item(G.IDs.itemNum((N(G.Team.item(this.a)) - N(20000))));
                   this.gotoXY(-185, this.b);
@@ -9101,8 +8793,8 @@ export class Pen_All extends Sprite {
               this.gotoXY(-178, (N(menu) - N(117)));
               this.setPenSize(40);
               this.penDown();
-              const _cnt186 = Math.max(0, Math.floor(N(2)));
-              for (let _rep186 = 0; _rep186 < _cnt186; _rep186++) {
+              const _cnt177 = Math.max(0, Math.floor(N(2)));
+              for (let _rep177 = 0; _rep177 < _cnt177; _rep177++) {
                 this.changeXBy(356);
                 this.changeYBy(-38);
                 this.changeXBy(-356);
@@ -9201,8 +8893,8 @@ export class Pen_All extends Sprite {
                 if (B((compare("13", S(this.d).length) < 0))) {
                   this.e = "0";
                   this.f = "";
-                  const _cnt187 = Math.max(0, Math.floor(N(12)));
-                  for (let _rep187 = 0; _rep187 < _cnt187; _rep187++) {
+                  const _cnt178 = Math.max(0, Math.floor(N(12)));
+                  for (let _rep178 = 0; _rep178 < _cnt178; _rep178++) {
                     this.e = N(this.e) + N(1);
                     this.f = (S(this.f) + S(letterOf(this.d, this.e)));
                     if (!this.rt.warpActive) yield;
@@ -9213,8 +8905,8 @@ export class Pen_All extends Sprite {
                 if (B(equals(this.a, "0"))) {
                   G.Menu.replace(40, "0");
                 }
-                const _cnt188 = Math.max(0, Math.floor(N(4)));
-                for (let _rep188 = 0; _rep188 < _cnt188; _rep188++) {
+                const _cnt179 = Math.max(0, Math.floor(N(4)));
+                for (let _rep179 = 0; _rep179 < _cnt179; _rep179++) {
                   this.a = N(this.a) + N(1);
                   if (B((!B(equals(G.Team.item(this.a), ""))))) {
                     this.b = N(this.b) + N(1);
@@ -9222,8 +8914,8 @@ export class Pen_All extends Sprite {
                     if (B((compare("13", S(this.d).length) < 0))) {
                       this.e = "0";
                       this.f = "";
-                      const _cnt189 = Math.max(0, Math.floor(N(12)));
-                      for (let _rep189 = 0; _rep189 < _cnt189; _rep189++) {
+                      const _cnt180 = Math.max(0, Math.floor(N(12)));
+                      for (let _rep180 = 0; _rep180 < _cnt180; _rep180++) {
                         this.e = N(this.e) + N(1);
                         this.f = (S(this.f) + S(letterOf(this.d, this.e)));
                         if (!this.rt.warpActive) yield;
@@ -9303,14 +8995,14 @@ export class Pen_All extends Sprite {
                 this.gotoXY(-185, (N(menu) - N(100)));
                 yield* this.Draw_text("Team color", "130", "L", "-185");
                 this.Temp1_2.deleteAll();
-                const _cnt190 = Math.max(0, Math.floor(N(8)));
-                for (let _rep190 = 0; _rep190 < _cnt190; _rep190++) {
+                const _cnt181 = Math.max(0, Math.floor(N(8)));
+                for (let _rep181 = 0; _rep181 < _cnt181; _rep181++) {
                   this.Temp1_2.add("0");
                   if (!this.rt.warpActive) yield;
                 }
                 this.a = "1";
-                const _cnt191 = Math.max(0, Math.floor(N(5)));
-                for (let _rep191 = 0; _rep191 < _cnt191; _rep191++) {
+                const _cnt182 = Math.max(0, Math.floor(N(5)));
+                for (let _rep182 = 0; _rep182 < _cnt182; _rep182++) {
                   if (B(equals(letterOf(G.Team.item(this.a), 1), "2"))) {
                     this.Temp1_2.replace(G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum((N(G.Team.item(this.a)) - N(20000))))) + N(27))), "1");
                   }
@@ -9321,10 +9013,10 @@ export class Pen_All extends Sprite {
                 this.setPenColor("#ff0000");
                 this.setPenSize(20);
                 this.gotoXY(-171, (N(menu) - N(136)));
-                const _cnt192 = Math.max(0, Math.floor(N(3)));
-                for (let _rep192 = 0; _rep192 < _cnt192; _rep192++) {
-                  const _cnt193 = Math.max(0, Math.floor(N(3)));
-                  for (let _rep193 = 0; _rep193 < _cnt193; _rep193++) {
+                const _cnt183 = Math.max(0, Math.floor(N(3)));
+                for (let _rep183 = 0; _rep183 < _cnt183; _rep183++) {
+                  const _cnt184 = Math.max(0, Math.floor(N(3)));
+                  for (let _rep184 = 0; _rep184 < _cnt184; _rep184++) {
                     this.a = N(this.a) + N(1);
                     if (B((!B(equals(G.Team_color_2.item(this.a), ""))))) {
                       if (B(equals(this.a, G.Menu.item(40)))) {
@@ -9374,8 +9066,8 @@ export class Pen_All extends Sprite {
           this.setPenParam(S("transparency"), 100);
           this.penDown();
           this.setPenParam(S("transparency"), 5);
-          const _cnt194 = Math.max(0, Math.floor(N(4)));
-          for (let _rep194 = 0; _rep194 < _cnt194; _rep194++) {
+          const _cnt185 = Math.max(0, Math.floor(N(4)));
+          for (let _rep185 = 0; _rep185 < _cnt185; _rep185++) {
             this.changeXBy(430);
             this.changeYBy(-30);
             this.changeXBy(-430);
@@ -9399,8 +9091,8 @@ export class Pen_All extends Sprite {
           if (B((compare(G.Menu.item(96), "4") < 0))) {
             this.Temp1_2.deleteAll();
             this.a = "0";
-            const _cnt195 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
-            for (let _rep195 = 0; _rep195 < _cnt195; _rep195++) {
+            const _cnt186 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
+            for (let _rep186 = 0; _rep186 < _cnt186; _rep186++) {
               if (B((!B(equals(G.CLOUD.item((N(this.a) + N(1))), ""))))) {
                 if (B(equals(G.Menu.item(96), "3"))) {
                   this.Temp1_2.add(G.CLOUD.item((N(this.a) + N(G.Number_of_data))));
@@ -9416,8 +9108,8 @@ export class Pen_All extends Sprite {
                     }
                   } else {
                     this.b = "36";
-                    const _cnt196 = Math.max(0, Math.floor(N(5)));
-                    for (let _rep196 = 0; _rep196 < _cnt196; _rep196++) {
+                    const _cnt187 = Math.max(0, Math.floor(N(5)));
+                    for (let _rep187 = 0; _rep187 < _cnt187; _rep187++) {
                       this.b = N(this.b) + N(1);
                       this.c = G.CLOUD.item((N(this.a) + N(this.b)));
                       this.d = (N(S(G.Item_list.item((N(G.Weapon.item(this.c)) + N(1)))).toLowerCase().includes(S("サブ").toLowerCase())) + N(0));
@@ -9442,13 +9134,13 @@ export class Pen_All extends Sprite {
             }
             this.Temp2_2.deleteAll();
             this.a = "0";
-            const _cnt197 = Math.max(0, Math.floor(N((N(this.Temp1_2.length) / N(2)))));
-            for (let _rep197 = 0; _rep197 < _cnt197; _rep197++) {
+            const _cnt188 = Math.max(0, Math.floor(N((N(this.Temp1_2.length) / N(2)))));
+            for (let _rep188 = 0; _rep188 < _cnt188; _rep188++) {
               this.a = N(this.a) + N(2);
               this.b = "0";
               this.c = "0";
-              const _cnt198 = Math.max(0, Math.floor(N((N(this.Temp2_2.length) / N(2)))));
-              for (let _rep198 = 0; _rep198 < _cnt198; _rep198++) {
+              const _cnt189 = Math.max(0, Math.floor(N((N(this.Temp2_2.length) / N(2)))));
+              for (let _rep189 = 0; _rep189 < _cnt189; _rep189++) {
                 if (B(equals(this.c, "0"))) {
                   this.b = N(this.b) + N(2);
                   if (B((compare(this.Temp2_2.item(this.b), this.Temp1_2.item(this.a)) < 0))) {
@@ -9470,8 +9162,8 @@ export class Pen_All extends Sprite {
               this.a = "0";
               this.setPenColor("#00b7b7");
               this.setPenSize(20);
-              const _cnt199 = Math.max(0, Math.floor(N(8)));
-              for (let _rep199 = 0; _rep199 < _cnt199; _rep199++) {
+              const _cnt190 = Math.max(0, Math.floor(N(8)));
+              for (let _rep190 = 0; _rep190 < _cnt190; _rep190++) {
                 if (B((!B(equals(this.Temp2_2.item((N(this.a) + N(2))), "0"))))) {
                   this.b = (N(230) / N((N(this.Temp2_2.item(2)) / N(this.Temp2_2.item((N(this.a) + N(2)))))));
                   this.penDown();
@@ -9503,14 +9195,14 @@ export class Pen_All extends Sprite {
             } else {
               this.gotoXY(-195, (N(menu) - N(35)));
               this.a = "0";
-              const _cnt200 = Math.max(0, Math.floor(N(5)));
-              for (let _rep200 = 0; _rep200 < _cnt200; _rep200++) {
+              const _cnt191 = Math.max(0, Math.floor(N(5)));
+              for (let _rep191 = 0; _rep191 < _cnt191; _rep191++) {
                 if (B((compare("0", this.Temp2_2.item((N(this.a) + N(2)))) < 0))) {
                   if (B((compare("10", S(this.Temp2_2.item((N(this.a) + N(1)))).length) < 0))) {
                     this.b = "";
                     this.c = "0";
-                    const _cnt201 = Math.max(0, Math.floor(N(10)));
-                    for (let _rep201 = 0; _rep201 < _cnt201; _rep201++) {
+                    const _cnt192 = Math.max(0, Math.floor(N(10)));
+                    for (let _rep192 = 0; _rep192 < _cnt192; _rep192++) {
                       this.c = N(this.c) + N(1);
                       this.b = (S(this.b) + S(letterOf(this.Temp2_2.item((N(this.a) + N(1))), this.c)));
                       if (!this.rt.warpActive) yield;
@@ -9530,8 +9222,8 @@ export class Pen_All extends Sprite {
           if (B(equals(G.Menu.item(96), "4"))) {
             this.a = "0";
             this.Temp1_2.deleteAll();
-            const _cnt202 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
-            for (let _rep202 = 0; _rep202 < _cnt202; _rep202++) {
+            const _cnt193 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
+            for (let _rep193 = 0; _rep193 < _cnt193; _rep193++) {
               if (B((!B(equals(G.CLOUD.item((N(this.a) + N(1))), ""))))) {
                 this.Temp1_2.add(G.CLOUD.item((N(this.a) + N(36))));
               }
@@ -9540,8 +9232,8 @@ export class Pen_All extends Sprite {
             }
             this.a = "0";
             this.b = "0";
-            const _cnt203 = Math.max(0, Math.floor(N(this.Temp1_2.length)));
-            for (let _rep203 = 0; _rep203 < _cnt203; _rep203++) {
+            const _cnt194 = Math.max(0, Math.floor(N(this.Temp1_2.length)));
+            for (let _rep194 = 0; _rep194 < _cnt194; _rep194++) {
               this.a = N(this.a) + N(1);
               this.b = N(this.b) + N(this.Temp1_2.item(this.a));
               if (!this.rt.warpActive) yield;
@@ -9549,8 +9241,8 @@ export class Pen_All extends Sprite {
             this.b = (N(this.b) / N(this.Temp1_2.length));
             this.a = "0";
             this.c = "0";
-            const _cnt204 = Math.max(0, Math.floor(N(this.Temp1_2.length)));
-            for (let _rep204 = 0; _rep204 < _cnt204; _rep204++) {
+            const _cnt195 = Math.max(0, Math.floor(N(this.Temp1_2.length)));
+            for (let _rep195 = 0; _rep195 < _cnt195; _rep195++) {
               this.a = N(this.a) + N(1);
               this.c = N(this.c) + N((N((N(this.Temp1_2.item(this.a)) - N(this.b))) * N((N(this.Temp1_2.item(this.a)) - N(this.b)))));
               if (!this.rt.warpActive) yield;
@@ -9649,8 +9341,8 @@ export class Pen_All extends Sprite {
           this.setPenParam(S("transparency"), 100);
           this.penDown();
           this.setPenParam(S("transparency"), 5);
-          const _cnt205 = Math.max(0, Math.floor(N(4)));
-          for (let _rep205 = 0; _rep205 < _cnt205; _rep205++) {
+          const _cnt196 = Math.max(0, Math.floor(N(4)));
+          for (let _rep196 = 0; _rep196 < _cnt196; _rep196++) {
             this.changeXBy(430);
             this.changeYBy(-30);
             this.changeXBy(-430);
@@ -9664,8 +9356,8 @@ export class Pen_All extends Sprite {
           this.setEffect("BRIGHTNESS", 100);
           this.a = "0";
           this.c = "0";
-          const _cnt206 = Math.max(0, Math.floor(N((N(G.Wall___object.length) / N(7)))));
-          for (let _rep206 = 0; _rep206 < _cnt206; _rep206++) {
+          const _cnt197 = Math.max(0, Math.floor(N((N(G.Wall___object.length) / N(7)))));
+          for (let _rep197 = 0; _rep197 < _cnt197; _rep197++) {
             this.d = G.Wall___object.item((N(this.a) + N(2)));
             if (B(equals(S(this.d).length, "1"))) {
               this.d = (S("0") + S(this.d));
@@ -9711,8 +9403,8 @@ export class Pen_All extends Sprite {
           yield* this.Pen_mode();
           if (B(equals(UI_name, "Map pointer"))) {
             this.a = "0";
-            const _cnt207 = Math.max(0, Math.floor(N((N(G.Bullet_and_effect.length) / N(10)))));
-            for (let _rep207 = 0; _rep207 < _cnt207; _rep207++) {
+            const _cnt198 = Math.max(0, Math.floor(N((N(G.Bullet_and_effect.length) / N(10)))));
+            for (let _rep198 = 0; _rep198 < _cnt198; _rep198++) {
               if (B(equals(G.Bullet_and_effect.item((N(this.a) + N(2))), "Gライフクリスタル"))) {
                 if (B((compare("150", G.Bullet_and_effect.item((N(this.a) + N(8)))) < 0))) {
                   if (B(equals(G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(G.Bullet_and_effect.item((N(this.a) + N(1)))))) + N(11))), G.Team_ID))) {
@@ -9737,8 +9429,8 @@ export class Pen_All extends Sprite {
           }
           this.a = "0";
           this.b = "99999";
-          const _cnt208 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
-          for (let _rep208 = 0; _rep208 < _cnt208; _rep208++) {
+          const _cnt199 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
+          for (let _rep199 = 0; _rep199 < _cnt199; _rep199++) {
             if (B((compare("400", G.CLOUD.item((N(this.a) + N(3)))) < 0))) {
               this.gotoXY((N((N(G.CLOUD.item((N(this.a) + N(3)))) - N(3200))) / N(7.25)), (N((N(G.CLOUD.item((N(this.a) + N(4)))) / N(7.25))) + N((N(menu) - N(160)))));
               if (B((B(equals(G.CLOUD.item((N(this.a) + N(12))), G.Team_ID)) && B((!B(equals(G.CLOUD.item((N(this.a) + N(1))), G.ID))))))) {
@@ -10122,8 +9814,8 @@ export class Pen_All extends Sprite {
         this.a = "1";
         this.b = "0";
         this.c = "0";
-        const _cnt209 = Math.max(0, Math.floor(N((N(this.Rank.length) / N(2)))));
-        for (let _rep209 = 0; _rep209 < _cnt209; _rep209++) {
+        const _cnt200 = Math.max(0, Math.floor(N((N(this.Rank.length) / N(2)))));
+        for (let _rep200 = 0; _rep200 < _cnt200; _rep200++) {
           if (B((compare((N(this.Rank.item((N(this.a) + N(1)))) - N(0.1)), this.Kill_point) < 0))) {
             this.b = this.Rank.item((N((N(mathop("ceiling", (N(this.a) / N(6)))) * N(6))) + N(2)));
             this.d = this.Rank.item((N((N(mathop("ceiling", (N(this.a) / N(6)))) * N(6))) - N(4)));
@@ -10167,8 +9859,8 @@ export class Pen_All extends Sprite {
         G.Menu.replace(105, "0");
         G.Menu.replace(106, "0");
       }
-      const _cnt210 = Math.max(0, Math.floor(N((N(G.Buff_Debuff.length) / N(2)))));
-      for (let _rep210 = 0; _rep210 < _cnt210; _rep210++) {
+      const _cnt201 = Math.max(0, Math.floor(N((N(G.Buff_Debuff.length) / N(2)))));
+      for (let _rep201 = 0; _rep201 < _cnt201; _rep201++) {
         if (B((compare(G.Buff_Debuff.item((N(this.a) + N(1))), "150") < 0))) {
           this.setEffect("GHOST", (N(30) + N((N(mathop("sin", (N(this.rt.timer()) * N(450)))) * N(30)))));
         }
@@ -10245,8 +9937,8 @@ export class Pen_All extends Sprite {
   *Set_bullet_val(v_length: any): ScriptGen {
       this.Temp2_2.deleteAll();
       this.e = "0";
-      const _cnt211 = Math.max(0, Math.floor(N(v_length)));
-      for (let _rep211 = 0; _rep211 < _cnt211; _rep211++) {
+      const _cnt202 = Math.max(0, Math.floor(N(v_length)));
+      for (let _rep202 = 0; _rep202 < _cnt202; _rep202++) {
         this.e = N(this.e) + N(1);
         this.f = G.Bullet_list.item((N(this.d) + N(this.e)));
         if (B(equals(letterOf(this.f, 1), "["))) {
@@ -10442,8 +10134,8 @@ export class Pen_All extends Sprite {
                     if (B((B(equals(G.Mobile_2.item(23), "0")) || B((B(equals(G.Mobile_2.item(23), "1")) && B((compare(G.Mobile_2.item(24), "100") < 0))))))) {
                       this.c = "5";
                       this.d = "-1";
-                      const _cnt212 = Math.max(0, Math.floor(N(5)));
-                      for (let _rep212 = 0; _rep212 < _cnt212; _rep212++) {
+                      const _cnt203 = Math.max(0, Math.floor(N(5)));
+                      for (let _rep203 = 0; _rep203 < _cnt203; _rep203++) {
                         this.c = N(this.c) + N(-1);
                         if (B((B(S(G.Inventory_2.item((N((N(this.c) * N(6))) + N(2)))).toLowerCase().includes(S("サブ").toLowerCase())) && B((!B((compare(G.Inventory_2.item((N((N(this.c) * N(6))) + N(3))), G.Inventory_2.item((N((N(this.c) * N(6))) + N(4)))) < 0))))))) {
                           this.d = this.c;
@@ -10542,12 +10234,12 @@ export class Pen_All extends Sprite {
       }
       this.rotationStyle = "all around";
       this.a = "0";
-      const _cnt213 = Math.max(0, Math.floor(N((N(this.Screen_effect.length) / N(10)))));
-      for (let _rep213 = 0; _rep213 < _cnt213; _rep213++) {
+      const _cnt204 = Math.max(0, Math.floor(N((N(this.Screen_effect.length) / N(10)))));
+      for (let _rep204 = 0; _rep204 < _cnt204; _rep204++) {
         this.b = "0";
         this.Temp1_2.deleteAll();
-        const _cnt214 = Math.max(0, Math.floor(N(10)));
-        for (let _rep214 = 0; _rep214 < _cnt214; _rep214++) {
+        const _cnt205 = Math.max(0, Math.floor(N(10)));
+        for (let _rep205 = 0; _rep205 < _cnt205; _rep205++) {
           this.b = N(this.b) + N(1);
           this.Temp1_2.add(this.Screen_effect.item((N(this.a) + N(this.b))));
           if (!this.rt.warpActive) yield;
@@ -10563,8 +10255,8 @@ export class Pen_All extends Sprite {
           if (B(equals(this.Temp1_2.item(2), "Kill message"))) {
             this.b = "0";
             this.c = "0";
-            const _cnt215 = Math.max(0, Math.floor(N((N(this.Screen_effect.length) / N(10)))));
-            for (let _rep215 = 0; _rep215 < _cnt215; _rep215++) {
+            const _cnt206 = Math.max(0, Math.floor(N((N(this.Screen_effect.length) / N(10)))));
+            for (let _rep206 = 0; _rep206 < _cnt206; _rep206++) {
               if (B((!B(equals(this.a, this.b))))) {
                 if (B(equals(this.Screen_effect.item((N(this.b) + N(2))), "Kill message"))) {
                   if (B((compare(this.a, this.b) < 0))) {
@@ -10666,8 +10358,8 @@ export class Pen_All extends Sprite {
         }
         this.clearEffects();
         this.b = "0";
-        const _cnt216 = Math.max(0, Math.floor(N(10)));
-        for (let _rep216 = 0; _rep216 < _cnt216; _rep216++) {
+        const _cnt207 = Math.max(0, Math.floor(N(10)));
+        for (let _rep207 = 0; _rep207 < _cnt207; _rep207++) {
           this.b = N(this.b) + N(1);
           this.Screen_effect.replace((N(this.a) + N(this.b)), this.Temp1_2.item(this.b));
           if (!this.rt.warpActive) yield;
@@ -10676,10 +10368,10 @@ export class Pen_All extends Sprite {
         if (!this.rt.warpActive) yield;
       }
       this.a = this.Delete_screen_effect.length;
-      const _cnt217 = Math.max(0, Math.floor(N(this.Delete_screen_effect.length)));
-      for (let _rep217 = 0; _rep217 < _cnt217; _rep217++) {
-        const _cnt218 = Math.max(0, Math.floor(N(10)));
-        for (let _rep218 = 0; _rep218 < _cnt218; _rep218++) {
+      const _cnt208 = Math.max(0, Math.floor(N(this.Delete_screen_effect.length)));
+      for (let _rep208 = 0; _rep208 < _cnt208; _rep208++) {
+        const _cnt209 = Math.max(0, Math.floor(N(10)));
+        for (let _rep209 = 0; _rep209 < _cnt209; _rep209++) {
           this.Screen_effect.delete((N(this.Delete_screen_effect.item(this.a)) + N(1)));
           if (!this.rt.warpActive) yield;
         }
@@ -10764,8 +10456,8 @@ export class Pen_All extends Sprite {
             }
             this.a = Math.round(N((N((N(G.X) + N(this.c))) / N(50))));
             this.b = Math.round(N((N((N(G.Y) + N(this.d))) / N(50))));
-            const _cnt219 = Math.max(0, Math.floor(N(40)));
-            for (let _rep219 = 0; _rep219 < _cnt219; _rep219++) {
+            const _cnt210 = Math.max(0, Math.floor(N(40)));
+            for (let _rep210 = 0; _rep210 < _cnt210; _rep210++) {
               this.a = N(this.a) + N((N(mathop("sin", G.Motion.item(3))) * N(1)));
               this.b = N(this.b) + N((N(mathop("cos", G.Motion.item(3))) * N(1)));
               this.Laser_sight.add((S(Math.round(N(this.a))) + S((S("/") + S(Math.round(N(this.b)))))));
@@ -10792,8 +10484,8 @@ export class Pen_All extends Sprite {
       } else {
         this.a = (N(13) + N(Math.round(N((N(14) / N((N((N(max) - N(center))) / N((N(val) - N(center))))))))));
       }
-      const _cnt220 = Math.max(0, Math.floor(N(this.a)));
-      for (let _rep220 = 0; _rep220 < _cnt220; _rep220++) {
+      const _cnt211 = Math.max(0, Math.floor(N(this.a)));
+      for (let _rep211 = 0; _rep211 < _cnt211; _rep211++) {
         this.penDown();
         this.changeYBy(-19);
         this.changeYBy(19);
@@ -10860,8 +10552,8 @@ export class Pen_All extends Sprite {
 
   // procedure: "Fix position %s %s %s %s %s"
   *Fix_position(speed: any, X: any, Y: any, sen_x: any, sen_y: any): ScriptGen {
-      const _cnt221 = Math.max(0, Math.floor(N(speed)));
-      for (let _rep221 = 0; _rep221 < _cnt221; _rep221++) {
+      const _cnt212 = Math.max(0, Math.floor(N(speed)));
+      for (let _rep212 = 0; _rep212 < _cnt212; _rep212++) {
         if (B((!B(equals(this.f, "0"))))) {
           this.e = G.X;
           G.X = N(G.X) + N(this.f);
@@ -10884,8 +10576,8 @@ export class Pen_All extends Sprite {
   *Set_weapon(): ScriptGen {
       this.a = "0";
       this.b = "";
-      const _cnt222 = Math.max(0, Math.floor(N(5)));
-      for (let _rep222 = 0; _rep222 < _cnt222; _rep222++) {
+      const _cnt213 = Math.max(0, Math.floor(N(5)));
+      for (let _rep213 = 0; _rep213 < _cnt213; _rep213++) {
         if (B((B(equals(this.b, "")) && B(equals(G.Inventory_2.item((N(this.a) + N(1))), ""))))) {
           this.b = this.a;
         }
@@ -10961,8 +10653,8 @@ export class Pen_All extends Sprite {
         this.d = "1";
       }
       this.setPenSize(3);
-      const _cnt223 = Math.max(0, Math.floor(N(18)));
-      for (let _rep223 = 0; _rep223 < _cnt223; _rep223++) {
+      const _cnt214 = Math.max(0, Math.floor(N(18)));
+      for (let _rep214 = 0; _rep214 < _cnt214; _rep214++) {
         this.penDown();
         this.changeXBy(31);
         this.penUp();
@@ -10982,8 +10674,8 @@ export class Pen_All extends Sprite {
       if (B((compare("1", this.a) < 0))) {
         this.changeXBy((N((N(this.a) - N(1))) * N(-6)));
         this.b = "0";
-        const _cnt224 = Math.max(0, Math.floor(N(this.a)));
-        for (let _rep224 = 0; _rep224 < _cnt224; _rep224++) {
+        const _cnt215 = Math.max(0, Math.floor(N(this.a)));
+        for (let _rep215 = 0; _rep215 < _cnt215; _rep215++) {
           this.b = N(this.b) + N(1);
           if (B((compare(this.b, (N(mathop("floor", (N(G.Skill_point) / N(G.Max_skill_point)))) + N(1))) < 0))) {
             this.setPenColor("#00ffff");
@@ -11003,8 +10695,8 @@ export class Pen_All extends Sprite {
       this.gotoXY(203.5, -129);
       this.setPenColor("#9a9a9a");
       this.setPenSize(3.3);
-      const _cnt225 = Math.max(0, Math.floor(N(8)));
-      for (let _rep225 = 0; _rep225 < _cnt225; _rep225++) {
+      const _cnt216 = Math.max(0, Math.floor(N(8)));
+      for (let _rep216 = 0; _rep216 < _cnt216; _rep216++) {
         this.changeXBy(3);
         this.penDown();
         this.changeYBy(112);
@@ -11026,12 +10718,12 @@ export class Pen_All extends Sprite {
       }
       this.a = mathop("floor", (N(G.Skill_point) / N(G.Max_skill_point)));
       if (B((compare(G.Menu.item(39), this.a) < 0))) {
-        this.rt.soundPlay("14a56b8ca2eb346d855817e5c1668bac.wav");
+        this.rt.soundPlay("e3f0b80290225024e439f82d7fe85d8d.wav");
       }
       G.Menu.replace(39, this.a);
       this.setPenColor("#7664ff");
-      const _cnt226 = Math.max(0, Math.floor(N(8)));
-      for (let _rep226 = 0; _rep226 < _cnt226; _rep226++) {
+      const _cnt217 = Math.max(0, Math.floor(N(8)));
+      for (let _rep217 = 0; _rep217 < _cnt217; _rep217++) {
         this.changeXBy(3);
         this.penDown();
         this.changeYBy(G.Menu.item(37));
@@ -11059,8 +10751,8 @@ export class Pen_All extends Sprite {
           yield* this.Shot__c((N(Math.round(N((N(G.Skill) / N(15))))) + N(900)), equals("", ""));
           this.a = "3";
           this.b = "0";
-          const _cnt227 = Math.max(0, Math.floor(N(3)));
-          for (let _rep227 = 0; _rep227 < _cnt227; _rep227++) {
+          const _cnt218 = Math.max(0, Math.floor(N(3)));
+          for (let _rep218 = 0; _rep218 < _cnt218; _rep218++) {
             this.a = N(this.a) + N(2);
             this.c = (N((N(G.Skill_2.item((N(G.Skill) + N(this.a)))) + N(1))) - N(1));
             if (B((compare(this.b, this.c) < 0))) {
@@ -11090,8 +10782,8 @@ export class Pen_All extends Sprite {
       this.d = (N(163) + N((N(G.Menu.item(23)) - N(40))));
       this.h = (N((compare("1", G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(G.Team_ID))) + N(28)))) < 0)) + N(0));
       this.i = "0";
-      const _cnt228 = Math.max(0, Math.floor(N(5)));
-      for (let _rep228 = 0; _rep228 < _cnt228; _rep228++) {
+      const _cnt219 = Math.max(0, Math.floor(N(5)));
+      for (let _rep219 = 0; _rep219 < _cnt219; _rep219++) {
         this.e = G.Team.item(this.c);
         if (B(equals(this.e, ""))) {
           this.i = N(this.i) + N(1);
@@ -11099,8 +10791,8 @@ export class Pen_All extends Sprite {
         } else {
           if (B(equals(S(this.e).length, "5"))) {
             this.e = N(this.e) + N(-20000);
-            const _cnt229 = Math.max(0, Math.floor(N((N(4) - N(S(this.e).length)))));
-            for (let _rep229 = 0; _rep229 < _cnt229; _rep229++) {
+            const _cnt220 = Math.max(0, Math.floor(N((N(4) - N(S(this.e).length)))));
+            for (let _rep220 = 0; _rep220 < _cnt220; _rep220++) {
               this.e = (S("0") + S(this.e));
               if (!this.rt.warpActive) yield;
             }
@@ -11165,8 +10857,8 @@ export class Pen_All extends Sprite {
               this.f = G.CLOUD.item((N(this.e) + N((N(G.Number_of_data) - N(1)))));
               this.a = "0";
               this.b = "0";
-              const _cnt230 = Math.max(0, Math.floor(N(S(this.f).length)));
-              for (let _rep230 = 0; _rep230 < _cnt230; _rep230++) {
+              const _cnt221 = Math.max(0, Math.floor(N(S(this.f).length)));
+              for (let _rep221 = 0; _rep221 < _cnt221; _rep221++) {
                 this.a = N(this.a) + N(1);
                 this.switchCostume((S("Font ") + S(letterOf(this.f, this.a))));
                 this.b = N(this.b) + N((N((N(this.Font_size___Draw.item(this.costumeNumberName("number"))) * N(2))) + N(2)));
@@ -11189,8 +10881,8 @@ export class Pen_All extends Sprite {
                 this.changeXBy(-32);
                 this.setY((N(this.d) - N(14)));
                 this.a = "0";
-                const _cnt231 = Math.max(0, Math.floor(N(G.Skill_2.item((N(this.g) + N(2))))));
-                for (let _rep231 = 0; _rep231 < _cnt231; _rep231++) {
+                const _cnt222 = Math.max(0, Math.floor(N(G.Skill_2.item((N(this.g) + N(2))))));
+                for (let _rep222 = 0; _rep222 < _cnt222; _rep222++) {
                   this.a = N(this.a) + N(1);
                   if (B((compare(mathop("floor", (N(G.CLOUD.item((N(this.e) + N(29)))) / N(G.Skill_2.item((N(this.g) + N(1)))))), this.a) < 0))) {
                     this.setPenColor("#252525");
@@ -11242,8 +10934,8 @@ export class Pen_All extends Sprite {
   // procedure: "Draw screen stamp"
   *Draw_screen_stamp(): ScriptGen {
       this.a = "1";
-      const _cnt232 = Math.max(0, Math.floor(N((N(this.Screen_stamp.length) / N(6)))));
-      for (let _rep232 = 0; _rep232 < _cnt232; _rep232++) {
+      const _cnt223 = Math.max(0, Math.floor(N((N(this.Screen_stamp.length) / N(6)))));
+      for (let _rep223 = 0; _rep223 < _cnt223; _rep223++) {
         this.setEffect("GHOST", this.Screen_stamp.item((N(this.a) + N(5))));
         this.pointInDirection(this.Screen_stamp.item((N(this.a) + N(3))));
         yield* this.Stamp((N((N(this.Screen_stamp.item((N(this.a) + N(1)))) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(this.Screen_stamp.item((N(this.a) + N(2)))) - N(G.All_camera_y))) * N(G.Zoom_temp)), (N(this.Screen_stamp.item((N(this.a) + N(4)))) * N(G.Zoom_temp)), this.Screen_stamp.item(this.a));
@@ -11257,8 +10949,8 @@ export class Pen_All extends Sprite {
   *Draw_map_object(X: any, Y: any, num: any): ScriptGen {
       this.Temp1_2.deleteAll();
       this.a = "0";
-      const _cnt233 = Math.max(0, Math.floor(N(15)));
-      for (let _rep233 = 0; _rep233 < _cnt233; _rep233++) {
+      const _cnt224 = Math.max(0, Math.floor(N(15)));
+      for (let _rep224 = 0; _rep224 < _cnt224; _rep224++) {
         this.a = N(this.a) + N(1);
         this.Temp1_2.add(G.Turrets.item((N(num) + N(this.a))));
         if (!this.rt.warpActive) yield;
@@ -11285,20 +10977,20 @@ export class Pen_All extends Sprite {
               G.Health = G.Max_health;
               G.Temp_inventory.deleteAll();
               this.b = "0";
-              const _cnt234 = Math.max(0, Math.floor(N(31)));
-              for (let _rep234 = 0; _rep234 < _cnt234; _rep234++) {
+              const _cnt225 = Math.max(0, Math.floor(N(31)));
+              for (let _rep225 = 0; _rep225 < _cnt225; _rep225++) {
                 this.b = N(this.b) + N(1);
                 G.Temp_inventory.add(G.Inventory_2.item(this.b));
                 if (!this.rt.warpActive) yield;
               }
               G.Special_weapon = "1";
               G.Inventory_2.deleteAll();
-              const _cnt235 = Math.max(0, Math.floor(N(5)));
-              for (let _rep235 = 0; _rep235 < _cnt235; _rep235++) {
+              const _cnt226 = Math.max(0, Math.floor(N(5)));
+              for (let _rep226 = 0; _rep226 < _cnt226; _rep226++) {
                 G.Inventory_2.add("");
                 G.Inventory_2.add("");
-                const _cnt236 = Math.max(0, Math.floor(N(4)));
-                for (let _rep236 = 0; _rep236 < _cnt236; _rep236++) {
+                const _cnt227 = Math.max(0, Math.floor(N(4)));
+                for (let _rep227 = 0; _rep227 < _cnt227; _rep227++) {
                   G.Inventory_2.add("0");
                   if (!this.rt.warpActive) yield;
                 }
@@ -11307,8 +10999,8 @@ export class Pen_All extends Sprite {
               G.Inventory_2.add("1");
               this.a = N(this.a) + N(2);
               this.b = "0";
-              const _cnt237 = Math.max(0, Math.floor(N(G.Special_weapon_2.item(this.a))));
-              for (let _rep237 = 0; _rep237 < _cnt237; _rep237++) {
+              const _cnt228 = Math.max(0, Math.floor(N(G.Special_weapon_2.item(this.a))));
+              for (let _rep228 = 0; _rep228 < _cnt228; _rep228++) {
                 this.a = N(this.a) + N(1);
                 G.Inventory_2.replace((N(this.b) + N(1)), G.Special_weapon_2.item(this.a));
                 this.c = G.Item_list.item((N(G.Weapon.item(G.Weapon_name.itemNum(G.Special_weapon_2.item(this.a)))) + N(1)));
@@ -11449,7 +11141,7 @@ export class Pen_All extends Sprite {
             this.Temp1_2.replace(10, (N(this.Temp1_2.item(10)) - N(G.FPS_temp)));
             if (B(equals(this.Temp1_2.item(11), "Cannon"))) {
               if (B((compare(this.Temp1_2.item(10), "-60") < 0))) {
-                this.rt.soundPlay("e8c28ed5ac4a2e7c4a12bef8fffcfded.wav");
+                this.rt.soundPlay("1a0664981cae1abcf8aa27d85bd7c19e.wav");
                 G.Bullet_and_effect.add(this.Temp1_2.item(4));
                 G.Bullet_and_effect.add("迫撃砲弾");
                 G.Bullet_and_effect.add(this.Temp1_2.item(1));
@@ -11474,7 +11166,7 @@ export class Pen_All extends Sprite {
                 this.g = (N((N(this.Temp1_2.item(13)) + N((N(mathop("cos", this.d)) * N(this.e))))) - N(this.Temp1_2.item(2)));
                 this.d = (N(mathop("sqrt", (N((N(this.f) * N(this.f))) + N((N(this.g) * N(this.g)))))) / N(20));
                 if (B((compare("0", (N(this.a) + N(this.b))) < 0))) {
-                  this.rt.soundPlay("8d2b27abe3dd60e5d71132e4ecbbbf20.wav");
+                  this.rt.soundPlay("bf6911c79a4d6788bdde9cceee2c821b.wav");
                   G.Bullet_and_effect.add(this.Temp1_2.item(4));
                   G.Bullet_and_effect.add("ミサイル");
                   G.Bullet_and_effect.add((N((N(this.Temp1_2.item(1)) + N((N(mathop("sin", this.Temp1_2.item(3))) * N(15))))) + N((N(mathop("sin", (N(this.Temp1_2.item(3)) + N(90)))) * N((N(23) - N((N(this.b) * N(46)))))))));
@@ -11518,10 +11210,10 @@ export class Pen_All extends Sprite {
       }
       this.a = this.b;
       this.c = mathop("floor", (N(this.a) / N(18)));
-      const _cnt238 = Math.max(0, Math.floor(N(2)));
-      for (let _rep238 = 0; _rep238 < _cnt238; _rep238++) {
-        const _cnt239 = Math.max(0, Math.floor(N(this.c)));
-        for (let _rep239 = 0; _rep239 < _cnt239; _rep239++) {
+      const _cnt229 = Math.max(0, Math.floor(N(2)));
+      for (let _rep229 = 0; _rep229 < _cnt229; _rep229++) {
+        const _cnt230 = Math.max(0, Math.floor(N(this.c)));
+        for (let _rep230 = 0; _rep230 < _cnt230; _rep230++) {
           this.gotoXY((N(X) + N((N(mathop("sin", this.a)) * N((N(43) * N(G.Zoom_temp)))))), (N(Y) + N((N(mathop("cos", this.a)) * N((N(43) * N(G.Zoom_temp)))))));
           this.penDown();
           this.gotoXY((N(X) + N((N(mathop("sin", this.a)) * N((N(-43) * N(G.Zoom_temp)))))), (N(Y) + N((N(mathop("cos", this.a)) * N((N(43) * N(G.Zoom_temp)))))));
@@ -11566,8 +11258,8 @@ export class Pen_All extends Sprite {
             this.turnRight(90);
             this.setPenColor("#5a5a5a");
             this.setPenSize((N(18) * N(this.c)));
-            const _cnt240 = Math.max(0, Math.floor(N(2)));
-            for (let _rep240 = 0; _rep240 < _cnt240; _rep240++) {
+            const _cnt231 = Math.max(0, Math.floor(N(2)));
+            for (let _rep231 = 0; _rep231 < _cnt231; _rep231++) {
               this.penDown();
               this.moveSteps((N(34) * N(this.c)));
               this.moveSteps((N(-34) * N(this.c)));
@@ -11612,8 +11304,8 @@ export class Pen_All extends Sprite {
             this.setPenColor("#737373");
             this.setPenSize((N(20) * N(this.c)));
             this.penDown();
-            const _cnt241 = Math.max(0, Math.floor(N(20)));
-            for (let _rep241 = 0; _rep241 < _cnt241; _rep241++) {
+            const _cnt232 = Math.max(0, Math.floor(N(20)));
+            for (let _rep232 = 0; _rep232 < _cnt232; _rep232++) {
               this.moveSteps((N(mathop("sin", this.Temp1_2.item(6))) * N((N(1.2) * N(this.c)))));
               this.changePenParam(S("brightness"), (N(mathop("cos", this.Temp1_2.item(6))) * N(1.25)));
               if (!this.rt.warpActive) yield;
@@ -11623,8 +11315,8 @@ export class Pen_All extends Sprite {
             this.setPenColor("#737373");
             this.setPenSize((N(16) * N(this.c)));
             this.penDown();
-            const _cnt242 = Math.max(0, Math.floor(N(20)));
-            for (let _rep242 = 0; _rep242 < _cnt242; _rep242++) {
+            const _cnt233 = Math.max(0, Math.floor(N(20)));
+            for (let _rep233 = 0; _rep233 < _cnt233; _rep233++) {
               this.moveSteps((N(mathop("sin", this.Temp1_2.item(6))) * N((N(2) * N(this.c)))));
               this.changePenParam(S("brightness"), (N(mathop("cos", this.Temp1_2.item(6))) * N(1.25)));
               if (!this.rt.warpActive) yield;
@@ -11640,8 +11332,8 @@ export class Pen_All extends Sprite {
         }
       }
       this.a = "0";
-      const _cnt243 = Math.max(0, Math.floor(N(15)));
-      for (let _rep243 = 0; _rep243 < _cnt243; _rep243++) {
+      const _cnt234 = Math.max(0, Math.floor(N(15)));
+      for (let _rep234 = 0; _rep234 < _cnt234; _rep234++) {
         this.a = N(this.a) + N(1);
         G.Turrets.replace((N(num) + N(this.a)), this.Temp1_2.item(this.a));
         if (!this.rt.warpActive) yield;
@@ -11814,6 +11506,22 @@ export class Pen_All extends Sprite {
           this.IF_T_F = "F";
         } else {
           this.IF_T_F = "T";
+        }
+        return;
+      }
+      if (B(equals(v_name, "Draw bullet"))) {
+        yield* this.Set_bullet_val("3");
+        if (B(equals(this.IF_ACT, "1"))) {
+          this.gotoXY(this.IDX, this.IDY);
+          if (B(equals(this.Temp2_2.item(1), "-"))) {
+            this.setPenColor("#ff6b00");
+          } else {
+            this.setPenColor(this.Temp2_2.item(1));
+          }
+          this.setPenSize((N(this.Temp2_2.item(3)) * N(G.Zoom_temp)));
+          this.penDown();
+          this.moveSteps((N(this.Temp2_2.item(2)) * N((N(G.Zoom_temp) * N(-1)))));
+          this.penUp();
         }
         return;
       }
@@ -12032,8 +11740,8 @@ export class Pen_All extends Sprite {
             if (B(equals(this.Temp2_2.item(1), "Fire"))) {
               this.setPenColor("#ff0000");
               this.f = "1";
-              const _cnt244 = Math.max(0, Math.floor(N(10)));
-              for (let _rep244 = 0; _rep244 < _cnt244; _rep244++) {
+              const _cnt235 = Math.max(0, Math.floor(N(10)));
+              for (let _rep235 = 0; _rep235 < _cnt235; _rep235++) {
                 this.gotoXY(this.IDX, this.IDY);
                 this.setPenSize((N((N(this.Temp2_2.item(3)) * N(this.f))) * N(G.Zoom_temp)));
                 this.setPenParam(S("transparency"), 100);
@@ -12322,9 +12030,6 @@ export class Pen_All extends Sprite {
           yield* this.Search_first__b("T", "-1");
           if (B(equals(this.Temp1_2.item(1), G.ID))) {
             G.Shield = N(G.Shield) + N(this.Temp2_2.item(1));
-            if (B((compare((N(G.Character_2.item((N(G.Character) + N(4)))) / N(4)), G.Shield) < 0))) {
-              G.Shield = (N(G.Character_2.item((N(G.Character) + N(4)))) / N(4));
-            }
           }
         }
         return;
@@ -12344,9 +12049,6 @@ export class Pen_All extends Sprite {
             }
             if (B((compare(this.e, "0") < 0))) {
               G.Health_timer = N(G.Health_timer) + N((N(this.e) * N(0.15)));
-              if (B((compare(G.Health_timer, (N(G.Character_2.item((N(G.Character) + N(8)))) * N(40))) < 0))) {
-                G.Health_timer = (N(G.Character_2.item((N(G.Character) + N(8)))) * N(40));
-              }
             }
           }
         }
@@ -12382,14 +12084,14 @@ export class Pen_All extends Sprite {
             this.e = mathop("sqrt", (N((N((N(G.X) - N(this.Temp1_2.item(3)))) * N((N(G.X) - N(this.Temp1_2.item(3)))))) + N((N((N(G.Y) - N(this.Temp1_2.item(4)))) * N((N(G.Y) - N(this.Temp1_2.item(4))))))));
             if (B((compare(this.e, "25") < 0))) {
               if (B(equals(v_name, "About money"))) {
-                this.rt.soundPlay("05eb8cce38b1e1449ade186a8e10c489.wav");
+                this.rt.soundPlay("65f288cceaea2acbefc24b6fcf26328c.wav");
                 G.Money = N(G.Money) + N(1);
               } else {
                 if (B(equals(v_name, "About tektite"))) {
-                  this.rt.soundPlay("a9cc64d36bbf56f761c68197351d68e4.wav");
+                  this.rt.soundPlay("dbd2ab018683b851fca684d1b1300b08.wav");
                   G.Tektite = N(G.Tektite) + N(1);
                 } else {
-                  this.rt.soundPlay("cd16a3c1d3f80a53e4251b72d8fb515a.wav");
+                  this.rt.soundPlay("bd0b008d0333fa780e214df904586806.wav");
                   if (B(equals(this.Temp1_2.item(1), "0000"))) {
                     this.f = random(1, 10);
                   } else {
@@ -12418,15 +12120,15 @@ export class Pen_All extends Sprite {
           this.f = this.IDY;
           this.g = (N(this.Temp1_2.item(6)) + N(180));
           this.k = "0";
-          const _cnt245 = Math.max(0, Math.floor(N(3)));
-          for (let _rep245 = 0; _rep245 < _cnt245; _rep245++) {
+          const _cnt236 = Math.max(0, Math.floor(N(3)));
+          for (let _rep236 = 0; _rep236 < _cnt236; _rep236++) {
             this.k = N(this.k) + N(1);
             this.h = this.e;
             this.i = this.f;
             this.setPenColor("#ff0000");
             this.setPenSize((N(9) * N(G.Zoom_temp)));
-            const _cnt246 = Math.max(0, Math.floor(N(10)));
-            for (let _rep246 = 0; _rep246 < _cnt246; _rep246++) {
+            const _cnt237 = Math.max(0, Math.floor(N(10)));
+            for (let _rep237 = 0; _rep237 < _cnt237; _rep237++) {
               this.j = (N((N(mathop("sin", this.g)) * N(18))) * N(G.Zoom_temp));
               this.gotoXY((N(this.h) + N((N(mathop("sin", (N(this.Temp1_2.item(5)) + N(90)))) * N(this.j)))), (N(this.i) + N((N(mathop("cos", (N(this.Temp1_2.item(5)) + N(90)))) * N(this.j)))));
               this.penDown();
@@ -12448,8 +12150,8 @@ export class Pen_All extends Sprite {
         }
         if (B(equals(v_name, "About JJ-100"))) {
           this.setPenColor("#00ffb6");
-          const _cnt247 = Math.max(0, Math.floor(N(random(5, 10))));
-          for (let _rep247 = 0; _rep247 < _cnt247; _rep247++) {
+          const _cnt238 = Math.max(0, Math.floor(N(random(5, 10))));
+          for (let _rep238 = 0; _rep238 < _cnt238; _rep238++) {
             this.gotoXY(this.IDX, this.IDY);
             this.setPenSize((N(random(5, 10)) * N(G.Zoom_temp)));
             this.setPenParam(S("transparency"), 100);
@@ -12529,7 +12231,42 @@ export class Pen_All extends Sprite {
 
   // procedure: "Shot create %s %s %s"
   *Shot_create(weapon: any, create_type: any, direction: any): ScriptGen {
-      if (B((B((!B(S(create_type).toLowerCase().includes(S("魔法").toLowerCase())))) && B((B(S(create_type).toLowerCase().includes(S("中央").toLowerCase())) || B(S(create_type).toLowerCase().includes(S("設置").toLowerCase()))))))) {
+      if (B(S(create_type).toLowerCase().includes(S("魔法").toLowerCase()))) {
+        this.Temp1 = (N((S(letterOf(create_type, (N(S(create_type).length) - N(2)))) + S((S(letterOf(create_type, (N(S(create_type).length) - N(1)))) + S(letterOf(create_type, S(create_type).length)))))) - N(100));
+        if (B(equals(G.ID, this.Pickupped.item(1)))) {
+          this.Temp2 = G.Health;
+        } else {
+          this.Temp2 = G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(this.Pickupped.item(1)))) + N(20)));
+        }
+        if (B((compare(this.Temp1, this.Temp2) < 0))) {
+          if (B(equals(G.ID, this.Pickupped.item(1)))) {
+            G.Health = N(G.Health) + N((N(0) - N(this.Temp1)));
+            if (B((compare(G.Health, "1") < 0))) {
+              G.Health = "1";
+            }
+            if (B(S(create_type).toLowerCase().includes(S("呪い").toLowerCase()))) {
+              if (B(equals(weapon, "JJ-100"))) {
+                yield* this.Put_buff("リジェネカース", "150");
+              }
+            }
+          }
+          if (B(S(create_type).toLowerCase().includes(S("中央").toLowerCase()))) {
+            yield* this.Fire(this.Pickupped.item(1), weapon, this.Pickupped.item(3), this.Pickupped.item(4), direction, "0", "0", "0", "0", "0");
+          }
+          if (B((B(S(create_type).toLowerCase().includes(S("普通").toLowerCase())) || B(S(create_type).toLowerCase().includes(S("回転").toLowerCase()))))) {
+            yield* this.Fire(this.Pickupped.item(1), weapon, (N(this.Pickupped.item(3)) + N((N(mathop("sin", this.Pickupped.item(5))) * N(50)))), (N(this.Pickupped.item(4)) + N((N(mathop("cos", this.Pickupped.item(5))) * N(50)))), direction, (N(direction) * N(S(create_type).toLowerCase().includes(S("回転").toLowerCase()))), "0", "0", "0", "0");
+          }
+          if (B(S(create_type).toLowerCase().includes(S("背面").toLowerCase()))) {
+            const _cnt239 = Math.max(0, Math.floor(N(2)));
+            for (let _rep239 = 0; _rep239 < _cnt239; _rep239++) {
+              yield* this.Fire(this.Pickupped.item(1), weapon, (N(this.Pickupped.item(3)) + N((N((N(mathop("sin", this.Pickupped.item(5))) * N(-50))) + N(random((N(mathop("abs", mathop("cos", this.Pickupped.item(5)))) * N(20)), (N(mathop("abs", mathop("cos", this.Pickupped.item(5)))) * N(-20))))))), (N(this.Pickupped.item(4)) + N((N((N(mathop("cos", this.Pickupped.item(5))) * N(-50))) + N(random((N(mathop("abs", mathop("sin", this.Pickupped.item(5)))) * N(20)), (N(mathop("abs", mathop("sin", this.Pickupped.item(5)))) * N(-20))))))), direction, "0", "0", "0", "0", "0");
+              if (!this.rt.warpActive) yield;
+            }
+          }
+        }
+        return;
+      }
+      if (B((B(S(create_type).toLowerCase().includes(S("中央").toLowerCase())) || B(S(create_type).toLowerCase().includes(S("設置").toLowerCase()))))) {
         G.Bullet_and_effect.add(this.Pickupped.item(1));
         G.Bullet_and_effect.add(weapon);
         if (B(S(create_type).toLowerCase().includes(S("方眼").toLowerCase()))) {
@@ -12558,16 +12295,18 @@ export class Pen_All extends Sprite {
         }
         return;
       }
-      if (B((B((!B(S(create_type).toLowerCase().includes(S("魔法").toLowerCase())))) && B((B(S(create_type).toLowerCase().includes(S("普通").toLowerCase())) || B((B((B((B(S(create_type).toLowerCase().includes(S("片手反動").toLowerCase())) || B(S(create_type).toLowerCase().includes(S("呪い").toLowerCase())))) || B((B(S(create_type).toLowerCase().includes(S("戦車反動").toLowerCase())) || B(S(create_type).toLowerCase().includes(S("近接反動").toLowerCase())))))) || B((B(S(create_type).toLowerCase().includes(S("ランチャー").toLowerCase())) || B(equals(create_type, "シールドキャノン"))))))))))) {
-        if (B(equals(this.Pickupped.item(1), G.ID))) {
-          if (B(S(create_type).toLowerCase().includes(S("呪い").toLowerCase()))) {
-            if (B(equals(weapon, "US-144"))) {
-              yield* this.Put_buff("疲労", "90");
-            }
-            if (B(equals(weapon, "TM-016"))) {
-              yield* this.Put_buff("呪詛", "150");
-            }
+      if (B(S(create_type).toLowerCase().includes(S("呪い").toLowerCase()))) {
+        if (B(equals(G.ID, this.Pickupped.item(1)))) {
+          if (B(equals(weapon, "US-144"))) {
+            yield* this.Put_buff("疲労", "90");
           }
+          if (B(equals(weapon, "TM-016"))) {
+            yield* this.Put_buff("呪詛", "150");
+          }
+        }
+      }
+      if (B((B(S(create_type).toLowerCase().includes(S("普通").toLowerCase())) || B((B(S(create_type).toLowerCase().includes(S("反動").toLowerCase())) || B((B(S(create_type).toLowerCase().includes(S("ランチャー").toLowerCase())) || B(equals(create_type, "シールドキャノン"))))))))) {
+        if (B(equals(this.Pickupped.item(1), G.ID))) {
           if (B(S(create_type).toLowerCase().includes(S("反動").toLowerCase()))) {
             if (B(S(create_type).toLowerCase().includes(S("ランチャー").toLowerCase()))) {
               this.Temp1 = (N((N((S(letterOf(create_type, 8)) + S(letterOf(create_type, 9)))) - N(50))) * N(-1));
@@ -12611,36 +12350,18 @@ export class Pen_All extends Sprite {
         G.Bullet_and_effect.add("0");
         if (B(equals(create_type, "シールドキャノン"))) {
           if (B(equals(G.Lag_cutter, "0"))) {
-            const _cnt248 = Math.max(0, Math.floor(N(8)));
-            for (let _rep248 = 0; _rep248 < _cnt248; _rep248++) {
-              G.Bullet_and_effect.add(this.Pickupped.item(1));
-              G.Bullet_and_effect.add("煙");
-              G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N((N((N(mathop("sin", this.Pickupped.item(5))) * N(30))) + N((N(mathop("sin", (N(this.Pickupped.item(5)) + N(90)))) * N(23)))))));
-              G.Bullet_and_effect.add((N(this.Pickupped.item(4)) + N((N((N(mathop("cos", this.Pickupped.item(5))) * N(30))) + N((N(mathop("cos", (N(this.Pickupped.item(5)) + N(90)))) * N(23)))))));
-              G.Bullet_and_effect.add((N(direction) + N(random(160, 200))));
-              G.Bullet_and_effect.add((N(random(120, 150)) / N(10)));
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
+            const _cnt240 = Math.max(0, Math.floor(N(8)));
+            for (let _rep240 = 0; _rep240 < _cnt240; _rep240++) {
+              yield* this.Fire(this.Pickupped.item(1), "煙", (N(this.Pickupped.item(3)) + N((N((N(mathop("sin", this.Pickupped.item(5))) * N(30))) + N((N(mathop("sin", (N(this.Pickupped.item(5)) + N(90)))) * N(23)))))), (N(this.Pickupped.item(4)) + N((N((N(mathop("cos", this.Pickupped.item(5))) * N(30))) + N((N(mathop("cos", (N(this.Pickupped.item(5)) + N(90)))) * N(23)))))), (N(direction) + N(random(160, 200))), (N(random(120, 150)) / N(10)), "0", "0", "0", "0");
               if (!this.rt.warpActive) yield;
             }
           }
         }
         if (B(equals(create_type, "煙ランチャー"))) {
           if (B(equals(G.Lag_cutter, "0"))) {
-            const _cnt249 = Math.max(0, Math.floor(N(5)));
-            for (let _rep249 = 0; _rep249 < _cnt249; _rep249++) {
-              G.Bullet_and_effect.add(this.Pickupped.item(1));
-              G.Bullet_and_effect.add("煙");
-              G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N((N((N(mathop("sin", this.Pickupped.item(5))) * N(30))) + N((N(mathop("sin", (N(this.Pickupped.item(5)) + N(90)))) * N(15)))))));
-              G.Bullet_and_effect.add((N(this.Pickupped.item(4)) + N((N((N(mathop("cos", this.Pickupped.item(5))) * N(30))) + N((N(mathop("cos", (N(this.Pickupped.item(5)) + N(90)))) * N(15)))))));
-              G.Bullet_and_effect.add((N(direction) + N(random(160, 200))));
-              G.Bullet_and_effect.add((N(random(110, 140)) / N(10)));
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
+            const _cnt241 = Math.max(0, Math.floor(N(5)));
+            for (let _rep241 = 0; _rep241 < _cnt241; _rep241++) {
+              yield* this.Fire(this.Pickupped.item(1), "煙", (N(this.Pickupped.item(3)) + N((N((N(mathop("sin", this.Pickupped.item(5))) * N(30))) + N((N(mathop("sin", (N(this.Pickupped.item(5)) + N(90)))) * N(15)))))), (N(this.Pickupped.item(4)) + N((N((N(mathop("cos", this.Pickupped.item(5))) * N(30))) + N((N(mathop("cos", (N(this.Pickupped.item(5)) + N(90)))) * N(15)))))), (N(direction) + N(random(160, 200))), (N(random(110, 140)) / N(10)), "0", "0", "0", "0");
               if (!this.rt.warpActive) yield;
             }
           }
@@ -12658,8 +12379,8 @@ export class Pen_All extends Sprite {
         } else {
           this.Temp2 = "1";
         }
-        const _cnt250 = Math.max(0, Math.floor(N(this.Temp2)));
-        for (let _rep250 = 0; _rep250 < _cnt250; _rep250++) {
+        const _cnt242 = Math.max(0, Math.floor(N(this.Temp2)));
+        for (let _rep242 = 0; _rep242 < _cnt242; _rep242++) {
           G.Bullet_and_effect.add(this.Pickupped.item(1));
           if (B(S(create_type).toLowerCase().includes(S("二種拳銃").toLowerCase()))) {
             if (B(equals(G.Charge, "01"))) {
@@ -12717,8 +12438,8 @@ export class Pen_All extends Sprite {
           this.Temp1 = this.Chat_2.item((N(this.c) + N(100)));
           this.Temp2 = "0";
           this.Temp3 = "-2";
-          const _cnt251 = Math.max(0, Math.floor(N(S(this.Temp1).length)));
-          for (let _rep251 = 0; _rep251 < _cnt251; _rep251++) {
+          const _cnt243 = Math.max(0, Math.floor(N(S(this.Temp1).length)));
+          for (let _rep243 = 0; _rep243 < _cnt243; _rep243++) {
             this.Temp2 = N(this.Temp2) + N(1);
             this.switchCostume((S("Font ") + S(letterOf(this.Temp1, this.Temp2))));
             this.Temp3 = N(this.Temp3) + N((N((N(this.Font_size___Draw.item(this.costumeNumberName("number"))) * N(2))) + N(2)));
@@ -12732,43 +12453,16 @@ export class Pen_All extends Sprite {
         }
       }
       if (B(equals(create_type, "戦車重機関銃"))) {
-        G.Bullet_and_effect.add(this.Pickupped.item(1));
-        G.Bullet_and_effect.add(weapon);
-        G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N((N((N(mathop("sin", this.Pickupped.item(5))) * N(10))) + N((N(mathop("sin", (N(this.Pickupped.item(5)) + N(90)))) * N(-2)))))));
-        G.Bullet_and_effect.add((N(this.Pickupped.item(4)) + N((N((N(mathop("cos", this.Pickupped.item(5))) * N(10))) + N((N(mathop("cos", (N(this.Pickupped.item(5)) + N(90)))) * N(-2)))))));
-        G.Bullet_and_effect.add(direction);
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
+        yield* this.Fire(this.Pickupped.item(1), weapon, (N(this.Pickupped.item(3)) + N((N((N(mathop("sin", this.Pickupped.item(5))) * N(10))) + N((N(mathop("sin", (N(this.Pickupped.item(5)) + N(90)))) * N(-2)))))), (N(this.Pickupped.item(4)) + N((N((N(mathop("cos", this.Pickupped.item(5))) * N(10))) + N((N(mathop("cos", (N(this.Pickupped.item(5)) + N(90)))) * N(-2)))))), direction, "0", "0", "0", "0", "0");
         return;
       }
       if (B(equals(create_type, "戦車発火弾"))) {
         this.Temp1 = "15";
         this.Temp2 = "戦車発煙弾";
-        const _cnt252 = Math.max(0, Math.floor(N(2)));
-        for (let _rep252 = 0; _rep252 < _cnt252; _rep252++) {
-          G.Bullet_and_effect.add(this.Pickupped.item(1));
-          G.Bullet_and_effect.add(this.Temp2);
-          G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N((N((N(mathop("sin", this.Pickupped.item(5))) * N(15))) + N((N(mathop("sin", (N(this.Pickupped.item(5)) + N(90)))) * N(12)))))));
-          G.Bullet_and_effect.add((N(this.Pickupped.item(4)) + N((N((N(mathop("cos", this.Pickupped.item(5))) * N(15))) + N((N(mathop("cos", (N(this.Pickupped.item(5)) + N(90)))) * N(12)))))));
-          G.Bullet_and_effect.add((N(direction) + N(this.Temp1)));
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add(this.Pickupped.item(1));
-          G.Bullet_and_effect.add(this.Temp2);
-          G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N((N((N(mathop("sin", this.Pickupped.item(5))) * N(15))) + N((N(mathop("sin", (N(this.Pickupped.item(5)) + N(90)))) * N(-12)))))));
-          G.Bullet_and_effect.add((N(this.Pickupped.item(4)) + N((N((N(mathop("cos", this.Pickupped.item(5))) * N(15))) + N((N(mathop("cos", (N(this.Pickupped.item(5)) + N(90)))) * N(-12)))))));
-          G.Bullet_and_effect.add((N(direction) - N(this.Temp1)));
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
+        const _cnt244 = Math.max(0, Math.floor(N(2)));
+        for (let _rep244 = 0; _rep244 < _cnt244; _rep244++) {
+          yield* this.Fire(this.Pickupped.item(1), this.Temp2, (N(this.Pickupped.item(3)) + N((N((N(mathop("sin", this.Pickupped.item(5))) * N(15))) + N((N(mathop("sin", (N(this.Pickupped.item(5)) + N(90)))) * N(12)))))), (N(this.Pickupped.item(4)) + N((N((N(mathop("cos", this.Pickupped.item(5))) * N(15))) + N((N(mathop("cos", (N(this.Pickupped.item(5)) + N(90)))) * N(12)))))), (N(direction) + N(this.Temp1)), "0", "0", "0", "0", "0");
+          yield* this.Fire(this.Pickupped.item(1), this.Temp2, (N(this.Pickupped.item(3)) + N((N((N(mathop("sin", this.Pickupped.item(5))) * N(15))) + N((N(mathop("sin", (N(this.Pickupped.item(5)) + N(90)))) * N(-12)))))), (N(this.Pickupped.item(4)) + N((N((N(mathop("cos", this.Pickupped.item(5))) * N(15))) + N((N(mathop("cos", (N(this.Pickupped.item(5)) + N(90)))) * N(-12)))))), (N(direction) - N(this.Temp1)), "0", "0", "0", "0", "0");
           this.Temp1 = "20";
           this.Temp2 = "戦車火炎弾";
           if (!this.rt.warpActive) yield;
@@ -12781,122 +12475,28 @@ export class Pen_All extends Sprite {
         G.Bullet_and_effect.add(this.Pickupped.item(3));
         G.Bullet_and_effect.add(this.Pickupped.item(4));
         G.Bullet_and_effect.add(direction);
-        const _cnt253 = Math.max(0, Math.floor(N((N(letterOf(create_type, 1)) - N(6)))));
-        for (let _rep253 = 0; _rep253 < _cnt253; _rep253++) {
+        const _cnt245 = Math.max(0, Math.floor(N((N(letterOf(create_type, 1)) - N(6)))));
+        for (let _rep245 = 0; _rep245 < _cnt245; _rep245++) {
           G.Bullet_and_effect.add("0");
           if (!this.rt.warpActive) yield;
         }
         G.Bullet_and_effect.add((N((S(letterOf(create_type, 5)) + S((S(letterOf(create_type, 6)) + S(letterOf(create_type, 7)))))) - N(500)));
-        const _cnt254 = Math.max(0, Math.floor(N((N(10) - N(letterOf(create_type, 1))))));
-        for (let _rep254 = 0; _rep254 < _cnt254; _rep254++) {
+        const _cnt246 = Math.max(0, Math.floor(N((N(10) - N(letterOf(create_type, 1))))));
+        for (let _rep246 = 0; _rep246 < _cnt246; _rep246++) {
           G.Bullet_and_effect.add("0");
           if (!this.rt.warpActive) yield;
         }
         return;
       }
-      if (B(S(create_type).toLowerCase().includes(S("魔法").toLowerCase()))) {
-        this.Temp1 = (N((S(letterOf(create_type, (N(S(create_type).length) - N(2)))) + S((S(letterOf(create_type, (N(S(create_type).length) - N(1)))) + S(letterOf(create_type, S(create_type).length)))))) - N(100));
-        if (B(equals(G.ID, this.Pickupped.item(1)))) {
-          this.Temp2 = G.Health;
-        } else {
-          this.Temp2 = G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(this.Pickupped.item(1)))) + N(20)));
-        }
-        if (B((compare(this.Temp1, this.Temp2) < 0))) {
-          if (B(equals(G.ID, this.Pickupped.item(1)))) {
-            G.Health = N(G.Health) + N((N(0) - N(this.Temp1)));
-            if (B((compare(G.Health, "1") < 0))) {
-              G.Health = "1";
-            }
-            if (B(S(create_type).toLowerCase().includes(S("呪い").toLowerCase()))) {
-              if (B(equals(weapon, "JJ-100"))) {
-                yield* this.Put_buff("リジェネカース", "150");
-              }
-            }
-          }
-          if (B(S(create_type).toLowerCase().includes(S("中央").toLowerCase()))) {
-            G.Bullet_and_effect.add(this.Pickupped.item(1));
-            G.Bullet_and_effect.add(weapon);
-            G.Bullet_and_effect.add(this.Pickupped.item(3));
-            G.Bullet_and_effect.add(this.Pickupped.item(4));
-            G.Bullet_and_effect.add(direction);
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
-          }
-          if (B((B(S(create_type).toLowerCase().includes(S("普通").toLowerCase())) || B(S(create_type).toLowerCase().includes(S("回転").toLowerCase()))))) {
-            G.Bullet_and_effect.add(this.Pickupped.item(1));
-            G.Bullet_and_effect.add(weapon);
-            G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N((N(mathop("sin", this.Pickupped.item(5))) * N(50)))));
-            G.Bullet_and_effect.add((N(this.Pickupped.item(4)) + N((N(mathop("cos", this.Pickupped.item(5))) * N(50)))));
-            G.Bullet_and_effect.add(direction);
-            if (B(S(create_type).toLowerCase().includes(S("回転").toLowerCase()))) {
-              G.Bullet_and_effect.add(direction);
-            } else {
-              G.Bullet_and_effect.add("0");
-            }
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
-            G.Bullet_and_effect.add("0");
-          }
-          if (B(S(create_type).toLowerCase().includes(S("背面").toLowerCase()))) {
-            const _cnt255 = Math.max(0, Math.floor(N(2)));
-            for (let _rep255 = 0; _rep255 < _cnt255; _rep255++) {
-              G.Bullet_and_effect.add(this.Pickupped.item(1));
-              G.Bullet_and_effect.add(weapon);
-              G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N((N((N(mathop("sin", this.Pickupped.item(5))) * N(-50))) + N(random((N(mathop("abs", mathop("cos", this.Pickupped.item(5)))) * N(20)), (N(mathop("abs", mathop("cos", this.Pickupped.item(5)))) * N(-20))))))));
-              G.Bullet_and_effect.add((N(this.Pickupped.item(4)) + N((N((N(mathop("cos", this.Pickupped.item(5))) * N(-50))) + N(random((N(mathop("abs", mathop("sin", this.Pickupped.item(5)))) * N(20)), (N(mathop("abs", mathop("sin", this.Pickupped.item(5)))) * N(-20))))))));
-              G.Bullet_and_effect.add(direction);
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
-              G.Bullet_and_effect.add("0");
-              if (!this.rt.warpActive) yield;
-            }
-          }
-        }
-        return;
-      }
       if (B(S(create_type).toLowerCase().includes(S("左右").toLowerCase()))) {
-        G.Bullet_and_effect.add(this.Pickupped.item(1));
-        G.Bullet_and_effect.add(weapon);
-        G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N((N(mathop("sin", (N(this.Pickupped.item(5)) + N(90)))) * N(40)))));
-        G.Bullet_and_effect.add((N(this.Pickupped.item(4)) + N((N(mathop("cos", (N(this.Pickupped.item(5)) + N(90)))) * N(40)))));
-        G.Bullet_and_effect.add(direction);
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add(this.Pickupped.item(1));
-        G.Bullet_and_effect.add(weapon);
-        G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N((N(mathop("sin", (N(this.Pickupped.item(5)) - N(90)))) * N(40)))));
-        G.Bullet_and_effect.add((N(this.Pickupped.item(4)) + N((N(mathop("cos", (N(this.Pickupped.item(5)) - N(90)))) * N(40)))));
-        G.Bullet_and_effect.add(direction);
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
+        yield* this.Fire(this.Pickupped.item(1), weapon, (N(this.Pickupped.item(3)) + N((N(mathop("sin", (N(this.Pickupped.item(5)) + N(90)))) * N(40)))), (N(this.Pickupped.item(4)) + N((N(mathop("cos", (N(this.Pickupped.item(5)) + N(90)))) * N(40)))), direction, "0", "0", "0", "0", "0");
+        yield* this.Fire(this.Pickupped.item(1), weapon, (N(this.Pickupped.item(3)) + N((N(mathop("sin", (N(this.Pickupped.item(5)) - N(90)))) * N(40)))), (N(this.Pickupped.item(4)) + N((N(mathop("cos", (N(this.Pickupped.item(5)) - N(90)))) * N(40)))), direction, "0", "0", "0", "0", "0");
         return;
       }
       if (B(S(create_type).toLowerCase().includes(S("ショット").toLowerCase()))) {
-        this.Temp1 = (N((S(letterOf(create_type, 5)) + S(letterOf(create_type, 6)))) - N(10));
-        const _cnt256 = Math.max(0, Math.floor(N(this.Temp1)));
-        for (let _rep256 = 0; _rep256 < _cnt256; _rep256++) {
-          G.Bullet_and_effect.add(this.Pickupped.item(1));
-          G.Bullet_and_effect.add(weapon);
-          G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N((N(mathop("sin", this.Pickupped.item(5))) * N(50)))));
-          G.Bullet_and_effect.add((N(this.Pickupped.item(4)) + N((N(mathop("cos", this.Pickupped.item(5))) * N(50)))));
-          G.Bullet_and_effect.add((N(this.Pickupped.item(5)) + N(random((N(0) - N(this.e)), this.e))));
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
+        const _cnt247 = Math.max(0, Math.floor(N((N((S(letterOf(create_type, 5)) + S(letterOf(create_type, 6)))) - N(10)))));
+        for (let _rep247 = 0; _rep247 < _cnt247; _rep247++) {
+          yield* this.Fire(this.Pickupped.item(1), weapon, (N(this.Pickupped.item(3)) + N((N(mathop("sin", this.Pickupped.item(5))) * N(50)))), (N(this.Pickupped.item(4)) + N((N(mathop("cos", this.Pickupped.item(5))) * N(50)))), (N(this.Pickupped.item(5)) + N(random((N(0) - N(this.e)), this.e))), "0", "0", "0", "0", "0");
           if (!this.rt.warpActive) yield;
         }
         return;
@@ -12924,8 +12524,8 @@ export class Pen_All extends Sprite {
         if (B(equals(create_type, "半円ガード"))) {
           this.Temp1 = N(this.Temp1) + N(-90);
         }
-        const _cnt257 = Math.max(0, Math.floor(N(3)));
-        for (let _rep257 = 0; _rep257 < _cnt257; _rep257++) {
+        const _cnt248 = Math.max(0, Math.floor(N(3)));
+        for (let _rep248 = 0; _rep248 < _cnt248; _rep248++) {
           if (B(equals(create_type, "半円ガード"))) {
             this.Temp1 = N(this.Temp1) + N(45);
           }
@@ -12958,93 +12558,30 @@ export class Pen_All extends Sprite {
       }
       if (B(equals(create_type, "ばらまき"))) {
         this.Temp1 = direction;
-        const _cnt258 = Math.max(0, Math.floor(N(5)));
-        for (let _rep258 = 0; _rep258 < _cnt258; _rep258++) {
-          G.Bullet_and_effect.add(this.Pickupped.item(1));
-          G.Bullet_and_effect.add(weapon);
-          G.Bullet_and_effect.add(this.Pickupped.item(3));
-          G.Bullet_and_effect.add(this.Pickupped.item(4));
-          G.Bullet_and_effect.add(this.Temp1);
-          G.Bullet_and_effect.add(this.Temp1);
-          G.Bullet_and_effect.add("10");
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
+        const _cnt249 = Math.max(0, Math.floor(N(5)));
+        for (let _rep249 = 0; _rep249 < _cnt249; _rep249++) {
+          yield* this.Fire(this.Pickupped.item(1), weapon, this.Pickupped.item(3), this.Pickupped.item(4), this.Temp1, this.Temp1, "10", "0", "0", "0");
           this.Temp1 = N(this.Temp1) + N(72);
           if (!this.rt.warpActive) yield;
         }
         return;
       }
       if (B(S(create_type).toLowerCase().includes(S("回転投げ").toLowerCase()))) {
-        if (B(equals(G.ID, this.Pickupped.item(1)))) {
-          if (B(equals(weapon, "TM-016"))) {
-            yield* this.Put_buff("呪詛", "300");
-          }
-        }
-        G.Bullet_and_effect.add(this.Pickupped.item(1));
-        G.Bullet_and_effect.add(weapon);
-        G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N((N(mathop("sin", this.Pickupped.item(5))) * N(50)))));
-        G.Bullet_and_effect.add((N(this.Pickupped.item(4)) + N((N(mathop("cos", this.Pickupped.item(5))) * N(50)))));
-        G.Bullet_and_effect.add(direction);
-        G.Bullet_and_effect.add(direction);
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
+        yield* this.Fire(this.Pickupped.item(1), weapon, (N(this.Pickupped.item(3)) + N((N(mathop("sin", this.Pickupped.item(5))) * N(50)))), (N(this.Pickupped.item(4)) + N((N(mathop("cos", this.Pickupped.item(5))) * N(50)))), direction, direction, "0", "0", "0", "0");
         return;
       }
       if (B(S(create_type).toLowerCase().includes(S("特殊投げ").toLowerCase()))) {
-        G.Bullet_and_effect.add(this.Pickupped.item(1));
-        G.Bullet_and_effect.add(weapon);
-        G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N((N(mathop("sin", this.Pickupped.item(5))) * N(50)))));
-        G.Bullet_and_effect.add((N(this.Pickupped.item(4)) + N((N(mathop("cos", this.Pickupped.item(5))) * N(50)))));
-        G.Bullet_and_effect.add(direction);
-        G.Bullet_and_effect.add(direction);
-        G.Bullet_and_effect.add("20");
-        G.Bullet_and_effect.add("-20");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
+        yield* this.Fire(this.Pickupped.item(1), weapon, (N(this.Pickupped.item(3)) + N((N(mathop("sin", this.Pickupped.item(5))) * N(50)))), (N(this.Pickupped.item(4)) + N((N(mathop("cos", this.Pickupped.item(5))) * N(50)))), direction, direction, "20", "-20", "0", "0");
         return;
       }
       if (B(equals(create_type, "シェア投げ"))) {
-        G.Bullet_and_effect.add(this.Pickupped.item(1));
-        G.Bullet_and_effect.add(weapon);
-        G.Bullet_and_effect.add(this.Pickupped.item(3));
-        G.Bullet_and_effect.add(this.Pickupped.item(4));
-        G.Bullet_and_effect.add(direction);
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add(this.Pickupped.item(1));
-        G.Bullet_and_effect.add((S("S") + S(weapon)));
-        G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N((N(mathop("sin", this.Pickupped.item(5))) * N(50)))));
-        G.Bullet_and_effect.add((N(this.Pickupped.item(4)) + N((N(mathop("cos", this.Pickupped.item(5))) * N(50)))));
-        G.Bullet_and_effect.add(direction);
-        if (B(equals(weapon, "シェアバリア"))) {
-          G.Bullet_and_effect.add("15");
-        } else {
-          G.Bullet_and_effect.add("0");
-        }
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
-        G.Bullet_and_effect.add("0");
+        yield* this.Fire(this.Pickupped.item(1), weapon, this.Pickupped.item(3), this.Pickupped.item(4), direction, "0", "0", "0", "0", "0");
+        yield* this.Fire(this.Pickupped.item(1), (S("S") + S(weapon)), (N(this.Pickupped.item(3)) + N((N(mathop("sin", this.Pickupped.item(5))) * N(50)))), (N(this.Pickupped.item(4)) + N((N(mathop("cos", this.Pickupped.item(5))) * N(50)))), direction, (N(equals(weapon, "シェアバリア")) * N(15)), "0", "0", "0", "0");
         return;
       }
       if (B(equals(create_type, "自分"))) {
         if (B(equals(this.Pickupped.item(1), G.ID))) {
-          G.Bullet_and_effect.add(this.Pickupped.item(1));
-          G.Bullet_and_effect.add(weapon);
-          G.Bullet_and_effect.add((N(this.Pickupped.item(3)) + N((N(mathop("sin", this.Pickupped.item(5))) * N(50)))));
-          G.Bullet_and_effect.add((N(this.Pickupped.item(4)) + N((N(mathop("cos", this.Pickupped.item(5))) * N(50)))));
-          G.Bullet_and_effect.add(direction);
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
-          G.Bullet_and_effect.add("0");
+          yield* this.Fire(this.Pickupped.item(1), weapon, (N(this.Pickupped.item(3)) + N((N(mathop("sin", this.Pickupped.item(5))) * N(50)))), (N(this.Pickupped.item(4)) + N((N(mathop("cos", this.Pickupped.item(5))) * N(50)))), direction, "0", "0", "0", "0", "0");
         }
         return;
       }
@@ -13096,7 +12633,7 @@ export class Pen_All extends Sprite {
         G.Menu.replace(57, (N(G.Menu.item(57)) + N((N(10) * N(G.FPS_temp)))));
         G.Menu.replace(59, (N(G.Menu.item(59)) + N((N(30) * N(G.FPS_temp)))));
         if (B((B((compare(mod(G.Menu.item(59), 180), "90") < 0)) && B((compare("90", mod((N(G.Menu.item(59)) - N((N(30) * N(G.FPS_temp)))), 180)) < 0))))) {
-          this.rt.soundPlay("28ea5ee8bd2da53ecbdf46998c4af6d1.wav");
+          this.rt.soundPlay("19389bc0a610c3bca91a7128d96c4c63.wav");
         }
         if (B((!B(equals(G.Menu.item(56), "OK"))))) {
           G.Menu.replace(56, (N(G.Menu.item(56)) - N(G.FPS_temp)));
@@ -13112,7 +12649,7 @@ export class Pen_All extends Sprite {
           }
         }
         if (B((compare("900", (N(G.Menu.item(57)) - N(G.Menu.item(60)))) < 0))) {
-          this.rt.soundPlay("ca59bd66b9a2dd04c17bd3658227b194.wav");
+          this.rt.soundPlay("7edfcb8723fa4a5c7fa75b34b019756c.wav");
           yield* this.Respawn();
           G.Menu.replace(56, "0");
           yield* this.Add_combat_data("Back", "", "");
@@ -13140,8 +12677,8 @@ export class Pen_All extends Sprite {
   // procedure: "Respawn"
   *Respawn(): ScriptGen {
       if (B((B((compare(G.Kill_counter, "1") < 0)) && B((compare("29", this.Match_damage) < 0))))) {
-        const _cnt259 = Math.max(0, Math.floor(N(mathop("floor", (N(this.Match_damage) / N(35))))));
-        for (let _rep259 = 0; _rep259 < _cnt259; _rep259++) {
+        const _cnt250 = Math.max(0, Math.floor(N(mathop("floor", (N(this.Match_damage) / N(35))))));
+        for (let _rep250 = 0; _rep250 < _cnt250; _rep250++) {
           yield* this.Get_mission_point("Money", "1");
           G.Bullet_and_effect.add("0000");
           G.Bullet_and_effect.add("Money");
@@ -13171,8 +12708,8 @@ export class Pen_All extends Sprite {
       G.Health = G.Max_health;
       if (B((B(equals(G.Special_weapon, "1")) || B(equals(G.SURVIVAL, "1"))))) {
         this.a = "0";
-        const _cnt260 = Math.max(0, Math.floor(N(31)));
-        for (let _rep260 = 0; _rep260 < _cnt260; _rep260++) {
+        const _cnt251 = Math.max(0, Math.floor(N(31)));
+        for (let _rep251 = 0; _rep251 < _cnt251; _rep251++) {
           this.a = N(this.a) + N(1);
           G.Inventory_2.replace(this.a, G.Temp_inventory.item(this.a));
           if (!this.rt.warpActive) yield;
@@ -13213,8 +12750,8 @@ export class Pen_All extends Sprite {
           }
           this.a = "0";
           this.b = "0";
-          const _cnt261 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
-          for (let _rep261 = 0; _rep261 < _cnt261; _rep261++) {
+          const _cnt252 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
+          for (let _rep252 = 0; _rep252 < _cnt252; _rep252++) {
             if (B(equals(G.CLOUD.item((N(this.a) + N(1))), G.ID))) {
               this.b = N(this.b) + N(1);
             }
@@ -13286,8 +12823,8 @@ export class Pen_All extends Sprite {
   *Laser_detect(): ScriptGen {
       this.e = "0";
       this.k = (N(0) - N(G.Number_of_data));
-      const _cnt262 = Math.max(0, Math.floor(N(this.f)));
-      for (let _rep262 = 0; _rep262 < _cnt262; _rep262++) {
+      const _cnt253 = Math.max(0, Math.floor(N(this.f)));
+      for (let _rep253 = 0; _rep253 < _cnt253; _rep253++) {
         if (B(equals(this.Temp2_2.item(5), "0"))) {
           if (B((compare("-1", this.k) < 0))) {
             this.f = "0";
@@ -13370,15 +12907,15 @@ export class Pen_All extends Sprite {
   *Create_user_ID(): ScriptGen {
       this.a = "0";
       G.User_ID = "";
-      const _cnt263 = Math.max(0, Math.floor(N(S(this.rt.username).length)));
-      for (let _rep263 = 0; _rep263 < _cnt263; _rep263++) {
+      const _cnt254 = Math.max(0, Math.floor(N(S(this.rt.username).length)));
+      for (let _rep254 = 0; _rep254 < _cnt254; _rep254++) {
         this.a = N(this.a) + N(1);
         this.switchCostume((S("Font ") + S(letterOf(this.rt.username, this.a))));
         G.User_ID = (S(G.User_ID) + S((N(this.costumeNumberName("number")) + N(10))));
         if (!this.rt.warpActive) yield;
       }
-      const _cnt264 = Math.max(0, Math.floor(N((N(20) - N(S(this.rt.username).length)))));
-      for (let _rep264 = 0; _rep264 < _cnt264; _rep264++) {
+      const _cnt255 = Math.max(0, Math.floor(N((N(20) - N(S(this.rt.username).length)))));
+      for (let _rep255 = 0; _rep255 < _cnt255; _rep255++) {
         G.User_ID = (S(G.User_ID) + S("00"));
         if (!this.rt.warpActive) yield;
       }
@@ -13428,8 +12965,8 @@ export class Pen_All extends Sprite {
       } else {
         this.Bullet_wall = "0";
         G.Menu.replace(104, "0");
-        const _cnt265 = Math.max(0, Math.floor(N((N(G.Guard.length) / N(3)))));
-        for (let _rep265 = 0; _rep265 < _cnt265; _rep265++) {
+        const _cnt256 = Math.max(0, Math.floor(N((N(G.Guard.length) / N(3)))));
+        for (let _rep256 = 0; _rep256 < _cnt256; _rep256++) {
           if (B(equals(G.Guard.item((N(G.Menu.item(104)) + N(1))), position))) {
             if (B((B(equals(G.Guard.item((N(G.Menu.item(104)) + N(2))), "A")) || B((compare(mathop("abs", (N(mod((N((N(G.Guard.item((N(G.Menu.item(104)) + N(2)))) - N(this.Temp1_2.item(G.Bullet_damage.item((N(G.Bullet_damage.itemNum(this.Temp1_2.item(2))) + N(2))))))) + N(180)), 360)) - N(180))), "60") < 0))))) {
               this.Bullet_wall = "1";
@@ -13469,8 +13006,8 @@ export class Pen_All extends Sprite {
       if (B((compare(G.Menu.item(113), "232") < 0))) {
         this.a = G.Team.itemNum((S("2") + S(G.Menu.item(112))));
         this.b = "0";
-        const _cnt266 = Math.max(0, Math.floor(N(5)));
-        for (let _rep266 = 0; _rep266 < _cnt266; _rep266++) {
+        const _cnt257 = Math.max(0, Math.floor(N(5)));
+        for (let _rep257 = 0; _rep257 < _cnt257; _rep257++) {
           this.a = N(this.a) + N(1);
           if (B((!B(equals(G.Team.item(this.a), ""))))) {
             this.b = N(this.b) + N(1);
@@ -13484,8 +13021,8 @@ export class Pen_All extends Sprite {
         this.setPenColor("#404040");
         this.setPenSize(20);
         this.penDown();
-        const _cnt267 = Math.max(0, Math.floor(N(4)));
-        for (let _rep267 = 0; _rep267 < _cnt267; _rep267++) {
+        const _cnt258 = Math.max(0, Math.floor(N(4)));
+        for (let _rep258 = 0; _rep258 < _cnt258; _rep258++) {
           this.changeXBy(150);
           this.changeXBy(-150);
           this.changeYBy(-10);
@@ -13563,8 +13100,8 @@ export class Pen_All extends Sprite {
       this.setY((N(G.Mobile_2.item(2)) + N(35)));
       this.setPenSize(20);
       this.a = "7";
-      const _cnt268 = Math.max(0, Math.floor(N(3)));
-      for (let _rep268 = 0; _rep268 < _cnt268; _rep268++) {
+      const _cnt259 = Math.max(0, Math.floor(N(3)));
+      for (let _rep259 = 0; _rep259 < _cnt259; _rep259++) {
         this.setX((N(G.Mobile_2.item(1)) + N(17)));
         this.setPenColor("#828282");
         this.penDown();
@@ -13591,8 +13128,8 @@ export class Pen_All extends Sprite {
       this.setX((N(G.Mobile_2.item(1)) + N(7)));
       this.setPenColor("#828282");
       this.a = "10";
-      const _cnt269 = Math.max(0, Math.floor(N(4)));
-      for (let _rep269 = 0; _rep269 < _cnt269; _rep269++) {
+      const _cnt260 = Math.max(0, Math.floor(N(4)));
+      for (let _rep260 = 0; _rep260 < _cnt260; _rep260++) {
         this.penDown();
         if (B((B(equals(this.Clicking, "1")) && B((compare(this.distanceToMouse(), "10") < 0))))) {
           if (B((compare("11", this.a) < 0))) {
@@ -13609,8 +13146,8 @@ export class Pen_All extends Sprite {
       }
       this.gotoXY((N(G.Mobile_2.item(1)) + N(37)), (N(G.Mobile_2.item(2)) + N(35)));
       this.a = "0";
-      const _cnt270 = Math.max(0, Math.floor(N(3)));
-      for (let _rep270 = 0; _rep270 < _cnt270; _rep270++) {
+      const _cnt261 = Math.max(0, Math.floor(N(3)));
+      for (let _rep261 = 0; _rep261 < _cnt261; _rep261++) {
         this.a = N(this.a) + N(1);
         if (B((B(equals(this.Clicking, "1")) && B((B((compare(mathop("abs", (N(this.rt.mouse.x) - N(this.x))), "30") < 0)) && B((compare(mathop("abs", (N(this.rt.mouse.y) - N(this.y))), "10") < 0))))))) {
           G.Mobile_2.replace(6, this.a);
@@ -13626,11 +13163,11 @@ export class Pen_All extends Sprite {
       this.setPenColor("#828282");
       this.setPenSize(13);
       this.a = "3";
-      const _cnt271 = Math.max(0, Math.floor(N(2)));
-      for (let _rep271 = 0; _rep271 < _cnt271; _rep271++) {
+      const _cnt262 = Math.max(0, Math.floor(N(2)));
+      for (let _rep262 = 0; _rep262 < _cnt262; _rep262++) {
         this.setX((N(G.Mobile_2.item(3)) + N(-53)));
-        const _cnt272 = Math.max(0, Math.floor(N(this.a)));
-        for (let _rep272 = 0; _rep272 < _cnt272; _rep272++) {
+        const _cnt263 = Math.max(0, Math.floor(N(this.a)));
+        for (let _rep263 = 0; _rep263 < _cnt263; _rep263++) {
           this.penDown();
           this.changeXBy(13);
           this.changeYBy(-13);
@@ -13648,11 +13185,11 @@ export class Pen_All extends Sprite {
       this.b = "0";
       this.setY((N(G.Mobile_2.item(4)) + N(10)));
       this.setEffect("BRIGHTNESS", 100);
-      const _cnt273 = Math.max(0, Math.floor(N(2)));
-      for (let _rep273 = 0; _rep273 < _cnt273; _rep273++) {
+      const _cnt264 = Math.max(0, Math.floor(N(2)));
+      for (let _rep264 = 0; _rep264 < _cnt264; _rep264++) {
         this.setX((N(G.Mobile_2.item(3)) + N(-53)));
-        const _cnt274 = Math.max(0, Math.floor(N(this.a)));
-        for (let _rep274 = 0; _rep274 < _cnt274; _rep274++) {
+        const _cnt265 = Math.max(0, Math.floor(N(this.a)));
+        for (let _rep265 = 0; _rep265 < _cnt265; _rep265++) {
           this.b = N(this.b) + N(1);
           if (B((B(equals(this.b, "2")) || B((compare("3", this.b) < 0))))) {
             G.Mobile_2.replace((N(this.b) + N(13)), "0");
@@ -13726,8 +13263,8 @@ export class Pen_All extends Sprite {
         this.setEffect("BRIGHTNESS", 0);
         this.a = "0";
         this.gotoXY(-30, 160);
-        const _cnt275 = Math.max(0, Math.floor(N(2)));
-        for (let _rep275 = 0; _rep275 < _cnt275; _rep275++) {
+        const _cnt266 = Math.max(0, Math.floor(N(2)));
+        for (let _rep266 = 0; _rep266 < _cnt266; _rep266++) {
           if (B(equals(G.TEAMMODE_2.item(6), (N(this.a) + N(1))))) {
             this.setPenColor("#ff0000");
           } else {
@@ -13819,6 +13356,20 @@ export class Pen_All extends Sprite {
         this.Pickupped.add((N(this.Temp1_2.item(1)) + N(modificate)));
       }
       this.Temp1_2.delete(1);
+  }
+
+  // procedure: "Fire %s %s %s %s %s %s %s %s %s %s"
+  *Fire(ID: any, Name: any, X: any, Y: any, D: any, temp1: any, temp2: any, temp3: any, temp4: any, temp5: any): ScriptGen {
+      G.Bullet_and_effect.add(ID);
+      G.Bullet_and_effect.add(Name);
+      G.Bullet_and_effect.add(X);
+      G.Bullet_and_effect.add(Y);
+      G.Bullet_and_effect.add(D);
+      G.Bullet_and_effect.add(temp1);
+      G.Bullet_and_effect.add(temp2);
+      G.Bullet_and_effect.add(temp3);
+      G.Bullet_and_effect.add(temp4);
+      G.Bullet_and_effect.add(temp5);
   }
 
 }

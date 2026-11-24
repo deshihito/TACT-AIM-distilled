@@ -14,7 +14,7 @@ import { 開発者ツール } from "../distilled/開発者ツール.js";
 export function createProject(rt: Runtime): void {
   G.bindCloud(rt.cloud);
   rt.backdrop.images = [
-    (() => { const img = new Image(); img.src = "assets/4f034c594e645bd0d35da0c0c37c2490.svg"; return img; })(),
+    (() => { const img = new Image(); img.src = "assets/abf31e4de27f6d3888753ccd6f54ad8c.svg"; return img; })(),
   ];
   const sprites = [
     new Idea(rt),

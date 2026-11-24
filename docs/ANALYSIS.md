@@ -1,18 +1,18 @@
-# TACT-AIM 16.8 — 解析ドキュメント
+# TACT-AIM 16.9 — 解析ドキュメント
 
-原作: TACT-AIM 16.8 by uk-400 (Scratch project 831274817, https://turbowarp.org/831274817)
-本ドキュメントは project.json（5.0MB）の実測解析に基づく。数値はすべて実測値であり推測を含まない。
+原作: TACT-AIM 16.9 by uk-400 (Scratch project 831274817, https://turbowarp.org/831274817)
+本ドキュメントは project.json（5.1MB）の実測解析に基づく。数値はすべて実測値であり推測を含まない。
 
 ## 全体像
 
 - ターゲット（ステージ+スプライト）: 10
-- 総ブロック数: 28135
-- コスチューム総数: 1080 / サウンド総数: 122
-- ユニークアセット: 1184（SVG 1063 + WAV 121、PNGなし）
+- 総ブロック数: 28453
+- コスチューム総数: 1059 / サウンド総数: 122
+- ユニークアセット: 1160（SVG 1039 + WAV 121、PNGなし）
 - 拡張機能: pen, translate
-- モニター: 28
+- モニター: 11
 - 統計（Scratch公式）: 閲覧 103,395 / ラブ 3,572 / お気に入り 3,536 / リミックス 143（2026-11-21取得時）
-- 最終更新（原作）: 2026-11-20
+- 16.9 取得: 2026-11-24（Scratch 公式 API + アセット CDN から取得、zip 完全性検証済み。sb3 は 3,953,279 bytes）
 
 ## ターゲット別内訳
 
@@ -20,18 +20,18 @@
 |---|---:|---:|---:|---:|---:|
 | Stage | 1 | 107 | 52 | 1 | 0 |
 | Idea | 17 | 0 | 0 | 1 | 0 |
-| Pen/All | 25348 | 57 | 28 | 1068 | 117 |
+| Pen/All | 25616 | 57 | 29 | 1047 | 117 |
 | Tutorial/Others | 925 | 18 | 2 | 1 | 2 |
 | Title | 199 | 4 | 1 | 3 | 0 |
 | Map | 184 | 4 | 3 | 1 | 0 |
 | April | 49 | 1 | 0 | 2 | 0 |
 | Combat rating | 216 | 12 | 1 | 1 | 0 |
-| TEAMMODE | 609 | 10 | 2 | 1 | 3 |
-| 開発者ツール | 587 | 5 | 5 | 1 | 0 |
+| TEAMMODE | 615 | 10 | 2 | 1 | 3 |
+| 開発者ツール | 631 | 5 | 5 | 1 | 0 |
 
-`Pen/All` 1スプライトに全体の約90%（25,348ブロック）が集中するモノリス構造。
+`Pen/All` 1スプライトに全体の約90%（25,616ブロック）が集中するモノリス構造。
 
-## Pen/All カスタムブロック（81件）
+## Pen/All カスタムブロック（82件）
 
 - `Add combat data %s %s %s`
 - `Add player movement %s`
@@ -77,6 +77,7 @@
 - `Draw tutorial`
 - `Draw wall & object %s %s %s %s %s %s`
 - `Find player [a]`
+- `Fire %s %s %s %s %s %s %s %s %s %s`
 - `Fix position %s %s %s %s %s`
 - `Get mission point %s %s`
 - `Get skill point %s %s`
@@ -145,6 +146,7 @@
 - `Player wall` （初期要素数 1345）
 - `Gimmick wall` （初期要素数 62）
 - `Quick chat` （初期要素数 4）
+- `Creator` （初期要素数 7、16.9 で追加。作者・協力者のユーザー名一覧で、`Set val` が Creator 判定に使う）
 
 ## ステージ変数とクラウド
 
@@ -157,49 +159,49 @@
 
 | opcode | 出現数 |
 |---|---:|
-| `argument_reporter_string_number` | 4286 |
-| `data_itemoflist` | 3027 |
-| `data_setvariableto` | 1621 |
-| `operator_add` | 1598 |
-| `operator_equals` | 1539 |
-| `control_if` | 1424 |
-| `operator_subtract` | 1057 |
-| `data_addtolist` | 1047 |
-| `operator_multiply` | 965 |
-| `operator_lt` | 945 |
-| `procedures_call` | 780 |
-| `data_replaceitemoflist` | 767 |
-| `control_if_else` | 650 |
-| `operator_divide` | 557 |
+| `argument_reporter_string_number` | 4996 |
+| `data_itemoflist` | 3025 |
+| `data_setvariableto` | 1617 |
+| `operator_add` | 1592 |
+| `operator_equals` | 1531 |
+| `control_if` | 1415 |
+| `operator_subtract` | 1056 |
+| `operator_multiply` | 969 |
+| `operator_lt` | 944 |
+| `procedures_call` | 821 |
+| `data_replaceitemoflist` | 781 |
+| `control_if_else` | 651 |
+| `data_addtolist` | 610 |
+| `operator_divide` | 553 |
 | `operator_join` | 463 |
-| `operator_mathop` | 454 |
+| `operator_mathop` | 455 |
 | `data_changevariableby` | 414 |
-| `operator_and` | 349 |
-| `control_repeat` | 319 |
+| `operator_and` | 347 |
 | `motion_changexby` | 311 |
-| `pen_setPenColorToColor` | 270 |
-| `argument_reporter_boolean` | 265 |
-| `operator_not` | 257 |
-| `operator_or` | 253 |
-| `motion_gotoxy` | 226 |
+| `argument_reporter_boolean` | 310 |
+| `control_repeat` | 310 |
+| `pen_setPenColorToColor` | 272 |
+| `operator_not` | 255 |
+| `operator_or` | 243 |
+| `motion_gotoxy` | 227 |
 | `operator_letter_of` | 209 |
-| `pen_penDown` | 205 |
+| `pen_penDown` | 206 |
+| `pen_penUp` | 203 |
 | `motion_changeyby` | 202 |
-| `pen_penUp` | 202 |
-| `data_itemnumoflist` | 165 |
-| `pen_setPenSizeTo` | 162 |
+| `data_itemnumoflist` | 164 |
+| `pen_setPenSizeTo` | 163 |
 | `looks_seteffectto` | 150 |
 | `data_lengthoflist` | 139 |
-| `operator_contains` | 135 |
+| `operator_contains` | 130 |
+| `procedures_definition` | 118 |
+| `procedures_prototype` | 118 |
 | `operator_round` | 118 |
-| `procedures_definition` | 117 |
-| `procedures_prototype` | 117 |
 | `pen_menu_colorParam` | 116 |
 | `operator_random` | 113 |
 | `sensing_mousex` | 112 |
 | `data_deletealloflist` | 111 |
 | `pen_setPenColorParamTo` | 110 |
-| `control_stop` | 103 |
+| `control_stop` | 104 |
 | `motion_xposition` | 102 |
 | `sensing_mousey` | 100 |
 | `looks_switchcostumeto` | 86 |
@@ -207,24 +209,24 @@
 | `operator_mod` | 86 |
 | `sound_play` | 81 |
 | `sound_sounds_menu` | 81 |
-| `data_listcontainsitem` | 78 |
+| `data_listcontainsitem` | 79 |
 | `motion_yposition` | 74 |
 | `operator_length` | 73 |
 | `sensing_keypressed` | 73 |
 | `sensing_keyoptions` | 73 |
 | `motion_pointindirection` | 57 |
 | `control_repeat_until` | 55 |
-| `data_deleteoflist` | 45 |
-| `motion_movesteps` | 41 |
+| `data_deleteoflist` | 44 |
+| `motion_movesteps` | 42 |
 | `event_whenflagclicked` | 38 |
 | `control_wait_until` | 37 |
 | `control_forever` | 36 |
 | `control_wait` | 35 |
 | `looks_costumenumbername` | 29 |
 | `sensing_dayssince2000` | 29 |
-| `sensing_username` | 28 |
 | `motion_setx` | 26 |
 | `pen_stamp` | 22 |
+| `sensing_username` | 21 |
 | `sensing_current` | 21 |
 | `looks_setsizeto` | 18 |
 | `sensing_timer` | 16 |
@@ -265,7 +267,7 @@
 
 目標: 全機能を移植し、原作と全く同じ状態で起動・動作すること。
 
-- Phase 0: 原本 .sb3（TACT-AIM-16.8-original.sb3, 8.5MB）をオラクルとして保持し、同一状態で起動できるベースラインにする
+- Phase 0: 原本 .sb3（TACT-AIM-16.9-original.sb3, 約3.95MB）をオラクルとして保持し、同一状態で起動できるベースラインにする
 - Phase 1: opcode 103種をカバーする sb3→TypeScript トランスパイラと、Scratch意味論ランタイム（スケジューラ/warp、ペン描画、リスト・変数、クラウド通信）を実装し、全ブロックを機械変換する
 - クラウド通信は TurboWarp cloud-server と同一プロトコル（WebSocket/JSON、handshake/set/create/rename/delete）を話す自前サーバーで再現する（プロトコル仕様: TurboWarp/cloud-server の doc/protocol.md）
 - Phase 2: サブシステム単位で生成コードを読みやすく整理し、各段階でオラクルと同一入力→同一状態を比較検証する

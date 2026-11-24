@@ -16,7 +16,7 @@ export class Idea extends Sprite {
   constructor(rt: Runtime) {
     super(rt, "Idea");
     this.costumes = [
-      { name: "Idea", assetFile: "efa1619ec67239448c717a57422130f3.svg", rotationCenterX: 0, rotationCenterY: 0 },
+      { name: "Idea", assetFile: "91dac11021510de0e6187f8507732b8c.svg", rotationCenterX: 0, rotationCenterY: 0 },
     ];
     this.loadCostumeImages();
     this.x = 0;

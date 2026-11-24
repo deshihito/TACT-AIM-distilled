@@ -78,7 +78,7 @@ export class Pen_All_World extends Pen_All_Cloud {
                 if (B(compare(G.Health, "1") < 0)) {
                   G.Health = B(equals(wasBelow1, "1")) ? "0" : "1";
                 }
-                this.rt.soundPlay("93d6d2b73d6779247a2eb6a5011deb8a.wav");
+                this.rt.soundPlay("f9d7c0281414d973eb610d451b5f0057.wav");
                 G.Menu.replace(6, "1");
                 G.Menu.replace(7, "100");
                 G.Menu.replace(8, "1");
@@ -87,7 +87,7 @@ export class Pen_All_World extends Pen_All_Cloud {
             if (B(equals(type, "19"))) {
               // ブースター: f5 の向きへ加速
               if (B(compare(mathop("abs", this.IDX), "25") < 0) && B(compare(mathop("abs", this.IDY), "25") < 0)) {
-                this.rt.soundPlay("2fb648a0cd07fbef0a8819d8e3bae0d9.wav");
+                this.rt.soundPlay("1f677c90defb2dac32537b31704c9f29.wav");
                 G.Speed_x = N(G.Speed_x) + N((N(mathop("sin", G.Wall___object.item(base + 5))) * N((N(10) * N(G.FPS_temp)))));
                 G.Speed_y = N(G.Speed_y) + N((N(mathop("cos", G.Wall___object.item(base + 5))) * N((N(10) * N(G.FPS_temp)))));
               }
@@ -106,7 +106,7 @@ export class Pen_All_World extends Pen_All_Cloud {
                 if (B(equals(G.Special_weapon, "0"))) {
                   G.Wall___object.replace(base + 5, (N(G.Wall___object.item(base + 5)) + N((N(15) * N(G.FPS_temp)))));
                   if (B(compare("2250", G.Wall___object.item(base + 5)) < 0)) {
-                    this.rt.soundPlay("ca59bd66b9a2dd04c17bd3658227b194.wav");
+                    this.rt.soundPlay("7edfcb8723fa4a5c7fa75b34b019756c.wav");
                     yield* this.Put_buff("平和", "60");
                     const dest = G.Wall___object.item(base + 7);
                     const destX = (N((S(letterOf(dest, 1)) + S((S(letterOf(dest, 2)) + S(letterOf(dest, 3)))))) - N(500));
@@ -279,7 +279,7 @@ export class Pen_All_World extends Pen_All_Cloud {
             // 33 ごとの区切りを跨いだらチャージ音
             if (B(!type.toLowerCase().includes(S("サブ").toLowerCase()))) {
               if (B(compare(mod(this.f, 33), mod(this.g, 33)) < 0)) {
-                this.rt.soundPlay(B(compare("99", this.f) < 0) ? "a6e6fc72f8ae8041291a30933682b661.wav" : "37613abfa9192f6928021ff88984b2c1.wav");
+                this.rt.soundPlay(B(compare("99", this.f) < 0) ? "ca5eef450749e5d17ca44e9bbf99d660.wav" : "86a19231efe401389c95e96209a27017.wav");
               }
             }
           }
@@ -300,7 +300,7 @@ export class Pen_All_World extends Pen_All_Cloud {
       if (B(compare(this.b, G.Inventory_2.item(ammoIdx)) < 0)) {
         G.Inventory_2.replace(ammoIdx, this.b);
         if (B(equals(this.a, "0")) && type.toLowerCase().includes(S("サブ").toLowerCase())) {
-          this.rt.soundPlay("f177de53591bce5e0f43d3c66eb3b2c9.wav");
+          this.rt.soundPlay("0f52dd6c15b191df05e0a7fadc536ffa.wav");
         }
       }
   }
@@ -517,21 +517,7 @@ export class Pen_All_World extends Pen_All_Cloud {
         }
         G.Menu.replace(29, this.c);
         G.Menu.replace(30, this.d);
-        // 作者（uk-400）だけが使えるキャラ。それ以外では "-" に潰す
-        // （61 番への代入はどちらの分岐も if(false) で無効化済み）
-        if (B(equals(this.rt.username, "uk-400"))) {
-          if (B(false)) {
-            G.Character_tree.replace(61, "Spiky Gobo");
-          }
-          G.Character_tree.replace(231, "Crystal Gobo");
-          G.Character_tree.replace(241, "Gem Cat");
-        } else {
-          if (B(false)) {
-            G.Character_tree.replace(61, "-");
-          }
-          G.Character_tree.replace(231, "-");
-          G.Character_tree.replace(241, "-");
-        }
+        // 16.9 で作者（uk-400）専用キャラのツリー書換（231/241 等）は削除された
         // 作者以外ではショップから一部の武器を外す
         if (!B(equals(this.rt.username, "uk-400"))) {
           G.Shop_menu.delete(G.Shop_menu.itemNum("コインガン"));
@@ -611,9 +597,6 @@ export class Pen_All_World extends Pen_All_Cloud {
           if (!this.rt.warpActive) yield;
         }
         if (!B(0)) {
-          if (B(false)) {
-            this.Temp1_2.delete(this.Temp1_2.itemNum("賢者の石"));
-          }
           this.Temp1_2.delete(this.Temp1_2.itemNum("ラバーチャーム"));
           this.Temp1_2.delete(this.Temp1_2.itemNum("ワープボム"));
           this.Temp1_2.delete(this.Temp1_2.itemNum("マジックワープ"));
@@ -735,8 +718,9 @@ export class Pen_All_World extends Pen_All_Cloud {
         G.Select_pet = "-1";
         G.Pet_animation = "0";
         G.Frame = "0";
-        // Creator フラグ: 作者と協力者のユーザー名かどうか
-        G.Creator = N(B(S(this.rt.username).toLowerCase().includes("k-400")) || B(equals(this.rt.username, "uk-300")) || B(equals(this.rt.username, "kz-104")) || B(equals(this.rt.username, "urukazu")) || B(equals(this.rt.username, "Takomaru-s")) || B(equals(this.rt.username, "011208tree")) || B(equals(this.rt.username, "TACT-AIM")) || B(equals(this.rt.username, "Nichium"))) - 0;
+        // Creator フラグ: 16.9 で Creator リスト（Pen/All ローカル、7件）との
+        // 含有判定へ変更。"k-400" の部分一致は従来どおり別枠で残る
+        G.Creator = N(S(this.rt.username).toLowerCase().includes("k-400")) + N(this.Creator.contains(this.rt.username));
         if (B(equals(this.rt.language, "日本語"))) {
           G.Language = "1";
         } else {

@@ -1,17 +1,17 @@
 # TACT-AIM-distilled
 
-Scratch 作品 **TACT-AIM 16.8**（作: uk-400）を、読みやすい言語（TypeScript）へ**全移植**するプロジェクト。
+Scratch 作品 **TACT-AIM 16.9**（作: uk-400）を、読みやすい言語（TypeScript）へ**全移植**するプロジェクト。
 目標は「全機能を移植し、原作と全く同じ状態で起動・動作すること」。省略や簡略化はしない。
 
 原作: https://turbowarp.org/831274817 （Scratch project 831274817）
 
-## 現状（Phase 2 蒸留 + 往復変換 Stage A〜D 完了、2026-11-21）
+## 現状（Phase 2 蒸留 + 往復変換 Stage A〜D 完了、原作 16.9 対応 2026-11-24）
 
-- `original/TACT-AIM-16.8-original.sb3` — 原本そのもの。Scratch 公式 API から project.json と
-  全アセット 1,184 点（SVG 1,063 + WAV 121）を取得して組み立て、欠け・形式不一致ゼロを検証済み。
+- `original/TACT-AIM-16.9-original.sb3` — 原本そのもの。Scratch 公式 API から project.json と
+  全アセット 1,160 点（SVG 1,039 + WAV 121）を取得して組み立て、欠け・形式不一致ゼロを検証済み。
   これが移植の正解（オラクル）になる。
-- `docs/ANALYSIS.md` — project.json の実測解析（総ブロック 28,135、opcode 103 種、
-  `Pen/All` スプライトへの集中度、カスタムブロック 81 件、クラウド変数仕様の概要）。
+- `docs/ANALYSIS.md` — project.json の実測解析（総ブロック 28,453、opcode 103 種、
+  `Pen/All` スプライトへの集中度、カスタムブロック 82 件、クラウド変数仕様の概要）。
 - `tools/transpile.py` — sb3→TypeScript トランスパイラ。到達可能ブロック 24,288 件をスタブ 0 で
   変換（opcode 101 種を実装）。変換の内訳は `docs/COVERAGE.md`（自動生成）。
 - `src/runtime/` — Scratch 意味論ランタイム（generator スケジューラ、warp の呼び出し先への伝播、
@@ -23,7 +23,7 @@ Scratch 作品 **TACT-AIM 16.8**（作: uk-400）を、読みやすい言語（T
 - `tools/detranspile.mjs` — TS→sb3 逆変換（往復ワークフロー）。生成 TS / 蒸留 TS の
   どちらを編集しても .sb3 に戻せる。生成 TS は `npm run detranspile:build`、
   蒸留 TS は `npm run detranspile:build-distilled` で `out/` に .sb3 が出る。
-  無改造の往復では原作と 28,135 ブロック中 28,133 件がバイト一致し、残り 2 件も
+  無改造の往復では原作と 28,453 ブロック中 28,451 件がバイト一致し、残り 2 件も
   意味論同一。蒸留 TS の往復は行動検証（起動ダイジェスト一致）で等価性を担保
   （詳細は `docs/ROUND-TRIP.md`）。
 
@@ -42,10 +42,10 @@ Scratch 作品 **TACT-AIM 16.8**（作: uk-400）を、読みやすい言語（T
 
 ## 原本の起動方法
 
-`.sb3` をそのまま開けば、現在の 16.8 と同一状態で起動する。
+`.sb3` をそのまま開けば、現在の 16.9 と同一状態で起動する。
 
 1. TurboWarp: https://turbowarp.org/editor を開き、ファイル → コンピューターから読み込む で
-   `original/TACT-AIM-16.8-original.sb3` を選択
+   `original/TACT-AIM-16.9-original.sb3` を選択
 2. TurboWarp Desktop / Scratch デスクトップアプリでも同様に読み込み可能
 3. オンライン対戦（クラウド変数）は TurboWarp 上で開いた場合にそのまま動作する
 
@@ -58,7 +58,7 @@ Scratch 作品 **TACT-AIM 16.8**（作: uk-400）を、読みやすい言語（T
 - **Phase 2**: サブシステム単位（弾 / ダメージ / 描画 / インベントリ / スキル / チャット / チーム等）で
   生成コードを読みやすく整理し、各段階でオラクルと同一入力 → 同一状態を比較検証する
 
-手書きで 28,135 ブロックを写す方式は取らない。どこかで静かにズレて「同じ」にならないため、
+手書きで 28,453 ブロックを写す方式は取らない。どこかで静かにズレて「同じ」にならないため、
 機械変換で完全性を担保し、その後に蒸留（distilled）する。
 
 ## クレジット / ライセンス

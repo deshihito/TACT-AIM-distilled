@@ -95,7 +95,7 @@ function drive(gen) { let r = gen.next(); while (!r.done) r = gen.next(); }
   }
   rt.greenFlag();
   for (let f = 0; f < 300; f++) rt.stepThreads();
-  expectEq('Version_name gets April suffix', G.Version_name, 'v16.8 April');
+  expectEq('Version_name gets April suffix', G.Version_name, 'v16.9 April');
   expectEq('April Cat keeps its field2', G.Character_2.item(2), '狙撃ワープ');
   const v2 = String(G.Character_2.item(17));
   const v3 = String(G.Character_2.item(32));

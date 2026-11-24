@@ -1836,7 +1836,7 @@ function collectMethodNodes(sfs) {
 // 蒸留は表現を変えるため原作との構造一致は期待値ではない。変換エラーが無いことと
 // 一致率の推移を見るための診断。等価性の担保は verify-distilled.sh の行動検証。
 function checkDistilled(targetFilter, verbose) {
-  const pj = JSON.parse(readZipEntry(path.join(ROOT, 'original', 'TACT-AIM-16.8-original.sb3'), 'project.json').toString('utf8'));
+  const pj = JSON.parse(readZipEntry(path.join(ROOT, 'original', 'TACT-AIM-16.9-original.sb3'), 'project.json').toString('utf8'));
   const blockmap = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'generated', 'blockmap.json'), 'utf8'));
   const ctx = {
     globalVars: new Map(blockmap.globals.variables.filter(v => !v.cloud && v.ident).map(v => [v.ident, v])),
@@ -1908,7 +1908,7 @@ function main() {
     console.error('使い方: --check (Stage A) / --build <out.sb3> (Stage B) / --check-distilled / --build-distilled <out.sb3> (Stage D)');
     process.exit(2);
   }
-  const pj = JSON.parse(readZipEntry(path.join(ROOT, 'original', 'TACT-AIM-16.8-original.sb3'), 'project.json').toString('utf8'));
+  const pj = JSON.parse(readZipEntry(path.join(ROOT, 'original', 'TACT-AIM-16.9-original.sb3'), 'project.json').toString('utf8'));
   const blockmap = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'generated', 'blockmap.json'), 'utf8'));
 
   const ctx = {
@@ -2316,7 +2316,7 @@ function writeZip(zipPath, entries) {
 
 // ---------- Stage B: .sb3 の組み立て ----------
 function buildSb3(outPath, distilledMode = false) {
-  const sb3Path = path.join(ROOT, 'original', 'TACT-AIM-16.8-original.sb3');
+  const sb3Path = path.join(ROOT, 'original', 'TACT-AIM-16.9-original.sb3');
   const pj = JSON.parse(readZipEntry(sb3Path, 'project.json').toString('utf8'));
   const blockmap = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'generated', 'blockmap.json'), 'utf8'));
   const ctx = {

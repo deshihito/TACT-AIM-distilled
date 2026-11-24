@@ -35,12 +35,12 @@ export class Tutorial_Others extends Sprite {
   constructor(rt: Runtime) {
     super(rt, "Tutorial/Others");
     this.costumes = [
-      { name: "Tutorial", assetFile: "576aeb8905e0b5685794e01ca28d417a.svg", rotationCenterX: 0, rotationCenterY: 0 },
+      { name: "Tutorial", assetFile: "828fc65528880b4fa33ebc1c0fc4ac1d.svg", rotationCenterX: 0, rotationCenterY: 0 },
     ];
     this.loadCostumeImages();
     this.sounds = [
-      { name: "クリア", assetFile: "7babfb34bcc9dcde7707448221b55c97.wav" },
-      { name: "スワップ", assetFile: "6cb83f21f9b56c4d5725c8761fdcb934.wav" },
+      { name: "クリア", assetFile: "ea45618cf0fc4a6f4de6ebdb0b576d75.wav" },
+      { name: "スワップ", assetFile: "a8fb631c29f19f61cdec89828ea3d3a3.wav" },
     ];
     this.x = 0;
     this.y = 0;
@@ -490,7 +490,7 @@ export class Tutorial_Others extends Sprite {
             if (B((B((compare("400", G.X) < 0)) && B((B((compare("0", G.Health) < 0)) && B((B(equals(G.Buff_effect.item(12), "0")) && B((B(equals(G.Menu.item(17), "0")) && B((B(equals(G.Menu.item(35), "0")) && B(equals(G.Menu.item(56), "0"))))))))))))) {
               this.Temp1 = (N((N(G.Inventory_2.item(31)) - N(1))) * N(6));
               if (B((B((!B(equals(G.Inventory_2.item((N(this.Temp1) + N(1))), "")))) || B((!B(equals(G.Menu.item(116), "-"))))))) {
-                this.rt.soundPlay("6cb83f21f9b56c4d5725c8761fdcb934.wav");
+                this.rt.soundPlay("a8fb631c29f19f61cdec89828ea3d3a3.wav");
                 yield* this.Swap_item();
                 yield { waitSeconds: N(0.5) };
                 yield { waitUntil: () => B((!B(this.rt.keyIsPressed(S("r"))))) };
@@ -516,7 +516,7 @@ export class Tutorial_Others extends Sprite {
 
   // procedure: "Next"
   *Next(): ScriptGen {
-      this.rt.soundPlay("7babfb34bcc9dcde7707448221b55c97.wav");
+      this.rt.soundPlay("ea45618cf0fc4a6f4de6ebdb0b576d75.wav");
       G.Tutorial.replace(1, "-58");
       G.Tutorial.replace(2, (N(G.Tutorial.item(2)) + N(1)));
       G.Tutorial.replace(3, "58");
