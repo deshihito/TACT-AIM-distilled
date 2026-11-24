@@ -201,7 +201,8 @@ const DISTILLED_LIST_OVERRIDES = {
 
 class TsTarget {
   constructor(sf, bmTarget, ctx, opts = {}) {
-    this.sf = sf;
+    this.allSfs = Array.isArray(sf) ? sf : [sf];
+    this.sf = this.allSfs[0];
     this.bm = bmTarget;
     this.ctx = ctx; // {globalVars, globalLists, broadcastsByName}
     this.distilled = !!opts.distilled;
@@ -218,29 +219,44 @@ class TsTarget {
     this.moduleTables = new Map(); // モジュールレベル const の表データ (評価済み JS 値)
     this.declaredFields = new Set();
     if (this.distilled) this.initDistilled(opts.origLists || new Map());
-    // コメント (モニター切替 / stop:) の位置収集
-    this.comments = [];
-    const text = sf.text;
-    const re = /\/\*\s*(モニター表示の切替のみ[^*]*|stop:\s*[^*]*?)\s*\*\//g;
-    let m;
-    while ((m = re.exec(text)) !== null) {
-      this.comments.push({ pos: m.index, body: m[1] });
+    // コメント (モニター切替 / stop:) の位置収集（ファイル別）
+    this.commentsBySf = new Map();
+    for (const curSf of this.allSfs) {
+      const list = [];
+      const text = curSf.text;
+      const re = /\/\*\s*(モニター表示の切替のみ[^*]*|stop:\s*[^*]*?)\s*\*\//g;
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        list.push({ pos: m.index, body: m[1] });
+      }
+      list.sort((a, b) => a.pos - b.pos);
+      this.commentsBySf.set(curSf, list);
     }
-    this.comments.sort((a, b) => a.pos - b.pos);
+    this.comments = this.commentsBySf.get(this.sf) || [];
     this.commentIdx = 0;
   }
 
   err(msg) { this.errors.push(msg); return { e: '__error', v: msg }; }
 
-  // --- Stage D: 蒸留ファイルの ident 対応付け ---
+  // --- Stage D: 蒸留ファイルの ident 対応付け（単一ファイル / ディレクトリ分割両対応） ---
   initDistilled(origLists) {
-    const classDecl = this.sf.statements.find(s => ts.isClassDeclaration(s));
-    if (!classDecl) return;
-    for (const member of classDecl.members) {
-      if (ts.isPropertyDeclaration(member) && member.name) this.declaredFields.add(member.name.text);
+    const classDecls = [];
+    for (const curSf of this.allSfs) {
+      for (const st of curSf.statements) {
+        if (ts.isClassDeclaration(st)) classDecls.push(st);
+      }
+    }
+    if (!classDecls.length) return;
+    let varByNameMethod = null;
+    for (const classDecl of classDecls) {
+      for (const member of classDecl.members) {
+        if (ts.isPropertyDeclaration(member) && member.name) this.declaredFields.add(member.name.text);
+        if (!varByNameMethod && ts.isMethodDeclaration(member) && member.name && member.name.text === 'varByName') {
+          varByNameMethod = member;
+        }
+      }
     }
     // varByName の case から「元の変数名 -> 蒸留 ident」を得て varsByIdent を組み直す
-    const varByNameMethod = classDecl.members.find(m => ts.isMethodDeclaration(m) && m.name && m.name.text === 'varByName');
     if (varByNameMethod && varByNameMethod.body) {
       const inv = new Map();
       const walk = (n) => {
@@ -275,30 +291,34 @@ class TsTarget {
       origByContent.get(key).push(lname);
     }
     const remappedLists = new Map(this.listsByIdent);
-    for (const member of classDecl.members) {
-      if (!ts.isPropertyDeclaration(member) || !member.name || !member.initializer) continue;
-      const init = member.initializer;
-      if (!ts.isNewExpression(init) || !ts.isIdentifier(init.expression) || init.expression.text !== 'SList') continue;
-      const dIdent = member.name.text;
-      const vals = init.arguments && init.arguments.length ? this.literalValue(init.arguments[0]) : undefined;
-      let origName = null;
-      if (Array.isArray(vals)) {
-        const cands = origByContent.get(JSON.stringify(vals.map(String))) || [];
-        if (cands.length === 1) origName = cands[0];
+    for (const classDecl of classDecls) {
+      for (const member of classDecl.members) {
+        if (!ts.isPropertyDeclaration(member) || !member.name || !member.initializer) continue;
+        const init = member.initializer;
+        if (!ts.isNewExpression(init) || !ts.isIdentifier(init.expression) || init.expression.text !== 'SList') continue;
+        const dIdent = member.name.text;
+        const vals = init.arguments && init.arguments.length ? this.literalValue(init.arguments[0]) : undefined;
+        let origName = null;
+        if (Array.isArray(vals)) {
+          const cands = origByContent.get(JSON.stringify(vals.map(String))) || [];
+          if (cands.length === 1) origName = cands[0];
+        }
+        if (!origName) origName = DISTILLED_LIST_OVERRIDES[this.bm.name + '/' + dIdent] || null;
+        const entry = origName ? this.bm.lists.find(l => l.name === origName) : this.listsByIdent.get(dIdent);
+        if (entry) remappedLists.set(dIdent, entry);
+        else if (!remappedLists.has(dIdent)) this.errors.push('distilled list mapping failed: ' + dIdent);
       }
-      if (!origName) origName = DISTILLED_LIST_OVERRIDES[this.bm.name + '/' + dIdent] || null;
-      const entry = origName ? this.bm.lists.find(l => l.name === origName) : this.listsByIdent.get(dIdent);
-      if (entry) remappedLists.set(dIdent, entry);
-      else if (!remappedLists.has(dIdent)) this.errors.push('distilled list mapping failed: ' + dIdent);
     }
     if (remappedLists.size) this.listsByIdent = remappedLists;
     // モジュールレベルの const 表 (TURRET_POSITIONS 等)
-    for (const st of this.sf.statements) {
-      if (!ts.isVariableStatement(st)) continue;
-      for (const d of st.declarationList.declarations) {
-        if (!ts.isIdentifier(d.name) || !d.initializer) continue;
-        const v = this.literalValue(d.initializer);
-        if (v !== undefined) this.moduleTables.set(d.name.text, v);
+    for (const curSf of this.allSfs) {
+      for (const st of curSf.statements) {
+        if (!ts.isVariableStatement(st)) continue;
+        for (const d of st.declarationList.declarations) {
+          if (!ts.isIdentifier(d.name) || !d.initializer) continue;
+          const v = this.literalValue(d.initializer);
+          if (v !== undefined) this.moduleTables.set(d.name.text, v);
+        }
       }
     }
   }
@@ -1697,6 +1717,16 @@ class TsTarget {
 
   // メソッド本体 -> 文の正規形リスト
   methodCanon(methodNode, bmEntry) {
+    const ownerSf = methodNode.getSourceFile ? methodNode.getSourceFile() : this.sf;
+    if (ownerSf && this.commentsBySf && this.commentsBySf.has(ownerSf)) {
+      this.sf = ownerSf;
+      this.comments = this.commentsBySf.get(ownerSf);
+      this.commentIdx = 0;
+      const startPos = methodNode.body ? methodNode.body.pos : methodNode.pos;
+      while (this.commentIdx < this.comments.length && this.comments[this.commentIdx].pos < startPos) {
+        this.commentIdx++;
+      }
+    }
     this.argsByIdent = new Map();
     this.envStack = [];
     this.substStack = [];
@@ -1768,6 +1798,40 @@ function sanitizeJs(name) {
   return s;
 }
 
+// 蒸留ターゲットの読み込み: ディレクトリ分割 (src/distilled/<name>/*.ts) があれば優先し、
+// 無ければ単一ファイル (src/distilled/<name>.ts) を読む。
+function loadDistilledSources(baseName) {
+  const dirPath = path.join(ROOT, 'src', 'distilled', baseName);
+  const filePath = path.join(ROOT, 'src', 'distilled', baseName + '.ts');
+  const paths = [];
+  if (fs.existsSync(dirPath) && fs.statSync(dirPath).isDirectory()) {
+    for (const f of fs.readdirSync(dirPath).sort()) {
+      if (f.endsWith('.ts')) paths.push(path.join(dirPath, f));
+    }
+  } else if (fs.existsSync(filePath)) {
+    paths.push(filePath);
+  }
+  return paths.map((p) => {
+    let text = fs.readFileSync(p, 'utf8');
+    text = text.replace(/\/\* arg (.*?) \*\/ 0/g, (m, name) => '__orphanArg(' + JSON.stringify(name) + ')');
+    return ts.createSourceFile(path.basename(p), text, ts.ScriptTarget.Latest, true);
+  });
+}
+
+function collectMethodNodes(sfs) {
+  const list = Array.isArray(sfs) ? sfs : [sfs];
+  const methodNodes = new Map();
+  for (const sf of list) {
+    for (const st of sf.statements) {
+      if (!ts.isClassDeclaration(st)) continue;
+      for (const member of st.members) {
+        if (ts.isMethodDeclaration(member) && member.name) methodNodes.set(member.name.text, member);
+      }
+    }
+  }
+  return methodNodes;
+}
+
 // ---------- Stage D: 蒸留 TS の構造チェック (診断用) ----------
 // 蒸留は表現を変えるため原作との構造一致は期待値ではない。変換エラーが無いことと
 // 一致率の推移を見るための診断。等価性の担保は verify-distilled.sh の行動検証。
@@ -1784,21 +1848,14 @@ function checkDistilled(targetFilter, verbose) {
   const failures = [];
   for (const bmTarget of blockmap.targets) {
     if (targetFilter && bmTarget.name !== targetFilter) continue;
-    const fname = sanitizeJs(bmTarget.name) + '.ts';
-    const distilledPath = path.join(ROOT, 'src', 'distilled', fname);
-    if (!fs.existsSync(distilledPath)) continue;
+    const baseName = sanitizeJs(bmTarget.name);
+    const sfs = loadDistilledSources(baseName);
+    if (!sfs.length) continue;
     const pjTarget = pj.targets.find(t => t.name === bmTarget.name);
     const orig = new OrigTarget(pj, pjTarget, bmTarget, blockmap.globals);
-    let text = fs.readFileSync(distilledPath, 'utf8');
-    text = text.replace(/\/\* arg (.*?) \*\/ 0/g, (m, name) => '__orphanArg(' + JSON.stringify(name) + ')');
-    const sf = ts.createSourceFile(fname, text, ts.ScriptTarget.Latest, true);
     const origLists = new Map(Object.values(pjTarget.lists || {}).map(([name, values]) => [name, values]));
-    const tt = new TsTarget(sf, bmTarget, ctx, { distilled: true, origLists });
-    const classDecl = sf.statements.find(s => ts.isClassDeclaration(s));
-    const methodNodes = new Map();
-    for (const member of classDecl.members) {
-      if (ts.isMethodDeclaration(member) && member.name) methodNodes.set(member.name.text, member);
-    }
+    const tt = new TsTarget(sfs, bmTarget, ctx, { distilled: true, origLists });
+    const methodNodes = collectMethodNodes(sfs);
     let tOk = 0, tAll = 0;
     for (const m of bmTarget.methods) {
       if (m.kind === 'script' && !(m.hat || '').startsWith('event_')) {
@@ -2272,19 +2329,21 @@ function buildSb3(outPath, distilledMode = false) {
   for (const bmTarget of blockmap.targets) {
     const pjTarget = pj.targets.find(t => t.name === bmTarget.name);
     if (!pjTarget) throw new Error('target not in project.json: ' + bmTarget.name);
-    const fname = sanitizeJs(bmTarget.name) + '.ts';
-    const distilledPath = path.join(ROOT, 'src', 'distilled', fname);
-    const useDistilled = distilledMode && fs.existsSync(distilledPath);
-    let text = fs.readFileSync(useDistilled ? distilledPath : path.join(ROOT, 'src', 'generated', fname), 'utf8');
-    text = text.replace(/\/\* arg (.*?) \*\/ 0/g, (m, name) => '__orphanArg(' + JSON.stringify(name) + ')');
-    const sf = ts.createSourceFile(fname, text, ts.ScriptTarget.Latest, true);
-    const origLists = new Map(Object.values(pjTarget.lists || {}).map(([name, values]) => [name, values]));
-    const tt = new TsTarget(sf, bmTarget, ctx, { distilled: useDistilled, origLists });
-    const classDecl = sf.statements.find(s => ts.isClassDeclaration(s));
-    const methodNodes = new Map();
-    for (const member of classDecl.members) {
-      if (ts.isMethodDeclaration(member) && member.name) methodNodes.set(member.name.text, member);
+    const baseName = sanitizeJs(bmTarget.name);
+    const fname = baseName + '.ts';
+    const distilledSfs = distilledMode ? loadDistilledSources(baseName) : [];
+    const useDistilled = distilledMode && distilledSfs.length > 0;
+    let sfs;
+    if (useDistilled) {
+      sfs = distilledSfs;
+    } else {
+      let text = fs.readFileSync(path.join(ROOT, 'src', 'generated', fname), 'utf8');
+      text = text.replace(/\/\* arg (.*?) \*\/ 0/g, (m, name) => '__orphanArg(' + JSON.stringify(name) + ')');
+      sfs = [ts.createSourceFile(fname, text, ts.ScriptTarget.Latest, true)];
     }
+    const origLists = new Map(Object.values(pjTarget.lists || {}).map(([name, values]) => [name, values]));
+    const tt = new TsTarget(sfs, bmTarget, ctx, { distilled: useDistilled, origLists });
+    const methodNodes = collectMethodNodes(sfs);
     const newBlocks = JSON.parse(JSON.stringify(pjTarget.blocks || {}));
     for (const m of bmTarget.methods) {
       const node = methodNodes.get(m.method);
