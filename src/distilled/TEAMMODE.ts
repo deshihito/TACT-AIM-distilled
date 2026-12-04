@@ -1,6 +1,6 @@
 // 蒸留済み: TEAMMODE（チーム戦モード）
 // 生成版 src/generated/TEAMMODE.ts の置換。挙動は生成版と等価であり、
-// tests/teammode.test.mjs（手計算の期待値）と npm test のダイジェストで担保する。
+// tests/sprites/teammode.test.mjs（手計算の期待値）と npm test のダイジェストで担保する。
 //
 // 期間限定イベント: 有効なのは絶対日数（2000-01-01 起算 + 0.375 日 = 09:00 UTC
 // 切り替わり）で 9584（2026-03-29）と 9697（2026-07-20）の 2 日だけ。

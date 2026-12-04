@@ -1,6 +1,6 @@
 // Scratch のリスト（1始まり、特殊インデックス "all" / "last" / "random" 対応）。
 // 参照: scratch-vm のリスト操作セマンティクス。
-import { SVal, toNumber, toString, equals, rng } from "./cast.js";
+import { SVal, toNumber, equals, rng } from "./cast.js";
 
 export class SList {
   items: SVal[] = [];
@@ -74,10 +74,5 @@ export class SList {
 
   get length(): number {
     return this.items.length;
-  }
-
-  /** リストを文字列化するとき（変数表示や join 用）。Scratch は要素をそのまま連結する。 */
-  toScratchString(): string {
-    return this.items.map((v) => toString(v)).join("");
   }
 }

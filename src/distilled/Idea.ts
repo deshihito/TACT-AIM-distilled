@@ -1,14 +1,13 @@
 // 蒸留済み: Idea（無効化された設定入力）
 // 生成版 src/generated/Idea.ts の置換。挙動は生成版と等価であり、
-// tests/april-idea.test.mjs と npm test のダイジェストで担保する。
+// tests/sprites/april-idea.test.mjs と npm test のダイジェストで担保する。
 //
 // これは作者が無効化したまま残した機能: 'l' キーで「プレイヤーの位置予測度」を
 // 0〜100 で入力させ、G.プレイヤー位置予測機能 に保存する想定だった。
 // スクリプト全体が恒 false の条件で囲まれており、原作でも一切動作しない。
 // 到達しない形のまま保持する。
 import { Sprite, Runtime, ScriptGen } from "../runtime/runtime.js";
-import { SList } from "../runtime/list.js";
-import { toNumber as N, toString as S, toBoolean as B, compare, equals, mod, random, mathop, letterOf } from "../runtime/cast.js";
+import { toString as S, toBoolean as B, compare, equals } from "../runtime/cast.js";
 import { G } from "../generated/globals.js";
 
 export class Idea extends Sprite {

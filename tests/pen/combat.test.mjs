@@ -25,7 +25,7 @@ globalThis.Image = class {
   set src(v) {} get src() { return ''; }
 };
 
-const base = new URL('../dist/src/', import.meta.url).pathname;
+const base = new URL('../../dist/src/', import.meta.url).pathname;
 const { Runtime } = await import(base + 'runtime/runtime.js');
 const { createProject } = await import(base + 'generated/project.js');
 const { G } = await import(base + 'generated/globals.js');
@@ -371,5 +371,5 @@ pen.Temp1 = 'A';
 drive(pen.Create_guard('5/6'));
 expectEq('guard: empty slot reused', JSON.stringify(arr(G.Guard)), JSON.stringify(['5/6', 'A', '0']));
 
-console.log(failures === 0 ? 'pen-combat: ALL OK' : `pen-combat: ${failures} FAILURES`);
+console.log(failures === 0 ? 'pen/combat: ALL OK' : `pen/combat: ${failures} FAILURES`);
 process.exit(failures === 0 ? 0 : 1);

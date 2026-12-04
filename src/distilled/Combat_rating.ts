@@ -1,6 +1,6 @@
 // 蒸留済み: Combat rating（戦闘レーティング）
 // 生成版 src/generated/Combat_rating.ts の置換。挙動は生成版と等価であり、
-// tests/combat-rating.test.mjs（手計算の期待値）と npm test のダイジェストで担保する。
+// tests/sprites/combat-rating.test.mjs（手計算の期待値）と npm test のダイジェストで担保する。
 //
 // 役割: 戦闘中のイベント記録（G.Combat_data）を集計してプレイヤーの
 // Combat Power（CP、G.Combat_Power）を更新し、全プレイヤーの CP ランキング
@@ -18,7 +18,7 @@
 // OtherCP の packed 形式: floor(v / 10000) * 100 + (v mod 10000) で復号する。
 import { Sprite, Runtime, ScriptGen } from "../runtime/runtime.js";
 import { SList } from "../runtime/list.js";
-import { toNumber as N, toString as S, toBoolean as B, compare, equals, mod, random, mathop, letterOf } from "../runtime/cast.js";
+import { toNumber as N, toString as S, toBoolean as B, compare, equals, mod, mathop } from "../runtime/cast.js";
 import { G } from "../generated/globals.js";
 
 export class Combat_rating extends Sprite {

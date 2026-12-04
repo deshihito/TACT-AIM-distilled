@@ -1,6 +1,6 @@
 // 蒸留済み: Tutorial/Others（チュートリアルと雑多な常駐処理）
 // 生成版 src/generated/Tutorial_Others.ts の置換。挙動は生成版と等価であり、
-// tests/tutorial-others.test.mjs（手計算の期待値）と npm test のダイジェストで担保する。
+// tests/sprites/tutorial-others.test.mjs（手計算の期待値）と npm test のダイジェストで担保する。
 //
 // 役割の束:
 //   チュートリアル: script1（パネル UI）/ script2（進行シーケンス）/ Next

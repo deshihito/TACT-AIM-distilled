@@ -2,7 +2,7 @@
 // 元ターゲット: Title
 import { Sprite, Runtime, ScriptGen } from "../runtime/runtime.js";
 import { SList } from "../runtime/list.js";
-import { toNumber as N, toString as S, toBoolean as B, compare, equals, mod, random, mathop, letterOf } from "../runtime/cast.js";
+import { toNumber as N, toString as S, toBoolean as B, compare, equals, mod, random, mathop } from "../runtime/cast.js";
 import { G } from "./globals.js";
 
 

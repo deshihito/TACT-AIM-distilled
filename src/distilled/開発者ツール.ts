@@ -1,6 +1,6 @@
 // 蒸留済み: 開発者ツール（作者の編集ツール群）
 // 生成版 src/generated/開発者ツール.ts の置換。挙動は生成版と等価であり、
-// tests/dev-tools.test.mjs（手計算の期待値）と npm test のダイジェストで担保する。
+// tests/sprites/dev-tools.test.mjs（手計算の期待値）と npm test のダイジェストで担保する。
 //
 // 役割: ゲームデータ（アイテム / 弾丸 / マップ）を編集するための作者用ツール。
 // 定義コード（"@" 区切り文字列）と G.Item_list / G.Bullet_list /
@@ -19,7 +19,7 @@
 //     アイテム比較は item(レコード先頭 + k) を引く）。
 import { Sprite, Runtime, ScriptGen } from "../runtime/runtime.js";
 import { SList } from "../runtime/list.js";
-import { toNumber as N, toString as S, toBoolean as B, compare, equals, mod, random, mathop, letterOf } from "../runtime/cast.js";
+import { toNumber as N, toString as S, toBoolean as B, equals, letterOf } from "../runtime/cast.js";
 import { G } from "../generated/globals.js";
 
 export class 開発者ツール extends Sprite {

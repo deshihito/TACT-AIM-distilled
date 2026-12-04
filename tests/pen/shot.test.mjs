@@ -23,7 +23,7 @@ globalThis.Image = class {
   set src(v) {} get src() { return ''; }
 };
 
-const base = new URL('../dist/src/', import.meta.url).pathname;
+const base = new URL('../../dist/src/', import.meta.url).pathname;
 const { Runtime } = await import(base + 'runtime/runtime.js');
 const { createProject } = await import(base + 'generated/project.js');
 const { G } = await import(base + 'generated/globals.js');
@@ -341,5 +341,5 @@ setBulletRecord('9999', '弾', 0, 0, 0);
 drive(pen.Bullet_action('Homing', '0', false));
 expectEq('verb Homing: snapped to enemy bearing', pen.Temp1_2.item(5), '90');
 
-console.log(failures === 0 ? 'pen-shot: ALL OK' : `pen-shot: ${failures} FAILURES`);
+console.log(failures === 0 ? 'pen/shot: ALL OK' : `pen/shot: ${failures} FAILURES`);
 process.exit(failures === 0 ? 0 : 1);

@@ -14,7 +14,7 @@ import json
 import re
 import sys
 import zipfile
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -190,7 +190,6 @@ class TargetTranspiler:
                 self.procs[proccode] = info
                 self.proc_defs.append((bid, info))
         self.current_proc: ProcInfo | None = None
-        self.current_warp = False
         self.counter = 0
         self.visited = set()
         # 逆変換（TS -> sb3）用の対応表: メソッドごとに、変換したブロック ID を
@@ -767,8 +766,8 @@ class TargetTranspiler:
         A("// このファイルは tools/transpile.py による自動生成。手で編集しないこと。")
         A(f"// 元ターゲット: {self.name}")
         A('import { Sprite, Runtime, ScriptGen } from "../runtime/runtime.js";')
-        A('import { SList } from "../runtime/list.js";')
-        A('import { toNumber as N, toString as S, toBoolean as B, compare, equals, mod, random, mathop, letterOf } from "../runtime/cast.js";')
+        A('__IMPORT_SLIST__')
+        A('__IMPORT_CAST__')
         A('import { G } from "./globals.js";')
         A("")
         # 変数名マッピングのコメント
@@ -844,7 +843,6 @@ class TargetTranspiler:
                 hat_key = None
             coverage[op] += 1
             self.current_proc = None
-            self.current_warp = False
             self._cur_blocks = []
             self._cur_set = set()
             body = self.stmt_seq(b.get("next"), 3)
@@ -871,7 +869,6 @@ class TargetTranspiler:
         for def_id, info in self.proc_defs:
             b = self.blocks[def_id]
             self.current_proc = info
-            self.current_warp = info.warp
             self._cur_blocks = []
             self._cur_set = set()
             params = ", ".join(f"{info.arg_idents[aid]}: any" for aid in info.arg_ids)
@@ -900,7 +897,22 @@ class TargetTranspiler:
             A("")
         self.current_proc = None
         A("}")
-        return "\n".join(lines) + "\n"
+        text = "\n".join(lines) + "\n"
+        # 未使用の import は出さない（生成ファイルの可読性のため、使用している識別子だけを残す）
+        body = "\n".join(l for l in lines if not l.startswith("__IMPORT_"))
+        cast_names = [("toNumber", "N"), ("toString", "S"), ("toBoolean", "B"),
+                      ("compare", None), ("equals", None), ("mod", None),
+                      ("random", None), ("mathop", None), ("letterOf", None)]
+        used_cast = []
+        for orig, alias in cast_names:
+            ident = alias or orig
+            if re.search(rf"(?<![A-Za-z0-9_]){ident}(?=\()", body):
+                used_cast.append(f"{orig} as {alias}" if alias else orig)
+        slist_line = 'import { SList } from "../runtime/list.js";' if re.search(r"(?<![A-Za-z0-9_])SList(?![A-Za-z0-9_])", body) else ""
+        cast_line = f'import {{ {", ".join(used_cast)} }} from "../runtime/cast.js";' if used_cast else ""
+        text = text.replace("__IMPORT_SLIST__\n", slist_line + "\n" if slist_line else "")
+        text = text.replace("__IMPORT_CAST__\n", cast_line + "\n" if cast_line else "")
+        return text
 
     def target_map(self):
         # 逆変換用のターゲット単位の対応表（変数/リスト/アセット/メソッド）
@@ -1052,7 +1064,7 @@ def main():
     if stage_costumes:
         A("  rt.backdrop.images = [")
         for c in stage_costumes:
-            A(f"    (() => {{ const img = new Image(); img.src = \"assets/{c['md5ext']}\"; return img; }})(),")
+            A(f"    (() => {{ const img = new Image(); img.src = \"assets/{c['md5ext'].rsplit('.', 1)[-1]}/{c['md5ext']}\"; return img; }})(),")
         A("  ];")
     A("  const sprites = [")
     for c in creations:
@@ -1119,7 +1131,7 @@ def main():
     R("")
     R("- warp は手順定義単位ではなくスレッドの実行状態として扱い、呼び出し先へ伝播させる（scratch-vm の意味論）。")
     R("  本作の Cloud(warp) → Load cloud data(非warp) のような設計はこの伝播が前提であり、伝播させないと起動時の ID 割り当てループが進まない。")
-    R("- warp 中でも 1 回の実行が 100ms を超えたら 1 フレーム譲る安全弁を入れた（ブラウザ固着防止）。原作の挙動との差が出る場合は Phase 2 で校正する。")
+    R("- warp 中でも 1 回の実行が 100ms を超えたら 1 フレーム譲る安全弁を入れた（ブラウザ固着防止）。")
     R("- repeat の回数はループ開始時に 1 回だけ評価する（Scratch の意味論）。条件式で再評価すると、本体でリストを縮めるループ（例: Ranking の選抜ソート）の回数が原作より少なくなる。")
     R("- compare の空文字列は数値 0 ではなく NaN として扱い文字列比較に落とす（scratch-vm Cast.compare）。\"\" と \"0\" を等しいと判定すると、letter of の終端判定が \"0\" の文字で誤発し、\"0\" を含むフィールドのパース（Load map 等）が途中で止まる。")
     R("- 目標 FPS は TurboWarp の既定に合わせて 60 とした（要オラクル実測で校正）。")

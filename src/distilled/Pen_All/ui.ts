@@ -1,6 +1,6 @@
 // Pen/All サブモジュール（ui）: ボタン・ショップ/メニューUI・ロビーNPC・モバイルUI
 import type { ScriptGen } from "../../runtime/runtime.js";
-import { toNumber as N, toString as S, toBoolean as B, compare, equals, mod, random, mathop, letterOf } from "../../runtime/cast.js";
+import { toNumber as N, toString as S, toBoolean as B, compare, equals, mod, mathop, letterOf } from "../../runtime/cast.js";
 import { G } from "../../generated/globals.js";
 import { Pen_All_Draw } from "./draw.js";
 

@@ -105,7 +105,7 @@ interface Thread {
 
 export interface CostumeInfo {
   name: string;
-  assetFile: string; // assets/ 内の md5ext ファイル名
+  assetFile: string; // assets/<拡張子>/ 内の md5ext ファイル名
   rotationCenterX: number;
   rotationCenterY: number;
 }
@@ -115,7 +115,11 @@ export interface SoundInfo {
   assetFile: string;
 }
 
-const ASSET_BASE = "assets/";
+// アセットは拡張子別に assets/svg/ と assets/wav/ へ置く（Scratch の md5ext 名がそのままファイル名）
+function assetPath(assetFile: string): string {
+  const ext = assetFile.slice(assetFile.lastIndexOf(".") + 1);
+  return `assets/${ext}/${assetFile}`;
+}
 
 export class Sprite {
   rt: Runtime;
@@ -191,7 +195,7 @@ export class Sprite {
   loadCostumeImages(): void {
     this.costumeImages = this.costumes.map((c) => {
       const img = new Image();
-      img.src = ASSET_BASE + c.assetFile;
+      img.src = assetPath(c.assetFile);
       return img;
     });
   }
@@ -360,7 +364,7 @@ class SoundEngine {
     }
     if (this.loading.has(assetFile)) return;
     this.loading.add(assetFile);
-    fetch(ASSET_BASE + assetFile)
+    fetch(assetPath(assetFile))
       .then((r) => r.arrayBuffer())
       .then((ab) => ctx.decodeAudioData(ab))
       .then((decoded) => {
@@ -511,14 +515,11 @@ export class Runtime {
     this.threads = [];
   }
 
-  /** control_stop の "other scripts in sprite" / "this script" 用。 */
+  /** control_stop の "other scripts in sprite" 用（"this script" は生成コード側で return になる）。 */
   stopOtherScriptsInSprite(sprite: Sprite): void {
     for (const t of this.threads) {
       if (t.sprite === sprite && t !== this.currentThread) t.done = true;
     }
-  }
-  stopThisScript(): void {
-    if (this.currentThread) this.currentThread.done = true;
   }
 
   timer(): number {

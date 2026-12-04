@@ -1,13 +1,12 @@
 // 蒸留済み: April（エイプリルフールの猫）
 // 生成版 src/generated/April.ts の置換。挙動は生成版と等価であり、
-// tests/april-idea.test.mjs と npm test のダイジェストで担保する。
+// tests/sprites/april-idea.test.mjs と npm test のダイジェストで担保する。
 //
 // 4/1 の日付ゲートの奥にあるイースターエッグ。タイトルが消えたあと、
 // 画面左下に猫が常駐し（戦闘中は隠れる）、60〜120 秒ごとにせり上がって
 // 左右をきょろきょろ見てから戻る。
 import { Sprite, Runtime, ScriptGen } from "../runtime/runtime.js";
-import { SList } from "../runtime/list.js";
-import { toNumber as N, toString as S, toBoolean as B, compare, equals, mod, random, mathop, letterOf } from "../runtime/cast.js";
+import { toNumber as N, toBoolean as B, compare, equals, random } from "../runtime/cast.js";
 import { G } from "../generated/globals.js";
 
 export class April extends Sprite {

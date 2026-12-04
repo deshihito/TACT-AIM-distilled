@@ -1,6 +1,6 @@
 // 蒸留済み: Title（タイトル画面と初期化まわり）
 // 生成版 src/generated/Title.ts の置換。挙動は生成版と等価であり、
-// tests/title.test.mjs と npm test のダイジェストで担保する。
+// tests/sprites/title.test.mjs と npm test のダイジェストで担保する。
 //
 // 役割:
 // - バージョン名とタイトル画像の季節切り替え（12月は Xmas、4/1 は April 表記）
@@ -11,7 +11,7 @@
 // - "Hide title" でタイトルをゴースト化して消す
 import { Sprite, Runtime, ScriptGen } from "../runtime/runtime.js";
 import { SList } from "../runtime/list.js";
-import { toNumber as N, toString as S, toBoolean as B, compare, equals, mod, random, mathop, letterOf } from "../runtime/cast.js";
+import { toNumber as N, toString as S, toBoolean as B, compare, equals, random } from "../runtime/cast.js";
 import { G } from "../generated/globals.js";
 
 export class Title extends Sprite {

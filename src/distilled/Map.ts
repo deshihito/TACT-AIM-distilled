@@ -1,6 +1,6 @@
 // 蒸留済み: Map（マップの選択と読み込み）
 // 生成版 src/generated/Map.ts の置換。挙動は生成版と等価であり、
-// tests/map.test.mjs（手計算の期待値）と npm test のダイジェストで担保する。
+// tests/sprites/map.test.mjs（手計算の期待値）と npm test のダイジェストで担保する。
 //
 // 役割: 日替わりでマップを 1〜3 から選び、符号化文字列（mapTable）から
 // G.Wall___object（壁・オブジェクトの配置リスト）へ展開する。
@@ -20,7 +20,7 @@
 //   x >= 9: マップ領域（mapTable の全レコードがこの範囲。Delete level の削除対象）
 import { Sprite, Runtime, ScriptGen } from "../runtime/runtime.js";
 import { SList } from "../runtime/list.js";
-import { toNumber as N, toString as S, toBoolean as B, compare, equals, mod, random, mathop, letterOf } from "../runtime/cast.js";
+import { toNumber as N, toString as S, toBoolean as B, compare, equals, mod, mathop, letterOf } from "../runtime/cast.js";
 import { G } from "../generated/globals.js";
 
 /** マップ別のタレット配置（x, y の組 ×4。script1 が G.Turret_position へ流す）。 */

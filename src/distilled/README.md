@@ -1,4 +1,4 @@
-# 蒸留済みコードの置き場（Phase 2）
+# 蒸留済みコードの置き場
 
 `src/generated/` のクラスをサブシステム単位で読みやすく書き直したら、
 ここに同じクラス名で置く。`tools/transpile.py` は `src/distilled/<クラス名>.ts` が

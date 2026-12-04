@@ -39,7 +39,7 @@
 //   （2026-11-21 に sb3 の変数 ID を実測して確定）。
 import { Sprite, Runtime, ScriptGen } from "../../runtime/runtime.js";
 import { SList } from "../../runtime/list.js";
-import { toNumber as N, toString as S, toBoolean as B, compare, equals, mod, random, mathop, letterOf } from "../../runtime/cast.js";
+import { toNumber as N, toString as S, toBoolean as B, compare, equals } from "../../runtime/cast.js";
 import { G } from "../../generated/globals.js";
 import { PEN_ALL_COSTUMES, PEN_ALL_SOUNDS } from "./assets.js";
 import type { PenAllMethods } from "./types.js";

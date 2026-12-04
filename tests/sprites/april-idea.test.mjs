@@ -22,7 +22,7 @@ globalThis.Image = class {
   set src(v) {} get src() { return ''; }
 };
 
-const base = new URL('../dist/src/', import.meta.url).pathname;
+const base = new URL('../../dist/src/', import.meta.url).pathname;
 const { Runtime } = await import(base + 'runtime/runtime.js');
 const { createProject } = await import(base + 'generated/project.js');
 const { G } = await import(base + 'generated/globals.js');
