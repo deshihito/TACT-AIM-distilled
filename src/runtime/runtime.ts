@@ -115,7 +115,7 @@ export interface SoundInfo {
   assetFile: string;
 }
 
-// アセットは拡張子別に assets/svg/ と assets/wav/ へ置く（Scratch の md5ext 名がそのままファイル名）
+// アセットは拡張子別に assets/svg/・assets/wav/・assets/png/ へ置く（Scratch の md5ext 名がそのままファイル名）
 function assetPath(assetFile: string): string {
   const ext = assetFile.slice(assetFile.lastIndexOf(".") + 1);
   return `assets/${ext}/${assetFile}`;

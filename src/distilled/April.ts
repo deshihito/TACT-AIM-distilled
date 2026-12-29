@@ -16,8 +16,8 @@ export class April extends Sprite {
   constructor(rt: Runtime) {
     super(rt, "April");
     this.costumes = [
-      { name: "Move", assetFile: "91dac11021510de0e6187f8507732b8c.svg", rotationCenterX: 0, rotationCenterY: 0 },
-      { name: "Cat", assetFile: "c1a66fd358a9bd46f05c1eaae88b75d6.svg", rotationCenterX: 21.009090000000015, rotationCenterY: 23.209619833965917 },
+      { name: "Move", assetFile: "0b2526f8f7264a76277bde0ed0ca84d7.svg", rotationCenterX: 0, rotationCenterY: 0 },
+      { name: "Cat", assetFile: "2f8a64bdbb3a0cf03d7a251ea91b09e2.svg", rotationCenterX: 21.0091, rotationCenterY: 23.2096 },
     ];
     this.loadCostumeImages();
     this.x = -170;

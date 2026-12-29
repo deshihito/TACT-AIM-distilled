@@ -39,8 +39,16 @@ export class Pen_All_Cloud extends Pen_All_State {
               G.CLOUD.replace(recStart + 1, "");
             }
           } else {
-            this.Cloud_check.replace(this.a, N(this.Cloud_check.item(this.a)) + N(G.FPS_temp));
-            if (B(compare("90", this.Cloud_check.item(this.a)) < 0)) {
+            this.Cloud_check.replace(this.a, (N(this.Cloud_check.item(this.a)) + N(G.FPS_temp)));
+            if (B((compare("90", this.Cloud_check.item(this.a)) < 0))) {
+              this.UF_expired_id = G.CLOUD.item((N((N((N(this.a) - N(1))) * N(G.Number_of_data))) + N(1)));
+              if (B((B((compare(this.Clock_skew.length, 0) > 0)) && B((!B(equals(this.UF_expired_id, ""))))))) {
+                this.UF_skew_idx = this.Clock_skew.itemNum(this.UF_expired_id);
+                if (B((compare(this.UF_skew_idx, 0) > 0))) {
+                  this.Clock_skew.delete(this.UF_skew_idx);
+                  this.Clock_skew.delete(this.UF_skew_idx);
+                }
+              }
               this.b = "0";
               const fieldCount = Math.max(0, Math.floor(N(G.Number_of_data)));
               for (let j = 0; j < fieldCount; j++) {
@@ -169,7 +177,11 @@ export class Pen_All_Cloud extends Pen_All_State {
             if (B(equals(this.c, "5")) || B(equals(this.c, "8")) || B(equals(this.c, "11"))) {
               this.g = N(mod(N(this.d) + 180, 360) - 180) / N(2.6);
             } else {
-              this.g = N(this.d) / N(2);
+              if (B((B(equals(this.c, 3)) || B(equals(this.c, 4))))) {
+                this.g = (N(this.d) / N(1.5));
+              } else {
+                this.g = (N(this.d) / N(2));
+              }
             }
             this.g = N(this.g) * N(G.FPS_temp);
             if (B(compare(mathop("abs", this.d), mathop("abs", this.g)) < 0)) {
@@ -202,36 +214,63 @@ export class Pen_All_Cloud extends Pen_All_State {
         //    逆変換で復元できず、保存が無言で消える（Stage D 検証で実証）。
         if (B(equals(Save, "1"))) {
           if (B(equals(S(G.ID).length, "4"))) {
-            this.Temp1 = random(1, 10);
-            if (B(equals(this.Temp1, "1"))) {
-              G.cloudSet("☁ CLOUD1", G.Cloud_data);
-            }
-            if (B(equals(this.Temp1, "2"))) {
-              G.cloudSet("☁ CLOUD2", G.Cloud_data);
-            }
-            if (B(equals(this.Temp1, "3"))) {
-              G.cloudSet("☁ CLOUD3", G.Cloud_data);
-            }
-            if (B(equals(this.Temp1, "4"))) {
-              G.cloudSet("☁ CLOUD4", G.Cloud_data);
-            }
-            if (B(equals(this.Temp1, "5"))) {
-              G.cloudSet("☁ CLOUD5", G.Cloud_data);
-            }
-            if (B(equals(this.Temp1, "6"))) {
-              G.cloudSet("☁ CLOUD6", G.Cloud_data);
-            }
-            if (B(equals(this.Temp1, "7"))) {
-              G.cloudSet("☁ CLOUD7", G.Cloud_data);
-            }
-            if (B(equals(this.Temp1, "8"))) {
-              G.cloudSet("☁ CLOUD8", G.Cloud_data);
-            }
-            if (B(equals(this.Temp1, "9"))) {
-              G.cloudSet("☁ CLOUD9", G.Cloud_data);
-            }
-            if (B(equals(this.Temp1, "10"))) {
-              G.cloudSet("☁ CLOUD10", G.Cloud_data);
+            this.Temp1 = (N(mod(G.ID, 10)) + N(1));
+            if (B((compare(this.Temp1, "6") < 0))) {
+              if (B((compare(this.Temp1, "4") < 0))) {
+                if (B((compare(this.Temp1, "3") < 0))) {
+                  if (B((compare(this.Temp1, "2") < 0))) {
+                    if (B(equals(this.Temp1, "1"))) {
+                      G.cloudSet("☁ CLOUD1", G.Cloud_data);
+                    }
+                  } else {
+                    if (B(equals(this.Temp1, "2"))) {
+                      G.cloudSet("☁ CLOUD2", G.Cloud_data);
+                    }
+                  }
+                } else {
+                  if (B(equals(this.Temp1, "3"))) {
+                    G.cloudSet("☁ CLOUD3", G.Cloud_data);
+                  }
+                }
+              } else {
+                if (B((compare(this.Temp1, "5") < 0))) {
+                  if (B(equals(this.Temp1, "4"))) {
+                    G.cloudSet("☁ CLOUD4", G.Cloud_data);
+                  }
+                } else {
+                  if (B(equals(this.Temp1, "5"))) {
+                    G.cloudSet("☁ CLOUD5", G.Cloud_data);
+                  }
+                }
+              }
+            } else {
+              if (B((compare(this.Temp1, "9") < 0))) {
+                if (B((compare(this.Temp1, "8") < 0))) {
+                  if (B((compare(this.Temp1, "7") < 0))) {
+                    if (B(equals(this.Temp1, "6"))) {
+                      G.cloudSet("☁ CLOUD6", G.Cloud_data);
+                    }
+                  } else {
+                    if (B(equals(this.Temp1, "7"))) {
+                      G.cloudSet("☁ CLOUD7", G.Cloud_data);
+                    }
+                  }
+                } else {
+                  if (B(equals(this.Temp1, "8"))) {
+                    G.cloudSet("☁ CLOUD8", G.Cloud_data);
+                  }
+                }
+              } else {
+                if (B((compare(this.Temp1, "10") < 0))) {
+                  if (B(equals(this.Temp1, "9"))) {
+                    G.cloudSet("☁ CLOUD9", G.Cloud_data);
+                  }
+                } else {
+                  if (B(equals(this.Temp1, "10"))) {
+                    G.cloudSet("☁ CLOUD10", G.Cloud_data);
+                  }
+                }
+              }
             }
           }
         }
@@ -289,19 +328,23 @@ export class Pen_All_Cloud extends Pen_All_State {
       if (B(equals(v_var, G.DATA.item(number)))) {
         return;
       }
+      if (B((compare(S(v_var).length, 10) < 0))) {
+        G.DATA.replace(number, v_var);
+        return;
+      }
       G.DATA.replace(number, v_var);
       this.Pickupped.deleteAll();
       this.b = "2";
       // [1] プレイヤー ID。ついでに送信者の既存レコード位置（senderBase）と
       // 名前フィールド（IDX = 59 番）を引いておく
-      yield* this.Pick_up_data__b_c("4", v_var);
+      yield* this.Pick_up_fixed_4__b_c(v_var);
       this.Pickupped.add(this.c);
       const senderId = this.Pickupped.item(1);
       const senderBase = N(G.ID_num.item(G.IDs.itemNum(senderId)));
       this.IDX = G.CLOUD.item(senderBase + (N(G.Number_of_data) - 1));
       // [2] シーケンス番号。在席中なら前回値との差（±45000 でラップ）で鮮度を判定し、
       // 進んでいなければ棄却する（再送・遅延パケット対策）
-      yield* this.Pick_up_data__b_c("5", v_var);
+      yield* this.Pick_up_fixed_5__b_c(v_var);
       this.Pickupped.add(this.c);
       if (B(G.IDs.contains(senderId))) {
         this.IDY = mod(N(this.Pickupped.item(2)) - N(G.CLOUD.item(senderBase + 1)) + 45000, 89999) - 45000;
@@ -310,24 +353,24 @@ export class Pen_All_Cloud extends Pen_All_State {
         }
       }
       // バージョン（保存しない）。不一致なら打ち切り
-      yield* this.Pick_up_data__b_c("1", v_var);
+      yield* this.Pick_up_fixed_1__b_c(v_var);
       if (!B(equals(this.c, G.Version))) {
         return;
       }
       // [3][4] X / Y
       for (let k = 0; k < 2; k++) {
-        yield* this.Pick_up_data__b_c("4", v_var);
+        yield* this.Pick_up_fixed_4__b_c(v_var);
         this.Pickupped.add(N(this.c) - 5000);
         if (!this.rt.warpActive) yield;
       }
       // [5..11] モーション 7 つ
       for (let k = 0; k < 7; k++) {
-        yield* this.Pick_up_data__b_c("3", v_var);
+        yield* this.Pick_up_fixed_3__b_c(v_var);
         this.Pickupped.add(N(this.c) - 500);
         if (!this.rt.warpActive) yield;
       }
       // [12] Team_ID
-      yield* this.Pick_up_data__b_c("4", v_var);
+      yield* this.Pick_up_fixed_4__b_c(v_var);
       this.Pickupped.add(this.c);
       // 棄却ゲート: 送信者が CSPID 入り / 自分の通報対象として成立済み /
       // 既存レコードの 58 番（日付）が 2 桁で今日と違う、のいずれかなら反映しない
@@ -338,7 +381,7 @@ export class Pen_All_Cloud extends Pen_All_State {
         return;
       }
       // [13]
-      yield* this.Pick_up_data__b_c("4", v_var);
+      yield* this.Pick_up_fixed_4__b_c(v_var);
       this.Pickupped.add(N(this.c) - 1000);
       // 発射イベントの処理可否フラグ i: 送信者の名前フィールドに "!" を含む（特殊状態）か
       // 通報成立済みの相手なら 1 になり、発射は処理されない
@@ -352,7 +395,7 @@ export class Pen_All_Cloud extends Pen_All_State {
       // それ以外は通常武器（チャージ=6..7 文字目、武器コード=1..3 文字目、700 未満なら
       // Weapon リストで名前へ変換）。どちらも BU（連射検出ログ）へ記録し Player shot を呼ぶ。
       for (let s = 0; s < 9; s++) {
-        yield* this.Pick_up_data__b_c("7", v_var);
+        yield* this.Pick_up_fixed_7__b_c(v_var);
         if (B(equals(this.i, "0"))) {
           if (!B(equals(this.c, "0000000"))) {
             this.d = S(senderId) + S(this.c);
@@ -401,19 +444,19 @@ export class Pen_All_Cloud extends Pen_All_State {
       }
       this.Pickupped.add(this.c); // [14] 最後の発射文字列（武器名等へ変換後の c）
       // [15] (v - 10) * 15
-      yield* this.Pick_up_data__b_c("2", v_var);
+      yield* this.Pick_up_fixed_2__b_c(v_var);
       this.Pickupped.add((N(this.c) - 10) * 15);
       // [16]
-      yield* this.Pick_up_data__b_c("1", v_var);
+      yield* this.Pick_up_fixed_1__b_c(v_var);
       this.Pickupped.add(this.c);
       // [17] -100
-      yield* this.Pick_up_data__b_c("3", v_var);
+      yield* this.Pick_up_fixed_3__b_c(v_var);
       this.Pickupped.add(N(this.c) - 100);
       // [18]
-      yield* this.Pick_up_data__b_c("1", v_var);
+      yield* this.Pick_up_fixed_1__b_c(v_var);
       this.Pickupped.add(this.c);
       // [19] +1
-      yield* this.Pick_up_data__b_c("2", v_var);
+      yield* this.Pick_up_fixed_2__b_c(v_var);
       this.Pickupped.add(N(this.c) + 1);
       // 被弾イベント ×6（9 文字: [被弾者 ID(4)][ダメージ+300(3)][種別(2)、"00"=キル]）。
       // 既読は Players hit で管理する。g は攻撃者との距離で、初回の自分への被弾で
@@ -421,7 +464,7 @@ export class Pen_All_Cloud extends Pen_All_State {
       this.d = "";
       this.g = "-";
       for (let s = 0; s < 6; s++) {
-        yield* this.Pick_up_data__b_c("9", v_var);
+        yield* this.Pick_up_fixed_9__b_c(v_var);
         if (!B(equals(this.c, "000000000"))) {
           if (!B(this.Players_hit.contains(this.c))) {
             this.Players_hit.add(this.c);
@@ -455,7 +498,7 @@ export class Pen_All_Cloud extends Pen_All_State {
                 // キルされた。ただし IDX（送信者の名前フィールド）と自分のユーザー名が
                 // 一致する場合はブロック全体が無効（原作の判定のまま）
                 if (!B(equals(this.rt.username, this.IDX))) {
-                  this.rt.soundPlay("0b8ed98175d929eae66ddd33fc818870.wav");
+                  this.rt.soundPlay("d8f5787416a113b53319289f302ff456.wav");
                   if (B(equals(G.TEAMMODE_2.item(5), "1"))) {
                     G.MVPpoint.add(G.ID);
                     G.MVPpoint.add(G.TEAMMODE_2.item(21));
@@ -546,7 +589,7 @@ export class Pen_All_Cloud extends Pen_All_State {
                 if (B(compare(this.e, "0") < 0)) {
                   // ダメージが負なら何もしない（音は if(false) で無効化済み）
                   if (B(false)) {
-                    this.rt.soundPlay("568fa8eb57430cb7dc92bc739232cc6a.wav");
+                    this.rt.soundPlay("de994ee677141f898077875c6c8ae30a.wav");
                   }
                 } else {
                   G.Menu.replace(99, "1");
@@ -561,9 +604,9 @@ export class Pen_All_Cloud extends Pen_All_State {
                     if (B(compare("400", this.g) < 0)) {
                       yield* this.Get_mission_point("Snipe", "1");
                     }
-                    this.rt.soundPlay("20a40630e19e70105292e1e6dc699898.wav");
+                    this.rt.soundPlay("815820848bdc4d6f27538eddc7e967f0.wav");
                   } else {
-                    this.rt.soundPlay("d4f6cc1fdcbb15f1fd1c16c0499ffbeb.wav");
+                    this.rt.soundPlay("1015724b2b32fd24c55455630777c95e.wav");
                   }
                   if (B(equals(G.Lag_cutter, "0"))) {
                     yield* this.Fire("0", "Damage val", this.Pickupped.item(3), this.Pickupped.item(4), "90", this.e, 70 + N(this.e) / 10, random(80, 100) / 10, random(-20, 20) / 10, "0");
@@ -639,7 +682,7 @@ export class Pen_All_Cloud extends Pen_All_State {
       this.Pickupped.add(this.c); // [20] 最後の被弾文字列
       // [21][22]（-2000）。範囲チェック: 21 が 3000 を超える、または 22 < 21 なら棄却
       for (let k = 0; k < 2; k++) {
-        yield* this.Pick_up_data__b_c("4", v_var);
+        yield* this.Pick_up_fixed_4__b_c(v_var);
         this.Pickupped.add(N(this.c) - 2000);
         if (!this.rt.warpActive) yield;
       }
@@ -647,32 +690,32 @@ export class Pen_All_Cloud extends Pen_All_State {
         return;
       }
       // [23] × Buff[10]
-      yield* this.Pick_up_data__b_c("2", v_var);
+      yield* this.Pick_up_fixed_2__b_c(v_var);
       this.Pickupped.add(N(this.c) * N(G.Buff_effect.item(10)));
       // [24] (-100) / 100
-      yield* this.Pick_up_data__b_c("3", v_var);
+      yield* this.Pick_up_fixed_3__b_c(v_var);
       this.Pickupped.add((N(this.c) - 100) / 100);
       // [25..29]
       for (let k = 0; k < 5; k++) {
-        yield* this.Pick_up_data__b_c("1", v_var);
+        yield* this.Pick_up_fixed_1__b_c(v_var);
         this.Pickupped.add(this.c);
         if (!this.rt.warpActive) yield;
       }
       // [30] -100
-      yield* this.Pick_up_data__b_c("3", v_var);
+      yield* this.Pick_up_fixed_3__b_c(v_var);
       this.Pickupped.add(N(this.c) - 100);
       // [31]
-      yield* this.Pick_up_data__b_c("4", v_var);
+      yield* this.Pick_up_fixed_4__b_c(v_var);
       this.Pickupped.add(this.c);
       // [32]
-      yield* this.Pick_up_data__b_c("7", v_var);
+      yield* this.Pick_up_fixed_7__b_c(v_var);
       this.Pickupped.add(this.c);
       // [33]
-      yield* this.Pick_up_data__b_c("1", v_var);
+      yield* this.Pick_up_fixed_1__b_c(v_var);
       this.Pickupped.add(this.c);
       // [34] チャットコード。"00" 以外で初見の相手なら発言として処理し、
       // 同じチームなら Team chat へ（英語定型文はフォント幅から表示幅を計算する）
-      yield* this.Pick_up_data__b_c("2", v_var);
+      yield* this.Pick_up_fixed_2__b_c(v_var);
       this.Pickupped.add(this.c);
       if (!B(equals(this.c, "00")) && !B(this.Chat_user.contains(senderId))) {
         this.f = "1";
@@ -706,9 +749,9 @@ export class Pen_All_Cloud extends Pen_All_State {
       }
       // スキル節: 種別 e（2 桁 - 10）と値（4 桁）から Pickupped[35..43] の 9 項目と
       // Temp1_2 の 6 項目（保留値キュー）を組み立てる。"-" は「前回値を保持」の印。
-      yield* this.Pick_up_data__b_c("2", v_var);
+      yield* this.Pick_up_fixed_2__b_c(v_var);
       this.e = N(this.c) - 10;
-      yield* this.Pick_up_data__b_c("4", v_var);
+      yield* this.Pick_up_fixed_4__b_c(v_var);
       this.Temp1_2.deleteAll();
       if (B(compare(this.e, "10") < 0)) {
         this.c = N(this.c) - 1000;
@@ -785,19 +828,19 @@ export class Pen_All_Cloud extends Pen_All_State {
       }
       // [44][45]
       for (let k = 0; k < 2; k++) {
-        yield* this.Pick_up_data__b_c("1", v_var);
+        yield* this.Pick_up_fixed_1__b_c(v_var);
         this.Pickupped.add(this.c);
         if (!this.rt.warpActive) yield;
       }
       yield* this.Static_data("-1"); // [46] 保留キューの先頭（-1 修飾）
       // [47..49] -500
       for (let k = 0; k < 3; k++) {
-        yield* this.Pick_up_data__b_c("3", v_var);
+        yield* this.Pick_up_fixed_3__b_c(v_var);
         this.Pickupped.add(N(this.c) - 500);
         if (!this.rt.warpActive) yield;
       }
       // [50] -100
-      yield* this.Pick_up_data__b_c("3", v_var);
+      yield* this.Pick_up_fixed_3__b_c(v_var);
       this.Pickupped.add(N(this.c) - 100);
       // 通報の集計: Temp1_2 の先頭（保留値の 2 つ目）が "0000" でなく IDX に "!" が
       // 無ければ、その相手への通報者として送信者を Blocked player へ記録する
@@ -829,33 +872,31 @@ export class Pen_All_Cloud extends Pen_All_State {
             G.Blocked_player.add(S("#") + S(this.Temp1_2.item(1)));
             G.Blocked_player.add(senderId);
             G.Blocked_player.add("0");
-            if (B(false)) {
-            }
           }
         }
       }
       yield* this.Static_data(""); // [51]
       // [52][53]
       for (let k = 0; k < 2; k++) {
-        yield* this.Pick_up_data__b_c("1", v_var);
+        yield* this.Pick_up_fixed_1__b_c(v_var);
         this.Pickupped.add(this.c);
         if (!this.rt.warpActive) yield;
       }
       // [54][55] -50（マージ時の位置予測にも使う）
       for (let k = 0; k < 2; k++) {
-        yield* this.Pick_up_data__b_c("2", v_var);
+        yield* this.Pick_up_fixed_2__b_c(v_var);
         this.Pickupped.add(N(this.c) - 50);
         if (!this.rt.warpActive) yield;
       }
       // [56] 自分へのチーム招待なら通知する
-      yield* this.Pick_up_data__b_c("4", v_var);
+      yield* this.Pick_up_fixed_4__b_c(v_var);
       this.Pickupped.add(this.c);
       if (B(equals(this.c, G.ID))) {
         if (B(compare("0", G.ID) < 0)) {
           if (!B(G.Team.contains(S("2") + S(G.Team_ID)))) {
             if (!B(G.Ignored_invitation.contains(senderId))) {
               if (!B(equals(G.Menu.item(112), senderId))) {
-                this.rt.soundPlay("edf0e0878677104c978aac619e9589e9.wav");
+                this.rt.soundPlay("f0a0b778ba0ef03014e0ce52261a07dc.wav");
                 G.Menu.replace(112, senderId);
               }
             }
@@ -869,7 +910,7 @@ export class Pen_All_Cloud extends Pen_All_State {
       }
       yield* this.Static_data("");
       // [61] -550
-      yield* this.Pick_up_data__b_c("3", v_var);
+      yield* this.Pick_up_fixed_3__b_c(v_var);
       this.Pickupped.add(N(this.c) - 550);
       // [62] 表示名（カーソル継続で復号）
       yield* this.Pick_up_user_name__b_c("b", v_var);
@@ -931,6 +972,35 @@ export class Pen_All_Cloud extends Pen_All_State {
       //     3・4 には位置予測の補正（[54]/[55] × 経過 × 予測機能%）がかかる。
       //   59（名前）: 現在値が "!" を含む場合はパック形式のまま部分更新する。
       //   それ以外: "-" の項目は前回値を保持し、他はそのまま差し替える。
+      // 17.1: 送信者ごとの時計ずれ（Clock skew）を推定し、位置予測のリード量を決める
+      this.UF_prev_seq = G.CLOUD.item((N(this.a) + N(2)));
+      this.UF_raw_delta = (N(mod((N((N(G.World_timer) - N(this.Pickupped.item(2)))) + N(45000)), 89999)) - N(45000));
+      this.UF_skew_idx = this.Clock_skew.itemNum(this.Pickupped.item(1));
+      this.UF_min_off = this.UF_raw_delta;
+      if (B((compare(this.UF_skew_idx, 0) > 0))) {
+        this.UF_old_min = this.Clock_skew.item((N(this.UF_skew_idx) + N(1)));
+        if (B((compare(this.UF_raw_delta, this.UF_old_min) < 0))) {
+          this.UF_min_off = this.UF_raw_delta;
+        } else {
+          this.UF_min_off = (N(this.UF_old_min) + N((N((N(this.UF_raw_delta) - N(this.UF_old_min))) * N(0.005))));
+        }
+        this.Clock_skew.replace((N(this.UF_skew_idx) + N(1)), this.UF_min_off);
+      } else {
+        this.Clock_skew.add(this.Pickupped.item(1));
+        this.Clock_skew.add(this.UF_raw_delta);
+      }
+      this.UF_jitter = (N(this.UF_raw_delta) - N(this.UF_min_off));
+      if (B((compare(this.UF_jitter, 0) < 0))) {
+        this.UF_jitter = 0;
+      }
+      if (B((compare(this.UF_jitter, 30) > 0))) {
+        this.UF_jitter = 30;
+      }
+      this.UF_base_lead = (N(12) + N(this.UF_jitter));
+      if (B((compare(this.UF_base_lead, 25) > 0))) {
+        this.UF_base_lead = 25;
+      }
+      this.UF_d_seq = (N(mod((N((N(this.Pickupped.item(2)) - N(this.UF_prev_seq))) + N(45000)), 89999)) - N(45000));
       this.b = "0";
       const totalFields = Math.max(0, Math.floor(N(this.Pickupped.length)));
       for (let k = 0; k < totalFields; k++) {
@@ -943,9 +1013,36 @@ export class Pen_All_Cloud extends Pen_All_State {
             } else {
               this.c = this.Pickupped.item(this.b);
               if (B(equals(this.b, "3")) || B(equals(this.b, "4"))) {
-                this.c = N(this.c) + N(this.Pickupped.item(N(this.b) + 51)) *
-                  (mod(N(G.World_timer) - N(this.Pickupped.item(2)) + 45000, 89999) - 45000) *
-                  (N(G.プレイヤー位置予測機能) / 100);
+                // 17.1: 速度をクランプし、観測速度と食い違う・符号が反転した場合は
+                // 予測を止める（UF 系の位置予測）
+                if (B((compare(G.プレイヤー位置予測機能, 0) > 0))) {
+                  this.UF_vel = this.Pickupped.item((N(this.b) + N(51)));
+                  if (B((compare(this.UF_vel, -20) < 0))) {
+                    this.UF_vel = -20;
+                  }
+                  if (B((compare(this.UF_vel, 20) > 0))) {
+                    this.UF_vel = 20;
+                  }
+                  if (B((compare(this.UF_d_seq, 0) > 0))) {
+                    this.UF_obs_vel = (N((N(this.Pickupped.item(this.b)) - N(this.f))) / N(this.UF_d_seq));
+                    if (B((compare(mathop("abs", (N(this.UF_vel) - N(this.UF_obs_vel))), 10) > 0))) {
+                      this.UF_vel = 0;
+                    }
+                  }
+                  this.UF_lead = this.UF_base_lead;
+                  this.UF_old_vel = G.CLOUD.item((N((N(this.a) + N(this.b))) + N(51)));
+                  if (B((compare((N(this.UF_old_vel) * N(this.UF_vel)), 0) < 0))) {
+                    this.UF_lead = 0;
+                  }
+                  this.UF_proj = (N((N(this.UF_vel) * N(this.UF_lead))) * N((N(G.プレイヤー位置予測機能) / N(100))));
+                  if (B((compare(this.UF_proj, -60) < 0))) {
+                    this.UF_proj = -60;
+                  }
+                  if (B((compare(this.UF_proj, 60) > 0))) {
+                    this.UF_proj = 60;
+                  }
+                  this.c = N(this.c) + N(this.UF_proj);
+                }
               }
               yield* this.Add_player_movement(S("@") + S(N(this.a) + N(this.b)));
             }
@@ -988,17 +1085,47 @@ export class Pen_All_Cloud extends Pen_All_State {
       }
   }
 
-  // procedure: "Pick up data [b,c] %s %s"
-  *Pick_up_data__b_c(lange: any, data: any): ScriptGen {
-      // デコーダの基本素子: 共有カーソル b（1 始まり）の位置から lange 文字を
-      // 取り出して c に返す。b は読んだ分だけ進む。範囲外は "" が返る。
-      this.c = "";
-      const count = Math.max(0, Math.floor(N(lange)));
-      for (let i = 0; i < count; i++) {
-        this.c = S(this.c) + S(letterOf(data, this.b));
-        this.b = N(this.b) + 1;
-        if (!this.rt.warpActive) yield;
-      }
+  // procedure: "Pick up fixed 1 [b,c] %s"
+  // 17.1: Pick up data の固定長版。カーソル b から 1 文字を c へ取り出す。
+  *Pick_up_fixed_1__b_c(data: any): ScriptGen {
+      this.c = letterOf(data, this.b);
+      this.b = N(this.b) + N(1);
+  }
+
+  // procedure: "Pick up fixed 2 [b,c] %s"
+  *Pick_up_fixed_2__b_c(data: any): ScriptGen {
+      this.c = (S(letterOf(data, this.b)) + S(letterOf(data, (N(this.b) + N(1)))));
+      this.b = N(this.b) + N(2);
+  }
+
+  // procedure: "Pick up fixed 3 [b,c] %s"
+  *Pick_up_fixed_3__b_c(data: any): ScriptGen {
+      this.c = (S((S(letterOf(data, this.b)) + S(letterOf(data, (N(this.b) + N(1)))))) + S(letterOf(data, (N(this.b) + N(2)))));
+      this.b = N(this.b) + N(3);
+  }
+
+  // procedure: "Pick up fixed 4 [b,c] %s"
+  *Pick_up_fixed_4__b_c(data: any): ScriptGen {
+      this.c = (S((S((S(letterOf(data, this.b)) + S(letterOf(data, (N(this.b) + N(1)))))) + S(letterOf(data, (N(this.b) + N(2)))))) + S(letterOf(data, (N(this.b) + N(3)))));
+      this.b = N(this.b) + N(4);
+  }
+
+  // procedure: "Pick up fixed 5 [b,c] %s"
+  *Pick_up_fixed_5__b_c(data: any): ScriptGen {
+      this.c = (S((S((S((S(letterOf(data, this.b)) + S(letterOf(data, (N(this.b) + N(1)))))) + S(letterOf(data, (N(this.b) + N(2)))))) + S(letterOf(data, (N(this.b) + N(3)))))) + S(letterOf(data, (N(this.b) + N(4)))));
+      this.b = N(this.b) + N(5);
+  }
+
+  // procedure: "Pick up fixed 7 [b,c] %s"
+  *Pick_up_fixed_7__b_c(data: any): ScriptGen {
+      this.c = (S((S((S((S((S((S(letterOf(data, this.b)) + S(letterOf(data, (N(this.b) + N(1)))))) + S(letterOf(data, (N(this.b) + N(2)))))) + S(letterOf(data, (N(this.b) + N(3)))))) + S(letterOf(data, (N(this.b) + N(4)))))) + S(letterOf(data, (N(this.b) + N(5)))))) + S(letterOf(data, (N(this.b) + N(6)))));
+      this.b = N(this.b) + N(7);
+  }
+
+  // procedure: "Pick up fixed 9 [b,c] %s"
+  *Pick_up_fixed_9__b_c(data: any): ScriptGen {
+      this.c = (S((S((S((S((S((S((S((S(letterOf(data, this.b)) + S(letterOf(data, (N(this.b) + N(1)))))) + S(letterOf(data, (N(this.b) + N(2)))))) + S(letterOf(data, (N(this.b) + N(3)))))) + S(letterOf(data, (N(this.b) + N(4)))))) + S(letterOf(data, (N(this.b) + N(5)))))) + S(letterOf(data, (N(this.b) + N(6)))))) + S(letterOf(data, (N(this.b) + N(7)))))) + S(letterOf(data, (N(this.b) + N(8)))));
+      this.b = N(this.b) + N(9);
   }
 
   // procedure: "Find player [a]"
@@ -1045,14 +1172,41 @@ export class Pen_All_Cloud extends Pen_All_State {
         // level "2": 同 ID のレコードがちょうど 1 つ（自分だけ）なら維持し、
         //   それ以外なら 1 回だけ振り直して終わる。
         const rt = this.rt;
-        const rollId = function* (): ScriptGen {
+        const rollId = function* (this: any): ScriptGen {
           G.ID = "0000";
           while (B(equals(G.ID, "0000")) || B(equals(G.ID, "1000")) || B(equals(G.ID, "2000"))) {
-            G.ID = S(random(0, 9)) + S(S(random(0, 9)) + S(S(random(0, 9)) + S(random(0, 9))));
+            G.ID = S(random(0, 9)) + S(S(random(0, 9)) + S(S(random(0, 9)) + S(this.UF_best_slot)));
             if (!rt.warpActive) yield;
           }
-        };
+        }.bind(this);
         this.b = "1";
+        this.UF_best_slot = random(0, 9);
+        this.UF_start_slot = this.UF_best_slot;
+        this.UF_best_count = 99999;
+        this.UF_total_recs = (N(G.CLOUD.length) / N(G.Number_of_data));
+        this.UF_slot_s = 0;
+        if (B((compare(this.UF_total_recs, 0) > 0))) {
+          const _cnt1 = Math.max(0, Math.floor(N(10)));
+          for (let _rep1 = 0; _rep1 < _cnt1; _rep1++) {
+            this.UF_cand_slot = mod((N(this.UF_start_slot) + N(this.UF_slot_s)), 10);
+            this.UF_slot_count = 0;
+            this.UF_scan_off = 0;
+            const _cnt2 = Math.max(0, Math.floor(N(this.UF_total_recs)));
+            for (let _rep2 = 0; _rep2 < _cnt2; _rep2++) {
+              if (B((B((!B(equals(G.CLOUD.item((N(this.UF_scan_off) + N(1))), "")))) && B(equals(mod(G.CLOUD.item((N(this.UF_scan_off) + N(1))), 10), this.UF_cand_slot))))) {
+                this.UF_slot_count = N(this.UF_slot_count) + N(1);
+              }
+              this.UF_scan_off = N(this.UF_scan_off) + N(G.Number_of_data);
+              if (!this.rt.warpActive) yield;
+            }
+            if (B((compare(this.UF_slot_count, this.UF_best_count) < 0))) {
+              this.UF_best_count = this.UF_slot_count;
+              this.UF_best_slot = this.UF_cand_slot;
+            }
+            this.UF_slot_s = N(this.UF_slot_s) + N(1);
+            if (!this.rt.warpActive) yield;
+          }
+        }
         while (!B(equals(this.b, "0"))) {
           if (B(equals(level, "1"))) {
             yield* rollId();
@@ -1104,12 +1258,9 @@ export class Pen_All_Cloud extends Pen_All_State {
 
   // procedure: "Add player movement %s"
   *Add_player_movement(ID: any): ScriptGen {
-      // 位置・モーションの補間キュー Player_movement への登録。
-      // レコードは [キー "@<CLOUD 絶対位置>", レコードオフセット a, フィールド番号 b, 目標値 c] の
-      // 4 つ組で、呼び出し時点の共有フィールド a / b / c をそのまま記録する。
-      // 同じキーが既にあれば目標値（4 つ目）だけ差し替える。消費は Cloud が行う。
-      if (B(this.Player_movement.contains(ID))) {
-        this.Player_movement.replace(N(this.Player_movement.itemNum(ID)) + 3, this.c);
+      this.UF_list_idx = this.Player_movement.itemNum(ID);
+      if (B((compare(this.UF_list_idx, 0) > 0))) {
+        this.Player_movement.replace((N(this.UF_list_idx) + N(3)), this.c);
       } else {
         this.Player_movement.add(ID);
         this.Player_movement.add(this.a);
@@ -1234,5 +1385,4 @@ export class Pen_All_Cloud extends Pen_All_State {
       G.Bullet_and_effect.add(temp4);
       G.Bullet_and_effect.add(temp5);
   }
-
 }

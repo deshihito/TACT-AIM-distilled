@@ -5,13 +5,102 @@ import { SList } from "../runtime/list.js";
 import { toNumber as N, toString as S, toBoolean as B, compare, equals, mod, random, mathop, letterOf } from "../runtime/cast.js";
 import { G } from "./globals.js";
 
+// var: "Render cache / grid offset" -> this.Render_cache___grid_offset
 // var: "server change" -> this.server_change
 // var: "Weapon festival" -> this.Weapon_festival
+// var: "a" -> this.a_2
+// var: "c" -> this.c_2
+// var: "b" -> this.b_2
+// var: "Temp1" -> this.Temp1_2
+// var: "Mouse touch" -> this.Mouse_touch
+// var: "Mouse wheel" -> this.Mouse_wheel
+// var: "FPS counter" -> this.FPS_counter
+// var: "Hold click" -> this.Hold_click
+// var: "First number" -> this.First_number
+// var: "First distance" -> this.First_distance
+// var: "First type" -> this.First_type
+// var: "Bomb damage" -> this.Bomb_damage
+// var: "Bullet damage" -> this.Bullet_damage
+// var: "DPS counter" -> this.DPS_counter
+// var: "Hit ID" -> this.Hit_ID
+// var: "IF()" -> this.IF
+// var: "IF T/F" -> this.IF_T_F
+// var: "IF ACT" -> this.IF_ACT
+// var: "Attack power" -> this.Attack_power
+// var: "Kill point" -> this.Kill_point
+// var: "#Touch" -> this.Touch
+// var: "Hit?" -> this.Hit
+// var: "d" -> this.d_2
+// var: "Temp2" -> this.Temp2_2
+// var: "F key" -> this.F_key
+// var: "Temp3" -> this.Temp3_2
+// var: "@Bullet team ID" -> this.Bullet_team_ID
+// var: "Drag x" -> this.Drag_x
+// var: "Drag y" -> this.Drag_y
+// var: "Drag touch" -> this.Drag_touch
+// var: "Match damage" -> this.Match_damage
+// var: "Dummy X" -> this.Dummy_X
+// var: "Dummy Y" -> this.Dummy_Y
+// var: "Frame cutter" -> this.Frame_cutter
+// var: "Turreting?" -> this.Turreting
+// var: "Bullet wall?" -> this.Bullet_wall
+// var: "Mud?" -> this.Mud
+// var: "timer temp" -> this.timer_temp
+// var: "Text cache / character" -> this.Text_cache___character
+// var: "Text cache / scale" -> this.Text_cache___scale
+// var: "Text cache / glyph width" -> this.Text_cache___glyph_width
+// var: "Render cache / inventory width" -> this.Render_cache___inventory_width
+// var: "Render cache / inventory reverse" -> this.Render_cache___inventory_reverse
+// var: "Render cache / grid coordinate" -> this.Render_cache___grid_coordinate
+// var: "Costume cache / :Money star" -> this.Costume_cache____Money_star
+// var: "Costume cache / Bush" -> this.Costume_cache___Bush
+// var: "Costume cache / Center lock on" -> this.Costume_cache___Center_lock_on
+// var: "Costume cache / Center lock on0" -> this.Costume_cache___Center_lock_on0
+// var: "Costume cache / Center lock on1" -> this.Costume_cache___Center_lock_on1
+// var: "Costume cache / Center lock on2" -> this.Costume_cache___Center_lock_on2
+// var: "Costume cache / Center lock on3" -> this.Costume_cache___Center_lock_on3
+// var: "Costume cache / Door" -> this.Costume_cache___Door
+// var: "Costume cache / Grid wall" -> this.Costume_cache___Grid_wall
+// var: "Costume cache / Guy" -> this.Costume_cache___Guy
+// var: "Costume cache / Mud" -> this.Costume_cache___Mud
+// var: "Costume cache / Pen" -> this.Costume_cache___Pen
+// var: "Costume cache / Side lock on" -> this.Costume_cache___Side_lock_on
+// var: "Costume cache / Small" -> this.Costume_cache___Small
+// var: "Costume cache / Spike wall" -> this.Costume_cache___Spike_wall
+// var: "Costume cache / Wall" -> this.Costume_cache___Wall
+// var: "Costume cache / previous costume" -> this.Costume_cache___previous_costume
 // list: "Server changer" -> this.Server_changer
 // list: "item copy" -> this.item_copy
+// list: "Font size / Draw" -> this.Font_size___Draw
+// list: "@Pickupped" -> this.Pickupped
+// list: "@Cloud check" -> this.Cloud_check
+// list: "Temp1" -> this.Temp1_3
+// list: "Delete bullet" -> this.Delete_bullet
+// list: "Players shot" -> this.Players_shot
+// list: "Players hit" -> this.Players_hit
+// list: "Temp2" -> this.Temp2_3
+// list: "Screen effect" -> this.Screen_effect
+// list: "Delete screen effect" -> this.Delete_screen_effect
+// list: "Laser sight" -> this.Laser_sight
+// list: "#Bullet" -> this.Bullet
+// list: "Bullet name" -> this.Bullet_name
+// list: "Character status" -> this.Character_status
+// list: "Wall position" -> this.Wall_position
+// list: "Screen stamp" -> this.Screen_stamp
+// list: "Buff name" -> this.Buff_name
+// list: "Chat" -> this.Chat_2
+// list: "Chat user" -> this.Chat_user
+// list: "Inventory mode" -> this.Inventory_mode
+// list: "Skill counter" -> this.Skill_counter
+// list: "Team chat" -> this.Team_chat
+// list: "Player movement" -> this.Player_movement
+// list: "Player wall" -> this.Player_wall
+// list: "Gimmick wall" -> this.Gimmick_wall
+// list: "Quick chat" -> this.Quick_chat
 
 export class Tutorial_Others extends Sprite {
-  a: any = 571.9202405202649;
+  Render_cache___grid_offset: any = 0;
+  a: any = 571.9202;
   b: any = 0;
   c: any = 25;
   d: any = 0;
@@ -29,18 +118,122 @@ export class Tutorial_Others extends Sprite {
   defender_b: any = 0;
   defender_c: any = 0;
   defender_d: any = 0;
+  a_2: any = 0;
+  c_2: any = 0;
+  b_2: any = 0;
+  Temp1_2: any = 0;
+  Mouse_touch: any = 0;
+  Clicking: any = 0;
+  IDX: any = 0;
+  IDY: any = 0;
+  Mouse_wheel: any = 0;
+  FPS_counter: any = 0;
+  Hold_click: any = 0;
+  First_number: any = 0;
+  First_distance: any = 0;
+  First_type: any = 0;
+  Bomb_damage: any = 0;
+  Bullet_damage: any = 0;
+  e: any = 0;
+  f: any = 0;
+  DPS_counter: any = 0;
+  Hit_ID: any = 0;
+  IF: any = 0;
+  IF_T_F: any = 0;
+  IF_ACT: any = 0;
+  Attack_power: any = 0;
+  g: any = 0;
+  Kill_point: any = 0;
+  Touch: any = 0;
+  Hit: any = 0;
+  d_2: any = 0;
+  Temp2_2: any = 0;
+  F_key: any = 0;
+  Temp3_2: any = 0;
+  h: any = 0;
+  Bullet_team_ID: any = 0;
+  i: any = 0;
+  j: any = 0;
+  k: any = 0;
+  Drag_x: any = 0;
+  Drag_y: any = 0;
+  Drag_touch: any = 0;
+  Match_damage: any = 0;
+  Dummy_X: any = 0;
+  Dummy_Y: any = 0;
+  Chat: any = 0;
+  Frame_cutter: any = 0;
+  Turreting: any = 0;
+  Temp4: any = 0;
+  Bullet_wall: any = 0;
+  Temp5: any = 0;
+  OtherCP: any = 0;
+  Mud: any = 0;
+  timer_temp: any = 0;
+  Text_cache___character: any = 0;
+  Text_cache___scale: any = 0;
+  Text_cache___glyph_width: any = 0;
+  Render_cache___inventory_width: any = 0;
+  Render_cache___inventory_reverse: any = 0;
+  Render_cache___grid_coordinate: any = 0;
+  Costume_cache____Money_star: any = 0;
+  Costume_cache___Bush: any = 0;
+  Costume_cache___Center_lock_on: any = 0;
+  Costume_cache___Center_lock_on0: any = 0;
+  Costume_cache___Center_lock_on1: any = 0;
+  Costume_cache___Center_lock_on2: any = 0;
+  Costume_cache___Center_lock_on3: any = 0;
+  Costume_cache___Door: any = 0;
+  Costume_cache___Grid_wall: any = 0;
+  Costume_cache___Guy: any = 0;
+  Costume_cache___Mud: any = 0;
+  Costume_cache___Pen: any = 0;
+  Costume_cache___Side_lock_on: any = 0;
+  Costume_cache___Small: any = 0;
+  Costume_cache___Spike_wall: any = 0;
+  Costume_cache___Wall: any = 0;
+  Costume_cache___previous_costume: any = 0;
   Server_changer = new SList([]);
   item_copy = new SList(["オーバーヒート", "バースト", "二丁拳銃"]);
+  Font_size___Draw = new SList([]);
+  Pickupped = new SList([]);
+  Cloud_check = new SList([]);
+  Temp1_3 = new SList([]);
+  Delete_bullet = new SList([]);
+  Players_shot = new SList([]);
+  Players_hit = new SList([]);
+  Temp2_3 = new SList([]);
+  Screen_effect = new SList([]);
+  Delete_screen_effect = new SList([]);
+  Laser_sight = new SList([]);
+  Bullet = new SList([]);
+  Bullet_name = new SList([]);
+  Character_status = new SList([]);
+  Rank = new SList([]);
+  Wall_position = new SList([]);
+  Screen_stamp = new SList([]);
+  Buff_name = new SList([]);
+  Starter = new SList([]);
+  Chat_2 = new SList([]);
+  Chat_user = new SList([]);
+  Inventory_mode = new SList([]);
+  Skill_counter = new SList([]);
+  Team_chat = new SList([]);
+  Player_movement = new SList([]);
+  Player_wall = new SList([]);
+  Gimmick_wall = new SList([]);
+  Quick_chat = new SList([]);
+  Creator = new SList([]);
 
   constructor(rt: Runtime) {
     super(rt, "Tutorial/Others");
     this.costumes = [
-      { name: "Tutorial", assetFile: "828fc65528880b4fa33ebc1c0fc4ac1d.svg", rotationCenterX: 0, rotationCenterY: 0 },
+      { name: "Tutorial", assetFile: "0b2526f8f7264a76277bde0ed0ca84d7.svg", rotationCenterX: 0, rotationCenterY: 0 },
     ];
     this.loadCostumeImages();
     this.sounds = [
-      { name: "クリア", assetFile: "ea45618cf0fc4a6f4de6ebdb0b576d75.wav" },
-      { name: "スワップ", assetFile: "a8fb631c29f19f61cdec89828ea3d3a3.wav" },
+      { name: "クリア", assetFile: "29a212a763d56fa1c78c81f931db2c5d.wav" },
+      { name: "スワップ", assetFile: "af2302517355e1381c32331a235491c6.wav" },
     ];
     this.x = 0;
     this.y = 0;
@@ -51,6 +244,7 @@ export class Tutorial_Others extends Sprite {
 
   varByName(name: string): any {
     switch (name) {
+      case "Render cache / grid offset": return this.Render_cache___grid_offset;
       case "a": return this.a;
       case "b": return this.b;
       case "c": return this.c;
@@ -69,6 +263,81 @@ export class Tutorial_Others extends Sprite {
       case "defender_b": return this.defender_b;
       case "defender_c": return this.defender_c;
       case "defender_d": return this.defender_d;
+      case "a": return this.a_2;
+      case "c": return this.c_2;
+      case "b": return this.b_2;
+      case "Temp1": return this.Temp1_2;
+      case "Mouse touch": return this.Mouse_touch;
+      case "Clicking": return this.Clicking;
+      case "IDX": return this.IDX;
+      case "IDY": return this.IDY;
+      case "Mouse wheel": return this.Mouse_wheel;
+      case "FPS counter": return this.FPS_counter;
+      case "Hold click": return this.Hold_click;
+      case "First number": return this.First_number;
+      case "First distance": return this.First_distance;
+      case "First type": return this.First_type;
+      case "Bomb damage": return this.Bomb_damage;
+      case "Bullet damage": return this.Bullet_damage;
+      case "e": return this.e;
+      case "f": return this.f;
+      case "DPS counter": return this.DPS_counter;
+      case "Hit ID": return this.Hit_ID;
+      case "IF()": return this.IF;
+      case "IF T/F": return this.IF_T_F;
+      case "IF ACT": return this.IF_ACT;
+      case "Attack power": return this.Attack_power;
+      case "g": return this.g;
+      case "Kill point": return this.Kill_point;
+      case "#Touch": return this.Touch;
+      case "Hit?": return this.Hit;
+      case "d": return this.d_2;
+      case "Temp2": return this.Temp2_2;
+      case "F key": return this.F_key;
+      case "Temp3": return this.Temp3_2;
+      case "h": return this.h;
+      case "@Bullet team ID": return this.Bullet_team_ID;
+      case "i": return this.i;
+      case "j": return this.j;
+      case "k": return this.k;
+      case "Drag x": return this.Drag_x;
+      case "Drag y": return this.Drag_y;
+      case "Drag touch": return this.Drag_touch;
+      case "Match damage": return this.Match_damage;
+      case "Dummy X": return this.Dummy_X;
+      case "Dummy Y": return this.Dummy_Y;
+      case "Chat": return this.Chat;
+      case "Frame cutter": return this.Frame_cutter;
+      case "Turreting?": return this.Turreting;
+      case "Temp4": return this.Temp4;
+      case "Bullet wall?": return this.Bullet_wall;
+      case "Temp5": return this.Temp5;
+      case "OtherCP": return this.OtherCP;
+      case "Mud?": return this.Mud;
+      case "timer temp": return this.timer_temp;
+      case "Text cache / character": return this.Text_cache___character;
+      case "Text cache / scale": return this.Text_cache___scale;
+      case "Text cache / glyph width": return this.Text_cache___glyph_width;
+      case "Render cache / inventory width": return this.Render_cache___inventory_width;
+      case "Render cache / inventory reverse": return this.Render_cache___inventory_reverse;
+      case "Render cache / grid coordinate": return this.Render_cache___grid_coordinate;
+      case "Costume cache / :Money star": return this.Costume_cache____Money_star;
+      case "Costume cache / Bush": return this.Costume_cache___Bush;
+      case "Costume cache / Center lock on": return this.Costume_cache___Center_lock_on;
+      case "Costume cache / Center lock on0": return this.Costume_cache___Center_lock_on0;
+      case "Costume cache / Center lock on1": return this.Costume_cache___Center_lock_on1;
+      case "Costume cache / Center lock on2": return this.Costume_cache___Center_lock_on2;
+      case "Costume cache / Center lock on3": return this.Costume_cache___Center_lock_on3;
+      case "Costume cache / Door": return this.Costume_cache___Door;
+      case "Costume cache / Grid wall": return this.Costume_cache___Grid_wall;
+      case "Costume cache / Guy": return this.Costume_cache___Guy;
+      case "Costume cache / Mud": return this.Costume_cache___Mud;
+      case "Costume cache / Pen": return this.Costume_cache___Pen;
+      case "Costume cache / Side lock on": return this.Costume_cache___Side_lock_on;
+      case "Costume cache / Small": return this.Costume_cache___Small;
+      case "Costume cache / Spike wall": return this.Costume_cache___Spike_wall;
+      case "Costume cache / Wall": return this.Costume_cache___Wall;
+      case "Costume cache / previous costume": return this.Costume_cache___previous_costume;
       default: return 0;
     }
   }
@@ -356,13 +625,6 @@ export class Tutorial_Others extends Sprite {
         if (B((compare("7", mathop("abs", (N(G.Active_players) - N(this.prev_active)))) < 0))) {
           this.server_change = N(this.server_change) + N(1);
           if (B((compare("5", this.server_change) < 0))) {
-            if (B(false)) {
-              G.Health = "1";
-              G.Health_timer = "450";
-              if (B((compare(G.Active_players, "2") < 0))) {
-                G.Kill_counter = "0";
-              }
-            }
           }
         }
         this.prev_active = G.Active_players;
@@ -490,7 +752,7 @@ export class Tutorial_Others extends Sprite {
             if (B((B((compare("400", G.X) < 0)) && B((B((compare("0", G.Health) < 0)) && B((B(equals(G.Buff_effect.item(12), "0")) && B((B(equals(G.Menu.item(17), "0")) && B((B(equals(G.Menu.item(35), "0")) && B(equals(G.Menu.item(56), "0"))))))))))))) {
               this.Temp1 = (N((N(G.Inventory_2.item(31)) - N(1))) * N(6));
               if (B((B((!B(equals(G.Inventory_2.item((N(this.Temp1) + N(1))), "")))) || B((!B(equals(G.Menu.item(116), "-"))))))) {
-                this.rt.soundPlay("a8fb631c29f19f61cdec89828ea3d3a3.wav");
+                this.rt.soundPlay("af2302517355e1381c32331a235491c6.wav");
                 yield* this.Swap_item();
                 yield { waitSeconds: N(0.5) };
                 yield { waitUntil: () => B((!B(this.rt.keyIsPressed(S("r"))))) };
@@ -516,7 +778,7 @@ export class Tutorial_Others extends Sprite {
 
   // procedure: "Next"
   *Next(): ScriptGen {
-      this.rt.soundPlay("ea45618cf0fc4a6f4de6ebdb0b576d75.wav");
+      this.rt.soundPlay("29a212a763d56fa1c78c81f931db2c5d.wav");
       G.Tutorial.replace(1, "-58");
       G.Tutorial.replace(2, (N(G.Tutorial.item(2)) + N(1)));
       G.Tutorial.replace(3, "58");
@@ -648,29 +910,25 @@ export class Tutorial_Others extends Sprite {
           yield* this.Drop_item();
         } else {
           G.My_shot.add((S("7") + S((S(G.Bullet_and_effect.item((N(G.Menu.item(116)) + N(6)))) + S("999")))));
-          if (B(false)) {
+          if (B(equals(G.Inventory_2.item((N(this.Temp1) + N(1))), ""))) {
             yield* this.Set_inventory(this.Temp1, G.Weapon_name.item(G.Bullet_and_effect.item((N(G.Menu.item(116)) + N(7)))));
           } else {
-            if (B(equals(G.Inventory_2.item((N(this.Temp1) + N(1))), ""))) {
-              yield* this.Set_inventory(this.Temp1, G.Weapon_name.item(G.Bullet_and_effect.item((N(G.Menu.item(116)) + N(7)))));
-            } else {
-              this.Temp2 = "0";
-              this.Temp3 = "-";
-              const _cnt5 = Math.max(0, Math.floor(N(5)));
-              for (let _rep5 = 0; _rep5 < _cnt5; _rep5++) {
-                if (B(equals(this.Temp3, "-"))) {
-                  if (B(equals(G.Inventory_2.item((N(this.Temp2) + N(1))), ""))) {
-                    this.Temp3 = this.Temp2;
-                    yield* this.Set_inventory(this.Temp3, G.Weapon_name.item(G.Bullet_and_effect.item((N(G.Menu.item(116)) + N(7)))));
-                  }
-                  this.Temp2 = N(this.Temp2) + N(6);
-                }
-                if (!this.rt.warpActive) yield;
-              }
+            this.Temp2 = "0";
+            this.Temp3 = "-";
+            const _cnt5 = Math.max(0, Math.floor(N(5)));
+            for (let _rep5 = 0; _rep5 < _cnt5; _rep5++) {
               if (B(equals(this.Temp3, "-"))) {
-                yield* this.Drop_item();
-                yield* this.Set_inventory(this.Temp1, G.Weapon_name.item(G.Bullet_and_effect.item((N(G.Menu.item(116)) + N(7)))));
+                if (B(equals(G.Inventory_2.item((N(this.Temp2) + N(1))), ""))) {
+                  this.Temp3 = this.Temp2;
+                  yield* this.Set_inventory(this.Temp3, G.Weapon_name.item(G.Bullet_and_effect.item((N(G.Menu.item(116)) + N(7)))));
+                }
+                this.Temp2 = N(this.Temp2) + N(6);
               }
+              if (!this.rt.warpActive) yield;
+            }
+            if (B(equals(this.Temp3, "-"))) {
+              yield* this.Drop_item();
+              yield* this.Set_inventory(this.Temp1, G.Weapon_name.item(G.Bullet_and_effect.item((N(G.Menu.item(116)) + N(7)))));
             }
           }
         }

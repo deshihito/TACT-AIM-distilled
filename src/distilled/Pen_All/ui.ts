@@ -74,7 +74,7 @@ export class Pen_All_UI extends Pen_All_Draw {
         if (B((!B(equals(this.Drag_touch, ""))))) {
           if (B(equals(this.Mouse_touch, "Inventory weapon"))) {
             if (B((!B(equals(this.Drag_x, ""))))) {
-              this.rt.soundPlay("77317fc38b8f78f1799eca90ab2177ec.wav");
+              this.rt.soundPlay("936e5d795126580e4539c4d40dabb4cc.wav");
               if (B(equals(this.Drag_touch, "Inventory weapon"))) {
                 if (B((!B(equals(G.Inventory_2.item(this.Touch), ""))))) {
                   yield* this.Set_inventory__T1__T2__T3((N(this.Drag_y) - N(1)), G.Inventory_2.item(this.Touch));
@@ -118,7 +118,7 @@ export class Pen_All_UI extends Pen_All_Draw {
       }
       if (B((B((B(equals(this.Clicking, "1")) && B(equals(this.Mouse_touch, "First UI next")))) || B((compare("0", mathop("abs", this.Mouse_wheel)) < 0))))) {
         if (B((compare(G.Menu.item(50), "2") < 0))) {
-          this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
+          this.rt.soundPlay("40c2a4b5d07ecc629244b8afe87005ba.wav");
           G.Menu.replace(50, (N(G.Menu.item(50)) + N(1)));
           if (B(equals(G.Menu.item(50), "2"))) {
             if (B((B((compare(this.Starter.item((N(this.Starter.length) - N(1))), "4") < 0)) && B((compare(this.Starter.item("last"), (N(this.Starter.itemNum("")) + N(4))) < 0))))) {
@@ -160,7 +160,7 @@ export class Pen_All_UI extends Pen_All_Draw {
           // スポーン確定: ワープ先へ移動してリスポーン扱い（体力・記録リセット）
           if (B(equals(this.Mouse_touch, "Spawn area"))) {
             if (B((compare(G.Menu.item(92), "0") < 0))) {
-              this.rt.soundPlay("7edfcb8723fa4a5c7fa75b34b019756c.wav");
+              this.rt.soundPlay("2d5191d05c09d1e96a43283d3c3b4915.wav");
               this.rt.broadcast(S("Warp"));
               G.X = G.Menu.item(3);
               G.Y = G.Menu.item(4);
@@ -179,12 +179,12 @@ export class Pen_All_UI extends Pen_All_Draw {
           }
           if (B(equals(this.Mouse_touch, "Turret shot"))) {
             if (B(equals(G.Object_trigger, "0000000"))) {
-              this.rt.soundPlay("d4d1282f008d30e72e5c441b5b6861d1.wav");
+              this.rt.soundPlay("fd721661547da62efacb4d628fbf6df9.wav");
               G.Object_trigger = this.Touch;
             }
           }
           if (B(S(this.Mouse_touch).toLowerCase().includes(S("Inventory mode").toLowerCase()))) {
-            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
+            this.rt.soundPlay("6f86ee4eddbd170e23d3fe4280bd6cd8.wav");
             G.Shield = "0";
             G.Health_timer = "0";
             this.a = letterOf(this.Mouse_touch, S(this.Mouse_touch).length);
@@ -204,12 +204,12 @@ export class Pen_All_UI extends Pen_All_Draw {
           }
           if (B(equals(this.Mouse_touch, "Player profile"))) {
             if (B(equals(G.Menu.item(19), "0"))) {
-              this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
+              this.rt.soundPlay("40c2a4b5d07ecc629244b8afe87005ba.wav");
               G.Menu.replace(19, this.Touch);
             }
           }
           if (B(equals(this.Mouse_touch, "Close profile"))) {
-            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
+            this.rt.soundPlay("40c2a4b5d07ecc629244b8afe87005ba.wav");
             G.Menu.replace(19, "0");
           }
           if (B(equals(this.Mouse_touch, "Mobile stick"))) {
@@ -224,7 +224,7 @@ export class Pen_All_UI extends Pen_All_Draw {
             }
           }
           if (B(equals(this.Mouse_touch, "Mobile on/off"))) {
-            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
+            this.rt.soundPlay("6f86ee4eddbd170e23d3fe4280bd6cd8.wav");
             if (B(equals(G.Mobile, "0"))) {
               G.Mobile = "1";
             } else {
@@ -232,7 +232,7 @@ export class Pen_All_UI extends Pen_All_Draw {
             }
           }
           if (B(equals(this.Mouse_touch, "Chat menu"))) {
-            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
+            this.rt.soundPlay("40c2a4b5d07ecc629244b8afe87005ba.wav");
             G.Menu.replace(63, (N(this.Touch) - N(1)));
             G.Menu.replace(91, "0");
           }
@@ -241,7 +241,7 @@ export class Pen_All_UI extends Pen_All_Draw {
             this.Chat = (S(G.Menu.item(63)) + S(this.Touch));
           }
           if (B(equals(this.Mouse_touch, "Chat page"))) {
-            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
+            this.rt.soundPlay("40c2a4b5d07ecc629244b8afe87005ba.wav");
             if (B(equals(G.Menu.item(91), "0"))) {
               G.Menu.replace(91, "1");
             } else {
@@ -256,7 +256,7 @@ export class Pen_All_UI extends Pen_All_Draw {
             }
           }
           if (B(equals(this.Mouse_touch, "Pet page right"))) {
-            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
+            this.rt.soundPlay("40c2a4b5d07ecc629244b8afe87005ba.wav");
             if (B((compare(G.Menu.item(25), (N(G.Menu.item(88)) - N(1))) < 0))) {
               G.Menu.replace(25, (N(G.Menu.item(25)) + N(1)));
               if (B((B((!B(equals(G.Menu.item(89), "0")))) && B(equals((N(G.Menu.item(25)) + N(1)), G.Menu.item(88)))))) {
@@ -267,7 +267,7 @@ export class Pen_All_UI extends Pen_All_Draw {
             }
           }
           if (B(equals(this.Mouse_touch, "Pet page left"))) {
-            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
+            this.rt.soundPlay("40c2a4b5d07ecc629244b8afe87005ba.wav");
             if (B((compare("0", G.Menu.item(25)) < 0))) {
               if (B((B((!B(equals(G.Menu.item(89), "0")))) && B(equals(G.Menu.item(25), G.Menu.item(89)))))) {
                 G.Menu.replace(25, (N(G.Menu.item(88)) - N(2)));
@@ -283,38 +283,38 @@ export class Pen_All_UI extends Pen_All_Draw {
             }
           }
           if (B(equals(this.Mouse_touch, "Pet page button"))) {
-            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
+            this.rt.soundPlay("40c2a4b5d07ecc629244b8afe87005ba.wav");
             G.Menu.replace(25, this.Touch);
           }
           if (B(equals(this.Mouse_touch, "Pet buy"))) {
-            this.rt.soundPlay("b05e2939fcd2f2fb2a5eee8402013191.wav");
+            this.rt.soundPlay("b52f15ded3035b4b4d9b53618809ccc9.wav");
             G.Money = N(G.Money) + N((N(0) - N(G.Pet_data.item((N((N(G.Menu.item(25)) * N(10))) + N(2))))));
             G.Pet_data.replace((N((N(G.Menu.item(25)) * N(10))) + N(3)), "1");
           }
           if (B(equals(this.Mouse_touch, "Pet remove"))) {
-            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
+            this.rt.soundPlay("6f86ee4eddbd170e23d3fe4280bd6cd8.wav");
             G.Select_pet = "-1";
           }
           if (B(equals(this.Mouse_touch, "Pet set"))) {
-            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
+            this.rt.soundPlay("6f86ee4eddbd170e23d3fe4280bd6cd8.wav");
             G.Select_pet = G.Menu.item(25);
           }
           if (B(equals(this.Mouse_touch, "Computer right"))) {
-            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
+            this.rt.soundPlay("40c2a4b5d07ecc629244b8afe87005ba.wav");
             G.Menu.replace(96, (N(G.Menu.item(96)) + N(1)));
             if (B((compare("4", G.Menu.item(96)) < 0))) {
               G.Menu.replace(96, "0");
             }
           }
           if (B(equals(this.Mouse_touch, "Computer left"))) {
-            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
+            this.rt.soundPlay("40c2a4b5d07ecc629244b8afe87005ba.wav");
             G.Menu.replace(96, (N(G.Menu.item(96)) - N(1)));
             if (B((compare(G.Menu.item(96), "0") < 0))) {
               G.Menu.replace(96, "4");
             }
           }
           if (B(equals(this.Mouse_touch, "First UI weapon"))) {
-            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
+            this.rt.soundPlay("6f86ee4eddbd170e23d3fe4280bd6cd8.wav");
             if (B((compare(this.Touch, this.Starter.itemNum("")) < 0))) {
               this.Starter.replace((N(this.Starter.length) - N(1)), this.Touch);
             } else {
@@ -322,11 +322,11 @@ export class Pen_All_UI extends Pen_All_Draw {
             }
           }
           if (B(equals(this.Mouse_touch, "Character info start"))) {
-            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
+            this.rt.soundPlay("40c2a4b5d07ecc629244b8afe87005ba.wav");
             G.Menu.replace(76, "1");
           }
           if (B(equals(this.Mouse_touch, "Character info"))) {
-            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
+            this.rt.soundPlay("40c2a4b5d07ecc629244b8afe87005ba.wav");
             if (B((compare("0", this.rt.mouse.x) < 0))) {
               G.Menu.replace(76, (N(G.Menu.item(76)) + N(1)));
             } else {
@@ -340,7 +340,7 @@ export class Pen_All_UI extends Pen_All_Draw {
             }
           }
           if (B(equals(this.Mouse_touch, "Character change page"))) {
-            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
+            this.rt.soundPlay("40c2a4b5d07ecc629244b8afe87005ba.wav");
             if (B(equals(G.Menu.item(25), "1"))) {
               G.Menu.replace(25, "2");
             } else {
@@ -348,7 +348,7 @@ export class Pen_All_UI extends Pen_All_Draw {
             }
           }
           if (B(equals(this.Mouse_touch, "Character special skin"))) {
-            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
+            this.rt.soundPlay("6f86ee4eddbd170e23d3fe4280bd6cd8.wav");
             if (B(equals(G.Special_skin, "0"))) {
               G.Special_skin = "1";
             } else {
@@ -356,7 +356,7 @@ export class Pen_All_UI extends Pen_All_Draw {
             }
           }
           if (B(equals(this.Mouse_touch, "Character set"))) {
-            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
+            this.rt.soundPlay("6f86ee4eddbd170e23d3fe4280bd6cd8.wav");
             G.Character = (N((N(this.Touch) / N(10))) * N(15));
             G.Special_skin = "0";
             G.Shield = "0";
@@ -373,7 +373,7 @@ export class Pen_All_UI extends Pen_All_Draw {
                 this.Temp1 = (N(G.Money) + N(1));
               }
               if (B((compare(this.Touch, this.Temp1) < 0))) {
-                this.rt.soundPlay("b05e2939fcd2f2fb2a5eee8402013191.wav");
+                this.rt.soundPlay("b52f15ded3035b4b4d9b53618809ccc9.wav");
                 if (B(equals(G.Menu.item(19), "6"))) {
                   G.Tektite = N(G.Tektite) + N((N(0) - N(this.Touch)));
                 } else {
@@ -388,7 +388,7 @@ export class Pen_All_UI extends Pen_All_Draw {
           // 装備中（Inventory_2 に同名がある）なら 6 フィールドを消して外し、
           // 未装備なら this.c に名前を置いて Set weapon で装備する
           if (B(equals(this.Mouse_touch, "Shop set"))) {
-            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
+            this.rt.soundPlay("6f86ee4eddbd170e23d3fe4280bd6cd8.wav");
             this.a = G.Shop_menu.item(G.Menu.item(26));
             if (B(G.Inventory_2.contains(this.a))) {
               this.a = G.Inventory_2.itemNum(this.a);
@@ -408,14 +408,14 @@ export class Pen_All_UI extends Pen_All_Draw {
             G.Menu.replace(34, G.Menu.item(28));
           }
           if (B(equals(this.Mouse_touch, "Shop weapon"))) {
-            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
+            this.rt.soundPlay("6f86ee4eddbd170e23d3fe4280bd6cd8.wav");
             G.Menu.replace(26, this.Touch);
           }
           // ページ切替: ページ番号を Touch に変えた後、そのページの先頭項目を
           // Menu[26]/[27] にそろえる。先頭の探し方は武器店（"1"）が Shop_menu 先頭から
           // "Bomb" までの "" の数、サブ店は "Bomb" 以降の "" の数で数える
           if (B(equals(this.Mouse_touch, "Shop page button"))) {
-            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
+            this.rt.soundPlay("40c2a4b5d07ecc629244b8afe87005ba.wav");
             G.Menu.replace(25, this.Touch);
             if (B(equals(G.Menu.item(19), "1"))) {
               this.a = "0";
@@ -450,7 +450,7 @@ export class Pen_All_UI extends Pen_All_Draw {
             G.Menu.replace(28, "0");
           }
           if (B((B(equals(this.Mouse_touch, "Shop page right")) || B(equals(this.Mouse_touch, "Shop page left"))))) {
-            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
+            this.rt.soundPlay("40c2a4b5d07ecc629244b8afe87005ba.wav");
             // ページ送り（右/左）: 番号を進めて範囲外は巻き戻し（武器店は Menu[29]、
             // サブ店は Menu[30] がページ数）、先頭項目の探し方はページ切替と同じ
             if (B(equals(this.Mouse_touch, "Shop page right"))) {
@@ -511,7 +511,7 @@ export class Pen_All_UI extends Pen_All_Draw {
           // チーム設定の値エンコーディングは bit0=Private、bit1=スキルON。
           // Touch == "1" が自チーム（Team_menu）、それ以外は Menu[42]（他チーム/作成中）
           if (B(equals(this.Mouse_touch, "Turn on team skill"))) {
-            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
+            this.rt.soundPlay("a1f3db72556b49c38988e811cae4f5e9.wav");
             if (B(equals(this.Touch, "1"))) {
               if (B(equals(mod(G.Team_menu, 2), "0"))) {
                 G.Team_menu = "2";
@@ -527,7 +527,7 @@ export class Pen_All_UI extends Pen_All_Draw {
             }
           }
           if (B(equals(this.Mouse_touch, "Turn off team skill"))) {
-            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
+            this.rt.soundPlay("a1f3db72556b49c38988e811cae4f5e9.wav");
             if (B(equals(this.Touch, "1"))) {
               if (B(equals(mod(G.Team_menu, 2), "0"))) {
                 G.Team_menu = "0";
@@ -543,7 +543,7 @@ export class Pen_All_UI extends Pen_All_Draw {
             }
           }
           if (B(equals(this.Mouse_touch, "Change team type"))) {
-            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
+            this.rt.soundPlay("a1f3db72556b49c38988e811cae4f5e9.wav");
             if (B(equals(this.Touch, "1"))) {
               if (B((compare(G.Team_menu, "2") < 0))) {
                 if (B(equals(mod(G.Team_menu, 2), "0"))) {
@@ -575,15 +575,15 @@ export class Pen_All_UI extends Pen_All_Draw {
             }
           }
           if (B((B(equals(this.Mouse_touch, "About team")) || B(equals(this.Mouse_touch, "Change color"))))) {
-            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
+            this.rt.soundPlay("a1f3db72556b49c38988e811cae4f5e9.wav");
             G.Menu.replace(40, this.Touch);
           }
           if (B(equals(this.Mouse_touch, "Back team"))) {
-            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
+            this.rt.soundPlay("a1f3db72556b49c38988e811cae4f5e9.wav");
             G.Menu.replace(40, "0");
           }
           if (B(equals(this.Mouse_touch, "Make team"))) {
-            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
+            this.rt.soundPlay("a1f3db72556b49c38988e811cae4f5e9.wav");
             G.Team_color = G.Menu.item(40);
             G.Team_menu = G.Menu.item(42);
             G.Menu.replace(40, "0");
@@ -591,9 +591,9 @@ export class Pen_All_UI extends Pen_All_Draw {
           }
           if (B((B(equals(this.Mouse_touch, "Join team")) || B(equals(this.Mouse_touch, "Confirm invitation"))))) {
             if (B(equals(this.Mouse_touch, "Join team"))) {
-              this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
+              this.rt.soundPlay("a1f3db72556b49c38988e811cae4f5e9.wav");
             } else {
-              this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
+              this.rt.soundPlay("40c2a4b5d07ecc629244b8afe87005ba.wav");
             }
             G.Team_ID = G.CLOUD.item((N(this.Touch) + N(11)));
             G.Team_color = G.CLOUD.item((N(this.Touch) + N(27)));
@@ -601,16 +601,16 @@ export class Pen_All_UI extends Pen_All_Draw {
             G.Menu.replace(112, "0");
           }
           if (B(equals(this.Mouse_touch, "Send invitation"))) {
-            this.rt.soundPlay("edf0e0878677104c978aac619e9589e9.wav");
+            this.rt.soundPlay("f0a0b778ba0ef03014e0ce52261a07dc.wav");
             G.Menu.replace(111, G.Menu.item(19));
           }
           if (B(equals(this.Mouse_touch, "Ignore invitation"))) {
-            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
+            this.rt.soundPlay("40c2a4b5d07ecc629244b8afe87005ba.wav");
             G.Ignored_invitation.add(G.Menu.item(112));
             G.Menu.replace(112, "0");
           }
           if (B(equals(this.Mouse_touch, "Leave team"))) {
-            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
+            this.rt.soundPlay("a1f3db72556b49c38988e811cae4f5e9.wav");
             G.Team_ID = G.ID;
             G.Team_color = "0";
             G.Menu.replace(40, "0");
@@ -618,7 +618,7 @@ export class Pen_All_UI extends Pen_All_Draw {
           // 作成開始: チーム一覧（5 件組）のリーダー行から各チームのカラー
           // （相手レコード field 27）を Temp1_2 に印し、空いている最初のカラーを Menu[40] へ
           if (B(equals(this.Mouse_touch, "New team"))) {
-            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
+            this.rt.soundPlay("a1f3db72556b49c38988e811cae4f5e9.wav");
             this.Temp1_2.deleteAll();
             for (let i = 0; i < 8; i++) {
               this.Temp1_2.add("0");
@@ -635,20 +635,20 @@ export class Pen_All_UI extends Pen_All_Draw {
             G.Menu.replace(40, this.Temp1_2.itemNum("0"));
           }
           if (B(equals(this.Mouse_touch, "Red team"))) {
-            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
+            this.rt.soundPlay("a1f3db72556b49c38988e811cae4f5e9.wav");
             G.TEAMMODE_2.replace(6, "1");
           }
           if (B(equals(this.Mouse_touch, "Blue team"))) {
-            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
+            this.rt.soundPlay("a1f3db72556b49c38988e811cae4f5e9.wav");
             G.TEAMMODE_2.replace(6, "2");
           }
           if (B(equals(this.Mouse_touch, "Report player"))) {
-            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
+            this.rt.soundPlay("6f86ee4eddbd170e23d3fe4280bd6cd8.wav");
             G.Menu.replace(85, G.Menu.item(16));
           }
           // ブロック切替: Menu[85] が "0000" なら対象（Menu[16]）を入れ、他は "0000" に戻す
           if (B(equals(this.Mouse_touch, "Player block"))) {
-            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
+            this.rt.soundPlay("6f86ee4eddbd170e23d3fe4280bd6cd8.wav");
             if (B(equals(G.Menu.item(85), "0000"))) {
               G.Menu.replace(85, G.Menu.item(16));
             } else {
@@ -725,35 +725,7 @@ export class Pen_All_UI extends Pen_All_Draw {
           this.changeYBy(320);
           this.penUp();
         };
-        // 武器/ペットのスロット枠（黒い菱形＋緑バー）。色は呼び出し側が先に設定する
-        const slotFrame = function*(): ScriptGen {
-          this.setPenSize(5);
-          this.setPenParam(S("transparency"), 100);
-          this.changeYBy(12.5);
-          this.penDown();
-          this.setPenParam(S("transparency"), 50);
-          this.changeXBy(35);
-          this.changeYBy(-35);
-          this.changeXBy(-35);
-          this.changeYBy(35);
-          this.penUp();
-          this.changeYBy(-30);
-          this.changeXBy(5);
-          this.setPenColor("#29ff00");
-          this.setPenSize(6);
-          this.penDown();
-          for (let i = 0; i < 5; i++) {
-            this.changeXBy(25);
-            this.changeXBy(-25);
-            this.changeYBy(5);
-            if (!this.rt.warpActive) yield;
-          }
-          this.changeXBy(25);
-          this.changeYBy(-25);
-          this.penUp();
-          this.changeXBy(-12.5);
-          this.changeYBy(11.5);
-        }.bind(this);
+        // 武器/ペットのスロット枠は 17.1 で手順 Draw_item_box へ切り出された。
 
         if (B(equals(UI_name, "Chat"))) {
           // Chat だけはパネルに触れたときだけ UI 扱い（他は開いていれば常に UI）
@@ -889,9 +861,9 @@ export class Pen_All_UI extends Pen_All_Draw {
               this.penUp();
               this.changeYBy(3);
               if (B(equals(G.Mobile, "0"))) {
-                yield* this.Draw_text("Mobile: OFF", "80", "L", "65");
+                yield* this.Draw_text_image("Mobile: OFF", "80", "L", "65", "UI label / Mobile: OFF", 62.800000000000004, 124.80000000000001, 32, 5.6000000000000005, 11);
               } else {
-                yield* this.Draw_text("Mobile: ON", "80", "L", "65");
+                yield* this.Draw_text_image("Mobile: ON", "80", "L", "65", "UI label / Mobile: ON", 56.800000000000004, 113.60000000000001, 40, 6.4, 10);
               }
             }
             if (B(equals(G.Menu.item(50), "1"))) {
@@ -920,7 +892,7 @@ export class Pen_All_UI extends Pen_All_Draw {
               this.changeYBy(-260);
               this.penUp();
               this.gotoXY(189, (my - 309));
-              yield* this.Draw_text("Next", "88", "C", "189");
+              yield* this.Draw_text_image("Next", "88", "C", "189", "UI label / Next", 28.16, 56.32, 20, 5.28, 4);
             }
             if (B(equals(G.Menu.item(50), "0"))) {
               this.setEffect("BRIGHTNESS", 0);
@@ -949,12 +921,9 @@ export class Pen_All_UI extends Pen_All_Draw {
                 } else {
                   this.setPenColor("#000000");
                 }
-                yield* slotFrame();
                 this.setEffect("BRIGHTNESS", 0);
-                yield* this.Stamp(this.x, this.y, "77", (S("@") + S(this.Starter.item(this.a))));
-                this.setEffect("BRIGHTNESS", 100);
+                yield* this.Draw_item_box(this.Starter.item(this.a));
                 this.changeXBy(40);
-                this.changeYBy(1);
                 // テキスト地色: 列の上側（メイン武器側）は黒、それ以外は暗緑
                 if (B((B((B(equals(this.b, "0")) && B((compare(this.a, "4") < 0)))) || B((B(equals(this.b, "229")) && B((compare(this.a, (N(this.Starter.itemNum("")) + N(4))) < 0))))))) {
                   this.setPenColor("#000000");
@@ -972,6 +941,7 @@ export class Pen_All_UI extends Pen_All_Draw {
                   this.Touch = this.a;
                 }
                 this.changeXBy(-142);
+                this.setEffect("BRIGHTNESS", 100);
                 yield* this.Draw_text(G.English_weapon_name.item(G.Weapon_name.itemNum(this.Starter.item(this.a))), "60", "L", this.x);
                 this.c = N(this.c) + N(-48);
                 if (B(equals(this.Starter.item((N(this.a) + N(1))), ""))) {
@@ -1051,11 +1021,6 @@ export class Pen_All_UI extends Pen_All_Draw {
                 if (!this.rt.warpActive) yield;
               }
               this.c = "*";
-              if (B((compare(this.Temp1_2.length, "4") < 0))) {
-                if (B(false)) {
-                  this.c = "";
-                }
-              }
               if (B((!B(equals(G.ID, G.Menu.item(19)))))) {
                 this.c = "";
               }
@@ -1085,13 +1050,8 @@ export class Pen_All_UI extends Pen_All_Draw {
               }
               yield* this.Stamp("-110", (my - 86), "170", (S("Rank plate") + S(G.CLOUD.item((N(this.a) + N(34))))));
               this.b = G.Character_2.item((N(G.CLOUD.item((N(this.a) + N(14)))) + N(1)));
-              if (B(equals(G.CLOUD.item((N(this.a) + N(24))), "1"))) {
-                yield* this.Stamp("-206", (my - 176), "65", (S(this.b) + S(" body+")));
-              } else {
-                yield* this.Stamp("-206", (my - 176), "65", (S(this.b) + S(" body")));
-              }
               // 手は "hand+" コスチュームが存在すればそちら（field24 が素手指定なら通常手）
-              this.switchCostume("Pen");
+              this.switchCostume(this.Costume_cache___Pen);
               this.switchCostume((S(this.b) + S(" hand+")));
               if (B((B(equals(this.costumeNumberName("name"), "Pen")) || B(equals(G.CLOUD.item((N(this.a) + N(24))), "0"))))) {
                 yield* this.Stamp("-195", (my - 160), "65", (S(this.b) + S(" hand")));
@@ -1100,14 +1060,18 @@ export class Pen_All_UI extends Pen_All_Draw {
                 yield* this.Stamp("-195", (my - 160), "65", (S(this.b) + S(" hand+")));
                 yield* this.Stamp("-195", (my - 192), "65", (S(this.b) + S(" hand+")));
               }
+              if (B(equals(G.CLOUD.item((N(this.a) + N(24))), "1"))) {
+                yield* this.Stamp("-206", (my - 176), "65", (S(this.b) + S(" body+")));
+              } else {
+                yield* this.Stamp("-206", (my - 176), "65", (S(this.b) + S(" body")));
+              }
               this.b = "-180";
               this.c = "0";
               this.d = (my - 170);
               for (let r = 0; r < 5; r++) {
                 this.gotoXY(this.b, this.d);
                 this.setPenColor("#000000");
-                yield* slotFrame();
-                yield* this.Stamp(this.x, this.y, "77", (S("@") + S(G.Weapon_name.item(G.CLOUD.item((N(this.a) + N((N(36) + N(this.c)))))))));
+                yield* this.Draw_item_box(G.Weapon_name.item(G.CLOUD.item((N(this.a) + N((N(36) + N(this.c)))))));
                 this.b = N(this.b) + N(45);
                 this.c = N(this.c) + N(1);
                 if (!this.rt.warpActive) yield;
@@ -1184,12 +1148,12 @@ export class Pen_All_UI extends Pen_All_Draw {
                   this.penUp();
                   this.changeXBy(-155);
                   if (B((compare("4", this.c) < 0))) {
-                    yield* this.Draw_text("Team is full", "85", "L", "45");
+                    yield* this.Draw_text_image("Team is full", "85", "L", "45", "UI label / Team is full", 69.27499999999999, 136, 12, 3.4, 12);
                   } else {
                     if (B(equals(G.Menu.item(111), "0000"))) {
-                      yield* this.Draw_text("Team request", "85", "L", "45");
+                      yield* this.Draw_text_image("Team request", "85", "L", "45", "UI label / Team request", 78.625, 156.4, 20, 5.1, 12);
                     } else {
-                      yield* this.Draw_text("Sending...", "85", "L", "45");
+                      yield* this.Draw_text_image("Sending...", "85", "L", "45", "UI label / Sending...", 56.525, 110.5, 82, 2.55, 10);
                     }
                   }
                 }
@@ -1209,7 +1173,7 @@ export class Pen_All_UI extends Pen_All_Draw {
               this.changeXBy(440);
               this.penUp();
               this.Temp1 = (N(G.Menu.item(25)) * N(10));
-              this.switchCostume("Pen");
+              this.switchCostume(this.Costume_cache___Pen);
               this.switchCostume((S("~") + S(G.Pet_data.item((N(this.Temp1) + N(1))))));
               if (B(equals(this.costumeNumberName("name"), "Pen"))) {
                 yield* this.Stamp("-175", (my - 100), "200", (S(this.costumeNumberName("name")) + S("*")));
@@ -1408,10 +1372,9 @@ export class Pen_All_UI extends Pen_All_Draw {
               for (let r = 0; r < 5; r++) {
                 this.gotoXY(this.b, this.c);
                 this.setPenColor("#000000");
-                yield* slotFrame();
                 this.d = G.Inventory_2.item(this.a);
                 this.Temp1_2.add(this.d);
-                yield* this.Stamp(this.x, this.y, "77", (S("@") + S(this.d)));
+                yield* this.Draw_item_box(this.d);
                 if (B((compare(this.distanceToMouse(), "17") < 0))) {
                   this.Mouse_touch = "Inventory weapon";
                   this.Touch = this.a;
@@ -1643,10 +1606,8 @@ export class Pen_All_UI extends Pen_All_Draw {
                       this.setPenColor("#000000");
                     }
                   }
-                  yield* slotFrame();
-                  yield* this.Stamp(this.x, this.y, "77", (S("@") + S(G.Shop_menu.item(this.b))));
+                  yield* this.Draw_item_box(G.Shop_menu.item(this.b));
                   this.changeXBy(45);
-                  this.changeYBy(1);
                   this.setPenColor("#000000");
                   this.setPenSize(40);
                   this.setPenParam(S("transparency"), 100);
@@ -1979,7 +1940,7 @@ export class Pen_All_UI extends Pen_All_Draw {
                           if (B(equals((S(letterOf(this.d, 2)) + S(letterOf(this.d, 3))), this.rt.current("MONTH")))) {
                             this.d = "1";
                           } else {
-                            if (B((compare("1", G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(G.ID))) + N(42)))) < 0))) {
+                            if (B((compare("5", G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(G.ID))) + N(42)))) < 0))) {
                               this.d = "1";
                             } else {
                               this.d = "0";
@@ -2050,7 +2011,7 @@ export class Pen_All_UI extends Pen_All_Draw {
                 this.penUp();
                 this.setEffect("BRIGHTNESS", 100);
                 this.gotoXY(162, (my - 317));
-                yield* this.Draw_text("Status", "85", "C", "162");
+                yield* this.Draw_text_image("Status", "85", "C", "162", "UI label / Status", 38.25, 76.5, 19, 5.1, 6);
                 this.gotoXY(-227, (my - 60));
                 yield* this.Draw_text("Drag to scroll", "95", "L", "-227");
                 this.gotoXY(-215, (my - 285));
@@ -2079,9 +2040,9 @@ export class Pen_All_UI extends Pen_All_Draw {
                 this.changeXBy(-168);
                 this.setPenColor("#e8aa00");
                 this.penDown();
-                this.changeXBy((N(this.a) / N((N(280) / N(168)))));
+                this.changeXBy((N(this.a) / N(1.6666666666666667)));
                 this.penUp();
-                this.changeXBy((N((N(0) - N(this.a))) / N((N(280) / N(168)))));
+                this.changeXBy((N((N(0) - N(this.a))) / N(1.6666666666666667)));
                 this.setEffect("BRIGHTNESS", 100);
                 yield* this.Draw_text(this.c, "100", "L", "-205");
                 this.setEffect("BRIGHTNESS", 0);
@@ -2137,17 +2098,19 @@ export class Pen_All_UI extends Pen_All_Draw {
                 this.a = G.Character_2.item((N(G.Character) + N(2)));
                 this.switchCostume((S("@") + S(this.a)));
                 this.size = N(85);
-                this.stamp();
+                if (B((B((!B(equals(this.costumeNumberName("name"), "Pen")))) && B((B((compare(mathop("abs", this.x), 480) < 0)) && B((compare(mathop("abs", this.y), 360) < 0))))))) {
+                  this.stamp();
+                }
                 yield* this.Pen_mode();
                 this.changeYBy(-20);
                 // スキル玉（Skill_2[Skill+3] 個）
                 this.b = G.Skill_2.item((N(G.Skill) + N(3)));
                 if (B((compare("1", this.b) < 0))) {
                   this.changeXBy((N((N(this.b) - N(1))) * N(-6)));
+                  this.setPenColor("#00ffff");
+                  this.setPenSize(10);
                   const orbs = Math.max(0, Math.floor(N(this.b)));
                   for (let r = 0; r < orbs; r++) {
-                    this.setPenColor("#00ffff");
-                    this.setPenSize(10);
                     this.penDown();
                     this.penUp();
                     this.changeXBy(12);
@@ -2267,7 +2230,7 @@ export class Pen_All_UI extends Pen_All_Draw {
                   if (B(equals(mod(G.CLOUD.item((N(this.c) + N(28))), 2), "0"))) {
                     yield* this.Draw_text("Free", "66", "R", "185");
                   } else {
-                    yield* this.Draw_text("Privete", "66", "R", "185");
+                    yield* this.Draw_text("Private", "66", "R", "185");
                   }
                   this.setEffect("BRIGHTNESS", 0);
                 } else {
@@ -2305,7 +2268,7 @@ export class Pen_All_UI extends Pen_All_Draw {
                 this.setEffect("BRIGHTNESS", 100);
               } else {
                 this.setEffect("BRIGHTNESS", 100);
-                yield* this.Draw_text("New team", "140", "L", "-185");
+                yield* this.Draw_text_image("New team", "140", "L", "-185", "UI label / New team", 89.6, 184.79999999999998, 13, 14, 8);
               }
               this.setPenColor("#4d4d4d");
               this.setPenSize(20);
@@ -2335,7 +2298,7 @@ export class Pen_All_UI extends Pen_All_Draw {
               this.setY((my - 230));
               this.penUp();
               this.gotoXY(70, (my - 96));
-              yield* this.Draw_text("Team skill", "80", "L", "70");
+              yield* this.Draw_text_image("Team skill", "80", "L", "70", "UI label / Team skill", 56.400000000000006, 110.4, 12, 3.2, 10);
               this.changeYBy(-66);
               yield* this.Draw_text("Team type", "80", "L", "70");
               if (B(equals(G.ID, G.Menu.item(40)))) {
@@ -2376,9 +2339,9 @@ export class Pen_All_UI extends Pen_All_Draw {
               this.penUp();
               this.setX(103);
               if (B((compare(this.a, "2") < 0))) {
-                yield* this.Draw_text("OFF", "80", "C", "103");
+                yield* this.Draw_text_image("OFF", "80", "C", "103", "UI label / OFF", 20.8, 41.6, 32, 5.6000000000000005, 3);
               } else {
-                yield* this.Draw_text("ON", "80", "C", "103");
+                yield* this.Draw_text_image("ON", "80", "C", "103", "UI label / ON", 14.8, 30.400000000000002, 40, 6.4, 2);
               }
               // タイプ切替ボタン（a の偶奇が Free / Private）
               this.gotoXY(160, (my - 188));
@@ -2398,9 +2361,9 @@ export class Pen_All_UI extends Pen_All_Draw {
               this.penUp();
               this.setX(120);
               if (B(equals(mod(this.a, 2), "0"))) {
-                yield* this.Draw_text("Free", "80", "C", "120");
+                yield* this.Draw_text_image("Free", "80", "C", "120", "UI label / Free", 23.200000000000003, 48, 5, 5.6000000000000005, 4);
               } else {
-                yield* this.Draw_text("Private", "80", "C", "120");
+                yield* this.Draw_text_image("Private", "80", "C", "120", "UI label / Private", 38.800000000000004, 78.4, 5, 5.6000000000000005, 7);
               }
               // 戻るボタン
               this.setPenSize(46);
@@ -2491,7 +2454,7 @@ export class Pen_All_UI extends Pen_All_Draw {
               this.setX(165);
               this.penUp();
               this.gotoXY(-130, (my - 265));
-              yield* this.Draw_text("Back", "110", "C", "-130");
+              yield* this.Draw_text_image("Back", "110", "C", "-130", "UI label / Back", 33.550000000000004, 68.2, 11, 7.700000000000001, 4);
               if (B(equals(S(G.Menu.item(40)).length, "4"))) {
                 this.gotoXY(62, (my - 265));
                 if (B(equals(G.Team_ID, G.Menu.item(40)))) {
@@ -2861,13 +2824,13 @@ export class Pen_All_UI extends Pen_All_Draw {
                 this.gotoXY((N((N(G.Wall___object.item((N(this.a) + N(3)))) - N(64))) * N(6.9)), (N((N(G.Wall___object.item((N(this.a) + N(4)))) * N(6.9))) + N((my - 160))));
                 this.b = G.Wall___object.item((N(this.a) + N(2)));
                 if (B((B(equals(this.b, "1")) || B((B(equals(this.b, "20")) || B((B(equals(this.b, "21")) || B((B(equals(this.b, "22")) || B(equals(this.b, "24"))))))))))) {
-                  this.switchCostume("Wall");
+                  this.switchCostume(this.Costume_cache___Wall);
                 }
                 if (B(equals(this.b, "6"))) {
-                  this.switchCostume("Spike wall");
+                  this.switchCostume(this.Costume_cache___Spike_wall);
                 }
                 if (B(equals(this.b, "18"))) {
-                  this.switchCostume("Grid wall");
+                  this.switchCostume(this.Costume_cache___Grid_wall);
                 }
                 if (B((B(equals(this.b, "7")) && B(equals(UI_name, "Map pointer"))))) {
                   // ワープマスはドットで描き、自陣側のものに重ねると c が立つ
@@ -2887,7 +2850,9 @@ export class Pen_All_UI extends Pen_All_Draw {
                   }
                 } else {
                   this.size = N(15);
-                  this.stamp();
+                  if (B((B((!B(equals(this.costumeNumberName("name"), "Pen")))) && B((B((compare(mathop("abs", this.x), 480) < 0)) && B((compare(mathop("abs", this.y), 360) < 0))))))) {
+                    this.stamp();
+                  }
                 }
               }
             }
@@ -3058,7 +3023,7 @@ export class Pen_All_UI extends Pen_All_Draw {
             this.penUp();
             this.changeYBy(5);
             this.setPenColor("#ff0000");
-            this.setPenSize((N(800) / N(7.25)));
+            this.setPenSize(110.34482758620689);
             this.setPenParam(S("transparency"), 70);
             this.penDown();
             this.penUp();

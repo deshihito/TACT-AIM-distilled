@@ -56,7 +56,7 @@ export class Combat_rating extends Sprite {
   constructor(rt: Runtime) {
     super(rt, "Combat rating");
     this.costumes = [
-      { name: "costume1", assetFile: "828fc65528880b4fa33ebc1c0fc4ac1d.svg", rotationCenterX: 0, rotationCenterY: 0 },
+      { name: "costume1", assetFile: "0b2526f8f7264a76277bde0ed0ca84d7.svg", rotationCenterX: 0, rotationCenterY: 0 },
     ];
     this.loadCostumeImages();
     this.x = 0;

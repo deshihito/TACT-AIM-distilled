@@ -10,7 +10,7 @@ from collections import Counter, OrderedDict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SB3 = ROOT / "original" / "TACT-AIM-16.9-original.sb3"
+SB3 = ROOT / "original" / "TACT-AIM-17.1-original.sb3"
 
 # 上から順に最初に当たった分類を採用する
 RULES = [

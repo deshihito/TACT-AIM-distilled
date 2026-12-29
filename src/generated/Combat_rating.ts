@@ -12,7 +12,7 @@ import { G } from "./globals.js";
 
 export class Combat_rating extends Sprite {
   a: any = 0;
-  b: any = 0.8854961832061069;
+  b: any = 0.8855;
   c: any = 0;
   OCP: any = 100;
   ECP: any = 120;
@@ -28,7 +28,7 @@ export class Combat_rating extends Sprite {
   constructor(rt: Runtime) {
     super(rt, "Combat rating");
     this.costumes = [
-      { name: "costume1", assetFile: "828fc65528880b4fa33ebc1c0fc4ac1d.svg", rotationCenterX: 0, rotationCenterY: 0 },
+      { name: "costume1", assetFile: "0b2526f8f7264a76277bde0ed0ca84d7.svg", rotationCenterX: 0, rotationCenterY: 0 },
     ];
     this.loadCostumeImages();
     this.x = 0;

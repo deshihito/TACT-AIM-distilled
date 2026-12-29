@@ -15,8 +15,9 @@
 ├── index.html                 プレイヤーの入口
 ├── original/                  原本 .sb3（オラクル、1 ファイル）
 ├── assets/
-│   ├── svg/                   コスチューム 1,039 点（md5ext 名）
-│   └── wav/                   サウンド 121 点（md5ext 名）
+│   ├── svg/                   コスチューム 1,014 点（md5ext 名）
+│   ├── wav/                   サウンド 122 点（md5ext 名。実体は 121 点が M4A/AAC）
+│   └── png/                   コスチューム 24 点（md5ext 名。17.1 で追加）
 ├── src/
 │   ├── main.ts                プレイヤーの起動処理
 │   ├── runtime/               cast.ts / list.ts / pen.ts / runtime.ts

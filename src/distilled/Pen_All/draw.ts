@@ -7,10 +7,7 @@ import { Pen_All_Combat } from "./combat.js";
 export class Pen_All_Draw extends Pen_All_Combat {
   // procedure: "Draw text %s %s %s %s"
   *Draw_text(text: any, size: any, position: any, X: any): ScriptGen {
-    // フォントコスチュームを1文字ずつスタンプして文字列を描く。
-    // position "R"/"C" のときは先に計測パスで幅を測ってから本描画する（2パス）。
-    // "`" は改行、空白は詰めるだけ。カウンタ Font_size___Draw[88] は
-    // 呼び出し後も文字数を持ったまま残る（次の呼び出しの先頭で 0 に戻る）。
+      this.Text_cache___scale = (N(size) / N(100));
       this.rotationStyle = "don't rotate";
       if (B((B(equals(position, "R")) || B(equals(position, "C"))))) {
         this.setX(-220);
@@ -18,21 +15,19 @@ export class Pen_All_Draw extends Pen_All_Combat {
         const textLen = Math.max(0, Math.floor(N(S(text).length)));
         for (let r = 0; r < textLen; r++) {
           this.Font_size___Draw.replace(88, (N(this.Font_size___Draw.item(88)) + N(1)));
-          if (B(equals(letterOf(text, this.Font_size___Draw.item(88)), "`"))) {
-            yield* this.Pen_mode();
+          this.Text_cache___character = letterOf(text, this.Font_size___Draw.item(88));
+          if (B(equals(this.Text_cache___character, "`"))) {
             this.setX(X);
             this.changeYBy((N(size) * N(-0.28)));
           } else {
-            if (B(equals(letterOf(text, this.Font_size___Draw.item(88)), " "))) {
-              yield* this.Pen_mode();
+            if (B(equals(this.Text_cache___character, " "))) {
               this.changeXBy((N(size) * N(0.08)));
             } else {
-              this.switchCostume((S("Font ") + S(letterOf(text, this.Font_size___Draw.item(88)))));
+              this.switchCostume((S("Font ") + S(this.Text_cache___character)));
               this.Font_size___Draw.replace(89, this.costumeNumberName("number"));
-              yield* this.Pen_mode();
-              this.changeXBy((N((N(size) / N(100))) * N(this.Font_size___Draw.item(this.Font_size___Draw.item(89)))));
-              yield* this.Pen_mode();
-              this.changeXBy((N((N((N(size) / N(100))) * N(this.Font_size___Draw.item(this.Font_size___Draw.item(89))))) + N((N(size) * N(0.02)))));
+              this.Text_cache___glyph_width = (N(this.Text_cache___scale) * N(this.Font_size___Draw.item(this.Font_size___Draw.item(89))));
+              this.changeXBy(this.Text_cache___glyph_width);
+              this.changeXBy((N(this.Text_cache___glyph_width) + N((N(size) * N(0.02)))));
             }
           }
           if (!this.rt.warpActive) yield;
@@ -46,31 +41,37 @@ export class Pen_All_Draw extends Pen_All_Combat {
         this.setX((N(X) - N((N((N(this.x) + N(220))) / N(2)))));
       }
       this.Font_size___Draw.replace(88, "0");
-      // 本描画パス（計測パスと同じ走査でスタンプする）
-      const textLen = Math.max(0, Math.floor(N(S(text).length)));
-      for (let r = 0; r < textLen; r++) {
-        this.Font_size___Draw.replace(88, (N(this.Font_size___Draw.item(88)) + N(1)));
-        if (B(equals(letterOf(text, this.Font_size___Draw.item(88)), "`"))) {
-          yield* this.Pen_mode();
-          this.setX(X);
-          this.changeYBy((N(size) * N(-0.28)));
-        } else {
-          if (B(equals(letterOf(text, this.Font_size___Draw.item(88)), " "))) {
+      // 本描画パス（計測パスと同じ走査でスタンプする）。画面外は丸ごと省く
+      if (B((B((compare(mathop("abs", this.y), 300) < 0)) && B((B((compare(this.x, 350) < 0)) && B((compare(this.x, -700) > 0))))))) {
+        const textLen = Math.max(0, Math.floor(N(S(text).length)));
+        for (let r = 0; r < textLen; r++) {
+          this.Font_size___Draw.replace(88, (N(this.Font_size___Draw.item(88)) + N(1)));
+          this.Text_cache___character = letterOf(text, this.Font_size___Draw.item(88));
+          if (B(equals(this.Text_cache___character, "`"))) {
             yield* this.Pen_mode();
-            this.changeXBy((N(size) * N(0.08)));
+            this.setX(X);
+            this.changeYBy((N(size) * N(-0.28)));
           } else {
-            this.switchCostume((S("Font ") + S(letterOf(text, this.Font_size___Draw.item(88)))));
-            this.Font_size___Draw.replace(89, this.costumeNumberName("number"));
-            yield* this.Pen_mode();
-            this.changeXBy((N((N(size) / N(100))) * N(this.Font_size___Draw.item(this.Font_size___Draw.item(89)))));
-            this.switchCostume(this.Font_size___Draw.item(89));
-            this.size = N(size);
-            this.stamp();
-            yield* this.Pen_mode();
-            this.changeXBy((N((N((N(size) / N(100))) * N(this.Font_size___Draw.item(this.Font_size___Draw.item(89))))) + N((N(size) * N(0.02)))));
+            if (B(equals(this.Text_cache___character, " "))) {
+              yield* this.Pen_mode();
+              this.changeXBy((N(size) * N(0.08)));
+            } else {
+              this.switchCostume((S("Font ") + S(this.Text_cache___character)));
+              this.Font_size___Draw.replace(89, this.costumeNumberName("number"));
+              yield* this.Pen_mode();
+              this.Text_cache___glyph_width = (N(this.Text_cache___scale) * N(this.Font_size___Draw.item(this.Font_size___Draw.item(89))));
+              this.changeXBy(this.Text_cache___glyph_width);
+              this.switchCostume(this.Font_size___Draw.item(89));
+              this.size = N(size);
+              if (B((B((!B(equals(this.costumeNumberName("name"), "Pen")))) && B((B((compare(mathop("abs", this.x), 300) < 0)) && B((compare(mathop("abs", this.y), 240) < 0))))))) {
+                this.stamp();
+              }
+              yield* this.Pen_mode();
+              this.changeXBy((N(this.Text_cache___glyph_width) + N((N(size) * N(0.02)))));
+            }
           }
+          if (!this.rt.warpActive) yield;
         }
-        if (!this.rt.warpActive) yield;
       }
       this.rotationStyle = "all around";
       this.setX(X);
@@ -81,7 +82,7 @@ export class Pen_All_Draw extends Pen_All_Combat {
   *Pen_mode(): ScriptGen {
     // ペン描画用のコスチュームに戻す。size = 1/0 = Infinity は原作の常套で、
     // スタンプ系の前後に挟んで描画状態をリセットする役割。
-      this.switchCostume("Pen");
+      this.switchCostume(this.Costume_cache___Pen);
       this.size = N((N(1) / N(0)));
   }
 
@@ -173,8 +174,10 @@ export class Pen_All_Draw extends Pen_All_Combat {
           }
           if (B(!B(equals(T.item(28), "0")))) {
             // チーム名簿: 見出し "1"+チームID（未確定）/ "2"+リーダーID（確定）+ 4 枠
-            if (B(G.Team.contains((S("1") + S(T.item(12)))))) {
-              let slot = G.Team.itemNum((S("1") + S(T.item(12))));
+            this.UF_list_idx = G.Team.itemNum((S("1") + S(T.item(12))));
+            if (B((compare(this.UF_list_idx, 0) > 0))) {
+              let slot = this.UF_list_idx;
+              this.c = this.UF_list_idx;
               if (B(equals(T.item(1), T.item(12)))) {
                 G.Team.replace(slot, (S("2") + S(T.item(1))));
               } else {
@@ -191,8 +194,10 @@ export class Pen_All_Draw extends Pen_All_Combat {
                 }
               }
             } else {
-              if (B(G.Team.contains((S("2") + S(T.item(12)))))) {
-                let slot = G.Team.itemNum((S("2") + S(T.item(12))));
+              this.UF_list_idx = G.Team.itemNum((S("2") + S(T.item(12))));
+              if (B((compare(this.UF_list_idx, 0) > 0))) {
+                let slot = this.UF_list_idx;
+                this.c = this.UF_list_idx;
                 let placed = "0";
                 for (let k = 0; k < 4; k++) {
                   slot = N(slot) + N(1);
@@ -328,7 +333,7 @@ export class Pen_All_Draw extends Pen_All_Combat {
                     this.f = G.Pet_data.item((N((N(T.item(46)) * N(10))) + N(1)));
                     if (B(equals(this.c, "1"))) {
                       this.g = N(this.g) + N(1);
-                      this.switchCostume("Pen");
+                      this.switchCostume(this.Costume_cache___Pen);
                       this.switchCostume((S("~") + S((S(this.f) + S(this.g)))));
                       if (B(equals(this.costumeNumberName("name"), "Pen"))) {
                         this.c = "0";
@@ -339,12 +344,12 @@ export class Pen_All_Draw extends Pen_All_Combat {
                       }
                     }
                     if (B(equals(this.c, "-"))) {
-                      this.switchCostume("Pen");
+                      this.switchCostume(this.Costume_cache___Pen);
                       this.switchCostume((S("~") + S(this.f)));
                       if (B(equals(this.costumeNumberName("name"), "Pen"))) {
                         this.c = "1";
                         this.g = "1";
-                        this.switchCostume("Pen");
+                        this.switchCostume(this.Costume_cache___Pen);
                         this.switchCostume((S("~") + S((S(this.f) + S("1")))));
                       } else {
                         this.c = "0";
@@ -409,7 +414,7 @@ export class Pen_All_Draw extends Pen_All_Combat {
                   }
                 } else {
                   // 通常: 手（25 番で + 版）→ 武器 → 体の順に重ねる
-                  this.switchCostume("Pen");
+                  this.switchCostume(this.Costume_cache___Pen);
                   if (B(equals(T.item(25), "1"))) {
                     this.switchCostume((S(this.d) + S(" hand+")));
                   }
@@ -432,7 +437,9 @@ export class Pen_All_Draw extends Pen_All_Combat {
                         this.moveSteps((N(35) * N(G.Zoom_temp)));
                         this.switchCostume((S(":") + S(this.c)));
                         this.size = N(this.b);
-                        this.stamp();
+                        if (B((B((!B(equals(this.costumeNumberName("name"), "Pen")))) && B((B((compare(mathop("abs", this.x), 400) < 0)) && B((compare(mathop("abs", this.y), 320) < 0))))))) {
+                          this.stamp();
+                        }
                         yield* this.Pen_mode();
                         this.moveSteps((N(-35) * N(G.Zoom_temp)));
                       }
@@ -447,7 +454,9 @@ export class Pen_All_Draw extends Pen_All_Combat {
                       this.switchCostume(this.c);
                     }
                     this.size = N(this.b);
-                    this.stamp();
+                    if (B((B((!B(equals(this.costumeNumberName("name"), "Pen")))) && B((B((compare(mathop("abs", this.x), 400) < 0)) && B((compare(mathop("abs", this.y), 320) < 0))))))) {
+                      this.stamp();
+                    }
                     yield* this.Pen_mode();
                   }
                   this.pointInDirection(T.item(5));
@@ -473,19 +482,6 @@ export class Pen_All_Draw extends Pen_All_Combat {
                 }
                 this.changeYBy((N(35) * N(G.Zoom_temp)));
                 this.setEffect("BRIGHTNESS", -100);
-                // 名前の描画幅をフォント実測で積算（最小 94）
-                this.c = "0";
-                this.d = "0";
-                const nameLen = Math.max(0, Math.floor(N(S(T.item(G.Number_of_data)).length)));
-                for (let k = 0; k < nameLen; k++) {
-                  this.c = N(this.c) + N(1);
-                  this.switchCostume((S("Font ") + S(letterOf(T.item(G.Number_of_data), this.c))));
-                  this.d = N(this.d) + N((N((N(this.Font_size___Draw.item(this.costumeNumberName("number"))) * N(2))) + N(2)));
-                  if (!this.rt.warpActive) yield;
-                }
-                if (B(compare(this.d, "94") < 0)) {
-                  this.d = "94";
-                }
                 this.e = N(this.e) + N(2);
                 if (B(compare("400", T.item(3)) < 0) && B((B(!B(equals(T.item(1), G.ID))) && B((B(equals(T.item(12), G.Team_ID)) || B((B(equals(G.Character_name, "Cat Bot")) && B(equals(G.Scoping, "1"))))))))) {
                   // 味方（または Cat Bot でスコープ中）の体力バー
@@ -523,8 +519,9 @@ export class Pen_All_Draw extends Pen_All_Combat {
                 }
                 if (B(equals(T.item(34), "00"))) {
                   // チャット表示タイマーの減算と掃除（Chat_user は [ID, 残り] の組）
-                  if (B(this.Chat_user.contains(T.item(1)))) {
-                    this.f = this.Chat_user.itemNum(T.item(1));
+                  this.UF_list_idx = this.Chat_user.itemNum(T.item(1));
+                  if (B((compare(this.UF_list_idx, 0) > 0))) {
+                    this.f = this.UF_list_idx;
                     this.Chat_user.replace((N(this.f) + N(1)), (N(this.Chat_user.item((N(this.f) + N(1)))) - N(G.FPS_temp)));
                     if (B(compare(this.Chat_user.item((N(this.f) + N(1))), "1") < 0)) {
                       for (let k = 0; k < 2; k++) {
@@ -563,6 +560,19 @@ export class Pen_All_Draw extends Pen_All_Combat {
                       this.setEffect("COLOR", (N(G.Team_color_2.item(T.item(28))) * N(2)));
                     }
                     if (B(equals(G.Lag_cutter, "0")) || B((B(equals(G.Lag_cutter, "1")) && B(equals(T.item(12), G.Team_ID))))) {
+                      // 名前の描画幅をフォント実測で積算（最小 94）
+                      this.c = "0";
+                      this.d = "0";
+                      const nameLen = Math.max(0, Math.floor(N(S(T.item(G.Number_of_data)).length)));
+                      for (let k = 0; k < nameLen; k++) {
+                        this.c = N(this.c) + N(1);
+                        this.switchCostume((S("Font ") + S(letterOf(T.item(G.Number_of_data), this.c))));
+                        this.d = N(this.d) + N((N((N(this.Font_size___Draw.item(this.costumeNumberName("number"))) * N(2))) + N(2)));
+                        if (!this.rt.warpActive) yield;
+                      }
+                      if (B(compare(this.d, "94") < 0)) {
+                        this.d = "94";
+                      }
                       yield* this.Draw_text(T.item(G.Number_of_data), (N((N((N(65.8) / N(this.d))) * N(100))) * N(G.Zoom_temp)), "C", this.x);
                     }
                   }
@@ -616,21 +626,25 @@ export class Pen_All_Draw extends Pen_All_Combat {
         this.a = mathop("floor", (N((N((N(-240) / N(G.Zoom_temp))) + N(25))) / N(50)));
         this.setPenColor("#b5b5b5");
         this.setPenSize((N(2) * N(G.Zoom_temp)));
+        this.Render_cache___grid_offset = mod((N(0) - N(G.All_camera_x)), 50);
         const vLines = Math.max(0, Math.floor(N((N((N(mathop("abs", this.a)) * N(2))) + N(1)))));
         for (let r = 0; r < vLines; r++) {
-          this.gotoXY((N((N((N((N(this.a) * N(50))) - N(25))) + N(mod((N(0) - N(G.All_camera_x)), 50)))) * N(G.Zoom_temp)), 180);
+          this.Render_cache___grid_coordinate = (N((N((N((N(this.a) * N(50))) - N(25))) + N(this.Render_cache___grid_offset))) * N(G.Zoom_temp));
+          this.gotoXY(this.Render_cache___grid_coordinate, 180);
           this.penDown();
-          this.gotoXY((N((N((N((N(this.a) * N(50))) - N(25))) + N(mod((N(0) - N(G.All_camera_x)), 50)))) * N(G.Zoom_temp)), -180);
+          this.gotoXY(this.Render_cache___grid_coordinate, -180);
           this.penUp();
           this.a = N(this.a) + N(1);
           if (!this.rt.warpActive) yield;
         }
         this.a = mathop("floor", (N((N((N(180) / N(G.Zoom_temp))) + N(25))) / N(50)));
+        this.Render_cache___grid_offset = mod((N(0) - N(G.All_camera_y)), 50);
         const hLines = Math.max(0, Math.floor(N((N((N(this.a) * N(2))) + N(1)))));
         for (let r = 0; r < hLines; r++) {
-          this.gotoXY(-240, (N((N((N((N(this.a) * N(50))) - N(25))) + N(mod((N(0) - N(G.All_camera_y)), 50)))) * N(G.Zoom_temp)));
+          this.Render_cache___grid_coordinate = (N((N((N((N(this.a) * N(50))) - N(25))) + N(this.Render_cache___grid_offset))) * N(G.Zoom_temp));
+          this.gotoXY(-240, this.Render_cache___grid_coordinate);
           this.penDown();
-          this.gotoXY(240, (N((N((N((N(this.a) * N(50))) - N(25))) + N(mod((N(0) - N(G.All_camera_y)), 50)))) * N(G.Zoom_temp)));
+          this.gotoXY(240, this.Render_cache___grid_coordinate);
           this.penUp();
           this.a = N(this.a) + N(-1);
           if (!this.rt.warpActive) yield;
@@ -641,175 +655,760 @@ export class Pen_All_Draw extends Pen_All_Combat {
   }
 
   // procedure: "Draw wall & object %s %s %s %s %s %s"
+  // 17.1 で mod wall 系のゲート/キャッシュ判定が前段に追加され構造が大きく
+  // 変わったため、この手順は生成コードのまま取り込んだ（蒸留の表化は未実施）。
   *Draw_wall___object(size: any, Max_X: any, Max_Y: any, X: any, Y: any, Zoom_temp: any): ScriptGen {
-      // 壁・オブジェクトの描画。Wall___object は 7 フィールドレコード
-      // [キー "gridX/gridY", 種別， gridX, gridY, f5（角度・タイマー）, f6（状態）, f7（予備）]。
-      // 引数 X/Y はカメラ中心のグリッド座標で、|grid − 中心| が Max_X/Max_Y 内のものだけ描く。
-      // a はレコード先頭のオフセット（7 刻み）。ドアとワープは f5〜f7 が状態を持ち、
-      // 描画のたびに更新されてレコードへ書き戻される。
+      this.Wall_position.deleteAll();
       this.a = "0";
       yield* this.Pen_mode();
-      const records = Math.max(0, Math.floor(N(G.Wall___object.length) / N(7)));
-      for (let r = 0; r < records; r++) {
-        const base = N(this.a);
-        this.IDX = (N(G.Wall___object.item(base + 3)) - N(X));
-        this.IDY = (N(G.Wall___object.item(base + 4)) - N(Y));
-        if (B(compare(mathop("abs", this.IDX), Max_X) < 0) && B(compare(mathop("abs", this.IDY), Max_Y) < 0)) {
-          this.gotoXY((N(this.IDX) * N(Zoom_temp)), (N(this.IDY) * N(Zoom_temp)));
-          this.pointInDirection(90);
-          let type = S(G.Wall___object.item(base + 2));
-          if (B(equals(S(type).length, "1"))) {
-            type = (S("0") + S(type));
-          }
-          if (B(equals(type, "07"))) {
-            // ワープ: 本体 + Lag_cutter 0 のとき残像（GHOST は f5 で揺れる）。f5 は進み続ける
-            this.switchCostume("Warp1");
-            yield* this.Set_size(size, this.costumeNumberName("name"));
-            this.stamp();
-            if (B(equals(G.Lag_cutter, "0"))) {
-              this.switchCostume("Warp2");
-              this.setEffect("GHOST", (N((N(mathop("sin", G.Wall___object.item(base + 5))) * N(20))) + N(20)));
-              this.stamp();
-              this.setEffect("GHOST", 0);
-              G.Wall___object.replace(base + 5, (N(G.Wall___object.item(base + 5)) + N(5)));
-            }
-          } else if (B(equals(type, "02"))) {
-            if (B(equals(G.Lag_cutter, "0"))) {
-              // ドア: 最寄りのプレイヤー（CLOUD 16 番 = "1"）が 130 未満なら開く側へ、
-              // 居なければ閉じる側へ f5（角度）/ f6（透明度）/ f7（サイズ）を動かす
-              this.Temp1_2.deleteAll();
-              for (let k = 1; k <= 7; k++) {
-                this.Temp1_2.add(G.Wall___object.item(base + k));
-                if (!this.rt.warpActive) yield;
-              }
-              this.IDX = (N((N(this.Temp1_2.item(3)) * N(50))) - N(G.X));
-              this.IDY = (N((N(this.Temp1_2.item(4)) * N(50))) - N(G.Y));
-              let scan: any = "0";
-              this.First_distance = "99999";
-              const players = Math.max(0, Math.floor(N(G.CLOUD.length) / N(G.Number_of_data)));
-              for (let p = 0; p < players; p++) {
-                const pbase = N(scan);
-                if (B(equals(G.CLOUD.item(pbase + 16), "1"))) {
-                  const dx = (N(G.CLOUD.item(pbase + 3)) - N((N(this.Temp1_2.item(3)) * N(50))));
-                  const dy = (N(G.CLOUD.item(pbase + 4)) - N((N(this.Temp1_2.item(4)) * N(50))));
-                  const dist = mathop("sqrt", (N((N(dx) * N(dx))) + N((N(dy) * N(dy)))));
-                  if (B(compare(dist, this.First_distance) < 0)) {
-                    this.First_distance = dist;
-                  }
-                }
-                scan = N(scan) + N(G.Number_of_data);
-                if (!this.rt.warpActive) yield;
-              }
-              if (B(compare(this.First_distance, "130") < 0)) {
-                if (B(compare(this.Temp1_2.item(6), "100") < 0)) {
-                  this.Temp1_2.replace(5, (N(this.Temp1_2.item(5)) + N((N(810) / N(G.FPS)))));
-                  this.Temp1_2.replace(6, (N(this.Temp1_2.item(6)) + N((N(300) / N(G.FPS)))));
-                  this.Temp1_2.replace(7, (N(this.Temp1_2.item(7)) + N((N(-300) / N(G.FPS)))));
-                } else {
-                  this.Temp1_2.replace(5, "270");
-                  this.Temp1_2.replace(6, "100");
-                  this.Temp1_2.replace(7, "0");
-                }
-              } else {
-                if (B(compare("0", this.Temp1_2.item(6)) < 0)) {
-                  this.Temp1_2.replace(5, (N(this.Temp1_2.item(5)) + N((N(810) / N(G.FPS)))));
-                  this.Temp1_2.replace(6, (N(this.Temp1_2.item(6)) + N((N(-300) / N(G.FPS)))));
-                  this.Temp1_2.replace(7, (N(this.Temp1_2.item(7)) + N((N(300) / N(G.FPS)))));
-                } else {
-                  this.Temp1_2.replace(5, "0");
-                  this.Temp1_2.replace(6, "0");
-                  this.Temp1_2.replace(7, "100");
-                }
-              }
-              this.pointInDirection(this.Temp1_2.item(5));
-              this.setEffect("GHOST", this.Temp1_2.item(6));
-              this.switchCostume("Door");
-              yield* this.Set_size((N((N(this.Temp1_2.item(7)) + N(3))) * N(G.Zoom_temp)), this.costumeNumberName("name"));
-              this.stamp();
-              this.setEffect("GHOST", 0);
-              for (let k = 1; k <= 7; k++) {
-                G.Wall___object.replace(base + k, this.Temp1_2.item(k));
-                if (!this.rt.warpActive) yield;
-              }
-            }
+      if (B((!B((compare("400", G.X) < 0))))) {
+        this.mod_wall_c_min = "-999999";
+        this.mod_wall_c_max = "9";
+      } else {
+        if (B((compare(G.X, "450") < 0))) {
+          this.mod_wall_c_min = "-999999";
+          this.mod_wall_c_max = "999999";
+        } else {
+          this.mod_wall_c_min = "8";
+          this.mod_wall_c_max = "999999";
+        }
+      }
+      if (B((compare(this.Laser_sight.length, 0) > 0))) {
+        this.mod_wall_gate_types = "04 05 11 16 17 23 28 01 06 20 21 22 24";
+      } else {
+        this.mod_wall_gate_types = "04 05 11 16 17 23 28";
+      }
+      if (B((compare(this.Laser_sight.length, 0) > 0))) {
+        if (B((B((!B((compare(400, G.All_camera_x) < 0)))) && B((!B((compare(400, G.X) < 0))))))) {
+          this.mod_wall_new_mode = 0;
+        } else {
+          if (B((B((compare(G.All_camera_x, 1300) > 0)) && B((compare(G.X, 1300) > 0))))) {
+            this.mod_wall_new_mode = 2;
           } else {
-            // 静物はコスチューム表で切り替えるだけ
-            const costumeByType: Record<string, string> = {
-              "01": "Wall", "03": "Bush", "04": "Map pointer", "05": "PVP manager",
-              "06": "Spike wall", "08": "Auto buffer", "09": "Teaming machine",
-              "10": "Information base", "11": "Locker", "12": "Minigame hub1",
-              "13": "Minigame hub2", "14": "Telescope", "16": "Reporter",
-              "17": "Computer", "18": "Grid wall", "25": "Shield",
-              "26": "Record player", "27": "Mud",
-            };
-            if (costumeByType[type]) {
-              this.switchCostume(costumeByType[type]);
+            this.mod_wall_new_mode = 1;
+          }
+        }
+        if (B((!B(equals(G.Wall___object.length, this.mod_wall_cached_len))))) {
+          this.mod_wall_battle_start = G.Wall___object.length;
+          this.mod_wall_battle_end = G.Wall___object.length;
+          this.mod_wall_lobby_end = G.Wall___object.length;
+          this.a = 0;
+          const _cnt87 = Math.max(0, Math.floor(N((N(G.Wall___object.length) / N(7)))));
+          for (let _rep87 = 0; _rep87 < _cnt87; _rep87++) {
+            this.c = G.Wall___object.item((N(this.a) + N(3)));
+            if (B((B((compare(this.c, 8) > 0)) && B(equals(this.mod_wall_lobby_end, G.Wall___object.length))))) {
+              this.mod_wall_lobby_end = this.a;
             }
-            if (B(equals(type, "15"))) {
-              // スキルスポット: クールダウン中は spot0 で減らし、満ちたら spot1。
-              // プレイヤーが同マス（±25）に居ればスキルポイント全回復 + 300 のクールダウン
-              if (B(compare("0", G.Wall___object.item(base + 5)) < 0)) {
-                this.switchCostume("Skill spot0");
-                G.Wall___object.replace(base + 5, (N(G.Wall___object.item(base + 5)) - N(G.FPS_temp)));
-              } else {
-                this.switchCostume("Skill spot1");
-                if (B(compare(mathop("abs", (N((N(G.Wall___object.item(base + 3)) * N(50))) - N(G.X))), "25") < 0)
-                    && B(compare(mathop("abs", (N((N(G.Wall___object.item(base + 4)) * N(50))) - N(G.Y))), "25") < 0)) {
-                  G.Skill_point = G.Max_skill_point;
-                  G.Wall___object.replace(base + 5, "300");
+            if (B((compare(this.c, 26) > 0))) {
+              if (B(equals(this.mod_wall_battle_start, G.Wall___object.length))) {
+                this.mod_wall_battle_start = this.a;
+              }
+              this.mod_wall_battle_end = (N(this.a) + N(7));
+            }
+            this.a = N(this.a) + N(7);
+            if (!this.rt.warpActive) yield;
+          }
+          this.mod_wall_cached_len = G.Wall___object.length;
+          this.mod_wall_timer_battle = 0;
+        }
+        if (B((!B(equals(this.mod_wall_new_mode, this.mod_wall_mode))))) {
+          if (B((!B(equals(this.mod_wall_new_mode, 0))))) {
+            if (B((compare(this.mod_wall_timer_battle, 0) > 0))) {
+              this.a = 0;
+              const _cnt88 = Math.max(0, Math.floor(N((N(G.Wall___object.length) / N(7)))));
+              for (let _rep88 = 0; _rep88 < _cnt88; _rep88++) {
+                this.b = G.Wall___object.item((N(this.a) + N(2)));
+                if (B(equals(S(this.b).length, 1))) {
+                  this.b = (S("0") + S(this.b));
                 }
-              }
-            }
-            if (B(equals(type, "19"))) {
-              this.pointInDirection(G.Wall___object.item(base + 5));
-              this.switchCostume("Booster");
-            }
-            if (B(S("20 21 22 23 24 28").includes(S(type)))) {
-              // ギミック壁: 接尾辞は f6 の符号（負なら 1 = 作動側の見た目）
-              const suffix = (N((compare(G.Wall___object.item(base + 6), "0") < 0)) + N(0));
-              if (B(equals(type, "20"))) {
-                this.switchCostume((S("Flash wall") + S(suffix)));
-              }
-              if (B(equals(type, "21"))) {
-                this.switchCostume((S("Heal wall") + S(suffix)));
-              }
-              if (B(equals(type, "22"))) {
-                this.pointInDirection(G.Wall___object.item(base + 5));
-                if (B(equals(mod(this.direction, 90), "0"))) {
-                  yield* this.Set_size(size, "Wall");
-                } else {
-                  yield* this.Set_size(size, "Laser wall");
+                this.c = G.Wall___object.item((N(this.a) + N(3)));
+                if (B((B(S("15 20 21 22 23 24 28").toLowerCase().includes(S(this.b).toLowerCase())) && B((compare(this.c, 26) > 0))))) {
+                  G.Wall___object.replace((N(this.a) + N(6)), (N(G.Wall___object.item((N(this.a) + N(6)))) - N(this.mod_wall_timer_battle)));
                 }
-                this.stamp();
-                this.switchCostume((S("Laser wall") + S(suffix)));
+                this.a = N(this.a) + N(7);
+                if (!this.rt.warpActive) yield;
               }
-              if (B(equals(type, "23"))) {
-                this.switchCostume((S("Warp floor") + S(suffix)));
+            }
+            this.mod_wall_timer_battle = 0;
+          }
+          if (B((!B(equals(this.mod_wall_new_mode, 2))))) {
+            if (B((compare(this.mod_wall_timer_lobby, 0) > 0))) {
+              this.a = 0;
+              const _cnt89 = Math.max(0, Math.floor(N((N(G.Wall___object.length) / N(7)))));
+              for (let _rep89 = 0; _rep89 < _cnt89; _rep89++) {
+                this.b = G.Wall___object.item((N(this.a) + N(2)));
+                if (B(equals(S(this.b).length, 1))) {
+                  this.b = (S("0") + S(this.b));
+                }
+                this.c = G.Wall___object.item((N(this.a) + N(3)));
+                if (B((B(S("15 20 21 22 23 24 28").toLowerCase().includes(S(this.b).toLowerCase())) && B((compare(this.c, 9) < 0))))) {
+                  G.Wall___object.replace((N(this.a) + N(6)), (N(G.Wall___object.item((N(this.a) + N(6)))) - N(this.mod_wall_timer_lobby)));
+                }
+                this.a = N(this.a) + N(7);
+                if (!this.rt.warpActive) yield;
+              }
+            }
+            this.mod_wall_timer_lobby = 0;
+          }
+          this.mod_wall_mode = this.mod_wall_new_mode;
+        }
+        if (B(equals(this.mod_wall_mode, 0))) {
+          this.mod_wall_timer_battle = N(this.mod_wall_timer_battle) + N(G.FPS_temp);
+        }
+        if (B(equals(this.mod_wall_mode, 2))) {
+          this.mod_wall_timer_lobby = N(this.mod_wall_timer_lobby) + N(G.FPS_temp);
+        }
+        if (B(equals(this.mod_wall_mode, 2))) {
+          this.a = this.mod_wall_lobby_end;
+        } else {
+          this.a = 0;
+        }
+        while (!B((!B((compare(this.a, G.Wall___object.length) < 0))))) {
+          this.b = G.Wall___object.item((N(this.a) + N(2)));
+          this.c = G.Wall___object.item((N(this.a) + N(3)));
+          if (B(equals(S(this.b).length, "1"))) {
+            this.b = (S("0") + S(this.b));
+          }
+          yield* this.mod_wall_effect();
+          this.IDX = (N(G.Wall___object.item((N(this.a) + N(3)))) - N(X));
+          if (B((B((compare(mathop("abs", this.IDX), Max_X) < 0)) || B(S("15 20 21 22 23 24 28").toLowerCase().includes(S(this.b).toLowerCase()))))) {
+            if (B(S("15 20 21 22 23 24 28").toLowerCase().includes(S(this.b).toLowerCase()))) {
+              G.Wall___object.replace((N(this.a) + N(6)), (N(G.Wall___object.item((N(this.a) + N(6)))) - N(G.FPS_temp)));
+            }
+            this.IDY = (N(G.Wall___object.item((N(this.a) + N(4)))) - N(Y));
+            if (B((B((compare(mathop("abs", this.IDX), Max_X) < 0)) && B((compare(mathop("abs", this.IDY), Max_Y) < 0))))) {
+              this.gotoXY((N(this.IDX) * N(Zoom_temp)), (N(this.IDY) * N(Zoom_temp)));
+              this.pointInDirection(90);
+              if (B(equals(this.b, "07"))) {
+                this.switchCostume("Warp1");
                 yield* this.Set_size(size, this.costumeNumberName("name"));
                 this.stamp();
-                this.pointInDirection(G.Wall___object.item(base + 5));
-                this.switchCostume("Warp light");
-                this.setEffect("GHOST", (N(100) - N((N(100) / N((N(2250) / N(G.Wall___object.item(base + 5))))))));
+                if (B(equals(G.Lag_cutter, "0"))) {
+                  this.switchCostume("Warp2");
+                  this.setEffect("GHOST", (N((N(mathop("sin", G.Wall___object.item((N(this.a) + N(5))))) * N(20))) + N(20)));
+                  this.stamp();
+                  this.setEffect("GHOST", 0);
+                  G.Wall___object.replace((N(this.a) + N(5)), (N(G.Wall___object.item((N(this.a) + N(5)))) + N(5)));
+                }
+              } else {
+                if (B(equals(this.b, "02"))) {
+                  if (B(equals(G.Lag_cutter, "0"))) {
+                    this.b = "0";
+                    this.Temp1_2.deleteAll();
+                    const _cnt90 = Math.max(0, Math.floor(N(7)));
+                    for (let _rep90 = 0; _rep90 < _cnt90; _rep90++) {
+                      this.b = N(this.b) + N(1);
+                      this.Temp1_2.add(G.Wall___object.item((N(this.a) + N(this.b))));
+                      if (!this.rt.warpActive) yield;
+                    }
+                    this.IDX = (N((N(this.Temp1_2.item(3)) * N(50))) - N(G.X));
+                    this.IDY = (N((N(this.Temp1_2.item(4)) * N(50))) - N(G.Y));
+                    this.b = "0";
+                    this.First_distance = "999999999";
+                    const _cnt91 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
+                    for (let _rep91 = 0; _rep91 < _cnt91; _rep91++) {
+                      if (B(equals(G.CLOUD.item((N(this.b) + N(16))), "1"))) {
+                        this.c = (N((N((N(G.CLOUD.item((N(this.b) + N(3)))) - N((N(this.Temp1_2.item(3)) * N(50))))) * N((N(G.CLOUD.item((N(this.b) + N(3)))) - N((N(this.Temp1_2.item(3)) * N(50))))))) + N((N((N(G.CLOUD.item((N(this.b) + N(4)))) - N((N(this.Temp1_2.item(4)) * N(50))))) * N((N(G.CLOUD.item((N(this.b) + N(4)))) - N((N(this.Temp1_2.item(4)) * N(50))))))));
+                        if (B((compare(this.c, this.First_distance) < 0))) {
+                          this.First_distance = this.c;
+                        }
+                      }
+                      this.b = N(this.b) + N(G.Number_of_data);
+                      if (!this.rt.warpActive) yield;
+                    }
+                    if (B((compare(this.First_distance, "16900") < 0))) {
+                      if (B((compare(this.Temp1_2.item(6), "100") < 0))) {
+                        this.Temp1_2.replace(5, (N(this.Temp1_2.item(5)) + N((N(810) / N(G.FPS)))));
+                        this.Temp1_2.replace(6, (N(this.Temp1_2.item(6)) + N((N(300) / N(G.FPS)))));
+                        this.Temp1_2.replace(7, (N(this.Temp1_2.item(7)) + N((N(-300) / N(G.FPS)))));
+                      } else {
+                        this.Temp1_2.replace(5, "270");
+                        this.Temp1_2.replace(6, "100");
+                        this.Temp1_2.replace(7, "0");
+                      }
+                    } else {
+                      if (B((compare("0", this.Temp1_2.item(6)) < 0))) {
+                        this.Temp1_2.replace(5, (N(this.Temp1_2.item(5)) + N((N(810) / N(G.FPS)))));
+                        this.Temp1_2.replace(6, (N(this.Temp1_2.item(6)) + N((N(-300) / N(G.FPS)))));
+                        this.Temp1_2.replace(7, (N(this.Temp1_2.item(7)) + N((N(300) / N(G.FPS)))));
+                      } else {
+                        this.Temp1_2.replace(5, "0");
+                        this.Temp1_2.replace(6, "0");
+                        this.Temp1_2.replace(7, "100");
+                      }
+                    }
+                    this.pointInDirection(this.Temp1_2.item(5));
+                    this.setEffect("GHOST", this.Temp1_2.item(6));
+                    this.switchCostume(this.Costume_cache___Door);
+                    yield* this.Set_size((N((N(this.Temp1_2.item(7)) + N(3))) * N(G.Zoom_temp)), this.costumeNumberName("name"));
+                    this.stamp();
+                    this.setEffect("GHOST", 0);
+                    this.b = "0";
+                    const _cnt92 = Math.max(0, Math.floor(N(7)));
+                    for (let _rep92 = 0; _rep92 < _cnt92; _rep92++) {
+                      this.b = N(this.b) + N(1);
+                      G.Wall___object.replace((N(this.a) + N(this.b)), this.Temp1_2.item(this.b));
+                      if (!this.rt.warpActive) yield;
+                    }
+                  }
+                } else {
+                  if (B(equals(this.b, "01"))) {
+                    this.switchCostume(this.Costume_cache___Wall);
+                  } else {
+                    if (B(equals(this.b, "03"))) {
+                      this.switchCostume(this.Costume_cache___Bush);
+                    } else {
+                      if (B(equals(this.b, "04"))) {
+                        this.switchCostume("Map pointer");
+                      } else {
+                        if (B(equals(this.b, "05"))) {
+                          this.switchCostume("PVP manager");
+                        } else {
+                          if (B(equals(this.b, "06"))) {
+                            this.switchCostume(this.Costume_cache___Spike_wall);
+                          } else {
+                            if (B(equals(this.b, "08"))) {
+                              this.switchCostume("Auto buffer");
+                            } else {
+                              if (B(equals(this.b, "09"))) {
+                                this.switchCostume("Teaming machine");
+                              } else {
+                                if (B(equals(this.b, "10"))) {
+                                  this.switchCostume("Information base");
+                                } else {
+                                  if (B(equals(this.b, "11"))) {
+                                    this.switchCostume("Locker");
+                                  } else {
+                                    if (B(equals(this.b, "12"))) {
+                                      this.switchCostume("Minigame hub1");
+                                    } else {
+                                      if (B(equals(this.b, "13"))) {
+                                        this.switchCostume("Minigame hub2");
+                                      } else {
+                                        if (B(equals(this.b, "14"))) {
+                                          this.switchCostume("Telescope");
+                                        } else {
+                                          if (B(equals(this.b, "15"))) {
+                                            if (B((compare("0", G.Wall___object.item((N(this.a) + N(6)))) < 0))) {
+                                              this.switchCostume("Skill spot0");
+                                            } else {
+                                              this.switchCostume("Skill spot1");
+                                            }
+                                          } else {
+                                            if (B(equals(this.b, "16"))) {
+                                              this.switchCostume("Reporter");
+                                            } else {
+                                              if (B(equals(this.b, "17"))) {
+                                                this.switchCostume("Computer");
+                                              } else {
+                                                if (B(equals(this.b, "18"))) {
+                                                  this.switchCostume(this.Costume_cache___Grid_wall);
+                                                } else {
+                                                  if (B(equals(this.b, "19"))) {
+                                                    this.pointInDirection(G.Wall___object.item((N(this.a) + N(5))));
+                                                    this.switchCostume("Booster");
+                                                  } else {
+                                                    if (B(equals(this.b, "25"))) {
+                                                      this.switchCostume("Shield");
+                                                    } else {
+                                                      if (B(equals(this.b, "26"))) {
+                                                        this.switchCostume("Record player");
+                                                      } else {
+                                                        if (B(equals(this.b, "27"))) {
+                                                          this.switchCostume(this.Costume_cache___Mud);
+                                                        } else {
+                                                          if (B(S("20 21 22 23 24 28").toLowerCase().includes(S(this.b).toLowerCase()))) {
+                                                            this.c = (N((compare(G.Wall___object.item((N(this.a) + N(6))), "0") < 0)) + N(0));
+                                                            if (B(equals(this.b, "20"))) {
+                                                              this.switchCostume((S("Flash wall") + S(this.c)));
+                                                            }
+                                                            if (B(equals(this.b, "21"))) {
+                                                              this.switchCostume((S("Heal wall") + S(this.c)));
+                                                            }
+                                                            if (B(equals(this.b, "22"))) {
+                                                              this.pointInDirection(G.Wall___object.item((N(this.a) + N(5))));
+                                                              if (B(equals(mod(this.direction, 90), "0"))) {
+                                                                yield* this.Set_size(size, "Wall");
+                                                              } else {
+                                                                yield* this.Set_size(size, "Laser wall");
+                                                              }
+                                                              this.stamp();
+                                                              this.switchCostume((S("Laser wall") + S(this.c)));
+                                                            }
+                                                            if (B(equals(this.b, "23"))) {
+                                                              this.switchCostume((S("Warp floor") + S(this.c)));
+                                                              yield* this.Set_size(size, this.costumeNumberName("name"));
+                                                              this.stamp();
+                                                              this.pointInDirection(G.Wall___object.item((N(this.a) + N(5))));
+                                                              this.switchCostume("Warp light");
+                                                              this.setEffect("GHOST", (N(100) - N((N(100) / N((N(2250) / N(G.Wall___object.item((N(this.a) + N(5))))))))));
+                                                            }
+                                                            if (B(equals(this.b, "24"))) {
+                                                              this.switchCostume((S("Energy wall") + S(this.c)));
+                                                            }
+                                                            if (B(equals(this.b, "28"))) {
+                                                              yield* this.Set_size(size, "Wall");
+                                                              this.stamp();
+                                                              this.switchCostume((S("Team gem") + S(this.c)));
+                                                              this.setEffect("BRIGHTNESS", (N(50) / N((N(G.TEAMMODE_2.item(24)) / N(G.Wall___object.item((N(this.a) + N(7))))))));
+                                                              this.setEffect("COLOR", (N(G.Team_color_2.item(G.TEAMMODE_2.item((N(8) + N((compare("64", G.Wall___object.item((N(this.a) + N(3)))) < 0)))))) * N(2)));
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                  yield* this.Set_size(size, this.costumeNumberName("name"));
+                  this.stamp();
+                  this.clearEffects();
+                }
               }
-              if (B(equals(type, "24"))) {
-                this.switchCostume((S("Energy wall") + S(suffix)));
-              }
-              if (B(equals(type, "28"))) {
-                yield* this.Set_size(size, "Wall");
-                this.stamp();
-                this.switchCostume((S("Team gem") + S(suffix)));
-                this.setEffect("COLOR", (N(G.Team_color_2.item(G.TEAMMODE_2.item((N(8) + N((compare("64", G.Wall___object.item(base + 3)) < 0)))))) * N(2)));
-              }
+              yield* this.Pen_mode();
             }
-            yield* this.Set_size(size, this.costumeNumberName("name"));
-            this.stamp();
-            this.setEffect("COLOR", 0);
-            this.setEffect("GHOST", 0);
           }
-          yield* this.Pen_mode();
+          this.a = N(this.a) + N(7);
+          if (B((B(equals(this.mod_wall_mode, 0)) && B(equals(this.a, this.mod_wall_battle_start))))) {
+            this.a = this.mod_wall_battle_end;
+          }
+          if (!this.rt.warpActive) yield;
         }
-        this.a = N(this.a) + N(7);
-        if (!this.rt.warpActive) yield;
+      } else {
+        if (B((!B(equals(G.Wall___object.length, this.mod_wall_col_cached_len))))) {
+          this.mod_wall_col_offsets.deleteAll();
+          this.mod_wall_col_starts.deleteAll();
+          this.mod_wall_col_cursor.deleteAll();
+          this.mod_wall_timer_offsets.deleteAll();
+          this.mod_wall_gate_offsets.deleteAll();
+          this.mod_wall_col_min = 999999;
+          this.mod_wall_col_max = -999999;
+          this.a = 0;
+          const _cnt93 = Math.max(0, Math.floor(N((N(G.Wall___object.length) / N(7)))));
+          for (let _rep93 = 0; _rep93 < _cnt93; _rep93++) {
+            this.c = G.Wall___object.item((N(this.a) + N(3)));
+            if (B((compare(this.c, this.mod_wall_col_min) < 0))) {
+              this.mod_wall_col_min = this.c;
+            }
+            if (B((compare(this.c, this.mod_wall_col_max) > 0))) {
+              this.mod_wall_col_max = this.c;
+            }
+            this.b = G.Wall___object.item((N(this.a) + N(2)));
+            if (B(equals(S(this.b).length, 1))) {
+              this.b = (S("0") + S(this.b));
+            }
+            if (B(S("15 20 21 22 23 24 28").toLowerCase().includes(S(this.b).toLowerCase()))) {
+              this.mod_wall_timer_offsets.add(this.a);
+            }
+            if (B(S("04 05 11 16 17 23 28").toLowerCase().includes(S(this.b).toLowerCase()))) {
+              this.mod_wall_gate_offsets.add(this.a);
+            }
+            this.a = N(this.a) + N(7);
+            if (!this.rt.warpActive) yield;
+          }
+          const _cnt94 = Math.max(0, Math.floor(N((N((N(this.mod_wall_col_max) - N(this.mod_wall_col_min))) + N(2)))));
+          for (let _rep94 = 0; _rep94 < _cnt94; _rep94++) {
+            this.mod_wall_col_starts.add(0);
+            if (!this.rt.warpActive) yield;
+          }
+          this.a = 0;
+          const _cnt95 = Math.max(0, Math.floor(N((N(G.Wall___object.length) / N(7)))));
+          for (let _rep95 = 0; _rep95 < _cnt95; _rep95++) {
+            this.c = G.Wall___object.item((N(this.a) + N(3)));
+            this.e = (N((N(this.c) - N(this.mod_wall_col_min))) + N(1));
+            this.mod_wall_col_starts.replace(this.e, (N(this.mod_wall_col_starts.item(this.e)) + N(1)));
+            this.a = N(this.a) + N(7);
+            if (!this.rt.warpActive) yield;
+          }
+          this.d = 1;
+          this.e = 1;
+          const _cnt96 = Math.max(0, Math.floor(N((N((N(this.mod_wall_col_max) - N(this.mod_wall_col_min))) + N(1)))));
+          for (let _rep96 = 0; _rep96 < _cnt96; _rep96++) {
+            this.f = this.mod_wall_col_starts.item(this.e);
+            this.mod_wall_col_starts.replace(this.e, this.d);
+            this.d = N(this.d) + N(this.f);
+            this.e = N(this.e) + N(1);
+            if (!this.rt.warpActive) yield;
+          }
+          this.mod_wall_col_starts.replace(this.e, this.d);
+          const _cnt97 = Math.max(0, Math.floor(N((N(G.Wall___object.length) / N(7)))));
+          for (let _rep97 = 0; _rep97 < _cnt97; _rep97++) {
+            this.mod_wall_col_offsets.add(0);
+            if (!this.rt.warpActive) yield;
+          }
+          this.e = 1;
+          const _cnt98 = Math.max(0, Math.floor(N(this.mod_wall_col_starts.length)));
+          for (let _rep98 = 0; _rep98 < _cnt98; _rep98++) {
+            this.mod_wall_col_cursor.add(this.mod_wall_col_starts.item(this.e));
+            this.e = N(this.e) + N(1);
+            if (!this.rt.warpActive) yield;
+          }
+          this.a = 0;
+          const _cnt99 = Math.max(0, Math.floor(N((N(G.Wall___object.length) / N(7)))));
+          for (let _rep99 = 0; _rep99 < _cnt99; _rep99++) {
+            this.c = G.Wall___object.item((N(this.a) + N(3)));
+            this.e = (N((N(this.c) - N(this.mod_wall_col_min))) + N(1));
+            this.mod_wall_col_offsets.replace(this.mod_wall_col_cursor.item(this.e), this.a);
+            this.mod_wall_col_cursor.replace(this.e, (N(this.mod_wall_col_cursor.item(this.e)) + N(1)));
+            this.a = N(this.a) + N(7);
+            if (!this.rt.warpActive) yield;
+          }
+          this.mod_wall_col_cached_len = G.Wall___object.length;
+        }
+        if (B((compare(this.mod_wall_timer_battle, 0) > 0))) {
+          this.a = 0;
+          const _cnt100 = Math.max(0, Math.floor(N((N(G.Wall___object.length) / N(7)))));
+          for (let _rep100 = 0; _rep100 < _cnt100; _rep100++) {
+            this.b = G.Wall___object.item((N(this.a) + N(2)));
+            if (B(equals(S(this.b).length, 1))) {
+              this.b = (S("0") + S(this.b));
+            }
+            this.c = G.Wall___object.item((N(this.a) + N(3)));
+            if (B((B(S("15 20 21 22 23 24 28").toLowerCase().includes(S(this.b).toLowerCase())) && B((compare(this.c, 26) > 0))))) {
+              G.Wall___object.replace((N(this.a) + N(6)), (N(G.Wall___object.item((N(this.a) + N(6)))) - N(this.mod_wall_timer_battle)));
+            }
+            this.a = N(this.a) + N(7);
+            if (!this.rt.warpActive) yield;
+          }
+        }
+        this.mod_wall_timer_battle = 0;
+        if (B((compare(this.mod_wall_timer_lobby, 0) > 0))) {
+          this.a = 0;
+          const _cnt101 = Math.max(0, Math.floor(N((N(G.Wall___object.length) / N(7)))));
+          for (let _rep101 = 0; _rep101 < _cnt101; _rep101++) {
+            this.b = G.Wall___object.item((N(this.a) + N(2)));
+            if (B(equals(S(this.b).length, 1))) {
+              this.b = (S("0") + S(this.b));
+            }
+            this.c = G.Wall___object.item((N(this.a) + N(3)));
+            if (B((B(S("15 20 21 22 23 24 28").toLowerCase().includes(S(this.b).toLowerCase())) && B((compare(this.c, 9) < 0))))) {
+              G.Wall___object.replace((N(this.a) + N(6)), (N(G.Wall___object.item((N(this.a) + N(6)))) - N(this.mod_wall_timer_lobby)));
+            }
+            this.a = N(this.a) + N(7);
+            if (!this.rt.warpActive) yield;
+          }
+        }
+        this.mod_wall_timer_lobby = 0;
+        this.mod_wall_mode = 1;
+        this.mod_wall_r1_lo = mathop("floor", (N(X) - N(Max_X)));
+        this.mod_wall_r1_hi = mathop("ceiling", (N(X) + N(Max_X)));
+        this.mod_wall_r2_lo = mathop("floor", (N((N(G.X) - N(150))) / N(50)));
+        this.mod_wall_r2_hi = mathop("ceiling", (N((N(G.X) + N(150))) / N(50)));
+        if (B((B((!B((compare(this.mod_wall_r2_lo, (N(this.mod_wall_r1_hi) + N(1))) > 0)))) && B((!B((compare(this.mod_wall_r1_lo, (N(this.mod_wall_r2_hi) + N(1))) > 0))))))) {
+          if (B((compare(this.mod_wall_r2_lo, this.mod_wall_r1_lo) < 0))) {
+            this.mod_wall_r1_lo = this.mod_wall_r2_lo;
+          }
+          if (B((compare(this.mod_wall_r2_hi, this.mod_wall_r1_hi) > 0))) {
+            this.mod_wall_r1_hi = this.mod_wall_r2_hi;
+          }
+          this.mod_wall_r2_lo = 0;
+          this.mod_wall_r2_hi = -1;
+        }
+        if (B((compare(this.mod_wall_r1_lo, this.mod_wall_col_min) < 0))) {
+          this.mod_wall_r1_lo = this.mod_wall_col_min;
+        }
+        if (B((compare(this.mod_wall_r1_hi, this.mod_wall_col_max) > 0))) {
+          this.mod_wall_r1_hi = this.mod_wall_col_max;
+        }
+        if (B((compare(this.mod_wall_r2_lo, this.mod_wall_col_min) < 0))) {
+          this.mod_wall_r2_lo = this.mod_wall_col_min;
+        }
+        if (B((compare(this.mod_wall_r2_hi, this.mod_wall_col_max) > 0))) {
+          this.mod_wall_r2_hi = this.mod_wall_col_max;
+        }
+        this.mod_wall_r_y_lo = mathop("floor", (N(Y) - N(Max_Y)));
+        this.mod_wall_r_y_hi = mathop("ceiling", (N(Y) + N(Max_Y)));
+        this.mod_wall_r_y_tmp = mathop("floor", (N((N(G.Y) - N(150))) / N(50)));
+        if (B((compare(this.mod_wall_r_y_tmp, this.mod_wall_r_y_lo) < 0))) {
+          this.mod_wall_r_y_lo = this.mod_wall_r_y_tmp;
+        }
+        this.mod_wall_r_y_tmp = mathop("ceiling", (N((N(G.Y) + N(150))) / N(50)));
+        if (B((compare(this.mod_wall_r_y_tmp, this.mod_wall_r_y_hi) > 0))) {
+          this.mod_wall_r_y_hi = this.mod_wall_r_y_tmp;
+        }
+        this.mod_wall_idx = 1;
+        const _cnt102 = Math.max(0, Math.floor(N(this.mod_wall_gate_offsets.length)));
+        for (let _rep102 = 0; _rep102 < _cnt102; _rep102++) {
+          this.a = this.mod_wall_gate_offsets.item(this.mod_wall_idx);
+          this.c = G.Wall___object.item((N(this.a) + N(3)));
+          if (B((B((!B((B((B((!B((compare(this.c, this.mod_wall_r1_lo) < 0)))) && B((!B((compare(this.c, this.mod_wall_r1_hi) > 0)))))) || B((B((!B((compare(this.c, this.mod_wall_r2_lo) < 0)))) && B((!B((compare(this.c, this.mod_wall_r2_hi) > 0)))))))))) || B((B((compare(G.Wall___object.item((N(this.a) + N(4))), this.mod_wall_r_y_lo) < 0)) || B((compare(G.Wall___object.item((N(this.a) + N(4))), this.mod_wall_r_y_hi) > 0))))))) {
+            this.b = G.Wall___object.item((N(this.a) + N(2)));
+            if (B(equals(S(this.b).length, 1))) {
+              this.b = (S("0") + S(this.b));
+            }
+            yield* this.mod_wall_effect();
+          }
+          this.mod_wall_idx = N(this.mod_wall_idx) + N(1);
+          if (!this.rt.warpActive) yield;
+        }
+        this.mod_wall_pass = 0;
+        while (!B((compare(this.mod_wall_pass, 1) > 0))) {
+          if (B(equals(this.mod_wall_pass, 0))) {
+            this.mod_wall_col = this.mod_wall_r1_lo;
+            this.mod_wall_col_end = this.mod_wall_r1_hi;
+          } else {
+            this.mod_wall_col = this.mod_wall_r2_lo;
+            this.mod_wall_col_end = this.mod_wall_r2_hi;
+          }
+          while (!B((compare(this.mod_wall_col, this.mod_wall_col_end) > 0))) {
+            this.mod_wall_idx = this.mod_wall_col_starts.item((N((N(this.mod_wall_col) - N(this.mod_wall_col_min))) + N(1)));
+            this.mod_wall_idx_end = this.mod_wall_col_starts.item((N((N(this.mod_wall_col) - N(this.mod_wall_col_min))) + N(2)));
+            while (!B((!B((compare(this.mod_wall_idx, this.mod_wall_idx_end) < 0))))) {
+              this.a = this.mod_wall_col_offsets.item(this.mod_wall_idx);
+              if (B((B((!B((compare(G.Wall___object.item((N(this.a) + N(4))), this.mod_wall_r_y_lo) < 0)))) && B((!B((compare(G.Wall___object.item((N(this.a) + N(4))), this.mod_wall_r_y_hi) > 0))))))) {
+                this.b = G.Wall___object.item((N(this.a) + N(2)));
+                this.c = G.Wall___object.item((N(this.a) + N(3)));
+                if (B(equals(S(this.b).length, "1"))) {
+                  this.b = (S("0") + S(this.b));
+                }
+                yield* this.mod_wall_effect();
+                this.IDX = (N(G.Wall___object.item((N(this.a) + N(3)))) - N(X));
+                if (B((B((compare(mathop("abs", this.IDX), Max_X) < 0)) || B(S("15 20 21 22 23 24 28").toLowerCase().includes(S(this.b).toLowerCase()))))) {
+                  if (B(S("15 20 21 22 23 24 28").toLowerCase().includes(S(this.b).toLowerCase()))) {
+                    G.Wall___object.replace((N(this.a) + N(6)), (N(G.Wall___object.item((N(this.a) + N(6)))) - N(G.FPS_temp)));
+                  }
+                  this.IDY = (N(G.Wall___object.item((N(this.a) + N(4)))) - N(Y));
+                  if (B((B((compare(mathop("abs", this.IDX), Max_X) < 0)) && B((compare(mathop("abs", this.IDY), Max_Y) < 0))))) {
+                    this.gotoXY((N(this.IDX) * N(Zoom_temp)), (N(this.IDY) * N(Zoom_temp)));
+                    this.pointInDirection(90);
+                    if (B(equals(this.b, "07"))) {
+                      this.switchCostume("Warp1");
+                      yield* this.Set_size(size, this.costumeNumberName("name"));
+                      this.stamp();
+                      if (B(equals(G.Lag_cutter, "0"))) {
+                        this.switchCostume("Warp2");
+                        this.setEffect("GHOST", (N((N(mathop("sin", G.Wall___object.item((N(this.a) + N(5))))) * N(20))) + N(20)));
+                        this.stamp();
+                        this.setEffect("GHOST", 0);
+                        G.Wall___object.replace((N(this.a) + N(5)), (N(G.Wall___object.item((N(this.a) + N(5)))) + N(5)));
+                      }
+                    } else {
+                      if (B(equals(this.b, "02"))) {
+                        if (B(equals(G.Lag_cutter, "0"))) {
+                          this.b = "0";
+                          this.Temp1_2.deleteAll();
+                          const _cnt103 = Math.max(0, Math.floor(N(7)));
+                          for (let _rep103 = 0; _rep103 < _cnt103; _rep103++) {
+                            this.b = N(this.b) + N(1);
+                            this.Temp1_2.add(G.Wall___object.item((N(this.a) + N(this.b))));
+                            if (!this.rt.warpActive) yield;
+                          }
+                          this.IDX = (N((N(this.Temp1_2.item(3)) * N(50))) - N(G.X));
+                          this.IDY = (N((N(this.Temp1_2.item(4)) * N(50))) - N(G.Y));
+                          this.b = "0";
+                          this.First_distance = "999999999";
+                          const _cnt104 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
+                          for (let _rep104 = 0; _rep104 < _cnt104; _rep104++) {
+                            if (B(equals(G.CLOUD.item((N(this.b) + N(16))), "1"))) {
+                              this.c = (N((N((N(G.CLOUD.item((N(this.b) + N(3)))) - N((N(this.Temp1_2.item(3)) * N(50))))) * N((N(G.CLOUD.item((N(this.b) + N(3)))) - N((N(this.Temp1_2.item(3)) * N(50))))))) + N((N((N(G.CLOUD.item((N(this.b) + N(4)))) - N((N(this.Temp1_2.item(4)) * N(50))))) * N((N(G.CLOUD.item((N(this.b) + N(4)))) - N((N(this.Temp1_2.item(4)) * N(50))))))));
+                              if (B((compare(this.c, this.First_distance) < 0))) {
+                                this.First_distance = this.c;
+                              }
+                            }
+                            this.b = N(this.b) + N(G.Number_of_data);
+                            if (!this.rt.warpActive) yield;
+                          }
+                          if (B((compare(this.First_distance, "16900") < 0))) {
+                            if (B((compare(this.Temp1_2.item(6), "100") < 0))) {
+                              this.Temp1_2.replace(5, (N(this.Temp1_2.item(5)) + N((N(810) / N(G.FPS)))));
+                              this.Temp1_2.replace(6, (N(this.Temp1_2.item(6)) + N((N(300) / N(G.FPS)))));
+                              this.Temp1_2.replace(7, (N(this.Temp1_2.item(7)) + N((N(-300) / N(G.FPS)))));
+                            } else {
+                              this.Temp1_2.replace(5, "270");
+                              this.Temp1_2.replace(6, "100");
+                              this.Temp1_2.replace(7, "0");
+                            }
+                          } else {
+                            if (B((compare("0", this.Temp1_2.item(6)) < 0))) {
+                              this.Temp1_2.replace(5, (N(this.Temp1_2.item(5)) + N((N(810) / N(G.FPS)))));
+                              this.Temp1_2.replace(6, (N(this.Temp1_2.item(6)) + N((N(-300) / N(G.FPS)))));
+                              this.Temp1_2.replace(7, (N(this.Temp1_2.item(7)) + N((N(300) / N(G.FPS)))));
+                            } else {
+                              this.Temp1_2.replace(5, "0");
+                              this.Temp1_2.replace(6, "0");
+                              this.Temp1_2.replace(7, "100");
+                            }
+                          }
+                          this.pointInDirection(this.Temp1_2.item(5));
+                          this.setEffect("GHOST", this.Temp1_2.item(6));
+                          this.switchCostume(this.Costume_cache___Door);
+                          yield* this.Set_size((N((N(this.Temp1_2.item(7)) + N(3))) * N(G.Zoom_temp)), this.costumeNumberName("name"));
+                          this.stamp();
+                          this.setEffect("GHOST", 0);
+                          this.b = "0";
+                          const _cnt105 = Math.max(0, Math.floor(N(7)));
+                          for (let _rep105 = 0; _rep105 < _cnt105; _rep105++) {
+                            this.b = N(this.b) + N(1);
+                            G.Wall___object.replace((N(this.a) + N(this.b)), this.Temp1_2.item(this.b));
+                            if (!this.rt.warpActive) yield;
+                          }
+                        }
+                      } else {
+                        if (B(equals(this.b, "01"))) {
+                          this.switchCostume(this.Costume_cache___Wall);
+                        } else {
+                          if (B(equals(this.b, "03"))) {
+                            this.switchCostume(this.Costume_cache___Bush);
+                          } else {
+                            if (B(equals(this.b, "04"))) {
+                              this.switchCostume("Map pointer");
+                            } else {
+                              if (B(equals(this.b, "05"))) {
+                                this.switchCostume("PVP manager");
+                              } else {
+                                if (B(equals(this.b, "06"))) {
+                                  this.switchCostume(this.Costume_cache___Spike_wall);
+                                } else {
+                                  if (B(equals(this.b, "08"))) {
+                                    this.switchCostume("Auto buffer");
+                                  } else {
+                                    if (B(equals(this.b, "09"))) {
+                                      this.switchCostume("Teaming machine");
+                                    } else {
+                                      if (B(equals(this.b, "10"))) {
+                                        this.switchCostume("Information base");
+                                      } else {
+                                        if (B(equals(this.b, "11"))) {
+                                          this.switchCostume("Locker");
+                                        } else {
+                                          if (B(equals(this.b, "12"))) {
+                                            this.switchCostume("Minigame hub1");
+                                          } else {
+                                            if (B(equals(this.b, "13"))) {
+                                              this.switchCostume("Minigame hub2");
+                                            } else {
+                                              if (B(equals(this.b, "14"))) {
+                                                this.switchCostume("Telescope");
+                                              } else {
+                                                if (B(equals(this.b, "15"))) {
+                                                  if (B((compare("0", G.Wall___object.item((N(this.a) + N(6)))) < 0))) {
+                                                    this.switchCostume("Skill spot0");
+                                                  } else {
+                                                    this.switchCostume("Skill spot1");
+                                                  }
+                                                } else {
+                                                  if (B(equals(this.b, "16"))) {
+                                                    this.switchCostume("Reporter");
+                                                  } else {
+                                                    if (B(equals(this.b, "17"))) {
+                                                      this.switchCostume("Computer");
+                                                    } else {
+                                                      if (B(equals(this.b, "18"))) {
+                                                        this.switchCostume(this.Costume_cache___Grid_wall);
+                                                      } else {
+                                                        if (B(equals(this.b, "19"))) {
+                                                          this.pointInDirection(G.Wall___object.item((N(this.a) + N(5))));
+                                                          this.switchCostume("Booster");
+                                                        } else {
+                                                          if (B(equals(this.b, "25"))) {
+                                                            this.switchCostume("Shield");
+                                                          } else {
+                                                            if (B(equals(this.b, "26"))) {
+                                                              this.switchCostume("Record player");
+                                                            } else {
+                                                              if (B(equals(this.b, "27"))) {
+                                                                this.switchCostume(this.Costume_cache___Mud);
+                                                              } else {
+                                                                if (B(S("20 21 22 23 24 28").toLowerCase().includes(S(this.b).toLowerCase()))) {
+                                                                  this.c = (N((compare(G.Wall___object.item((N(this.a) + N(6))), "0") < 0)) + N(0));
+                                                                  if (B(equals(this.b, "20"))) {
+                                                                    this.switchCostume((S("Flash wall") + S(this.c)));
+                                                                  }
+                                                                  if (B(equals(this.b, "21"))) {
+                                                                    this.switchCostume((S("Heal wall") + S(this.c)));
+                                                                  }
+                                                                  if (B(equals(this.b, "22"))) {
+                                                                    this.pointInDirection(G.Wall___object.item((N(this.a) + N(5))));
+                                                                    if (B(equals(mod(this.direction, 90), "0"))) {
+                                                                      yield* this.Set_size(size, "Wall");
+                                                                    } else {
+                                                                      yield* this.Set_size(size, "Laser wall");
+                                                                    }
+                                                                    this.stamp();
+                                                                    this.switchCostume((S("Laser wall") + S(this.c)));
+                                                                  }
+                                                                  if (B(equals(this.b, "23"))) {
+                                                                    this.switchCostume((S("Warp floor") + S(this.c)));
+                                                                    yield* this.Set_size(size, this.costumeNumberName("name"));
+                                                                    this.stamp();
+                                                                    this.pointInDirection(G.Wall___object.item((N(this.a) + N(5))));
+                                                                    this.switchCostume("Warp light");
+                                                                    this.setEffect("GHOST", (N(100) - N((N(100) / N((N(2250) / N(G.Wall___object.item((N(this.a) + N(5))))))))));
+                                                                  }
+                                                                  if (B(equals(this.b, "24"))) {
+                                                                    this.switchCostume((S("Energy wall") + S(this.c)));
+                                                                  }
+                                                                  if (B(equals(this.b, "28"))) {
+                                                                    yield* this.Set_size(size, "Wall");
+                                                                    this.stamp();
+                                                                    this.switchCostume((S("Team gem") + S(this.c)));
+                                                                    this.setEffect("BRIGHTNESS", (N(50) / N((N(G.TEAMMODE_2.item(24)) / N(G.Wall___object.item((N(this.a) + N(7))))))));
+                                                                    this.setEffect("COLOR", (N(G.Team_color_2.item(G.TEAMMODE_2.item((N(8) + N((compare("64", G.Wall___object.item((N(this.a) + N(3)))) < 0)))))) * N(2)));
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                        yield* this.Set_size(size, this.costumeNumberName("name"));
+                        this.stamp();
+                        this.clearEffects();
+                      }
+                    }
+                    yield* this.Pen_mode();
+                  }
+                }
+              }
+              this.mod_wall_idx = N(this.mod_wall_idx) + N(1);
+              if (!this.rt.warpActive) yield;
+            }
+            this.mod_wall_col = N(this.mod_wall_col) + N(1);
+            if (!this.rt.warpActive) yield;
+          }
+          this.mod_wall_pass = N(this.mod_wall_pass) + N(1);
+          if (!this.rt.warpActive) yield;
+        }
+        this.mod_wall_idx = 1;
+        const _cnt106 = Math.max(0, Math.floor(N(this.mod_wall_timer_offsets.length)));
+        for (let _rep106 = 0; _rep106 < _cnt106; _rep106++) {
+          this.a = this.mod_wall_timer_offsets.item(this.mod_wall_idx);
+          this.c = G.Wall___object.item((N(this.a) + N(3)));
+          if (B((B((!B((B((B((!B((compare(this.c, this.mod_wall_r1_lo) < 0)))) && B((!B((compare(this.c, this.mod_wall_r1_hi) > 0)))))) || B((B((!B((compare(this.c, this.mod_wall_r2_lo) < 0)))) && B((!B((compare(this.c, this.mod_wall_r2_hi) > 0)))))))))) || B((B((compare(G.Wall___object.item((N(this.a) + N(4))), this.mod_wall_r_y_lo) < 0)) || B((compare(G.Wall___object.item((N(this.a) + N(4))), this.mod_wall_r_y_hi) > 0))))))) {
+            G.Wall___object.replace((N(this.a) + N(6)), (N(G.Wall___object.item((N(this.a) + N(6)))) - N(G.FPS_temp)));
+          }
+          this.mod_wall_idx = N(this.mod_wall_idx) + N(1);
+          if (!this.rt.warpActive) yield;
+        }
       }
   }
 
@@ -868,12 +1467,14 @@ export class Pen_All_Draw extends Pen_All_Combat {
         }
       }
       this.setPenSize(3);
+      this.Render_cache___inventory_width = (N(v_length) - N(9));
+      this.Render_cache___inventory_reverse = (N(0) - N(this.Render_cache___inventory_width));
       const segs = Math.max(0, Math.floor(N(this.a)));
       for (let r = 0; r < segs; r++) {
         this.penDown();
-        this.changeXBy((N(v_length) - N(9)));
+        this.changeXBy(this.Render_cache___inventory_width);
         this.penUp();
-        this.changeXBy((N(0) - N((N(v_length) - N(9)))));
+        this.changeXBy(this.Render_cache___inventory_reverse);
         this.changeYBy(1.84);
         if (!this.rt.warpActive) yield;
       }
@@ -885,9 +1486,9 @@ export class Pen_All_Draw extends Pen_All_Combat {
       const rest = Math.max(0, Math.floor(N((N(18) - N(this.a)))));
       for (let r = 0; r < rest; r++) {
         this.penDown();
-        this.changeXBy((N(v_length) - N(9)));
+        this.changeXBy(this.Render_cache___inventory_width);
         this.penUp();
-        this.changeXBy((N(0) - N((N(v_length) - N(9)))));
+        this.changeXBy(this.Render_cache___inventory_reverse);
         this.changeYBy(1.84);
         if (!this.rt.warpActive) yield;
       }
@@ -896,7 +1497,9 @@ export class Pen_All_Draw extends Pen_All_Combat {
       this.pointInDirection(90);
       this.switchCostume((S("@") + S(G.Inventory_2.item((N(number) + N(1))))));
       this.size = N(85);
-      this.stamp();
+      if (B((B((!B(equals(this.costumeNumberName("name"), "Pen")))) && B((B((compare(mathop("abs", this.x), 360) < 0)) && B((compare(mathop("abs", this.y), 280) < 0))))))) {
+        this.stamp();
+      }
       yield* this.Pen_mode();
       this.changeYBy(-20);
       if (B(S(G.Inventory_2.item((N(number) + N(2)))).toLowerCase().includes(S("サブ").toLowerCase()))) {
@@ -904,6 +1507,7 @@ export class Pen_All_Draw extends Pen_All_Combat {
         if (B((compare("1", this.a) < 0))) {
           this.changeXBy((N((N(this.a) - N(1))) * N(-6)));
           this.b = "0";
+          this.setPenSize(10);
           const pips = Math.max(0, Math.floor(N(this.a)));
           for (let r = 0; r < pips; r++) {
             this.b = N(this.b) + N(1);
@@ -912,7 +1516,6 @@ export class Pen_All_Draw extends Pen_All_Combat {
             } else {
               this.setPenColor("#4e3800");
             }
-            this.setPenSize(10);
             this.penDown();
             this.penUp();
             this.changeXBy(12);
@@ -930,9 +1533,9 @@ export class Pen_All_Draw extends Pen_All_Combat {
       // サイズを設定する。100 未満なら "Small"、それ以外は "Pen" コスチュームに
       // 一瞬切り替えてから（当たり判定用のサイズ計測）目的のコスチュームへ戻す。
       if (B(compare(size, "100") < 0)) {
-        this.switchCostume("Small");
+        this.switchCostume(this.Costume_cache___Small);
       } else {
-        this.switchCostume("Pen");
+        this.switchCostume(this.Costume_cache___Pen);
       }
       this.size = N(size);
       this.switchCostume(costume);
@@ -966,9 +1569,11 @@ export class Pen_All_Draw extends Pen_All_Combat {
               } else {
                 this.moveSteps((N(10) * N(G.Zoom_temp)));
               }
-              this.switchCostume("Center lock on");
+              this.switchCostume(this.Costume_cache___Center_lock_on);
               this.size = N(100);
-              this.stamp();
+              if (B((B((!B(equals(this.costumeNumberName("name"), "Pen")))) && B((B((compare(mathop("abs", this.x), 480) < 0)) && B((compare(mathop("abs", this.y), 360) < 0))))))) {
+                this.stamp();
+              }
               yield* this.Pen_mode();
               if (B(equals(G.Scoping, "1"))) {
                 this.moveSteps((N(-6) * N(G.Zoom_temp)));
@@ -982,24 +1587,26 @@ export class Pen_All_Draw extends Pen_All_Combat {
         this.pointInDirection(G.Motion.item(3));
         this.a = G.Inventory_2.item((N(G.Inventory) + N(5)));
         if (B(equals(this.a, "0"))) {
-          this.switchCostume("Center lock on");
+          this.switchCostume(this.Costume_cache___Center_lock_on);
         } else {
           if (B((compare(this.a, "33") < 0))) {
-            this.switchCostume("Center lock on0");
+            this.switchCostume(this.Costume_cache___Center_lock_on0);
           } else {
             if (B((compare(this.a, "66") < 0))) {
-              this.switchCostume("Center lock on1");
+              this.switchCostume(this.Costume_cache___Center_lock_on1);
             } else {
               if (B((compare(this.a, "100") < 0))) {
-                this.switchCostume("Center lock on2");
+                this.switchCostume(this.Costume_cache___Center_lock_on2);
               } else {
-                this.switchCostume("Center lock on3");
+                this.switchCostume(this.Costume_cache___Center_lock_on3);
               }
             }
           }
         }
         this.size = N(100);
-        this.stamp();
+        if (B((B((!B(equals(this.costumeNumberName("name"), "Pen")))) && B((B((compare(mathop("abs", this.x), 480) < 0)) && B((compare(mathop("abs", this.y), 360) < 0))))))) {
+          this.stamp();
+        }
         this.a = G.Item_list.item((N(G.Use_Item_ID) + N(7)));
         if (B((B(equals(G.Scoping, "0")) && B((B(equals(G.Item_list.item((N(G.Use_Item_ID) + N(6))), "1")) && B((compare(this.a, "2") < 0))))))) {
           this.a = N(this.a) + N(25);
@@ -1019,15 +1626,19 @@ export class Pen_All_Draw extends Pen_All_Combat {
               }
             }
             this.moveSteps((N(this.a) * N(G.Zoom_temp)));
-            this.switchCostume("Side lock on");
+            this.switchCostume(this.Costume_cache___Side_lock_on);
             this.size = N(100);
-            this.stamp();
+            if (B((B((!B(equals(this.costumeNumberName("name"), "Pen")))) && B((B((compare(mathop("abs", this.x), 480) < 0)) && B((compare(mathop("abs", this.y), 360) < 0))))))) {
+              this.stamp();
+            }
             yield* this.Pen_mode();
             this.turnRight(180);
             this.moveSteps((N((N(this.a) * N(2))) * N(G.Zoom_temp)));
-            this.switchCostume("Side lock on");
+            this.switchCostume(this.Costume_cache___Side_lock_on);
             this.size = N(100);
-            this.stamp();
+            if (B((B((!B(equals(this.costumeNumberName("name"), "Pen")))) && B((B((compare(mathop("abs", this.x), 480) < 0)) && B((compare(mathop("abs", this.y), 360) < 0))))))) {
+              this.stamp();
+            }
           }
         }
       }
@@ -1265,7 +1876,9 @@ export class Pen_All_Draw extends Pen_All_Combat {
           this.pointInDirection(90);
           this.size = N(100);
           this.switchCostume("Kill effect");
-          this.stamp();
+          if (B((B((!B(equals(this.costumeNumberName("name"), "Pen")))) && B((B((compare(mathop("abs", this.x), 480) < 0)) && B((compare(mathop("abs", this.y), 360) < 0))))))) {
+            this.stamp();
+          }
           if (B(equals(this.Temp1_2.item(2), "Kill message"))) {
             this.b = "0";
             this.c = "0";
@@ -1396,11 +2009,19 @@ export class Pen_All_Draw extends Pen_All_Combat {
 
   // procedure: "Stamp %s %s %s %s"
   *Stamp(X: any, Y: any, size: any, costume: any): ScriptGen {
-    // Pen_mode → 移動 → Set_size → スタンプ → Pen_mode の定型。
-      yield* this.Pen_mode();
+      if (B((!B(equals(this.costumeNumberName("name"), "Pen"))))) {
+        yield* this.Pen_mode();
+      }
       this.gotoXY(X, Y);
-      yield* this.Set_size(size, costume);
-      this.stamp();
+      if (B((compare(size, 100) < 0))) {
+        yield* this.Set_size(size, costume);
+      } else {
+        this.size = N(size);
+        this.switchCostume(costume);
+      }
+      if (B((B((!B(equals(this.costumeNumberName("name"), "Pen")))) && B((B((compare(mathop("abs", this.x), 480) < 0)) && B((compare(mathop("abs", this.y), 360) < 0))))))) {
+        this.stamp();
+      }
       yield* this.Pen_mode();
   }
 
@@ -1527,13 +2148,16 @@ export class Pen_All_Draw extends Pen_All_Combat {
       this.pointInDirection(90);
       this.switchCostume((S("@") + S(G.Skill_2.item((N(G.Skill) + N(1))))));
       this.size = N(85);
-      this.stamp();
+      if (B((B((!B(equals(this.costumeNumberName("name"), "Pen")))) && B((B((compare(mathop("abs", this.x), 480) < 0)) && B((compare(mathop("abs", this.y), 360) < 0))))))) {
+        this.stamp();
+      }
       yield* this.Pen_mode();
       this.changeYBy(-20);
       this.a = G.Skill_2.item((N(G.Skill) + N(3)));
       if (B((compare("1", this.a) < 0))) {
         this.changeXBy((N((N(this.a) - N(1))) * N(-6)));
         this.b = "0";
+        this.setPenSize(10);
         const pips = Math.max(0, Math.floor(N(this.a)));
         for (let r = 0; r < pips; r++) {
           this.b = N(this.b) + N(1);
@@ -1542,7 +2166,6 @@ export class Pen_All_Draw extends Pen_All_Combat {
           } else {
             this.setPenColor("#004e4e");
           }
-          this.setPenSize(10);
           this.penDown();
           this.penUp();
           this.changeXBy(12);
@@ -1577,7 +2200,7 @@ export class Pen_All_Draw extends Pen_All_Combat {
       }
       this.a = mathop("floor", (N(G.Skill_point) / N(G.Max_skill_point)));
       if (B((compare(G.Menu.item(39), this.a) < 0))) {
-        this.rt.soundPlay("e3f0b80290225024e439f82d7fe85d8d.wav");
+        this.rt.soundPlay("08f870c107b7d9e6d4d128760790c5cd.wav");
       }
       G.Menu.replace(39, this.a);
       this.setPenColor("#7664ff");
@@ -2003,10 +2626,11 @@ export class Pen_All_Draw extends Pen_All_Combat {
           } else {
             // 発射カウントダウン: item10 が下限を割ったら撃つ
             const savedCd = T.item(10);
+            this.a = T.item(10);
             T.replace(10, (N(T.item(10)) - N(G.FPS_temp)));
             if (B(equals(T.item(11), "Cannon"))) {
               if (B(compare(T.item(10), "-60") < 0)) {
-                this.rt.soundPlay("1a0664981cae1abcf8aa27d85bd7c19e.wav");
+                this.rt.soundPlay("cb2303c485b0e35bee97117839f54038.wav");
                 G.Bullet_and_effect.add(T.item(4));
                 G.Bullet_and_effect.add("迫撃砲弾");
                 G.Bullet_and_effect.add(T.item(1));
@@ -2032,7 +2656,7 @@ export class Pen_All_Draw extends Pen_All_Combat {
                 const gy = (N((N(T.item(13)) + N((N(mathop("cos", ang)) * N(spread))))) - N(T.item(2)));
                 ang = (N(mathop("sqrt", (N((N(fx) * N(fx))) + N((N(gy) * N(gy)))))) / N(20));
                 if (B(compare("0", (N(phaseA) + N(phaseB))) < 0)) {
-                  this.rt.soundPlay("bf6911c79a4d6788bdde9cceee2c821b.wav");
+                  this.rt.soundPlay("d781211549b5e4f1c52329f0137d5094.wav");
                   G.Bullet_and_effect.add(T.item(4));
                   G.Bullet_and_effect.add("ミサイル");
                   G.Bullet_and_effect.add((N((N(T.item(1)) + N((N(mathop("sin", T.item(3))) * N(15))))) + N((N(mathop("sin", (N(T.item(3)) + N(90)))) * N((N(23) - N((N(phaseB) * N(46)))))))));
@@ -2385,7 +3009,7 @@ export class Pen_All_Draw extends Pen_All_Combat {
         G.Menu.replace(57, (N(G.Menu.item(57)) + N((N(10) * N(G.FPS_temp)))));
         G.Menu.replace(59, (N(G.Menu.item(59)) + N((N(30) * N(G.FPS_temp)))));
         if (B((B((compare(mod(G.Menu.item(59), 180), "90") < 0)) && B((compare("90", mod((N(G.Menu.item(59)) - N((N(30) * N(G.FPS_temp)))), 180)) < 0))))) {
-          this.rt.soundPlay("19389bc0a610c3bca91a7128d96c4c63.wav");
+          this.rt.soundPlay("7ab638fa69c195bb946651c3c005f6e9.wav");
         }
         if (B((!B(equals(G.Menu.item(56), "OK"))))) {
           G.Menu.replace(56, (N(G.Menu.item(56)) - N(G.FPS_temp)));
@@ -2402,7 +3026,7 @@ export class Pen_All_Draw extends Pen_All_Combat {
         }
         // ヘリが発進位置から 900 進んだら帰還完了として Respawn
         if (B((compare("900", (N(G.Menu.item(57)) - N(G.Menu.item(60)))) < 0))) {
-          this.rt.soundPlay("7edfcb8723fa4a5c7fa75b34b019756c.wav");
+          this.rt.soundPlay("2d5191d05c09d1e96a43283d3c3b4915.wav");
           yield* this.Respawn();
           G.Menu.replace(56, "0");
           yield* this.Add_combat_data("Back", "", "");
@@ -2471,6 +3095,7 @@ export class Pen_All_Draw extends Pen_All_Combat {
         this.setEffect("BRIGHTNESS", 0);
         this.a = "0";
         this.gotoXY(-30, 160);
+        this.setPenSize(20);
         for (let i = 0; i < 2; i++) {
           if (B(equals(G.TEAMMODE_2.item(6), (N(this.a) + N(1))))) {
             this.setPenColor("#ff0000");
@@ -2486,7 +3111,6 @@ export class Pen_All_Draw extends Pen_All_Combat {
               this.setPenColor("#820000");
             }
           }
-          this.setPenSize(20);
           this.setPenParam(S("color"), G.Team_color_2.item(G.TEAMMODE_2.item((N(this.a) + N(8)))));
           this.penDown();
           this.changeXBy(100);
@@ -2552,6 +3176,394 @@ export class Pen_All_Draw extends Pen_All_Combat {
           yield* this.Draw_text(G.TEAMMODE_2.item(7), "100", "C", "0");
         }
         this.setEffect("BRIGHTNESS", 0);
+      }
+  }
+
+  // procedure: "Draw item box %s"
+  // 17.1 新設: アイテムスロット枠＋アイコンの共通描画（旧 slotFrame 相当）。
+  *Draw_item_box(Item: any): ScriptGen {
+      this.setPenSize(5);
+      this.setPenParam(S("transparency"), 100);
+      this.changeYBy(12.5);
+      this.penDown();
+      this.setPenParam(S("transparency"), 50);
+      this.changeXBy(35);
+      this.changeYBy(-35);
+      this.changeXBy(-35);
+      this.changeYBy(35);
+      this.penUp();
+      this.changeYBy(-30);
+      this.changeXBy(5);
+      this.setPenColor("#29ff00");
+      this.setPenSize(6);
+      this.penDown();
+      const _cnt273 = Math.max(0, Math.floor(N(5)));
+      for (let _rep273 = 0; _rep273 < _cnt273; _rep273++) {
+        this.changeXBy(25);
+        this.changeXBy(-25);
+        this.changeYBy(5);
+        if (!this.rt.warpActive) yield;
+      }
+      this.changeXBy(25);
+      this.changeYBy(-25);
+      this.penUp();
+      this.changeXBy(-12.5);
+      this.changeYBy(11.5);
+      yield* this.Stamp(this.x, this.y, "77", (S("@") + S(Item)));
+      this.changeYBy(1);
+  }
+
+  // procedure: "Build costume cache"
+  // 17.1 新設 (warp): コスチューム名→番号のキャッシュを構築する。
+  *Build_costume_cache(): ScriptGen {
+    this.rt.pushWarp();
+    try {
+        this.Costume_cache___previous_costume = this.costumeNumberName("number");
+        this.Costume_cache____Money_star = ":Money star";
+        this.switchCostume(this.Costume_cache____Money_star);
+        if (B(equals(this.costumeNumberName("name"), this.Costume_cache____Money_star))) {
+          this.Costume_cache____Money_star = this.costumeNumberName("number");
+        }
+        this.Costume_cache___Bush = "Bush";
+        this.switchCostume(this.Costume_cache___Bush);
+        if (B(equals(this.costumeNumberName("name"), this.Costume_cache___Bush))) {
+          this.Costume_cache___Bush = this.costumeNumberName("number");
+        }
+        this.Costume_cache___Center_lock_on = "Center lock on";
+        this.switchCostume(this.Costume_cache___Center_lock_on);
+        if (B(equals(this.costumeNumberName("name"), this.Costume_cache___Center_lock_on))) {
+          this.Costume_cache___Center_lock_on = this.costumeNumberName("number");
+        }
+        this.Costume_cache___Center_lock_on0 = "Center lock on0";
+        this.switchCostume(this.Costume_cache___Center_lock_on0);
+        if (B(equals(this.costumeNumberName("name"), this.Costume_cache___Center_lock_on0))) {
+          this.Costume_cache___Center_lock_on0 = this.costumeNumberName("number");
+        }
+        this.Costume_cache___Center_lock_on1 = "Center lock on1";
+        this.switchCostume(this.Costume_cache___Center_lock_on1);
+        if (B(equals(this.costumeNumberName("name"), this.Costume_cache___Center_lock_on1))) {
+          this.Costume_cache___Center_lock_on1 = this.costumeNumberName("number");
+        }
+        this.Costume_cache___Center_lock_on2 = "Center lock on2";
+        this.switchCostume(this.Costume_cache___Center_lock_on2);
+        if (B(equals(this.costumeNumberName("name"), this.Costume_cache___Center_lock_on2))) {
+          this.Costume_cache___Center_lock_on2 = this.costumeNumberName("number");
+        }
+        this.Costume_cache___Center_lock_on3 = "Center lock on3";
+        this.switchCostume(this.Costume_cache___Center_lock_on3);
+        if (B(equals(this.costumeNumberName("name"), this.Costume_cache___Center_lock_on3))) {
+          this.Costume_cache___Center_lock_on3 = this.costumeNumberName("number");
+        }
+        this.Costume_cache___Door = "Door";
+        this.switchCostume(this.Costume_cache___Door);
+        if (B(equals(this.costumeNumberName("name"), this.Costume_cache___Door))) {
+          this.Costume_cache___Door = this.costumeNumberName("number");
+        }
+        this.Costume_cache___Grid_wall = "Grid wall";
+        this.switchCostume(this.Costume_cache___Grid_wall);
+        if (B(equals(this.costumeNumberName("name"), this.Costume_cache___Grid_wall))) {
+          this.Costume_cache___Grid_wall = this.costumeNumberName("number");
+        }
+        this.Costume_cache___Guy = "Guy";
+        this.switchCostume(this.Costume_cache___Guy);
+        if (B(equals(this.costumeNumberName("name"), this.Costume_cache___Guy))) {
+          this.Costume_cache___Guy = this.costumeNumberName("number");
+        }
+        this.Costume_cache___Mud = "Mud";
+        this.switchCostume(this.Costume_cache___Mud);
+        if (B(equals(this.costumeNumberName("name"), this.Costume_cache___Mud))) {
+          this.Costume_cache___Mud = this.costumeNumberName("number");
+        }
+        this.Costume_cache___Pen = "Pen";
+        this.switchCostume(this.Costume_cache___Pen);
+        if (B(equals(this.costumeNumberName("name"), this.Costume_cache___Pen))) {
+          this.Costume_cache___Pen = this.costumeNumberName("number");
+        }
+        this.Costume_cache___Side_lock_on = "Side lock on";
+        this.switchCostume(this.Costume_cache___Side_lock_on);
+        if (B(equals(this.costumeNumberName("name"), this.Costume_cache___Side_lock_on))) {
+          this.Costume_cache___Side_lock_on = this.costumeNumberName("number");
+        }
+        this.Costume_cache___Small = "Small";
+        this.switchCostume(this.Costume_cache___Small);
+        if (B(equals(this.costumeNumberName("name"), this.Costume_cache___Small))) {
+          this.Costume_cache___Small = this.costumeNumberName("number");
+        }
+        this.Costume_cache___Spike_wall = "Spike wall";
+        this.switchCostume(this.Costume_cache___Spike_wall);
+        if (B(equals(this.costumeNumberName("name"), this.Costume_cache___Spike_wall))) {
+          this.Costume_cache___Spike_wall = this.costumeNumberName("number");
+        }
+        this.Costume_cache___Wall = "Wall";
+        this.switchCostume(this.Costume_cache___Wall);
+        if (B(equals(this.costumeNumberName("name"), this.Costume_cache___Wall))) {
+          this.Costume_cache___Wall = this.costumeNumberName("number");
+        }
+        this.switchCostume(this.Costume_cache___previous_costume);
+    } finally {
+      this.rt.popWarp();
+    }
+  }
+
+  // procedure: "Draw text image %s %s %s %s %s %s %s %s %s %s"
+  // 17.1 新設: 事前描画済み UI ラベル画像でテキストを描く。
+  *Draw_text_image(text: any, size: any, position: any, X: any, image_costume: any, image_shift: any, text_advance: any, last_glyph: any, last_width: any, text_length: any): ScriptGen {
+      this.Text_cache___scale = (N(size) / N(100));
+      this.rotationStyle = "don't rotate";
+      if (B((B(equals(position, "R")) || B(equals(position, "C"))))) {
+        this.setX(-220);
+        this.Font_size___Draw.replace(88, "0");
+        yield* this.Pen_mode();
+        const _cnt276 = Math.max(0, Math.floor(N(S(text).length)));
+        for (let _rep276 = 0; _rep276 < _cnt276; _rep276++) {
+          this.Font_size___Draw.replace(88, (N(this.Font_size___Draw.item(88)) + N(1)));
+          this.Text_cache___character = letterOf(text, this.Font_size___Draw.item(88));
+          if (B(equals(this.Text_cache___character, "`"))) {
+            yield* this.Pen_mode();
+            this.setX(X);
+            this.changeYBy((N(size) * N(-0.28)));
+          } else {
+            if (B(equals(this.Text_cache___character, " "))) {
+              yield* this.Pen_mode();
+              this.changeXBy((N(size) * N(0.08)));
+            } else {
+              this.switchCostume((S("Font ") + S(this.Text_cache___character)));
+              this.Font_size___Draw.replace(89, this.costumeNumberName("number"));
+              yield* this.Pen_mode();
+              this.Text_cache___glyph_width = (N(this.Text_cache___scale) * N(this.Font_size___Draw.item(this.Font_size___Draw.item(89))));
+              this.changeXBy(this.Text_cache___glyph_width);
+              yield* this.Pen_mode();
+              this.changeXBy((N(this.Text_cache___glyph_width) + N((N(size) * N(0.02)))));
+            }
+          }
+          if (!this.rt.warpActive) yield;
+        }
+      }
+      yield* this.Pen_mode();
+      if (B(equals(position, "R"))) {
+        this.setX((N(X) - N((N(this.x) + N(220)))));
+      }
+      if (B(equals(position, "C"))) {
+        this.setX((N(X) - N((N((N(this.x) + N(220))) / N(2)))));
+      }
+      this.Font_size___Draw.replace(88, "0");
+      if (B((B((B((compare(this.x, -215) > 0)) && B((compare((N(this.x) + N(text_advance)), 220) < 0)))) && B((compare(mathop("abs", this.y), 125) < 0))))) {
+        this.changeXBy(image_shift);
+        this.switchCostume(image_costume);
+        this.size = N(size);
+        if (B((B((!B(equals(this.costumeNumberName("name"), "Pen")))) && B((B((compare(mathop("abs", this.x), 360) < 0)) && B((compare(mathop("abs", this.y), 280) < 0))))))) {
+          this.stamp();
+        }
+        yield* this.Pen_mode();
+        this.changeXBy((N(text_advance) - N(image_shift)));
+        this.Font_size___Draw.replace(88, text_length);
+        this.Font_size___Draw.replace(89, last_glyph);
+        this.Text_cache___character = letterOf(text, text_length);
+        this.Text_cache___glyph_width = last_width;
+      } else {
+        const _cnt277 = Math.max(0, Math.floor(N(S(text).length)));
+        for (let _rep277 = 0; _rep277 < _cnt277; _rep277++) {
+          this.Font_size___Draw.replace(88, (N(this.Font_size___Draw.item(88)) + N(1)));
+          this.Text_cache___character = letterOf(text, this.Font_size___Draw.item(88));
+          if (B(equals(this.Text_cache___character, "`"))) {
+            yield* this.Pen_mode();
+            this.setX(X);
+            this.changeYBy((N(size) * N(-0.28)));
+          } else {
+            if (B(equals(this.Text_cache___character, " "))) {
+              yield* this.Pen_mode();
+              this.changeXBy((N(size) * N(0.08)));
+            } else {
+              this.switchCostume((S("Font ") + S(this.Text_cache___character)));
+              this.Font_size___Draw.replace(89, this.costumeNumberName("number"));
+              yield* this.Pen_mode();
+              this.Text_cache___glyph_width = (N(this.Text_cache___scale) * N(this.Font_size___Draw.item(this.Font_size___Draw.item(89))));
+              this.changeXBy(this.Text_cache___glyph_width);
+              this.switchCostume(this.Font_size___Draw.item(89));
+              this.size = N(size);
+              if (B((B((!B(equals(this.costumeNumberName("name"), "Pen")))) && B((B((compare(mathop("abs", this.x), 360) < 0)) && B((compare(mathop("abs", this.y), 280) < 0))))))) {
+                this.stamp();
+              }
+              yield* this.Pen_mode();
+              this.changeXBy((N(this.Text_cache___glyph_width) + N((N(size) * N(0.02)))));
+            }
+          }
+          if (!this.rt.warpActive) yield;
+        }
+      }
+      this.rotationStyle = "all around";
+      this.setX(X);
+      yield* this.Pen_mode();
+  }
+
+  // procedure: "mod wall effect"
+  // 17.1 新設: 旧 Hit wall 前半の壁走査（mod wall ゲート/キャッシュ付き）。
+  *mod_wall_effect(): ScriptGen {
+      if (B((B((compare(this.c, this.mod_wall_c_min) > 0)) && B((compare(this.c, this.mod_wall_c_max) < 0))))) {
+        this.IDX = (N((N(this.c) * N(50))) - N(G.X));
+        this.IDY = (N((N(G.Wall___object.item((N(this.a) + N(4)))) * N(50))) - N(G.Y));
+        if (B((B((B((compare(mathop("abs", this.IDX), "150") < 0)) && B((compare(mathop("abs", this.IDY), "150") < 0)))) || B(S(this.mod_wall_gate_types).toLowerCase().includes(S(this.b).toLowerCase()))))) {
+          if (B(S("01 04 05 06 08 09 10 11 12 13 16 17 18 20 21 22 24 26 28").toLowerCase().includes(S(this.b).toLowerCase()))) {
+            this.d = G.Wall___object.item((N(this.a) + N(1)));
+            if (B(S("01 06 20 21 22 24 28").toLowerCase().includes(S(this.b).toLowerCase()))) {
+              if (B((compare(this.Laser_sight.length, 0) > 0))) {
+                if (B(this.Laser_sight.contains(this.d))) {
+                  this.c = this.Laser_sight.itemNum(this.d);
+                  const _cnt278 = Math.max(0, Math.floor(N((N((N(this.Laser_sight.length) - N(this.c))) + N(1)))));
+                  for (let _rep278 = 0; _rep278 < _cnt278; _rep278++) {
+                    this.Laser_sight.delete(this.c);
+                    if (!this.rt.warpActive) yield;
+                  }
+                }
+              }
+            }
+            if (B((B((compare(mathop("abs", this.IDX), "100") < 0)) && B((compare(mathop("abs", this.IDY), "100") < 0))))) {
+              this.Wall_position.add(this.d);
+            }
+          }
+          if (B(equals(this.b, "28"))) {
+            this.f = (N(this.Gem_wall.itemNum(G.Wall___object.item((N(this.a) + N(1))))) + N(1));
+            if (B((compare(0, G.Wall___object.item((N(this.a) + N(6)))) < 0))) {
+              G.Wall___object.replace((N(this.a) + N(7)), "0");
+              this.Gem_wall.replace(this.f, "0");
+            } else {
+              if (B((compare("0", this.Gem_wall.item(this.f)) < 0))) {
+                this.rt.soundPlay("973391be977e36a49510ff084d6be8d4.wav");
+                G.Wall___object.replace((N(this.a) + N(7)), (N(G.Wall___object.item((N(this.a) + N(7)))) + N(this.Gem_wall.item(this.f))));
+                G.Wall___object.replace((N(this.a) + N(5)), "0");
+                this.Gem_wall.replace(this.f, "0");
+                if (B((compare(G.TEAMMODE_2.item(24), G.Wall___object.item((N(this.a) + N(7)))) < 0))) {
+                  yield* this.Shot_roll();
+                  G.My_shot.add((S((N(this.Gimmick_wall.itemNum(G.Wall___object.item((N(this.a) + N(1))))) + N(800))) + S((S(G.Shot) + S("00")))));
+                }
+              }
+            }
+            if (B((B((compare(mathop("abs", this.IDX), "500") < 0)) && B((compare(mathop("abs", this.IDY), "500") < 0))))) {
+              if (B((B((B(equals(letterOf(G.Team_ID, 1), "1")) && B((compare("3200", G.X) < 0)))) || B((B(equals(letterOf(G.Team_ID, 1), "2")) && B((compare(G.X, "3200") < 0))))))) {
+                yield* this.Put_buff("負のジェムエネルギー", "5");
+              }
+              G.Wall___object.replace((N(this.a) + N(5)), (N(G.Wall___object.item((N(this.a) + N(5)))) + N(G.FPS_temp)));
+              if (B((compare("150", G.Wall___object.item((N(this.a) + N(5)))) < 0))) {
+                G.Wall___object.replace((N(this.a) + N(7)), "0");
+              }
+            }
+          }
+          if (B((B((compare(mathop("abs", this.IDX), "150") < 0)) && B((compare(mathop("abs", this.IDY), "150") < 0))))) {
+            if (B(equals(this.b, "03"))) {
+              this.d = (N(26) + N((N(equals(G.Character_name, "Military Pico")) * N(75))));
+              if (B((B((compare(mathop("abs", this.IDX), this.d) < 0)) && B((compare(mathop("abs", this.IDY), this.d) < 0))))) {
+                G.Bush = "1";
+                G.Hiding = "1";
+              }
+            }
+            if (B(equals(this.b, "06"))) {
+              if (B((B((B((compare(mathop("abs", this.IDX), "60") < 0)) && B((compare(mathop("abs", this.IDY), "25") < 0)))) || B((B((compare(mathop("abs", this.IDX), "25") < 0)) && B((compare(mathop("abs", this.IDY), "60") < 0))))))) {
+                G.Health = N(G.Health) + N((N(-1) * N(G.FPS_temp)));
+                if (B((compare(G.Health, "1") < 0))) {
+                  G.Health = "1";
+                }
+                this.rt.soundPlay("c88062c14a33b3862fd63e922f22f8ab.wav");
+                G.Menu.replace(6, "1");
+                G.Menu.replace(7, "100");
+                G.Menu.replace(8, "1");
+              }
+            }
+            if (B(equals(this.b, "19"))) {
+              if (B((B((compare(mathop("abs", this.IDX), "25") < 0)) && B((compare(mathop("abs", this.IDY), "25") < 0))))) {
+                this.rt.soundPlay("03fdd47e033ee79e7873032d7ed1442a.wav");
+                G.Speed_x = N(G.Speed_x) + N((N(mathop("sin", G.Wall___object.item((N(this.a) + N(5))))) * N((N(10) * N(G.FPS_temp)))));
+                G.Speed_y = N(G.Speed_y) + N((N(mathop("cos", G.Wall___object.item((N(this.a) + N(5))))) * N((N(10) * N(G.FPS_temp)))));
+              }
+            }
+            if (B(equals(this.b, "27"))) {
+              if (B((B((compare(mathop("abs", this.IDX), "26") < 0)) && B((compare(mathop("abs", this.IDY), "26") < 0))))) {
+                this.Mud = "1";
+              }
+            }
+          }
+          if (B(equals(this.b, "23"))) {
+            if (B((B((compare(mathop("abs", this.IDX), "25") < 0)) && B((compare(mathop("abs", this.IDY), "25") < 0))))) {
+              if (B((compare(G.Wall___object.item((N(this.a) + N(6))), "0") < 0))) {
+                if (B(equals(G.Special_weapon, "0"))) {
+                  G.Wall___object.replace((N(this.a) + N(5)), (N(G.Wall___object.item((N(this.a) + N(5)))) + N((N(15) * N(G.FPS_temp)))));
+                  if (B((compare("2250", G.Wall___object.item((N(this.a) + N(5)))) < 0))) {
+                    this.rt.soundPlay("2d5191d05c09d1e96a43283d3c3b4915.wav");
+                    yield* this.Put_buff("平和", "60");
+                    this.d = G.Wall___object.item((N(this.a) + N(7)));
+                    G.X = (N((N((S(letterOf(this.d, 1)) + S((S(letterOf(this.d, 2)) + S(letterOf(this.d, 3)))))) - N(500))) * N(50));
+                    G.Y = (N((N((S(letterOf(this.d, 4)) + S((S(letterOf(this.d, 5)) + S(letterOf(this.d, 6)))))) - N(500))) * N(50));
+                    G.Wall___object.replace((N(this.a) + N(5)), "0");
+                    G.Wall___object.replace((N(this.a) + N(6)), "300");
+                    G.Wall___object.replace((N(G.Wall___object.itemNum((S((N((S(letterOf(this.d, 1)) + S((S(letterOf(this.d, 2)) + S(letterOf(this.d, 3)))))) - N(500))) + S((S("/") + S((N((S(letterOf(this.d, 4)) + S((S(letterOf(this.d, 5)) + S(letterOf(this.d, 6)))))) - N(500)))))))) + N(5)), "300");
+                  }
+                }
+              }
+            } else {
+              G.Wall___object.replace((N(this.a) + N(5)), "0");
+            }
+          }
+          if (B(equals(this.b, "04"))) {
+            if (B((B((compare(mathop("abs", this.IDX), "75") < 0)) && B((compare(mathop("abs", this.IDY), "75") < 0))))) {
+              yield* this.CSM_menu("2", "160", "M", "5");
+            } else {
+              yield* this.CSM_menu("2", "520", "M", "5");
+            }
+          }
+          if (B(equals(this.b, "05"))) {
+            if (B((B((compare(mathop("abs", this.IDX), "25") < 0)) && B((compare(mathop("abs", this.IDY), "75") < 0))))) {
+              yield* this.CSM_menu("95", "160", "M", "4");
+            } else {
+              yield* this.CSM_menu("95", "520", "M", "4");
+            }
+          }
+          if (B(equals(this.b, "11"))) {
+            if (B((B((compare(mathop("abs", this.IDX), "75") < 0)) && B((compare(mathop("abs", this.IDY), "75") < 0))))) {
+              if (B(equals(G.Menu.item(19), "0"))) {
+                this.d = G.Got_weapon.length;
+                this.f = "0";
+                const _cnt279 = Math.max(0, Math.floor(N(G.Got_weapon.length)));
+                for (let _rep279 = 0; _rep279 < _cnt279; _rep279++) {
+                  this.e = (N(S(G.Item_list.item((N(G.Weapon.item(G.Weapon_name.itemNum(G.Got_weapon.item(this.d)))) + N(1)))).toLowerCase().includes(S("サブ").toLowerCase())) + N(0));
+                  if (B(equals(this.e, "1"))) {
+                    G.Got_weapon.insert(G.Got_weapon.item(this.d), (N((N(G.Got_weapon.length) - N(this.f))) + N(1)));
+                    G.Got_weapon.delete(this.d);
+                    this.f = N(this.f) + N(1);
+                  }
+                  this.d = N(this.d) + N(-1);
+                  if (!this.rt.warpActive) yield;
+                }
+                G.Menu.replace(25, (N(G.Got_weapon.length) - N(this.f)));
+                G.Menu.replace(26, "0");
+                G.Menu.replace(27, "0");
+                G.Menu.replace(19, "5");
+              }
+            } else {
+              if (B(equals(G.Menu.item(19), "5"))) {
+                G.Menu.replace(19, "0");
+              }
+            }
+          }
+          if (B((B(equals(this.b, "15")) && B((!B((compare("0", G.Wall___object.item((N(this.a) + N(6)))) < 0))))))) {
+            if (B((B((compare(mathop("abs", this.IDX), "25") < 0)) && B((compare(mathop("abs", this.IDY), "25") < 0))))) {
+              G.Skill_point = G.Max_skill_point;
+              G.Wall___object.replace((N(this.a) + N(6)), "300");
+            }
+          }
+          if (B(equals(this.b, "16"))) {
+            if (B((B((compare(mathop("abs", this.IDX), "75") < 0)) && B((compare(mathop("abs", this.IDY), "75") < 0))))) {
+              yield* this.CSM_menu("86", "160", "M", "4");
+            } else {
+              yield* this.CSM_menu("86", "520", "M", "4");
+            }
+          }
+          if (B(equals(this.b, "17"))) {
+            if (B((B((compare(mathop("abs", this.IDX), "75") < 0)) && B((compare(mathop("abs", this.IDY), "25") < 0))))) {
+              yield* this.CSM_menu("94", "160", "M", "4");
+            } else {
+              yield* this.CSM_menu("94", "520", "M", "4");
+            }
+          }
+        }
       }
   }
 

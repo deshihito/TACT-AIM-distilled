@@ -21,10 +21,7 @@ export class Pen_All_Combat extends Pen_All_World {
             yield* this.Sound(G.Item_list.item(N(G.Item_list.itemNum(G.Inventory_2.item(N(number) + 1))) + 9));
             this.c = "1";
           }
-          // 連番は 00..99 で循環し、常に2桁
-          G.Shot = N(G.Shot) + 1;
-          if (B(compare("99", G.Shot) < 0)) G.Shot = "0";
-          if (B(equals(S(G.Shot).length, "1"))) G.Shot = S("0") + S(G.Shot);
+          yield* this.Shot_roll();
           if (B(compare(number, "800") < 0)) {
             // チャージ: 蓄積が2以上なら floor(蓄積)-1 を消費して確定する
             if (B(equals(G.Charge, "00"))) {
@@ -83,13 +80,15 @@ export class Pen_All_Combat extends Pen_All_World {
           this.IDX = (N((N(T.item(3)) - N(G.All_camera_x))) * N(G.Zoom_temp));
           this.IDY = (N((N(T.item(4)) - N(G.All_camera_y))) * N(G.Zoom_temp));
           this.pointInDirection(T.item(5));
-          if (B(equals(T.item(2), "Money")) && B(equals(this.rt.current("MONTH"), "12"))) {
-            this.switchCostume(":Money star");
-          } else {
-            this.switchCostume((S(":") + S(T.item(2))));
-          }
-          if (B(!B(equals(this.costumeNumberName("name"), "Pen")))) {
-            yield* this.Stamp(this.IDX, this.IDY, size, this.costumeNumberName("name"));
+          if (B((B((compare(mathop("abs", this.IDX), 2800) < 0)) && B((compare(mathop("abs", this.IDY), 2000) < 0))))) {
+            if (B(equals(T.item(2), "Money")) && B(equals(this.rt.current("MONTH"), "12"))) {
+              this.switchCostume(this.Costume_cache____Money_star);
+            } else {
+              this.switchCostume((S(":") + S(T.item(2))));
+            }
+            if (B(!B(equals(this.costumeNumberName("name"), "Pen")))) {
+              yield* this.Stamp(this.IDX, this.IDY, size, this.costumeNumberName("name"));
+            }
           }
           this.First_number = "-";
           this.First_type = "0";
@@ -186,7 +185,7 @@ export class Pen_All_Combat extends Pen_All_World {
             }
             if (B(compare("0", G.Shield) < 0) && B(compare("0", this.a) < 0)) {
               // シールドが全量吸収する（体力は減らない）
-              this.rt.soundPlay("635ae409e71a531266fe63acc4b4629f.wav");
+              this.rt.soundPlay("14bbad0f0930073ea4d56b7fc29314d9.wav");
               G.Menu.replace(98, "0");
               G.Shield = N(G.Shield) + N((N(0) - N(this.a)));
               if (B(compare(G.Shield, "0") < 0)) {
@@ -196,7 +195,7 @@ export class Pen_All_Combat extends Pen_All_World {
               G.Health = N(G.Health) + N((N(0) - N(this.Bullet_damage)));
               G.Health = N(G.Health) + N((N(0) - N(this.Bomb_damage)));
               if (B(compare("0", this.a) < 0)) {
-                this.rt.soundPlay("f9d7c0281414d973eb610d451b5f0057.wav");
+                this.rt.soundPlay("c88062c14a33b3862fd63e922f22f8ab.wav");
                 G.Bush_buff = N(G.Bush_buff) + N((N(this.a) * N(-5)));
                 if (B(compare(G.Health, "0") < 0)) {
                   G.Health = "0";
@@ -209,7 +208,7 @@ export class Pen_All_Combat extends Pen_All_World {
                 }
               } else {
                 // 回復側: Max_health で頭打ち
-                this.rt.soundPlay("ded43f9689c20dc131459c3d712b8b32.wav");
+                this.rt.soundPlay("6d4c56c575b5ea49a97b20ddde0bdc2e.wav");
                 if (B(compare(G.Max_health, G.Health) < 0)) {
                   G.Health = G.Max_health;
                 }
@@ -232,7 +231,7 @@ export class Pen_All_Combat extends Pen_All_World {
             if (B(compare(G.Health, "1") < 0)) {
               if (B(compare(G.Menu.item(15), "100") < 0)) {
                 // 死亡: 撃破記録・戦績・（SURVIVAL なら）武器ドロップ抽選
-                this.rt.soundPlay("27a4ce867c2ed8d17aa61411838bd238.wav");
+                this.rt.soundPlay("e1c0b19f4acf9b5e8912d7c550325f4b.wav");
                 G.My_hit.add((S(this.Hit_ID) + S((S((N(Math.round(N(this.a))) + N(300))) + S("00")))));
                 G.Menu.replace(15, "150");
                 G.Menu.replace(16, this.Hit_ID);
@@ -346,10 +345,12 @@ export class Pen_All_Combat extends Pen_All_World {
           this.gotoXY((N((N(this.Dummy_X) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(this.Dummy_Y) - N(G.All_camera_y))) * N(G.Zoom_temp)));
         }
         G.Menu.replace(1, (N(G.Menu.item(1)) - N(G.FPS_temp)));
-        this.switchCostume("Guy");
+        this.switchCostume(this.Costume_cache___Guy);
         this.size = N(size);
         this.pointInDirection(90);
-        this.stamp();
+        if (B((B((!B(equals(this.costumeNumberName("name"), "Pen")))) && B((B((compare(mathop("abs", this.x), 400) < 0)) && B((compare(mathop("abs", this.y), 320) < 0))))))) {
+          this.stamp();
+        }
         yield* this.Stamp((N((N(-650) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(400) - N(G.All_camera_y))) * N(G.Zoom_temp)), size, (S("Schedule") + S(this.a)));
         yield* this.Stamp((N((N(-755) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(480) - N(G.All_camera_y))) * N(G.Zoom_temp)), size, "Display buff");
         // バフ表示の対応表: [Buff_effect の番号， 表示変換（2/4 は −1、3/4 は符号反転）]
@@ -1326,6 +1327,18 @@ export class Pen_All_Combat extends Pen_All_World {
         this.IF_T_F = B(equals(this.IF_T_F, "T")) ? "F" : "T";
         return;
       }
+      if (B(equals(v_name, "Draw circle"))) {
+        yield* this.Set_bullet_val("3");
+        if (B(equals(this.IF_ACT, "1"))) {
+          this.gotoXY(this.IDX, this.IDY);
+          this.setPenColor(this.Temp2_2.item(1));
+          this.setPenSize((N((N(this.Temp2_2.item(2)) * N(2))) * N(G.Zoom_temp)));
+          this.setPenParam(S("transparency"), this.Temp2_2.item(3));
+          this.penDown();
+          this.penUp();
+        }
+        return;
+      }
       if (B(equals(v_name, "Draw bullet"))) {
         // 16.9 で新設された命令: IDX/IDY から色 V[1]（"-" は #ff6b00）・
         // 太さ V[3]×Zoom_temp で、長さ V[2] だけ後方（-Zoom）へ線を引く
@@ -1893,13 +1906,13 @@ export class Pen_All_Combat extends Pen_All_World {
             this.e = mathop("sqrt", N(N(G.X) - N(T.item(3))) * N(N(G.X) - N(T.item(3))) + N(N(G.Y) - N(T.item(4))) * N(N(G.Y) - N(T.item(4))));
             if (B(compare(this.e, "25") < 0)) {
               if (B(equals(v_name, "About money"))) {
-                this.rt.soundPlay("65f288cceaea2acbefc24b6fcf26328c.wav");
+                this.rt.soundPlay("10cb089e1f363053b470eff97baf5769.wav");
                 G.Money = N(G.Money) + 1;
               } else if (B(equals(v_name, "About tektite"))) {
-                this.rt.soundPlay("dbd2ab018683b851fca684d1b1300b08.wav");
+                this.rt.soundPlay("e30469068edc6015a288d1af1e17de0c.wav");
                 G.Tektite = N(G.Tektite) + 1;
               } else {
-                this.rt.soundPlay("bd0b008d0333fa780e214df904586806.wav");
+                this.rt.soundPlay("8e3b323f0713225b7c104b3d2daa952c.wav");
                 this.f = B(equals(T.item(1), "0000")) ? random(1, 10) : random(1, 9);
                 if (B(equals(this.f, "10"))) {
                   yield* this.Create("サンタ", "0", "0", "0", "0", "0");
@@ -2428,15 +2441,13 @@ export class Pen_All_Combat extends Pen_All_World {
         // （Shot は 00..99 の 2 桁連番）
         if (B(equals(G.ID, this.Temp1_2.item(1)))) {
           if (B(equals(damage, "1"))) {
-            if (B(this.Gimmick_wall.contains(position))) {
-              G.Shot = N(G.Shot) + N(1);
-              if (B((compare("99", G.Shot) < 0))) {
-                G.Shot = "0";
+            if (B(this.Gem_wall.contains(position))) {
+              this.Gem_wall.replace((N(this.Gem_wall.itemNum(position)) + N(1)), (N(this.Gem_wall.item((N(this.Gem_wall.itemNum(position)) + N(1)))) + N((N(G.Bullet_damage.item((N(G.Bullet_damage.itemNum(this.Temp1_2.item(2))) + N(1)))) * N(G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(this.Temp1_2.item(1)))) + N(23))))))));
+            } else {
+              if (B(this.Gimmick_wall.contains(position))) {
+                yield* this.Shot_roll();
+                G.My_shot.add((S((N(this.Gimmick_wall.itemNum(position)) + N(800))) + S((S(G.Shot) + S("00")))));
               }
-              if (B(equals(S(G.Shot).length, "1"))) {
-                G.Shot = (S("0") + S(G.Shot));
-              }
-              G.My_shot.add((S((N(this.Gimmick_wall.itemNum(position)) + N(800))) + S((S(G.Shot) + S("00")))));
             }
           }
         }
@@ -2461,6 +2472,18 @@ export class Pen_All_Combat extends Pen_All_World {
           G.Menu.replace(104, (N(G.Menu.item(104)) + N(3)));
           if (!this.rt.warpActive) yield;
         }
+      }
+  }
+
+  // procedure: "Shot roll"
+  // 17.1 新設: Shot 連番を 00..99 で循環させる共通手順。
+  *Shot_roll(): ScriptGen {
+      G.Shot = N(G.Shot) + N(1);
+      if (B((compare("99", G.Shot) < 0))) {
+        G.Shot = "0";
+      }
+      if (B(equals(S(G.Shot).length, "1"))) {
+        G.Shot = (S("0") + S(G.Shot));
       }
   }
 

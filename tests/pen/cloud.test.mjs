@@ -83,10 +83,10 @@ function resetAll() {
 // ---- Pick up data: 共有カーソル b から lange 文字読み、結果は c ----
 resetAll();
 pen.b = '2';
-drive(pen.Pick_up_data__b_c('4', '=123456'));
+drive(pen.Pick_up_fixed_4__b_c('=123456')); // 17.1: Pick up data は固定長版へ分割
 expectEq('pickup: first read', pen.c, '1234');
 expectEq('pickup: cursor advanced', pen.b, '6');
-drive(pen.Pick_up_data__b_c('2', '=123456'));
+drive(pen.Pick_up_fixed_2__b_c('=123456'));
 expectEq('pickup: continuation', pen.c, '56');
 expectEq('pickup: cursor at end', pen.b, '8');
 
@@ -147,7 +147,7 @@ expectEq('static: queue drained', pen.Temp1_2.length, '0');
 // ---- Load cloud data: 合成レコードのデコードと新規追加 ----
 function buildRecord(over = {}) {
   const seg = {
-    id: '1234', seq: '10000', ver: '5',
+    id: '1234', seq: '10000', ver: '0', // 17.1: Version 初期値 5→0
     x: '6000', y: '4000',
     motion: ['600', '400', '500', '500', '500', '500', '500'],
     team: '1234', f13: '2000',

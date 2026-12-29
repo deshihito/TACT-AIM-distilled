@@ -3,5 +3,5 @@
 // (ユーザー指示 2026-11-22)。globals.ts が集めて G を組み立てる。
 import { SVal } from "../../../runtime/cast.js";
 
-const initial: SVal[] = ["ピストル", 0, "", "", "", 0, 0, 0, 0, 0, "", "", "", "", "", "", 0, 0, 0, 0];
+const initial: SVal[] = [];
 export default initial;

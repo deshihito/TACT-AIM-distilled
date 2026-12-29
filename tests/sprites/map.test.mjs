@@ -72,7 +72,7 @@ function rec(key, f3) { return [key, '1', String(f3), '0', '0', '0', '0']; }
   const pins = [
     { len: 15208, fields: 5201, hash: 'f23bd928' },
     { len: 15622, fields: 5355, hash: 'dad7a97f' },
-    { len: 14217, fields: 4872, hash: '24e35839' },
+    { len: 17221, fields: 5957, hash: '0f19eab8' } // 17.1 で map3 が拡張された,
   ];
   for (let i = 0; i < 3; i++) {
     const s = String(maps.item(i + 1));

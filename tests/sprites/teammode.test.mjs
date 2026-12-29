@@ -52,7 +52,8 @@ function spriteLists(sprite) {
   return Object.values(sprite).filter(v => v instanceof SList);
 }
 // script1 が作る TEAMMODE_2 の初期レイアウト（23 項目）。
-const INIT23 = ['0', '0', '0', '0', '0', '0', '', '3', '6', '3200', '0', '250', '250', '1', '6', '30', '0000', '', '', '5', '10', '2', '10'];
+// 17.1: 24 項目（色 2/5、[15]=15、[16]=80、末尾 10/15/5/10/350）
+const INIT23 = ['0', '0', '0', '0', '0', '0', '', '2', '5', '3200', '0', '250', '250', '1', '15', '80', '0000', '', '', '10', '15', '5', '10', '350'];
 // 59 フィールドのプレイヤーレコードを作る（1 始まりのフィールド番号で指定）。
 function playerRec(fields) {
   const rec = new Array(59).fill('0');
@@ -64,7 +65,7 @@ function playerRec(fields) {
 {
   const { tm } = freshTM();
   G.TEAMMODE_2.items = ['junk'];
-  G.Version_name = '16.9';
+  G.Version_name = '17.1';
   const gen = tm.script1();
   let sawWaitUntil = false;
   for (let i = 0; i < 500 && !sawWaitUntil; i++) {
@@ -75,7 +76,7 @@ function playerRec(fields) {
   expectTrue('script1 reaches the date gate', sawWaitUntil);
   expectEq('TEAMMODE_2 layout', G.TEAMMODE_2.items.map(String).join(','), INIT23.join(','));
   expectEq('TEAMMODE stays 0 before the gate', G.TEAMMODE, '0');
-  expectEq('Version_name untouched before the gate', G.Version_name, '16.9');
+  expectEq('Version_name untouched before the gate', G.Version_name, '17.1');
 }
 
 // ---- script3: 開催日以外は Respawn して終了する（期間限定イベント） ----
@@ -96,11 +97,11 @@ function playerRec(fields) {
   G.ID = '9999';
   drive(tm.Join_team('R'));
   expectEq('R: Team_ID', G.Team_ID, '1000');
-  expectEq('R: Team_color = item(8)', G.Team_color, '3');
+  expectEq('R: Team_color = item(8)', G.Team_color, '2'); // 17.1 で色が 3→2
   expectEq('R: Team_menu', G.Team_menu, '1');
   drive(tm.Join_team('B'));
   expectEq('B: Team_ID', G.Team_ID, '2000');
-  expectEq('B: Team_color = item(9)', G.Team_color, '6');
+  expectEq('B: Team_color = item(9)', G.Team_color, '5'); // 17.1 で色が 6→5
   drive(tm.Join_team('L'));
   expectEq('L: Team_ID = own ID', G.Team_ID, '9999');
   expectEq('L: Team_color', G.Team_color, '0');
@@ -185,8 +186,8 @@ function playerRec(fields) {
   expectEq('state becomes battle', G.TEAMMODE_2.item(5), '1');
   // 決定論エポック（9821 日）: 分 mod 10 = 0 → 残り (8 - (0 - 2)) * 60 = 600 秒。
   expectEq('battle timer', G.TEAMMODE_2.item(7), '10:00');
-  // ゾーン中心: 3200 + (3200 + 650 / (150/100) - 3200) / 4 ≒ 3308.33。
-  expectTrue('zone center drifts', Math.abs(Number(G.TEAMMODE_2.item(10)) - 3308.3333) < 0.01);
+  // 17.1: ゾーン中心のドリフトは if (false) で無効化され、中心は 3200 のまま。
+  expectEq('zone center fixed (drift disabled in 17.1)', G.TEAMMODE_2.item(10), '3200');
   tm.Phase = 0;
   drive(gen);
   expectTrue('Battle exits when Phase < 2', true);

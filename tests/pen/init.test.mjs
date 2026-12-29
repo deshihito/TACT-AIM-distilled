@@ -88,7 +88,7 @@ expectEq('setval: Starter', JSON.stringify(arr(pen.Starter)),
   JSON.stringify(['ピストル', 'マシンガン', 'アサルトライフル', '自然の奇跡', '魔法の水', '', '手榴弾', 'ミニ手榴弾', 'フラッシュボム', 'レーザートラップ', '1', 7]));
 expectEq('setval: Shop_menu length', G.Shop_menu.length, '143');
 expectEq('setval: Team_sub[1]', G.Team_sub.item(1), 'Team');
-expectEq('setval: Bullet_name length', pen.Bullet_name.length, '185');
+expectEq('setval: Bullet_name length', pen.Bullet_name.length, '184'); // 17.1: Bullet_list レコードが1件減
 expectEq('setval: Health', G.Health, '150');
 expectEq('setval: Max_health', G.Max_health, '150');
 expectEq('setval: Zoom', G.Zoom, '100');
