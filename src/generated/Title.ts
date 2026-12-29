@@ -8,17 +8,14 @@ import { G } from "./globals.js";
 
 export class Title extends Sprite {
   a: any = 345;
-  b: any = 0;
-  c: any = 5648;
-  d: any = 5;
   Temp = new SList([]);
 
   constructor(rt: Runtime) {
     super(rt, "Title");
     this.costumes = [
-      { name: "Title", assetFile: "dd495bffc07cec6950c8fbf50baaa50d.svg", rotationCenterX: 265.090565, rotationCenterY: 253.3112938745556 },
-      { name: "Xmas Title", assetFile: "2ec1e0d6a23006885210311cfc86e393.svg", rotationCenterX: 265.090565, rotationCenterY: 253.3112994372778 },
-      { name: "Logo", assetFile: "ff51efea5cbdbe6396f06aa8dce694ae.svg", rotationCenterX: 152, rotationCenterY: 22.761066178179533 },
+      { name: "Title", assetFile: "78e4d38ea6bf7d5ca1565ac16fa3552d.svg", rotationCenterX: 265.0906, rotationCenterY: 253.3113 },
+      { name: "Xmas Title", assetFile: "47ff0008abcac7132f31e98aac629530.svg", rotationCenterX: 265.0906, rotationCenterY: 253.3113 },
+      { name: "Logo", assetFile: "306fb9857d597730a0c3167b039d028c.svg", rotationCenterX: 152, rotationCenterY: 22.7611 },
     ];
     this.loadCostumeImages();
     this.x = 0;
@@ -31,24 +28,20 @@ export class Title extends Sprite {
   varByName(name: string): any {
     switch (name) {
       case "a": return this.a;
-      case "b": return this.b;
-      case "c": return this.c;
-      case "d": return this.d;
       default: return 0;
     }
   }
 
   registerHats(): void {
     this.rt.registerHat(this, "flag", () => this.script1());
-    this.rt.registerHat(this, "broadcast:Hide title", () => this.script3());
+    this.rt.registerHat(this, "broadcast:Hide title", () => this.script2());
+    this.rt.registerHat(this, "flag", () => this.script3());
     this.rt.registerHat(this, "flag", () => this.script4());
-    this.rt.registerHat(this, "flag", () => this.script5());
-    this.rt.registerHat(this, "flag", () => this.script6());
   }
 
   // hat: event_whenflagclicked (flag)
   *script1(): ScriptGen {
-      G.Version_name = "v16.9";
+      G.Version_name = "v17.1";
       if (B(equals(this.rt.current("MONTH"), "12"))) {
         this.switchCostume("Xmas Title");
         G.Version_name = (S(G.Version_name) + S(" Xmas"));
@@ -59,8 +52,9 @@ export class Title extends Sprite {
         G.Version_name = (S(G.Version_name) + S(" April"));
       }
       this.visible = true;
-      yield* this.Check_bullet_damage();
       yield { waitSeconds: N(0.5) };
+      G.Bullet_damage.replace((N(G.Bullet_damage.itemNum("魔法の水")) + N(1)), "0");
+      G.Bullet_damage.replace((N(G.Bullet_damage.itemNum("BS-0001")) + N(1)), "0");
       G.Inventory_2.replace(31, "1");
       if (B(equals(G.Festival, "1"))) {
         /* モニター表示の切替のみ: 実行時は何もしない */
@@ -81,29 +75,13 @@ export class Title extends Sprite {
       /* モニター表示の切替のみ: 実行時は何もしない */
   }
 
-  // hat: data_hidelist
-  *script2(): ScriptGen {
-  }
-
   // hat: event_whenbroadcastreceived (broadcast:Hide title)
-  *script3(): ScriptGen {
+  *script2(): ScriptGen {
       this.setEffect("GHOST", 100);
   }
 
   // hat: event_whenflagclicked (flag)
-  *script4(): ScriptGen {
-      if (B(false)) {
-        yield { waitSeconds: N(0.2) };
-        if (B(equals(G.Festival, "0"))) {
-          /* モニター表示の切替のみ: 実行時は何もしない */
-          yield { waitUntil: () => B(equals(G.Menu.item(50), "1")) };
-          /* モニター表示の切替のみ: 実行時は何もしない */
-        }
-      }
-  }
-
-  // hat: event_whenflagclicked (flag)
-  *script5(): ScriptGen {
+  *script3(): ScriptGen {
       yield { waitSeconds: N(1) };
       if (B((B(equals(this.rt.current("MONTH"), "4")) && B(equals(this.rt.current("DATE"), "1"))))) {
         this.Temp.deleteAll();
@@ -130,10 +108,10 @@ export class Title extends Sprite {
   }
 
   // hat: event_whenflagclicked (flag)
-  *script6(): ScriptGen {
+  *script4(): ScriptGen {
       const _cnt4 = Math.max(0, Math.floor(N(30)));
       for (let _rep4 = 0; _rep4 < _cnt4; _rep4++) {
-        if (B((B((compare("9820", mathop("floor", (N(this.rt.daysSince2000()) + N(0.375)))) < 0)) && B((compare(mathop("floor", (N(this.rt.daysSince2000()) + N(0.375))), "9852") < 0))))) {
+        if (B((B((compare("9856", mathop("floor", (N(this.rt.daysSince2000()) + N(0.375)))) < 0)) && B((compare(mathop("floor", (N(this.rt.daysSince2000()) + N(0.375))), "9858") < 0))))) {
           if (B(equals(mod(mathop("floor", (N(this.rt.daysSince2000()) + N(0.375))), 2), "0"))) {
             G.Festival = "0";
           } else {
@@ -143,68 +121,6 @@ export class Title extends Sprite {
         yield { waitSeconds: N(0.1) };
         if (!this.rt.warpActive) yield;
       }
-  }
-
-  // procedure: "Check bullet damage" (warp)
-  *Check_bullet_damage(): ScriptGen {
-    this.rt.pushWarp();
-    try {
-        G.Bullet_damage.deleteAll();
-        this.a = "0";
-        while (!B((compare(G.Bullet_list.length, this.a) < 0))) {
-          this.a = N(this.a) + N(1);
-          this.c = this.a;
-          this.b = "0";
-          this.d = "5";
-          while (!B(equals(G.Bullet_list.item(this.a), ""))) {
-            if (B((B(equals(G.Bullet_list.item(this.a), "Roll step")) || B(equals(G.Bullet_list.item(this.a), "Roll homing"))))) {
-              this.d = "6";
-            }
-            if (B((B(equals(G.Bullet_list.item(this.a), "Break wall")) || B((B(equals(G.Bullet_list.item(this.a), "Set length")) || B(equals(G.Bullet_list.item(this.a), "Sword damage"))))))) {
-              this.b = "1";
-            }
-            this.a = N(this.a) + N(1);
-            if (!this.rt.warpActive) yield;
-          }
-          if (B((B((compare("1", this.c) < 0)) && B(equals(G.Bullet_list.item((N(this.c) - N(2))), ""))))) {
-            this.b = "0";
-          }
-          if (B(G.Remaining_bullet.contains(G.Bullet_list.item(this.c)))) {
-            this.b = "0";
-          }
-          if (B(equals(this.b, "1"))) {
-            this.a = this.c;
-            while (!B(equals(G.Bullet_list.item(this.a), ""))) {
-              this.b = "-";
-              if (B((B(equals(G.Bullet_list.item(this.a), "Damage")) || B(equals(G.Bullet_list.item(this.a), "Sword damage"))))) {
-                this.b = G.Bullet_list.item((N(this.a) + N(1)));
-              }
-              if (B(equals(G.Bullet_list.item(this.a), "Laser"))) {
-                this.b = G.Bullet_list.item((N(this.a) + N(5)));
-              }
-              if (B((!B(equals(this.b, "-"))))) {
-                if (B(G.Bullet_damage.contains(G.Bullet_list.item(this.c)))) {
-                  this.c = (N(G.Bullet_damage.itemNum(G.Bullet_list.item(this.c))) + N(1));
-                  G.Bullet_damage.replace(this.c, (N((N(this.b) + N(G.Bullet_damage.item(this.c)))) / N(2)));
-                } else {
-                  G.Bullet_damage.add(G.Bullet_list.item(this.c));
-                  G.Bullet_damage.add(this.b);
-                }
-                G.Bullet_damage.add(this.d);
-              }
-              this.a = N(this.a) + N(1);
-              if (!this.rt.warpActive) yield;
-            }
-          }
-          while (!B(equals(G.Bullet_list.item(this.a), ""))) {
-            this.a = N(this.a) + N(1);
-            if (!this.rt.warpActive) yield;
-          }
-          if (!this.rt.warpActive) yield;
-        }
-    } finally {
-      this.rt.popWarp();
-    }
   }
 
 }

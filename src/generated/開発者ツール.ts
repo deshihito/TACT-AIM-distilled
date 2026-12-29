@@ -7,13 +7,13 @@ import { G } from "./globals.js";
 
 
 export class 開発者ツール extends Sprite {
-  a: any = 695;
+  a: any = 246;
   c: any = "Item";
   d: any = 15;
-  b: any = 1;
+  b: any = "アキュレートスナイパー";
   e: any = 5876;
   番号と効果名 = new SList(["アイテムタイプ", "リロード時間（フレーム）", "コスト", "捜索力（構えてないときのカメラ）", "スコープパワー（ズーム、カメラ）", "スコープの有無", "ブレ（角度）", "重さ（0-100）", "音（0-100）", "弾丸名", "弾丸作成タイプ", "弾丸生成時のサウンド", "他のアクション名", "引数1　引数2...", "＜空白＞"]);
-  開発者ツール = new SList(["ウージー", "Draw bullet", "-", 9, 6, "Step", 15, "Damage", 13, 18, 0, "-", "-", "-", "-", "-", "-", "Break wall", "-", "-", "-", "-", "-", "-", "Length", 6, 25, "-", "-", "-", "-", "-", "-"]);
+  開発者ツール = new SList([]);
   セーブコード = new SList([]);
   マップ開発用 = new SList(["1 壁", "3 茂み", "6 トゲ壁", "7 復活地点", "18 格子", "19 ダッシュ", "20 爆破", "21 回復", "22 光線", "23 ワープ", "24 エネルギー", "25 シールド", "27 泥", "28 チームジェム"]);
   temp = new SList([]);
@@ -21,7 +21,7 @@ export class 開発者ツール extends Sprite {
   constructor(rt: Runtime) {
     super(rt, "開発者ツール");
     this.costumes = [
-      { name: "開発者ツール", assetFile: "91dac11021510de0e6187f8507732b8c.svg", rotationCenterX: 0, rotationCenterY: 0 },
+      { name: "開発者ツール", assetFile: "0b2526f8f7264a76277bde0ed0ca84d7.svg", rotationCenterX: 0, rotationCenterY: 0 },
     ];
     this.loadCostumeImages();
     this.x = 0;

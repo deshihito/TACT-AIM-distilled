@@ -15,7 +15,7 @@ cp -a --reflink=auto . "$WORK/"
 cd "$WORK"
 rm -rf node_modules
 ln -s "$SRC/node_modules" node_modules
-cp "$OUT" original/TACT-AIM-16.9-original.sb3
+cp "$OUT" original/TACT-AIM-17.1-original.sb3
 rm -rf src/distilled
 python3 tools/transpile.py > /dev/null
 npm run build > /dev/null

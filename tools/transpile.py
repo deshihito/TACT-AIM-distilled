@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """sb3 -> TypeScript トランスパイラ (TACT-AIM-distilled Phase 1)
 
-original/TACT-AIM-16.9-original.sb3 の project.json を読み、
+original/TACT-AIM-17.1-original.sb3 の project.json を読み、
 src/generated/ にターゲットごとの TS クラスと project.ts を生成する。
 
 方針:
@@ -18,7 +18,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SB3 = ROOT / "original" / "TACT-AIM-16.9-original.sb3"
+SB3 = ROOT / "original" / "TACT-AIM-17.1-original.sb3"
 GEN = ROOT / "src" / "generated"
 DOCS = ROOT / "docs"
 
@@ -592,6 +592,16 @@ class TargetTranspiler:
         lines.append(f"{pad}}}")
         return lines
 
+    def stmt_control_while(self, b, indent):
+        # TurboWarp 拡張の while ループ (17.1 で初出、1件)。条件が真の間繰り返す。
+        pad = "  " * indent
+        cond = self.input_expr(b, "CONDITION", "false")
+        lines = [f"{pad}while (B({cond})) {{"]
+        lines += self.substack(b, "SUBSTACK", indent + 1)
+        lines.append(f"{pad}  if (!this.rt.warpActive) yield;")
+        lines.append(f"{pad}}}")
+        return lines
+
     def stmt_control_forever(self, b, indent):
         pad = "  " * indent
         lines = [f"{pad}while (true) {{"]
@@ -937,8 +947,9 @@ def stage_list_entries(proj: Project):
     for lid, v in stage.get("lists", {}).items():
         info = proj.lists_by_id[lid]
         # ユーザー指示で丸ごと削除した要素 (2026-11-22): フェスアクセス表示の
-        # リスト「osamepurinフェス開催中！」(フェス会場への URL 入り) は生成しない。
-        if info.name == "osamepurinフェス開催中！":
+        # リスト (フェス会場への URL 入り。16.9 では「osamepurinフェス開催中！」、
+        # 17.1 では「Nichiumフェス開催中！」) は生成しない。
+        if info.name in ("osamepurinフェス開催中！", "Nichiumフェス開催中！"):
             continue
         entries.append((info, v[1]))
     return entries

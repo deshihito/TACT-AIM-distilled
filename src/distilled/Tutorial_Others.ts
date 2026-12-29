@@ -27,7 +27,7 @@ import { G } from "../generated/globals.js";
 export class Tutorial_Others extends Sprite {
   /** チュートリアル用の距離（原作の a）。目標点までの距離 - 80。
    *  初期値 571.92… は作者の保存値の残り。 */
-  distance: any = 571.9202405202649;
+  distance: any = 571.9202;
   /** 隠れ継続時間（原作の b）。script2 のステルス段階でのみ使う。 */
   hideTime: any = 0;
   /** Sp sear のスロット走査位置（原作の c、1/7/13/19/25）。初期値 25 は保存値の残り。 */
@@ -68,15 +68,125 @@ export class Tutorial_Others extends Sprite {
    *  この連射モード名を含む武器は間隔チェックの対象外。 */
   exemptKeywords = new SList(["オーバーヒート", "バースト", "二丁拳銃"]);
 
+  // 以下 17.1 で追加された変数・リスト群。Pen/All のローカル変数・リストと
+  // 同名の複製がこのスプライトにも入ったもので、こちらの手順からは参照されない
+  // （varByName のみ）。原作の形のまま保持する。
+  Render_cache___grid_offset: any = 0;
+  a: any = 571.9202;
+  a_2: any = 0;
+  c_2: any = 0;
+  b_2: any = 0;
+  Temp1_2: any = 0;
+  Mouse_touch: any = 0;
+  Clicking: any = 0;
+  IDX: any = 0;
+  IDY: any = 0;
+  Mouse_wheel: any = 0;
+  FPS_counter: any = 0;
+  Hold_click: any = 0;
+  First_number: any = 0;
+  First_distance: any = 0;
+  First_type: any = 0;
+  Bomb_damage: any = 0;
+  Bullet_damage: any = 0;
+  e: any = 0;
+  f: any = 0;
+  DPS_counter: any = 0;
+  Hit_ID: any = 0;
+  IF: any = 0;
+  IF_T_F: any = 0;
+  IF_ACT: any = 0;
+  Attack_power: any = 0;
+  g: any = 0;
+  Kill_point: any = 0;
+  Touch: any = 0;
+  Hit: any = 0;
+  d_2: any = 0;
+  Temp2_2: any = 0;
+  F_key: any = 0;
+  Temp3_2: any = 0;
+  h: any = 0;
+  Bullet_team_ID: any = 0;
+  i: any = 0;
+  j: any = 0;
+  k: any = 0;
+  Drag_x: any = 0;
+  Drag_y: any = 0;
+  Drag_touch: any = 0;
+  Match_damage: any = 0;
+  Dummy_X: any = 0;
+  Dummy_Y: any = 0;
+  Chat: any = 0;
+  Frame_cutter: any = 0;
+  Turreting: any = 0;
+  Temp4: any = 0;
+  Bullet_wall: any = 0;
+  Temp5: any = 0;
+  OtherCP: any = 0;
+  Mud: any = 0;
+  timer_temp: any = 0;
+  Text_cache___character: any = 0;
+  Text_cache___scale: any = 0;
+  Text_cache___glyph_width: any = 0;
+  Render_cache___inventory_width: any = 0;
+  Render_cache___inventory_reverse: any = 0;
+  Render_cache___grid_coordinate: any = 0;
+  Costume_cache____Money_star: any = 0;
+  Costume_cache___Bush: any = 0;
+  Costume_cache___Center_lock_on: any = 0;
+  Costume_cache___Center_lock_on0: any = 0;
+  Costume_cache___Center_lock_on1: any = 0;
+  Costume_cache___Center_lock_on2: any = 0;
+  Costume_cache___Center_lock_on3: any = 0;
+  Costume_cache___Door: any = 0;
+  Costume_cache___Grid_wall: any = 0;
+  Costume_cache___Guy: any = 0;
+  Costume_cache___Mud: any = 0;
+  Costume_cache___Pen: any = 0;
+  Costume_cache___Side_lock_on: any = 0;
+  Costume_cache___Small: any = 0;
+  Costume_cache___Spike_wall: any = 0;
+  Costume_cache___Wall: any = 0;
+  Costume_cache___previous_costume: any = 0;
+  Font_size___Draw = new SList([]);
+  Pickupped = new SList([]);
+  Cloud_check = new SList([]);
+  Temp1_3 = new SList([]);
+  Delete_bullet = new SList([]);
+  Players_shot = new SList([]);
+  Players_hit = new SList([]);
+  Temp2_3 = new SList([]);
+  Screen_effect = new SList([]);
+  Delete_screen_effect = new SList([]);
+  Laser_sight = new SList([]);
+  Bullet = new SList([]);
+  Bullet_name = new SList([]);
+  Character_status = new SList([]);
+  Rank = new SList([]);
+  Wall_position = new SList([]);
+  Screen_stamp = new SList([]);
+  Buff_name = new SList([]);
+  Starter = new SList([]);
+  Chat_2 = new SList([]);
+  Chat_user = new SList([]);
+  Inventory_mode = new SList([]);
+  Skill_counter = new SList([]);
+  Team_chat = new SList([]);
+  Player_movement = new SList([]);
+  Player_wall = new SList([]);
+  Gimmick_wall = new SList([]);
+  Quick_chat = new SList([]);
+  Creator = new SList([]);
+
   constructor(rt: Runtime) {
     super(rt, "Tutorial/Others");
     this.costumes = [
-      { name: "Tutorial", assetFile: "828fc65528880b4fa33ebc1c0fc4ac1d.svg", rotationCenterX: 0, rotationCenterY: 0 },
+      { name: "Tutorial", assetFile: "0b2526f8f7264a76277bde0ed0ca84d7.svg", rotationCenterX: 0, rotationCenterY: 0 },
     ];
     this.loadCostumeImages();
     this.sounds = [
-      { name: "クリア", assetFile: "ea45618cf0fc4a6f4de6ebdb0b576d75.wav" },
-      { name: "スワップ", assetFile: "a8fb631c29f19f61cdec89828ea3d3a3.wav" },
+      { name: "クリア", assetFile: "29a212a763d56fa1c78c81f931db2c5d.wav" },
+      { name: "スワップ", assetFile: "af2302517355e1381c32331a235491c6.wav" },
     ];
     this.x = 0;
     this.y = 0;
@@ -105,6 +215,82 @@ export class Tutorial_Others extends Sprite {
       case "defender_b": return this.defKey;
       case "defender_c": return this.defInterval;
       case "defender_d": return this.defCount;
+      case "Render cache / grid offset": return this.Render_cache___grid_offset;
+      case "a": return this.a_2;
+      case "c": return this.c_2;
+      case "b": return this.b_2;
+      case "Temp1": return this.Temp1_2;
+      case "Mouse touch": return this.Mouse_touch;
+      case "Clicking": return this.Clicking;
+      case "IDX": return this.IDX;
+      case "IDY": return this.IDY;
+      case "Mouse wheel": return this.Mouse_wheel;
+      case "FPS counter": return this.FPS_counter;
+      case "Hold click": return this.Hold_click;
+      case "First number": return this.First_number;
+      case "First distance": return this.First_distance;
+      case "First type": return this.First_type;
+      case "Bomb damage": return this.Bomb_damage;
+      case "Bullet damage": return this.Bullet_damage;
+      case "e": return this.e;
+      case "f": return this.f;
+      case "DPS counter": return this.DPS_counter;
+      case "Hit ID": return this.Hit_ID;
+      case "IF()": return this.IF;
+      case "IF T/F": return this.IF_T_F;
+      case "IF ACT": return this.IF_ACT;
+      case "Attack power": return this.Attack_power;
+      case "g": return this.g;
+      case "Kill point": return this.Kill_point;
+      case "#Touch": return this.Touch;
+      case "Hit?": return this.Hit;
+      case "d": return this.d_2;
+      case "Temp2": return this.Temp2_2;
+      case "F key": return this.F_key;
+      case "Temp3": return this.Temp3_2;
+      case "h": return this.h;
+      case "@Bullet team ID": return this.Bullet_team_ID;
+      case "i": return this.i;
+      case "j": return this.j;
+      case "k": return this.k;
+      case "Drag x": return this.Drag_x;
+      case "Drag y": return this.Drag_y;
+      case "Drag touch": return this.Drag_touch;
+      case "Match damage": return this.Match_damage;
+      case "Dummy X": return this.Dummy_X;
+      case "Dummy Y": return this.Dummy_Y;
+      case "Chat": return this.Chat;
+      case "Frame cutter": return this.Frame_cutter;
+      case "Turreting?": return this.Turreting;
+      case "Temp4": return this.Temp4;
+      case "Bullet wall?": return this.Bullet_wall;
+      case "Temp5": return this.Temp5;
+      case "OtherCP": return this.OtherCP;
+      case "Mud?": return this.Mud;
+      case "timer temp": return this.timer_temp;
+      case "Text cache / character": return this.Text_cache___character;
+      case "Text cache / scale": return this.Text_cache___scale;
+      case "Text cache / glyph width": return this.Text_cache___glyph_width;
+      case "Render cache / inventory width": return this.Render_cache___inventory_width;
+      case "Render cache / inventory reverse": return this.Render_cache___inventory_reverse;
+      case "Render cache / grid coordinate": return this.Render_cache___grid_coordinate;
+      case "Costume cache / :Money star": return this.Costume_cache____Money_star;
+      case "Costume cache / Bush": return this.Costume_cache___Bush;
+      case "Costume cache / Center lock on": return this.Costume_cache___Center_lock_on;
+      case "Costume cache / Center lock on0": return this.Costume_cache___Center_lock_on0;
+      case "Costume cache / Center lock on1": return this.Costume_cache___Center_lock_on1;
+      case "Costume cache / Center lock on2": return this.Costume_cache___Center_lock_on2;
+      case "Costume cache / Center lock on3": return this.Costume_cache___Center_lock_on3;
+      case "Costume cache / Door": return this.Costume_cache___Door;
+      case "Costume cache / Grid wall": return this.Costume_cache___Grid_wall;
+      case "Costume cache / Guy": return this.Costume_cache___Guy;
+      case "Costume cache / Mud": return this.Costume_cache___Mud;
+      case "Costume cache / Pen": return this.Costume_cache___Pen;
+      case "Costume cache / Side lock on": return this.Costume_cache___Side_lock_on;
+      case "Costume cache / Small": return this.Costume_cache___Small;
+      case "Costume cache / Spike wall": return this.Costume_cache___Spike_wall;
+      case "Costume cache / Wall": return this.Costume_cache___Wall;
+      case "Costume cache / previous costume": return this.Costume_cache___previous_costume;
       default: return 0;
     }
   }
@@ -402,7 +588,8 @@ export class Tutorial_Others extends Sprite {
   // サーバ移動検出（5 秒で参加人数が 8 以上変動したら移動とみなす）と
   // マップ外検出: 開発者モードでなく、戦闘エリア（X > 400）にいるのに
   // マップ境界（1750 < X < 4650, -1000 < Y < 1000）の外なら stop all。
-  // サーバ移動への対処（体力 1 化など）は if (false) で無効化済み。
+  // サーバ移動への対処（体力 1 化など）は 16.9 まで if (false) で無効化されて
+  // いたが、17.1 でブロックごと削除された。
   *script10(): ScriptGen {
       this.prev_active = G.Active_players;
       this.server_change = "0";
@@ -411,13 +598,6 @@ export class Tutorial_Others extends Sprite {
         if (B((compare("7", mathop("abs", (N(G.Active_players) - N(this.prev_active)))) < 0))) {
           this.server_change = N(this.server_change) + N(1);
           if (B((compare("5", this.server_change) < 0))) {
-            if (B(false)) {
-              G.Health = "1";
-              G.Health_timer = "450";
-              if (B((compare(G.Active_players, "2") < 0))) {
-                G.Kill_counter = "0";
-              }
-            }
           }
         }
         this.prev_active = G.Active_players;
@@ -558,7 +738,7 @@ export class Tutorial_Others extends Sprite {
             if (B((B((compare("400", G.X) < 0)) && B((B((compare("0", G.Health) < 0)) && B((B(equals(G.Buff_effect.item(12), "0")) && B((B(equals(G.Menu.item(17), "0")) && B((B(equals(G.Menu.item(35), "0")) && B(equals(G.Menu.item(56), "0"))))))))))))) {
               this.Temp1 = (N((N(G.Inventory_2.item(31)) - N(1))) * N(6));
               if (B((B((!B(equals(G.Inventory_2.item((N(this.Temp1) + N(1))), "")))) || B((!B(equals(G.Menu.item(116), "-"))))))) {
-                this.rt.soundPlay("a8fb631c29f19f61cdec89828ea3d3a3.wav");
+                this.rt.soundPlay("af2302517355e1381c32331a235491c6.wav");
                 yield* this.Swap_item();
                 yield { waitSeconds: N(0.5) };
                 yield { waitUntil: () => B((!B(this.rt.keyIsPressed(S("r"))))) };
@@ -586,7 +766,7 @@ export class Tutorial_Others extends Sprite {
   // procedure: "Next"
   // チュートリアルのステップを 1 つ進め、クリア音を鳴らす。
   *Next(): ScriptGen {
-      this.rt.soundPlay("ea45618cf0fc4a6f4de6ebdb0b576d75.wav");
+      this.rt.soundPlay("29a212a763d56fa1c78c81f931db2c5d.wav");
       G.Tutorial.replace(1, "-58");
       G.Tutorial.replace(2, (N(G.Tutorial.item(2)) + N(1)));
       G.Tutorial.replace(3, "58");
@@ -738,29 +918,26 @@ export class Tutorial_Others extends Sprite {
           yield* this.Drop_item();
         } else {
           G.My_shot.add((S("7") + S((S(G.Bullet_and_effect.item((N(G.Menu.item(116)) + N(6)))) + S("999")))));
-          if (B(false)) {
+          // 17.1: 恒 false 分岐が消え、空スロット判定が直接の条件になった
+          if (B(equals(G.Inventory_2.item((N(this.Temp1) + N(1))), ""))) {
             yield* this.Set_inventory(this.Temp1, G.Weapon_name.item(G.Bullet_and_effect.item((N(G.Menu.item(116)) + N(7)))));
           } else {
-            if (B(equals(G.Inventory_2.item((N(this.Temp1) + N(1))), ""))) {
-              yield* this.Set_inventory(this.Temp1, G.Weapon_name.item(G.Bullet_and_effect.item((N(G.Menu.item(116)) + N(7)))));
-            } else {
-              this.Temp2 = "0";
-              this.Temp3 = "-";
-              const _cnt5 = Math.max(0, Math.floor(N(5)));
-              for (let _rep5 = 0; _rep5 < _cnt5; _rep5++) {
-                if (B(equals(this.Temp3, "-"))) {
-                  if (B(equals(G.Inventory_2.item((N(this.Temp2) + N(1))), ""))) {
-                    this.Temp3 = this.Temp2;
-                    yield* this.Set_inventory(this.Temp3, G.Weapon_name.item(G.Bullet_and_effect.item((N(G.Menu.item(116)) + N(7)))));
-                  }
-                  this.Temp2 = N(this.Temp2) + N(6);
-                }
-                if (!this.rt.warpActive) yield;
-              }
+            this.Temp2 = "0";
+            this.Temp3 = "-";
+            const _cnt5 = Math.max(0, Math.floor(N(5)));
+            for (let _rep5 = 0; _rep5 < _cnt5; _rep5++) {
               if (B(equals(this.Temp3, "-"))) {
-                yield* this.Drop_item();
-                yield* this.Set_inventory(this.Temp1, G.Weapon_name.item(G.Bullet_and_effect.item((N(G.Menu.item(116)) + N(7)))));
+                if (B(equals(G.Inventory_2.item((N(this.Temp2) + N(1))), ""))) {
+                  this.Temp3 = this.Temp2;
+                  yield* this.Set_inventory(this.Temp3, G.Weapon_name.item(G.Bullet_and_effect.item((N(G.Menu.item(116)) + N(7)))));
+                }
+                this.Temp2 = N(this.Temp2) + N(6);
               }
+              if (!this.rt.warpActive) yield;
+            }
+            if (B(equals(this.Temp3, "-"))) {
+              yield* this.Drop_item();
+              yield* this.Set_inventory(this.Temp1, G.Weapon_name.item(G.Bullet_and_effect.item((N(G.Menu.item(116)) + N(7)))));
             }
           }
         }

@@ -77,7 +77,7 @@
 - MOD スモークテスト: 蒸留 Title の waitSeconds 0.5 → 0.25 の編集が、往復後の
   生成 TS でその 1 行だけの差分になることを確認。
 - 使い方: 蒸留 TS を編集して `npm run detranspile:build-distilled` を実行すると
-  `out/TACT-AIM-16.9-from-distilled.sb3` が得られる。
+  `out/TACT-AIM-17.1-from-distilled.sb3` が得られる。
 
 ## 実績（2026-11-21、Stage A〜C 完了）
 
@@ -90,7 +90,7 @@
 - Stage C: Title の waitSeconds 0.5 → 0.25 の MOD で往復させると、原作との差分は
   その control_wait ブロック 1 件（+ 上記の既知 2 件）だけに閉じ、再順変換の
   TS 差分もその 1 行だけになることを確認。
-- 使い方: `npm run detranspile:build` で `out/TACT-AIM-16.9-from-ts.sb3` を生成。
+- 使い方: `npm run detranspile:build` で `out/TACT-AIM-17.1-from-ts.sb3` を生成。
   生成 TS を編集してから実行すれば、その編集が反映された .sb3 が得られる。
 
 ## 既知の制限
@@ -100,3 +100,15 @@
   親を持たない残置ブロックになる（scratch-vm のロードには影響しない）。
 - 色リテラル（種別 9）と文字列リテラル（種別 10）の区別は、ペン色入力位置でのみ
   復元する（"#rrggbb" 形式）。
+
+## 17.1 更新時の再実測（2026-12-29）
+
+- Stage A: **177/177 メソッド**が原作と構造一致（`detranspile:check`、変換エラー 0）。
+  新 opcode `control_while`（1 件）に対応を追加した。
+- Stage B: 往復 .sb3 と原作の全ブロック比較は **26,546 件中 24,069 件がバイト一致**。
+  差分 2,477 件は入力種別フラグ（原作 [2, 変数リテラル] → 往復 [1, 変数リテラル]）
+  等の表現差で、構造チェック（Stage A）は全一致。16.9 の 28,451/28,453 との差は
+  原作側の入力表現が変わったため。
+- Stage D: 構造チェック **123/177 メソッド**一致、変換エラー 0
+  （`detranspile:check-distilled`）。行動検証（`verify-distilled`）は起動ダイジェスト
+  `c3d4abba / d5b6482a / d46d3f2e`、ペン描画 5,308,368 回・スタンプ 1,287,625 回まで完全一致。

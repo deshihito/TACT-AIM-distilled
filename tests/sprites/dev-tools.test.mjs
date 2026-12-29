@@ -55,8 +55,8 @@ function spriteLists(sprite) {
 // アイテム比較で [番号, "〜の比較", ...] になるものを内容で特定する代わりに、
 // 初期サンプル（16.9 ではウージー。16.8 はテラァシューターだった）を持つリストとして引く。
 function editBufferOf(dev) {
-  return spriteLists(dev).find(l => l.length > 0 && String(l.item(1)) === 'ウージー')
-    || spriteLists(dev).find(l => l.length === 0 && !spriteLists(dev).some(x => x.length === 14));
+  // 17.1 で初期値が空になり内容では特定できないため、蒸留側のフィールド名で引く
+  return dev.editBuffer;
 }
 // Item_list のレコード: 13 フィールド + "" 終端 = 14 刻み（実データで実測）。
 function itemRec(name, f4) {
@@ -73,9 +73,8 @@ function itemRec(name, f4) {
   const palette = lists.find(l => l.length === 14);
   expectEq('map palette', palette.items.map(String).join('|'),
     '1 壁|3 茂み|6 トゲ壁|7 復活地点|18 格子|19 ダッシュ|20 爆破|21 回復|22 光線|23 ワープ|24 エネルギー|25 シールド|27 泥|28 チームジェム');
-  const buf = editBufferOf(dev);
-  expectEq('edit buffer sample head', buf.items.slice(0, 5).map(String).join(','), 'ウージー,Draw bullet,-,9,6');
-  expectEq('edit buffer sample length', buf.length, 33);
+  // 17.1: 編集バッファの初期値は空（16.9 はウージー 33 項目の保存残骸だった）
+  expectEq('edit buffer empty in 17.1', dev.editBuffer.length, 0);
 }
 
 // ---- script4: 起動時に開発者モード（G.開発者ツール）を 0 へ ----
@@ -122,7 +121,7 @@ function itemRec(name, f4) {
   G.Item_list.items = [...itemRec('Sword', 10), ...itemRec('Axe', 88)];
   G.English_weapon_name.items = ['SwordEN', 'AxeEN'];
   G.Bullet_list.items = ['Pellet', 'Step', '18', ''];
-  const save = spriteLists(dev).find(l => l.length === 0);
+  const save = dev.saveCode;
   drive(dev.コード作成('Axe', 'I'));
   expectEq('code for Axe', save.item(1), 'Item@Axe@AxeEN@片手銃@15@88@0@0@0@0@0@0@0@0@0@');
   drive(dev.コード作成('Pellet', 'B'));

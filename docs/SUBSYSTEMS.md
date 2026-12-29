@@ -5,9 +5,38 @@
 `npm test` の決定論ダイジェストが変わらないこととする。
 分類は名前キーワードによる機械的な下敷きで、境界は蒸留時に中身を見て確定する。
 
-## Pen/All（手順 82 件 / スクリプト 98 本）
+## Pen/All（手順 93 件 / スクリプト 108 本）
 
-### 描画・テキスト（28 件）
+### メインループ（2 件）
+
+- All %b （warp）
+- Bullet wall %s %s
+
+### クラウド・同期（14 件）
+
+- Add player movement %s
+- Cloud %s （warp）
+- Create user ID
+- Find player [a]
+- Load cloud data %s %s
+- Pick up fixed 1 [b,c] %s
+- Pick up fixed 2 [b,c] %s
+- Pick up fixed 3 [b,c] %s
+- Pick up fixed 4 [b,c] %s
+- Pick up fixed 5 [b,c] %s
+- Pick up fixed 7 [b,c] %s
+- Pick up fixed 9 [b,c] %s
+- Pick up user name [b,c] %s %s
+- Static data %s
+
+### メニュー・入力（4 件）
+
+- Button
+- CS val %s %s %s
+- CSM menu %s %s %s %s
+- Mobile
+
+### 描画・テキスト（30 件）
 
 - Arrow bar %s %s %s
 - Draw NPC %s %s %s %s %s
@@ -18,6 +47,7 @@
 - Draw character status bar %s %s %s %s
 - Draw dummy rail
 - Draw inventory [a,b,c] %s %s
+- Draw item box %s
 - Draw lock on
 - Draw map object %s %s %s
 - Draw my combat status
@@ -31,6 +61,7 @@
 - Draw team point
 - Draw teammate
 - Draw text %s %s %s %s
+- Draw text image %s %s %s %s %s %s %s %s %s %s
 - Draw tutorial
 - Draw wall & object %s %s %s %s %s %s
 - Fix position %s %s %s %s %s
@@ -38,41 +69,19 @@
 - Pen mode
 - Stamp %s %s %s %s
 
-### メインループ（2 件）
-
-- All %b （warp）
-- Bullet wall %s %s
-
-### クラウド・同期（8 件）
-
-- Add player movement %s
-- Cloud %s （warp）
-- Create user ID
-- Find player [a]
-- Load cloud data %s %s
-- Pick up data [b,c] %s %s
-- Pick up user name [b,c] %s %s
-- Static data %s
-
-### メニュー・入力（4 件）
-
-- Button
-- CS val %s %s %s
-- CSM menu %s %s %s %s
-- Mobile
-
 ### 移動・プレイヤー状態（3 件）
 
 - Set motion
 - Set player data temp [b]
 - Step %s %s
 
-### マップ・地形（2 件）
+### マップ・地形（3 件）
 
 - Break wall [b] %s %s %s %s %s %s
 - Hit wall
+- mod wall effect
 
-### 戦闘・弾（18 件）
+### 戦闘・弾（19 件）
 
 - Bullet action %s %s %b
 - Create %s %s %s %s %s %s
@@ -91,6 +100,7 @@
 - Set weapon
 - Shot [c] %s %b
 - Shot create %s %s %s
+- Shot roll
 - Weapon motion %b %b %b %b
 
 ### 初期化・共通（8 件）
@@ -127,8 +137,9 @@
 
 - Set inventory [T1, T2, T3] %s %s
 
-### その他（1 件）
+### その他（2 件）
 
+- Build costume cache （warp）
 - Fire %s %s %s %s %s %s %s %s %s %s
 
 ## Tutorial/Others（手順 10 件 / スクリプト 29 本）
@@ -151,12 +162,6 @@
 - Drop item
 - Set inventory %s %s
 - Swap item （warp）
-
-## Title（手順 1 件 / スクリプト 7 本）
-
-### 戦闘・弾（1 件）
-
-- Check bullet damage （warp）
 
 ## Map（手順 4 件 / スクリプト 5 本）
 
@@ -208,13 +213,13 @@
 
 ## 全体集計
 
-- 描画・テキスト: 28 件
+- 描画・テキスト: 30 件
 - 戦闘・弾: 21 件
+- クラウド・同期: 14 件
 - チーム・マッチ: 10 件
 - 開発者ツール: 10 件
-- クラウド・同期: 8 件
 - 初期化・共通: 8 件
-- マップ・地形: 6 件
+- マップ・地形: 7 件
 - チュートリアル: 5 件
 - メニュー・入力: 4 件
 - 移動・プレイヤー状態: 4 件
@@ -222,6 +227,6 @@
 - メインループ: 2 件
 - サウンド: 2 件
 - スキル・バフ: 2 件
+- その他: 2 件
 - レーティング: 2 件
 - ミッション: 1 件
-- その他: 1 件

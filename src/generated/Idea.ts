@@ -10,7 +10,7 @@ export class Idea extends Sprite {
   constructor(rt: Runtime) {
     super(rt, "Idea");
     this.costumes = [
-      { name: "Idea", assetFile: "91dac11021510de0e6187f8507732b8c.svg", rotationCenterX: 0, rotationCenterY: 0 },
+      { name: "Idea", assetFile: "0b2526f8f7264a76277bde0ed0ca84d7.svg", rotationCenterX: 0, rotationCenterY: 0 },
     ];
     this.loadCostumeImages();
     this.x = 0;
@@ -26,11 +26,9 @@ export class Idea extends Sprite {
 
   // hat: event_whenkeypressed (key:l)
   *script1(): ScriptGen {
-      if (B(false)) {
-        yield* this.rt.askGen(S("プレイヤーの位置予測度を半角数字で入力してください。(0~100)"));
-        if (B((B(equals(this.rt.answer, "0")) || B((B((B((compare("0", this.rt.answer) < 0)) && B((compare(this.rt.answer, "100") < 0)))) || B(equals(this.rt.answer, "100"))))))) {
-          G.プレイヤー位置予測機能 = this.rt.answer;
-        }
+      yield* this.rt.askGen(S("プレイヤーの位置予測度を半角数字で入力してください。(0~100)"));
+      if (B((B(equals(this.rt.answer, "0")) || B((B((B((compare("0", this.rt.answer) < 0)) && B((compare(this.rt.answer, "100") < 0)))) || B(equals(this.rt.answer, "100"))))))) {
+        G.プレイヤー位置予測機能 = this.rt.answer;
       }
   }
 

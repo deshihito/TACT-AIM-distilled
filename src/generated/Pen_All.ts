@@ -5,6 +5,10 @@ import { SList } from "../runtime/list.js";
 import { toNumber as N, toString as S, toBoolean as B, compare, equals, mod, random, mathop, letterOf } from "../runtime/cast.js";
 import { G } from "./globals.js";
 
+// var: "mod wall r1 hi" -> this.mod_wall_r1_hi
+// var: "UF base lead" -> this.UF_base_lead
+// var: "mod wall r2 lo" -> this.mod_wall_r2_lo
+// var: "Render cache / grid offset" -> this.Render_cache___grid_offset
 // var: "Mouse touch" -> this.Mouse_touch
 // var: "Mouse wheel" -> this.Mouse_wheel
 // var: "FPS counter" -> this.FPS_counter
@@ -24,10 +28,8 @@ import { G } from "./globals.js";
 // var: "#Touch" -> this.Touch
 // var: "Hit?" -> this.Hit
 // var: "a" -> this.a_2
-// var: "c" -> this.c_2
 // var: "d" -> this.d_2
 // var: "b" -> this.b_2
-// var: "e" -> this.e_2
 // var: "F key" -> this.F_key
 // var: "@Bullet team ID" -> this.Bullet_team_ID
 // var: "Drag x" -> this.Drag_x
@@ -41,6 +43,77 @@ import { G } from "./globals.js";
 // var: "Bullet wall?" -> this.Bullet_wall
 // var: "Mud?" -> this.Mud
 // var: "timer temp" -> this.timer_temp
+// var: "Text cache / character" -> this.Text_cache___character
+// var: "Text cache / scale" -> this.Text_cache___scale
+// var: "Text cache / glyph width" -> this.Text_cache___glyph_width
+// var: "Render cache / inventory width" -> this.Render_cache___inventory_width
+// var: "Render cache / inventory reverse" -> this.Render_cache___inventory_reverse
+// var: "Render cache / grid coordinate" -> this.Render_cache___grid_coordinate
+// var: "Costume cache / :Money star" -> this.Costume_cache____Money_star
+// var: "Costume cache / Bush" -> this.Costume_cache___Bush
+// var: "Costume cache / Center lock on" -> this.Costume_cache___Center_lock_on
+// var: "Costume cache / Center lock on0" -> this.Costume_cache___Center_lock_on0
+// var: "Costume cache / Center lock on1" -> this.Costume_cache___Center_lock_on1
+// var: "Costume cache / Center lock on2" -> this.Costume_cache___Center_lock_on2
+// var: "Costume cache / Center lock on3" -> this.Costume_cache___Center_lock_on3
+// var: "Costume cache / Door" -> this.Costume_cache___Door
+// var: "Costume cache / Grid wall" -> this.Costume_cache___Grid_wall
+// var: "Costume cache / Guy" -> this.Costume_cache___Guy
+// var: "Costume cache / Mud" -> this.Costume_cache___Mud
+// var: "Costume cache / Pen" -> this.Costume_cache___Pen
+// var: "Costume cache / Side lock on" -> this.Costume_cache___Side_lock_on
+// var: "Costume cache / Small" -> this.Costume_cache___Small
+// var: "Costume cache / Spike wall" -> this.Costume_cache___Spike_wall
+// var: "Costume cache / Wall" -> this.Costume_cache___Wall
+// var: "Costume cache / previous costume" -> this.Costume_cache___previous_costume
+// var: "UF skew idx" -> this.UF_skew_idx
+// var: "UF prev seq" -> this.UF_prev_seq
+// var: "UF raw delta" -> this.UF_raw_delta
+// var: "UF min off" -> this.UF_min_off
+// var: "UF jitter" -> this.UF_jitter
+// var: "UF d seq" -> this.UF_d_seq
+// var: "UF vel" -> this.UF_vel
+// var: "UF lead" -> this.UF_lead
+// var: "UF proj" -> this.UF_proj
+// var: "UF old vel" -> this.UF_old_vel
+// var: "UF obs vel" -> this.UF_obs_vel
+// var: "UF best slot" -> this.UF_best_slot
+// var: "UF slot count" -> this.UF_slot_count
+// var: "UF best count" -> this.UF_best_count
+// var: "UF start slot" -> this.UF_start_slot
+// var: "UF list idx" -> this.UF_list_idx
+// var: "UF expired id" -> this.UF_expired_id
+// var: "UF cand slot" -> this.UF_cand_slot
+// var: "UF scan off" -> this.UF_scan_off
+// var: "UF total recs" -> this.UF_total_recs
+// var: "UF slot s" -> this.UF_slot_s
+// var: "UF vx" -> this.UF_vx
+// var: "UF vy" -> this.UF_vy
+// var: "UF old min" -> this.UF_old_min
+// var: "mod wall c min" -> this.mod_wall_c_min
+// var: "mod wall c max" -> this.mod_wall_c_max
+// var: "mod wall gate types" -> this.mod_wall_gate_types
+// var: "mod wall mode" -> this.mod_wall_mode
+// var: "mod wall new mode" -> this.mod_wall_new_mode
+// var: "mod wall cached len" -> this.mod_wall_cached_len
+// var: "mod wall battle start" -> this.mod_wall_battle_start
+// var: "mod wall battle end" -> this.mod_wall_battle_end
+// var: "mod wall lobby end" -> this.mod_wall_lobby_end
+// var: "mod wall timer battle" -> this.mod_wall_timer_battle
+// var: "mod wall timer lobby" -> this.mod_wall_timer_lobby
+// var: "mod wall col min" -> this.mod_wall_col_min
+// var: "mod wall col max" -> this.mod_wall_col_max
+// var: "mod wall col cached len" -> this.mod_wall_col_cached_len
+// var: "mod wall col" -> this.mod_wall_col
+// var: "mod wall col end" -> this.mod_wall_col_end
+// var: "mod wall idx" -> this.mod_wall_idx
+// var: "mod wall idx end" -> this.mod_wall_idx_end
+// var: "mod wall r1 lo" -> this.mod_wall_r1_lo
+// var: "mod wall r2 hi" -> this.mod_wall_r2_hi
+// var: "mod wall pass" -> this.mod_wall_pass
+// var: "mod wall r y lo" -> this.mod_wall_r_y_lo
+// var: "mod wall r y hi" -> this.mod_wall_r_y_hi
+// var: "mod wall r y tmp" -> this.mod_wall_r_y_tmp
 // list: "Font size / Draw" -> this.Font_size___Draw
 // list: "@Pickupped" -> this.Pickupped
 // list: "@Cloud check" -> this.Cloud_check
@@ -67,11 +140,22 @@ import { G } from "./globals.js";
 // list: "Player wall" -> this.Player_wall
 // list: "Gimmick wall" -> this.Gimmick_wall
 // list: "Quick chat" -> this.Quick_chat
+// list: "Clock skew" -> this.Clock_skew
+// list: "mod wall col offsets" -> this.mod_wall_col_offsets
+// list: "mod wall col starts" -> this.mod_wall_col_starts
+// list: "mod wall col cursor" -> this.mod_wall_col_cursor
+// list: "mod wall timer offsets" -> this.mod_wall_timer_offsets
+// list: "mod wall gate offsets" -> this.mod_wall_gate_offsets
+// list: "Gem wall" -> this.Gem_wall
 
 export class Pen_All extends Sprite {
-  a: any = 2000;
-  c: any = 1;
-  b: any = 31;
+  mod_wall_r1_hi: any = -1;
+  UF_base_lead: any = 0;
+  mod_wall_r2_lo: any = 0;
+  Render_cache___grid_offset: any = 0;
+  a: any = 6203;
+  c: any = 211;
+  b: any = "-";
   Temp1: any = 3;
   Mouse_touch: any = "Shot";
   Clicking: any = 0;
@@ -99,24 +183,22 @@ export class Pen_All extends Sprite {
   Touch: any = 0;
   Hit: any = 0;
   a_2: any = 0;
-  c_2: any = 0;
-  d_2: any = 0;
+  d_2: any = 5;
   b_2: any = 0;
-  e_2: any = 0;
   Temp2: any = 0;
   F_key: any = 0;
   Temp3: any = 300;
-  h: any = 264.91499703224605;
+  h: any = 264.915;
   Bullet_team_ID: any = 6802;
   i: any = 0;
-  j: any = -759.9136700477335;
+  j: any = -759.9137;
   k: any = 0;
   Drag_x: any = "";
   Drag_y: any = "";
   Drag_touch: any = "";
   Match_damage: any = 0;
-  Dummy_X: any = -437.5064719416598;
-  Dummy_Y: any = 487.5064719416598;
+  Dummy_X: any = -437.5065;
+  Dummy_Y: any = 487.5065;
   Chat: any = "00";
   Frame_cutter: any = 182;
   Turreting: any = 0;
@@ -126,6 +208,77 @@ export class Pen_All extends Sprite {
   OtherCP: any = 0;
   Mud: any = 0;
   timer_temp: any = 0;
+  Text_cache___character: any = 0;
+  Text_cache___scale: any = 0;
+  Text_cache___glyph_width: any = 0;
+  Render_cache___inventory_width: any = 0;
+  Render_cache___inventory_reverse: any = 0;
+  Render_cache___grid_coordinate: any = 0;
+  Costume_cache____Money_star: any = ":Money star";
+  Costume_cache___Bush: any = "Bush";
+  Costume_cache___Center_lock_on: any = "Center lock on";
+  Costume_cache___Center_lock_on0: any = "Center lock on0";
+  Costume_cache___Center_lock_on1: any = "Center lock on1";
+  Costume_cache___Center_lock_on2: any = "Center lock on2";
+  Costume_cache___Center_lock_on3: any = "Center lock on3";
+  Costume_cache___Door: any = "Door";
+  Costume_cache___Grid_wall: any = "Grid wall";
+  Costume_cache___Guy: any = "Guy";
+  Costume_cache___Mud: any = "Mud";
+  Costume_cache___Pen: any = "Pen";
+  Costume_cache___Side_lock_on: any = "Side lock on";
+  Costume_cache___Small: any = "Small";
+  Costume_cache___Spike_wall: any = "Spike wall";
+  Costume_cache___Wall: any = "Wall";
+  Costume_cache___previous_costume: any = 1;
+  UF_skew_idx: any = 0;
+  UF_prev_seq: any = 0;
+  UF_raw_delta: any = 0;
+  UF_min_off: any = 0;
+  UF_jitter: any = 0;
+  UF_d_seq: any = 0;
+  UF_vel: any = 0;
+  UF_lead: any = 0;
+  UF_proj: any = 0;
+  UF_old_vel: any = 0;
+  UF_obs_vel: any = 0;
+  UF_best_slot: any = 0;
+  UF_slot_count: any = 0;
+  UF_best_count: any = 0;
+  UF_start_slot: any = 0;
+  UF_list_idx: any = 0;
+  UF_expired_id: any = 0;
+  UF_cand_slot: any = 0;
+  UF_scan_off: any = 0;
+  UF_total_recs: any = 0;
+  UF_slot_s: any = 0;
+  UF_vx: any = 0;
+  UF_vy: any = 0;
+  UF_old_min: any = 0;
+  mod_wall_c_min: any = -999999;
+  mod_wall_c_max: any = 999999;
+  mod_wall_gate_types: any = "04 05 11 16 17 23 28";
+  mod_wall_mode: any = -1;
+  mod_wall_new_mode: any = 1;
+  mod_wall_cached_len: any = -1;
+  mod_wall_battle_start: any = 0;
+  mod_wall_battle_end: any = 0;
+  mod_wall_lobby_end: any = 0;
+  mod_wall_timer_battle: any = 0;
+  mod_wall_timer_lobby: any = 0;
+  mod_wall_col_min: any = 0;
+  mod_wall_col_max: any = 0;
+  mod_wall_col_cached_len: any = -1;
+  mod_wall_col: any = 0;
+  mod_wall_col_end: any = 0;
+  mod_wall_idx: any = 0;
+  mod_wall_idx_end: any = 0;
+  mod_wall_r1_lo: any = 0;
+  mod_wall_r2_hi: any = -1;
+  mod_wall_pass: any = 0;
+  mod_wall_r_y_lo: any = 0;
+  mod_wall_r_y_hi: any = -1;
+  mod_wall_r_y_tmp: any = 0;
   Font_size___Draw = new SList([6, 7, 6, 7, 7, 6, 7, 7, 3, 4, 7, 4, 10, 7, 7, 7, 7, 5, 6, 6, 7, 7, 11, 7, 7, 6, 10, 8, 8, 9, 7, 7, 9, 9, 3, 5, 8, 7, 10, 8, 9, 8, 9, 8, 8, 9, 8, 9, 13, 8, 8, 8, 7, 7, 7, 7, 8, 7, 7, 7, 8, 7, 5, 7, 6, 3, 7, 12, 9, 3, 4, 4, 5, 11, 4, 4, 6, 7, 3, 3, 3, 3, 5, 5, 7, 7, 7, 3, 20]);
   Pickupped = new SList(["", ""]);
   Cloud_check = new SList([0.57]);
@@ -137,8 +290,8 @@ export class Pen_All extends Sprite {
   Screen_effect = new SList([]);
   Delete_screen_effect = new SList([]);
   Laser_sight = new SList([]);
-  Bullet = new SList([1, 31, 61, 82, 103, 133, 160, 220, 158, 280, 328, 345, 386, 423, 440, 457, 478, 500, 533, 564, 574, 604, 635, 665, 695, 716, 746, 776, 829, 846, 874, 902, 932, 957, 974, 1004, 1034, 1065, 1095, 1125, 1155, 1185, 1232, 1286, 1320, 1344, 1384, 1418, 1442, 1477, 1507, 1574, 1627, 1660, 1690, 1720, 1767, 1796, 1833, 1887, 1940, 2006, 2042, 2066, 2107, 2148, 2165, 2201, 2226, 2258, 2301, 2347, 2377, 2421, 2487, 2497, 2515, 2546, 2591, 2608, 2625, 2662, 2698, 2714, 2730, 2801, 2837, 2854, 2889, 2953, 3002, 3005, 3037, 3048, 3066, 3156, 3192, 3222, 3253, 3350, 3392, 3428, 3464, 3491, 3561, 3591, 3627, 3650, 3671, 3701, 3722, 3768, 3804, 3840, 3872, 3900, 3936, 3969, 3992, 4019, 4040, 4075, 4085, 4121, 4151, 4182, 4223, 4253, 4278, 4311, 4356, 4391, 4402, 4413, 4424, 4435, 4446, 4486, 4520, 4556, 4576, 4597, 4622, 4658, 4698, 4738, 4790, 4817, 4857, 4912, 4932, 4959, 4970, 4990, 5037, 5068, 5096, 5149, 5169, 5180, 5191, 5202, 5243, 5260, 5300, 5327, 5344, 5381, 5417, 5451, 5473, 5507, 5543, 5588]);
-  Bullet_name = new SList(["ピストル", "マシンガン", "アサルトライフル", "スナイパーライフル", "コンバットライフル", "Damage val", "My kill", "Other kill", "IF END", "爆発", "手榴弾", "中回復エフェクト", "フラッシュ爆発", "フラッシュボム", "ミニ手榴弾", "サイレンサ付スナイパーライフル", "レーザーサイト付スナイパーライフル", "自然回復短縮エフェクト", "Gobo spike", "Money", "サイレンサ付ピストル", "レーザーサイト付ピストル", "ハンドガン", "ウージー", "ヘビーアサルトライフル", "ショットガン", "タクティカルショットガン", "火炎爆発", "モロトフカクテル", "ポテトマッシャー", "強化型ポテトマッシャー", "早打ち銃", "銛スナイパー", "飛び散りボム", "空の魔導書", "マジックスティック", "幻夢のハープ", "コンパクトサブマシンガン", "FA-MAS", "火縄銃", "セミオートライフル", "ロケット", "カースバレット", "鉄球", "地雷", "自然の奇跡", "水晶玉", "クレイモア", "魔法の水", "ヘキサスコープカスタム", "Sマイン", "大地の杖", "テラァシューター", "ダブルバレルショットガン", "煙", "四連ロケットランチャー", "スキル発動", "スモーク", "ヒーリングゾーン", "破壊レーザー", "魔剣", "護身エフェクト", "Sシェアパック", "シェアパック", "回復爆発", "回復スプレー", "シールド3", "スーパーバリア", "シェアバリア", "Sシェアバリア", "ネット爆発", "ネットランチャー", "お祓いエフェクト", "擲弾発射機", "シールドキャノン", "戦車主砲", "戦車重機関銃", "スモーク爆発", "戦車火炎弾", "戦車発煙弾", "マキビシ", "ゼンマイ式ライフル", "大剣", "騎士の剣", "投擲用ナイフ", "シャドウスナイパー", "パワーボム", "スパイクボール", "神秘のトーテム", "死神の鎌", "Chat", "迫撃砲弾", "Tektite", "US-144", "TM-016", "力の塗り薬", "スイカSMG", "コインガン", "レーザートラップ", "スパークリングドリンク", "視野アップエフェクト", "トリート", "トリック", "Pumpkin soul", "スモークマイン", "リジェネタブレット", "力の祭壇", "ショットスナイパー", "バレットミニガン", "エンジンライフル", "パワーマイン", "絆創膏", "ソードポーション", "近接カウンター", "羽衣の加護", "炎の魔導書", "バッテリー", "雷の塔", "灯台", "スノードーム", "サンタ", "Present", "アイスブーツエフェクト", "雪玉", "かまくら", "粉雪爆発", "スノーボールキャノン", "つらら", "マジックインゴット", "救急箱", "ガード欠片", "Cクイックガード", "Cラージガード", "Sラージガード", "Cサークルガード", "Sサークルガード", "CS-M", "追尾ミサイル", "ガードレーザー", "Cレーザーガード", "ゴ棒", "シールドバッシュエフェクト", "シールドバッシュ", "シールドファンネル", "ファンネルポッドガード", "ポイズンチャクラム", "ファイヤーマイン", "デストロイヤーレーザー", "デストロイヤー", "JJ-100", "BS-0001エフェクト", "BSガード", "BS-0002", "BS-0001", "KIPI missile", "KIPI", "毒ガス", "Cポイズンガード", "Gウォールガード", "Cステルスガード", "Gライフクリスタル", "サンライト爆発", "サンライトボム", "レーザーキャノン", "ボールバズーカ", "マジックワープ", "回復フラッシュ爆発", "レーザーギミック", "ミサイル", "エネルギーボール", "AK-47", "BPレーザー", "GBP-080", "Team kill"]);
+  Bullet = new SList([]);
+  Bullet_name = new SList([]);
   Character_status = new SList([0.85, 1.2, 100, 250, 4.5, 6.2, 0.7, 1.5, 200, 2200, -2, -0.7]);
   Rank = new SList(["Wood I", 0, "Wood II", 1, "Wood III", 2, "Stone I", 5, "Stone II", 6, "Stone III", 7, "Iron I", 10, "Iron II", 13, "Iron III", 16, "Gold I", 20, "Gold II", 25, "Gold III", 30, "Ruby I", 50, "Ruby II", 65, "Ruby III", 80]);
   Wall_position = new SList([]);
@@ -155,1177 +308,1180 @@ export class Pen_All extends Sprite {
   Gimmick_wall = new SList(["-11/12", "-8/12", "-9/4", "-13/6", "-13/10", "6/12", "8/10", "-1/12", "-2/12", "-3/12", "-11/12", "-8/12", "-9/4", "-13/6", "-13/10", "6/12", "8/10", "-1/12", "-2/12", "-3/12", "-11/12", "-8/12", "-9/4", "-13/6", "-13/10", "6/12", "8/10", "67/-18", "69/-18", "65/-18", "62/-19", "57/-14", "40/-16", "39/-15", "47/-14", "37/1", "51/-6", "49/-7", "46/9", "43/12", "48/7", "71/-7", "57/7", "66/15", "86/15", "74/17", "87/12", "87/5", "80/12", "78/14", "89/14", "89/3", "79/-4", "92/-1", "91/-2", "90/-3", "76/-13", "76/-14", "78/3", "51/4", "69/18", "40/7"]);
   Quick_chat = new SList([13, 14, "04", 15]);
   Creator = new SList(["uk-300", "kz-104", "urukazu", "Takomaru-s", "011208tree", "TACT-AIM", "Nichium"]);
+  Clock_skew = new SList([]);
+  mod_wall_col_offsets = new SList([]);
+  mod_wall_col_starts = new SList([]);
+  mod_wall_col_cursor = new SList([]);
+  mod_wall_timer_offsets = new SList([]);
+  mod_wall_gate_offsets = new SList([]);
+  Gem_wall = new SList([]);
 
   constructor(rt: Runtime) {
     super(rt, "Pen/All");
     this.costumes = [
-      { name: "Font a", assetFile: "905461b6697e99ca379ed5e613f4985b.svg", rotationCenterX: 24.999999999999886, rotationCenterY: 25 },
-      { name: "Font b", assetFile: "dae20428107f438ebd004f9f8791e4d4.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font c", assetFile: "7f2f40dae9f6343038140bd113b02a51.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font d", assetFile: "aa24a6c467b3064a68c7519032412b5e.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font e", assetFile: "9048cb97c57bdaa106a23413e3977ac8.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font f", assetFile: "632b056c527a84db7da97aca69bfe467.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font g", assetFile: "285887b7d8656c9527a9ce03898804ed.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font h", assetFile: "2967df981196e73d2db75bcb0144b074.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font i", assetFile: "af91a455db0912126fec85fa6c6b02a8.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font j", assetFile: "e11452567d63c9eefb520f1733090d10.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font k", assetFile: "5fad361353dd58a754b9143adb6318ab.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font l", assetFile: "f821c82eebe6bc2dd8ef744175c27842.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font m", assetFile: "17978ad2f80ba88802156457fa5c8933.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font n", assetFile: "ee6970fbbd08fc7426217c1c7dd3ea0c.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font o", assetFile: "11bedb710cf45671b0ee60796c0f050b.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font p", assetFile: "59a9f62fe57f0fbb393f6afba1fb1324.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font q", assetFile: "cb759b4dccdb685a437c2ae2adab79d5.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font r", assetFile: "fcc1a009bf1018d9c47c9f475b806471.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font s", assetFile: "8b1e450b964557176a1455ee748987f4.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font t", assetFile: "5d68f06a8b369b29bb16212b73216f9b.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font u", assetFile: "84732e8def80d20290bd667af5c54f6c.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font v", assetFile: "eb0b0337037603a3bac85b972eeb7629.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font w", assetFile: "fcf75f94c77a65812785feb3ef121b9e.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font x", assetFile: "e97a918d950857b52c72f48be8a50ac6.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font y", assetFile: "8712d3980d9da4dd063f123b8c3dc045.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font z", assetFile: "f03d03fb62b6e2060184b7fe72c2eb48.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font A", assetFile: "8cc328f9dcf3ca557fbaa07d5895e682.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font B", assetFile: "6233e6b2bc8cd8f503fdf859035883e5.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font C", assetFile: "2a754c43f9dcfbedbdb7924a6373c0ee.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font D", assetFile: "a4d3cb17c07289a407deb0538d9b1c91.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font E", assetFile: "d2f152cad9e3327652d5cce85032eef0.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font F", assetFile: "ac65338d3350000508187d9188a82e92.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font G", assetFile: "be109314415e48372c0fc905cb5661db.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font H", assetFile: "39a441d438670922495e3be2d52dfc2f.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font I", assetFile: "64c9750fc805de9b632a94c2a0ea8fa1.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font J", assetFile: "ad9e38141c5800349634a0e2dad93fec.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font K", assetFile: "2f4f3a125364caf243003124db4376a8.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font L", assetFile: "55ad877190bf9b1a6d46ec2b771a2099.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font M", assetFile: "051273d068f858a65c22847666351f1e.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font N", assetFile: "2ea1a12a6d97cd30f5d3fe124ddb8dab.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font O", assetFile: "f681d8172f09f647f2eb7bad0378643d.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font P", assetFile: "c4d31b46f5aa44cf5b5777094c678a66.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font Q", assetFile: "c4cd65cb328fdbd3227a1609a30daccf.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font R", assetFile: "3dbdb6376311711dad4e523c1a559c51.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font S", assetFile: "5de3bb7b5eb5a128a3e908f07f55ca98.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font T", assetFile: "8b606ba902fb79bfd8affed181bca591.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font U", assetFile: "b0997d8c4cf190a752b08e2e90b7a3d9.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font V", assetFile: "216bcfba02341ce790829869ff1e55e3.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font W", assetFile: "2998773537b992668f8b6b09c23c08fe.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font X", assetFile: "59a34ae6ee3e268cee52bd31c79580c4.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font Y", assetFile: "0fe0954b9bf5a7db2d00fb91bd1c9103.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font Z", assetFile: "992510c04ca03bd73b7b9cf3c722827d.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font 0", assetFile: "844b24207cc127383e860b12813385e9.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font 1", assetFile: "0a7ecbc8bb711956a38c19d217b1b51f.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font 2", assetFile: "06a368caee54dd11b444d2f1f8dbf98e.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font 3", assetFile: "3900d52d52052cf52b0a937e86be1a37.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font 4", assetFile: "19568e7c24b6fc14bf00be9a292b5f41.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font 5", assetFile: "5f7053cd282ff99c36dc1b5d7740533d.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font 6", assetFile: "0af74a8ea3ce16e1c0596dcd73ac0402.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font 7", assetFile: "cc540b446de0119843fd529069c3d417.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font 8", assetFile: "d84b2b9dbc9e0b7b5891bac672949217.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font 9", assetFile: "f59b35d7de84ed5e3947793f1943fa34.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font -", assetFile: "81deb42f078dfb880dd1fc0c60379cb6.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font ?", assetFile: "fd027759a630a5b52ac540d774ffae08.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font _", assetFile: "2a9619e668819fd303f4a007bcda5a61.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font !", assetFile: "1d35ca22486494fa2bd53a727697467b.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font #", assetFile: "38a137dfc70e120b21028de79438b1e8.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font %", assetFile: "72fbb0223ba113f96788e787d07d3fbe.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font &", assetFile: "9fc66b99aeec47a1740c492778a2992a.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font '", assetFile: "e9a62fd94f30ada5b14c8e6490e5029a.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font (", assetFile: "b3a2b372a29f15cbfd47532f41d85e76.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font )", assetFile: "2bb4b55d5996898677f29c9867ab7cc1.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font \"", assetFile: "a24d3202db51ca8eba50505c77ebf0ba.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font @", assetFile: "7535af1d34c5302c980e13dab8ebbf4e.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font [", assetFile: "847b852892af6a4d5b3c7b2f5c62c32a.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font ]", assetFile: "e9aa09f495603b037332f0dbaf735239.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font *", assetFile: "5ca15bbd28323f91c743bfcb2885ed23.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font +", assetFile: "11d458f01a81e5e4724d5debf8337a7d.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font ;", assetFile: "4cccb1ba0d7bf8ab936855f66713caa8.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font :", assetFile: "a17dbdb4d379be11c79dfa448877b636.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font ,", assetFile: "c7a01851bcf26105a4231c97212bd1bf.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font .", assetFile: "4ae0abe7aa76d5ed470e6ee0345555e3.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font /", assetFile: "366a05fd83754567df5fc6b3491d07ab.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font \\", assetFile: "0d6aa8c00b8d500c7a25a759970a677c.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font <", assetFile: "407bf974aaf2e4fa36ae94cbc1475a51.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font >", assetFile: "e3bb7cb36af70c4c94ec8829d298bd66.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Font =", assetFile: "d0a82bd3aac44db29f844d95d0544aec.svg", rotationCenterX: 25, rotationCenterY: 25 },
-      { name: "Pen", assetFile: "91dac11021510de0e6187f8507732b8c.svg", rotationCenterX: 0, rotationCenterY: 0 },
-      { name: "Small", assetFile: "bf7a2c04f5b1613ccd2dd83b717d7025.svg", rotationCenterX: 265.5495512162164, rotationCenterY: 197.98198364864868 },
-      { name: "Wall", assetFile: "4e9260e1c50d9a74d57c9561553edc15.svg", rotationCenterX: 24.928572142857178, rotationCenterY: 24.92857214285712 },
-      { name: "Grid wall", assetFile: "65bf2d8f2fdff1f6a1effd2180fc1a5f.svg", rotationCenterX: 24.92857166666667, rotationCenterY: 24.92857166666667 },
-      { name: "Shield", assetFile: "6478e2d3b195e057c285306d3eabc6dc.svg", rotationCenterX: 24.303570000000065, rotationCenterY: 24.303570000000008 },
-      { name: "Door", assetFile: "7ea045e20087a55b75f857a1b0812598.svg", rotationCenterX: 24.928569999999837, rotationCenterY: 24.92856999999995 },
-      { name: "Bush", assetFile: "16fd08f83105b2089a62162fb716765d.svg", rotationCenterX: 24.92857142857187, rotationCenterY: 24.92857035714286 },
-      { name: "Mud", assetFile: "383cfebbceaa095c5f70c52af2abc040.svg", rotationCenterX: 24.92857142857187, rotationCenterY: 24.92857035714283 },
-      { name: "Booster", assetFile: "bde25eea69173189587b901e2d52ec76.svg", rotationCenterX: 19.845236548284703, rotationCenterY: 14.869627321428652 },
-      { name: "Map pointer", assetFile: "c806c5b72aa59d5115180d94f585b17d.svg", rotationCenterX: 25.0173199999999, rotationCenterY: 25.04334245454544 },
-      { name: "PVP manager", assetFile: "fc4427a1e031ca7283226951f1d99d12.svg", rotationCenterX: 25.063859999999977, rotationCenterY: 24.996800000000036 },
-      { name: "Spike wall", assetFile: "cf2fb853f93ec53a839a04aeb6961f0c.svg", rotationCenterX: 35.357144285714725, rotationCenterY: 35.35714321428574 },
-      { name: "Warp1", assetFile: "ec06fe8caa4941aac31b8b2fa45ab6a0.svg", rotationCenterX: 49.85432, rotationCenterY: 49.85432 },
-      { name: "Auto buffer", assetFile: "1c6e80ba1c57b85be0790a9dcda3647e.svg", rotationCenterX: 24.428544999999986, rotationCenterY: 24.92855499999999 },
-      { name: "Teaming machine", assetFile: "a9b438793b61e10262ffb6f111edfe2c.svg", rotationCenterX: 24.928570000000036, rotationCenterY: 24.928570000000036 },
-      { name: "Information base", assetFile: "eb6de3b2d8704690ea6f75f926c711bd.svg", rotationCenterX: 24.996800000000007, rotationCenterY: 25.043340000000057 },
-      { name: "Locker", assetFile: "230e2b797a512c377f6c3827064dcab2.svg", rotationCenterX: 24.928570000000008, rotationCenterY: 24.928570000000008 },
-      { name: "Minigame hub1", assetFile: "466ecef517e96a142071bc703d142a4a.svg", rotationCenterX: 24.996800000000007, rotationCenterY: 25.043340000000057 },
-      { name: "Minigame hub2", assetFile: "90216d219572c2e869f29fb1f0699407.svg", rotationCenterX: 24.996800000000007, rotationCenterY: 25.043340000000057 },
-      { name: "Record player", assetFile: "7223e044f704430b4fa1befbbd28accc.svg", rotationCenterX: 25.02500137359661, rotationCenterY: 25.02500137359658 },
-      { name: "Flash wall0", assetFile: "f2a51a841ebd2dd73cbee98ac08b9cc4.svg", rotationCenterX: 24.928570000000008, rotationCenterY: 24.92856999999995 },
-      { name: "Flash wall1", assetFile: "59f36318645045203289e690774ba799.svg", rotationCenterX: 24.928572142857178, rotationCenterY: 24.928572142857064 },
-      { name: "Heal wall0", assetFile: "8ad7bd34e2446240bafa5f1ecaf7237d.svg", rotationCenterX: 24.928570000000008, rotationCenterY: 24.928570000000008 },
-      { name: "Heal wall1", assetFile: "8c16f68595b8afff404cd4968ca4a2ab.svg", rotationCenterX: 24.928570000000008, rotationCenterY: 24.92856999999998 },
-      { name: "Laser wall", assetFile: "533b8205d3bcb803bb0866d9c61695fd.svg", rotationCenterX: 35.25432178456708, rotationCenterY: 35.254321784567026 },
-      { name: "Laser wall0", assetFile: "66ae77a09344df02b2584b574efb755f.svg", rotationCenterX: 18.7457, rotationCenterY: 12.550929999999937 },
-      { name: "Laser wall1", assetFile: "e3398d0b8271448de03110560853f4ca.svg", rotationCenterX: 18.7457, rotationCenterY: 12.550929999999994 },
-      { name: "Energy wall0", assetFile: "09c957935ed5ccd54774051ecda7961d.svg", rotationCenterX: 24.928569822387715, rotationCenterY: 24.92856999999995 },
-      { name: "Energy wall1", assetFile: "f8e3f61409b16c156d09697da3b5a255.svg", rotationCenterX: 24.928569822387715, rotationCenterY: 24.928569999999894 },
-      { name: "Warp floor0", assetFile: "3a43a520f5ef9a0ac8e99d3c8afb5336.svg", rotationCenterX: 24.97262333333336, rotationCenterY: 24.972633333333278 },
-      { name: "Warp floor1", assetFile: "49ed3df3a2640a8dd5a2014a6e923792.svg", rotationCenterX: 24.972624999999994, rotationCenterY: 24.972634999999997 },
-      { name: "Warp light", assetFile: "e21574d5c3bb9613d670f8bd5d1bdf69.svg", rotationCenterX: 46.655864999999835, rotationCenterY: 46.65586499999995 },
-      { name: "Team gem0", assetFile: "8eb14bd8c76030d1ce6bdf6cce9ca8e4.svg", rotationCenterX: 20.107640000000004, rotationCenterY: 20.107639999999975 },
-      { name: "Team gem1", assetFile: "076379500544b7e4603423f8183eedba.svg", rotationCenterX: 24.555555555555515, rotationCenterY: 24.555555555555628 },
-      { name: "Telescope", assetFile: "ff9dd80d79749414d283d44a23807a07.svg", rotationCenterX: 25.523509421828862, rotationCenterY: 25.468055578171203 },
-      { name: "Skill spot0", assetFile: "8684d4295169db31a0c36c1cc2cff2df.svg", rotationCenterX: 21.8749999999998, rotationCenterY: 21.87500000000003 },
-      { name: "Skill spot1", assetFile: "ffbd6851a0ad01cdeb996180d96a1314.svg", rotationCenterX: 21.8749999999998, rotationCenterY: 21.87500000000003 },
-      { name: "Skill spot2", assetFile: "ffbd6851a0ad01cdeb996180d96a1314.svg", rotationCenterX: 21.8749999999998, rotationCenterY: 21.87500000000003 },
-      { name: "Reporter", assetFile: "585727f8ff4991117660c954c331a0da.svg", rotationCenterX: 25.238718566902065, rotationCenterY: 25.200752053474048 },
-      { name: "Computer", assetFile: "cd81b28d4364a3d05326d886cfa6bc68.svg", rotationCenterX: 25.0173199999999, rotationCenterY: 25.04334245454544 },
-      { name: "Turret base", assetFile: "32bd54fe812d25569493901d842e436d.svg", rotationCenterX: 50.14535000000001, rotationCenterY: 50.14535000000001 },
-      { name: "Turret gage1", assetFile: "27083653bd1e28cc6f0d1fd7eccad099.svg", rotationCenterX: 45.39535000000001, rotationCenterY: 5.684341886080802e-14 },
-      { name: "Turret gage2", assetFile: "6fa39dd95b241fa595b44dfb19407f4f.svg", rotationCenterX: 45.39535000000001, rotationCenterY: 0 },
-      { name: "Turret1", assetFile: "1a49a28b251fedc3fedb5d2a96957982.svg", rotationCenterX: 35.49726000000001, rotationCenterY: 35.447810000000004 },
-      { name: "Turret2", assetFile: "46b1f9534b5d074fd25088210e9215e9.svg", rotationCenterX: 35.90841499999999, rotationCenterY: 35.447810000000004 },
-      { name: "Dart", assetFile: "11339ec0876c003658a0325d7594d2ba.svg", rotationCenterX: 24.92857142857187, rotationCenterY: 24.92857035714283 },
-      { name: "Ice", assetFile: "d7e6780df1023c3834a2909102cf3b92.svg", rotationCenterX: 24.92857142857187, rotationCenterY: 24.928570357142803 },
-      { name: "Poison", assetFile: "2a67eacd6392cb75ff3429cf0c80e246.svg", rotationCenterX: 24.92857142857187, rotationCenterY: 24.928570357142775 },
-      { name: "Warp2", assetFile: "b42ba182bfc9bbe16ca746e2bb478a2f.svg", rotationCenterX: 39.802695, rotationCenterY: 39.802695 },
-      { name: "Guy", assetFile: "d2c8143bf31cf81c9f1a037685644fe6.svg", rotationCenterX: 15.5, rotationCenterY: 32.499979999999994 },
-      { name: "Schedule1", assetFile: "b88cc0b2b0e6fada91f001292e9c194c.svg", rotationCenterX: 15.056350515339489, rotationCenterY: 48.25 },
-      { name: "Schedule2", assetFile: "b8b7fd93fb583b8cadd9f92079268897.svg", rotationCenterX: 15.056351030678968, rotationCenterY: 48.25 },
-      { name: "Schedule3", assetFile: "43efa79c24bfcc1f23fca23261b88d1c.svg", rotationCenterX: 15.056351546018448, rotationCenterY: 48.25 },
-      { name: "Display buff", assetFile: "d62f04295df68af94863df4f0a10d71a.svg", rotationCenterX: 12.662959999999998, rotationCenterY: 10.74190249999998 },
-      { name: "Center lock on", assetFile: "cf8e00ff2f74d8400c78c93a83ccbf5c.svg", rotationCenterX: 13.142857142857167, rotationCenterY: 13.142847142857107 },
-      { name: "Center lock on0", assetFile: "d9bcdbf24a3ea2a5ad2cf80f27b6c351.svg", rotationCenterX: 13.142857142857167, rotationCenterY: 13.142847142857079 },
-      { name: "Center lock on1", assetFile: "b0aed56a058943a471b61cb841f8b539.svg", rotationCenterX: 13.142857142857167, rotationCenterY: 13.142847142857022 },
-      { name: "Center lock on2", assetFile: "fc82566bc42d0fd7ff8447e8998a2e67.svg", rotationCenterX: 13.142857142857167, rotationCenterY: 13.142847142857022 },
-      { name: "Center lock on3", assetFile: "d78ea17b002a01adb37e8d3b4d2aa134.svg", rotationCenterX: 13.142857142857167, rotationCenterY: 13.142847142856994 },
-      { name: "Side lock on", assetFile: "aa295931ad8689ed818e88bce3e08f46.svg", rotationCenterX: 13.142824999999988, rotationCenterY: 13.142844999999966 },
-      { name: "Buff", assetFile: "198ab0db286119d961622e76bed9ceb3.svg", rotationCenterX: -19.875, rotationCenterY: 7.375 },
-      { name: "Debuff", assetFile: "eec5a5581a43c16dd89980314a5ec351.svg", rotationCenterX: -19.875, rotationCenterY: 7.375000000000085 },
-      { name: "Cat body", assetFile: "e7a524bfce1d1a3cf5c86ce8ddc2e3ee.svg", rotationCenterX: 15.5, rotationCenterY: 21.416656507539926 },
-      { name: "Cat body+", assetFile: "1a63604779ee2a658a51132b67f7b415.svg", rotationCenterX: 23.753104854224915, rotationCenterY: 26.1824504165605 },
-      { name: "Cat hand", assetFile: "be776874efda25cc2d7217e8a2e071c1.svg", rotationCenterX: 14.048053962371824, rotationCenterY: 14.048045323037002 },
-      { name: "Cat Bot body", assetFile: "d8c2354e660ddbeb8e8ba7dcb2c3a883.svg", rotationCenterX: 16.8476, rotationCenterY: 23.278670000000005 },
-      { name: "Cat Bot body+", assetFile: "56b644e727aa9cf438ca7d50811912e0.svg", rotationCenterX: 27.196439999999996, rotationCenterY: 23.278670000000005 },
-      { name: "Cat Bot hand", assetFile: "a66e66ddc8d18205b35cd20ae2261cb2.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
-      { name: "Golden Bot body", assetFile: "974e2b47a448cf6d77efa63b1747b131.svg", rotationCenterX: 16.8476, rotationCenterY: 23.278670000000005 },
-      { name: "Golden Bot body+", assetFile: "1385b99b27ccff56037d29c712ccdf7c.svg", rotationCenterX: 19.528141561513763, rotationCenterY: 23.278670000000005 },
-      { name: "Golden Bot hand", assetFile: "704eccab541ca4dcf819b23a6ae735cd.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
-      { name: "Gobo body", assetFile: "316a71e969e9ebdd31181cf238eb347e.svg", rotationCenterX: 29.500048333333325, rotationCenterY: 21.41665499999999 },
-      { name: "Gobo body+", assetFile: "20fe3ed201c45575a8a0f2b23f3ac9c1.svg", rotationCenterX: 29.500050000000073, rotationCenterY: 21.41664499999999 },
-      { name: "Gobo hand", assetFile: "b1724cf5863a2ba6ff7d4d3e4777b933.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
-      { name: "Spiky Gobo body", assetFile: "a082f8fa0754362dff5983510d9301ff.svg", rotationCenterX: 31.130789127082437, rotationCenterY: 22.2467887625848 },
-      { name: "Spiky Gobo body+", assetFile: "712e657143d8c63e7763d61f0b59d646.svg", rotationCenterX: 32.367476742028344, rotationCenterY: 24.1217887625848 },
-      { name: "Spiky Gobo hand", assetFile: "926b15fdf390cd429c9bbe93be5926b2.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
-      { name: "Spiky Gobo hand+", assetFile: "a66adf82597b5609bba6c93f7e79c626.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
-      { name: "Lava Gobo body", assetFile: "dd398efaf7c0d909ffa0d0bf1067ee2b.svg", rotationCenterX: 29.500049999999987, rotationCenterY: 21.514049999999997 },
-      { name: "Lava Gobo body+", assetFile: "41706e8a6870aed971c5f2149f90652e.svg", rotationCenterX: 29.500049999999987, rotationCenterY: 21.51406 },
-      { name: "Lava Gobo hand", assetFile: "20f523d0bb502e946b46dca36c8c93c7.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
-      { name: "Lava Gobo hand+", assetFile: "9f729c4708dcc4c84123744eb510f425.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
-      { name: "Giga body", assetFile: "c04866e0bbca61edd2db51d2b4f3ce4b.svg", rotationCenterX: 25.40328500000001, rotationCenterY: 21.456050000000005 },
-      { name: "Giga body+", assetFile: "b5f992f8b0f6483b7ae83e93f30219eb.svg", rotationCenterX: 25.403275000000008, rotationCenterY: 21.456050000000005 },
-      { name: "Giga hand", assetFile: "01c8d646d1b6c7a1803c968e0aff7775.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
-      { name: "Ninja Giga body", assetFile: "7a2ec7ccf3d11a44d04f6c305ca7514a.svg", rotationCenterX: 29.5, rotationCenterY: 25.216340000000002 },
-      { name: "Ninja Giga body+", assetFile: "79a329ce6b6c43a5f38c9d3e565191a1.svg", rotationCenterX: 29.5, rotationCenterY: 25.216340000000002 },
-      { name: "Ninja Giga hand", assetFile: "6941c06037f3de3f2985c64f7b30c112.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
-      { name: "Ninja Giga hand+", assetFile: "e271e408e6702735973d9ad7e908a4c0.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
-      { name: "Lightning Giga body", assetFile: "b4e820148c643d36a0f1b49e2c7a9fcc.svg", rotationCenterX: 25.40321, rotationCenterY: 22.482920000000007 },
-      { name: "Lightning Giga body+", assetFile: "39168f741874ff1dfc66fe2358b2a9b7.svg", rotationCenterX: 25.40321, rotationCenterY: 22.482920000000007 },
-      { name: "Lightning Giga hand", assetFile: "7257bf5a6cf45af4f46702bad59efab1.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
-      { name: "Lightning Giga hand+", assetFile: "1a821508121a745ad8541f1dc21482f6.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
-      { name: "Nano body", assetFile: "54a379fd126c16756a0d28884337c666.svg", rotationCenterX: 17.894342376136734, rotationCenterY: 21.41664499999999 },
-      { name: "Nano body+", assetFile: "9a19f0b24f9f56aeeb925bcf61ea85e7.svg", rotationCenterX: 17.8943463476011, rotationCenterY: 21.41664499999999 },
-      { name: "Nano hand", assetFile: "a8794611f3c41d0bcec6e6d194fc86c7.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
-      { name: "Dark Nano body", assetFile: "48eeedde4d6192b4834971b61a614667.svg", rotationCenterX: 20.43356, rotationCenterY: 21.59044 },
-      { name: "Dark Nano body+", assetFile: "1978a56e93f0ee4ea9bab40eb58db9ce.svg", rotationCenterX: 20.43356, rotationCenterY: 21.59044 },
-      { name: "Dark Nano hand", assetFile: "a8794611f3c41d0bcec6e6d194fc86c7.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
-      { name: "Combat Nano body", assetFile: "e994f07a73b5545ef9644f83791f2de4.svg", rotationCenterX: 20.11956357142836, rotationCenterY: 21.616664999999983 },
-      { name: "Combat Nano body+", assetFile: "0157e10a0a8182d03574bc3e4eaf6b3c.svg", rotationCenterX: 20.119544999999988, rotationCenterY: 21.865920008429953 },
-      { name: "Combat Nano hand", assetFile: "3595eaa1f7dd0448436b975c5c9855b9.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.048050000000018 },
-      { name: "Pico body", assetFile: "b0f2adf1303d12bc121c701dd5edb213.svg", rotationCenterX: 21.616404108830835, rotationCenterY: 24.33333166666668 },
-      { name: "Pico body+", assetFile: "d094871652cadc220dd3ba411c6f960c.svg", rotationCenterX: 21.616411163246255, rotationCenterY: 24.33333166666668 },
-      { name: "Pico hand", assetFile: "0ea4a6bc7a1dcf3e74c96f1a979c307e.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
-      { name: "Cyborg Pico body", assetFile: "2ffd5a54596a4cd351a489643530c0c0.svg", rotationCenterX: 23.199990000000014, rotationCenterY: 24.33332999999999 },
-      { name: "Cyborg Pico body+", assetFile: "de0d4611d3754f1af73f415fdd5aa928.svg", rotationCenterX: 29.39999000000003, rotationCenterY: 24.33332999999999 },
-      { name: "Cyborg Pico hand", assetFile: "cd52297dead786c9a48dc78cbbb729f1.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
-      { name: "Shield Pico body", assetFile: "9820ac730236b37f087d1aeae084407d.svg", rotationCenterX: 21.67183547246728, rotationCenterY: 26.061566430150094 },
-      { name: "Shield Pico body+", assetFile: "3c1db1e0a8229642ef367bf617fff787.svg", rotationCenterX: 21.64153205441545, rotationCenterY: 26.061558215075024 },
-      { name: "Shield Pico hand", assetFile: "2db72cea881cab37aaa593cb974ea6b1.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
-      { name: "Shield Pico hand+", assetFile: "72406f200ec45d7deca02579cfc6bc79.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.048050000000018 },
-      { name: "Military Pico body", assetFile: "888ad7c5e55b53ebbf457507ca90aed5.svg", rotationCenterX: 21.593917054415414, rotationCenterY: 24.33332999999999 },
-      { name: "Military Pico body+", assetFile: "7adf75f872747d3e05b6e34306eccce5.svg", rotationCenterX: 21.593907054415467, rotationCenterY: 24.33332999999999 },
-      { name: "Military Pico hand", assetFile: "aae6fa9d3de297a505c21540d0f26a2b.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.048050000000046 },
-      { name: "Tera body", assetFile: "2d13fb1c785e7a9b2cf6180c3b4bd6c8.svg", rotationCenterX: 25.646189487559894, rotationCenterY: 21.866343233582256 },
-      { name: "Tera body+", assetFile: "cde85a61a71dc855288ed780897bb85d.svg", rotationCenterX: 25.099999999999994, rotationCenterY: 26.916664999999995 },
-      { name: "Tera hand", assetFile: "3708a09e8e052d1f572d4f17418af89a.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.048050000000018 },
-      { name: "Bio Tera body", assetFile: "0d91f4f4b9defdb5775563704f28ff52.svg", rotationCenterX: 25.646189829186596, rotationCenterY: 21.866347744527445 },
-      { name: "Bio Tera body+", assetFile: "3356117e02f2139d0c00f67a30382053.svg", rotationCenterX: 27.60650000000001, rotationCenterY: 21.866347744527445 },
-      { name: "Bio Tera hand", assetFile: "f1c87021e87bef0fcbee54919ce7d6f2.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
-      { name: "Sacred Tera body", assetFile: "a641d50aaffe82f14ba31b4541cc4aef.svg", rotationCenterX: 28.152479999999855, rotationCenterY: 25.352480000000014 },
-      { name: "Sacred Tera body+", assetFile: "a6adf7990a62332c547aa386ad655c5c.svg", rotationCenterX: 28.582864999999998, rotationCenterY: 25.352480000000014 },
-      { name: "Sacred Tera hand", assetFile: "b513cfd8b0e90993754a16ff32dea71a.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.04804999999999 },
-      { name: "Pumpkin body", assetFile: "7b1f0d45e31db659d97f6b126a51b5e2.svg", rotationCenterX: 52.62178, rotationCenterY: 52.62178 },
-      { name: "Pumpkin body+", assetFile: "61cc6cbdea7b71919facf731e16be07f.svg", rotationCenterX: 52.62178, rotationCenterY: 52.62178 },
-      { name: "Pumpkin hand", assetFile: "acabd48b760784b733973b11e76b9b91.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.048050000000046 },
-      { name: "Snowman body", assetFile: "eab2143a39d2105b574926da74646f88.svg", rotationCenterX: 25.47204399551262, rotationCenterY: 21.41664499999999 },
-      { name: "Snowman body+", assetFile: "80430d46f0119e84f2828d2d4e66ada6.svg", rotationCenterX: 25.47205500000001, rotationCenterY: 21.41664499999999 },
-      { name: "Snowman hand", assetFile: "c0067b528f41655987f9bce5a8f1d7cb.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.048050000000018 },
-      { name: "April Cat body", assetFile: "c0411e1b1dfbef2a353776eaa6e99868.svg", rotationCenterX: 15.5, rotationCenterY: 21.41664499999999 },
-      { name: "April Cat body+", assetFile: "743af432fed72f4061c57896ee386529.svg", rotationCenterX: 23.547771943750092, rotationCenterY: 21.55949000000001 },
-      { name: "April Cat hand", assetFile: "be776874efda25cc2d7217e8a2e071c1.svg", rotationCenterX: 14.048055000000005, rotationCenterY: 14.048045000000002 },
-      { name: "The Player body", assetFile: "eff2c3546dffaad1d453411637e294c9.svg", rotationCenterX: 17.07504, rotationCenterY: 17.07504 },
-      { name: "The Player body+", assetFile: "60c599570ca1a5de8b6cbd61d3e08236.svg", rotationCenterX: 17.07504, rotationCenterY: 17.07504 },
-      { name: "Shield Cannon body", assetFile: "cc90dc5a4c309b49e74fcc93ba15e186.svg", rotationCenterX: 36.00000000000003, rotationCenterY: 33.161287741935524 },
-      { name: "Shield Cannon", assetFile: "c554138f7c6218fe286ff7cf6e90c25e.svg", rotationCenterX: 25.038320140584148, rotationCenterY: 30.448049999999995 },
-      { name: "Tank body", assetFile: "b8029a5181d26ae10810bb336c5bdcc7.svg", rotationCenterX: 48.82369, rotationCenterY: 18.8709199999999 },
-      { name: "Tank hand1", assetFile: "e658ad6a3f74427aeb82a8ebe8a3f300.svg", rotationCenterX: -23.12104999999997, rotationCenterY: 4.774540000000002 },
-      { name: "Tank hand2", assetFile: "2d03fa9d4e990afbaf9507b63c5563cb.svg", rotationCenterX: 49.10944989061616, rotationCenterY: 21.850102838352853 },
-      { name: "Alien body", assetFile: "47997d9aaf602e5c0bd22ff715c10171.svg", rotationCenterX: 16.8476, rotationCenterY: 23.278670000000005 },
-      { name: "Alien hand", assetFile: "cd52297dead786c9a48dc78cbbb729f1.svg", rotationCenterX: 14.04804999999999, rotationCenterY: 14.048050000000018 },
-      { name: "^平和", assetFile: "8f301cc9c9f0e6a0883083eaabd51460.svg", rotationCenterX: 11.374944999999997, rotationCenterY: 11.375 },
-      { name: "^スタートダッシュ", assetFile: "c3c765a64a68368085e23d2148e494bb.svg", rotationCenterX: 11.374865, rotationCenterY: 11.375 },
-      { name: "^モバイル", assetFile: "92a030c8dd96279a9d90d6d7d6c32f70.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
-      { name: "^ショップ", assetFile: "398eb2953caa60181b9c3c646d789493.svg", rotationCenterX: 11.374944999999997, rotationCenterY: 11.375 },
-      { name: "^ジェムエネルギー", assetFile: "f04e55a9bc619daf4b780cca65a044ae.svg", rotationCenterX: 11.374934999999994, rotationCenterY: 11.375 },
-      { name: "^怒り", assetFile: "f6938396ca5914a6bb3947404989b90e.svg", rotationCenterX: 11.375, rotationCenterY: 11.375000000000057 },
-      { name: "^落石注意", assetFile: "fdbd559ab2f2d8dd2a0f2110b3335de2.svg", rotationCenterX: 11.375, rotationCenterY: 11.375000000000057 },
-      { name: "^ダッシュ", assetFile: "15326019cf96c5f2c38542a3bb91030f.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
-      { name: "^アサシン", assetFile: "b0d2e702faf4d53bed543fde0dfa1854.svg", rotationCenterX: 11.375004999999987, rotationCenterY: 11.375 },
-      { name: "^急速充電", assetFile: "b93cfaa3b6d3072aed1ac324b0fcdb01.svg", rotationCenterX: 11.3749966129744, rotationCenterY: 11.375001019037029 },
-      { name: "^雷の塔", assetFile: "6fa486ba680fa5f7beb452b61fd51619.svg", rotationCenterX: 11.3749966129744, rotationCenterY: 11.375001019037029 },
-      { name: "^弾薬箱", assetFile: "416923e314b4952ad8eaf1721a9540c8.svg", rotationCenterX: 11.37498500000001, rotationCenterY: 11.375 },
-      { name: "^オーバークロック", assetFile: "28cfbc9e0b2196b30ce1c88cfbacb822.svg", rotationCenterX: 11.374995000000013, rotationCenterY: 11.375 },
-      { name: "^メイジジェム", assetFile: "aff62c1b52e9f530c488d36dae936b47.svg", rotationCenterX: 11.374975000000006, rotationCenterY: 11.375 },
-      { name: "^力の塗り薬2", assetFile: "1cfc7d38fc721f70b6003713f8e59e19.svg", rotationCenterX: 11.374965000000003, rotationCenterY: 11.375 },
-      { name: "^お守り", assetFile: "8f1e42ca0124a0b58ad6b4cda1947ca2.svg", rotationCenterX: 11.374965000000003, rotationCenterY: 11.375 },
-      { name: "^ブースト", assetFile: "f70ec56c727431927cf2f5bbdbb92bc9.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
-      { name: "^ライトニングダッシュ", assetFile: "0626d3f7fe2038cd12c2650eafdd2226.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
-      { name: "^護身", assetFile: "1caca76ab191a34a149bafdc316f5f6f.svg", rotationCenterX: 11.374955, rotationCenterY: 11.375 },
-      { name: "^護身+", assetFile: "509dc67a0c4fe365d3b7df187ad497f0.svg", rotationCenterX: 11.374945000000025, rotationCenterY: 11.375 },
-      { name: "^シェアバリア", assetFile: "3c6233fb222557ccdfd0125386898605.svg", rotationCenterX: 11.374945000000025, rotationCenterY: 11.375 },
-      { name: "^スーパーバリア", assetFile: "a3dd44228d99fee31d3a9e86939a26bb.svg", rotationCenterX: 11.374945000000025, rotationCenterY: 11.375 },
-      { name: "^耐爆", assetFile: "33a17696e80531d761428ce15fdc9604.svg", rotationCenterX: 11.374945000000025, rotationCenterY: 11.375 },
-      { name: "^耐弾", assetFile: "baae4b32ef3ad82b91289284c1512032.svg", rotationCenterX: 11.374944999999997, rotationCenterY: 11.375 },
-      { name: "^シールド3", assetFile: "a0bef0d20d0e2ed11f94081b4de3c930.svg", rotationCenterX: 11.374945000000025, rotationCenterY: 11.375 },
-      { name: "^シールド2", assetFile: "7159daec7e4d25fa00525998820809ff.svg", rotationCenterX: 11.374945000000025, rotationCenterY: 11.375 },
-      { name: "^シールド1", assetFile: "428bfbf9ff6624168cd8185c4579fbd9.svg", rotationCenterX: 11.374945000000025, rotationCenterY: 11.375 },
-      { name: "^ソード3", assetFile: "e8204f5c9711505077ab4bb0ccf299a9.svg", rotationCenterX: 11.374944999999997, rotationCenterY: 11.375 },
-      { name: "^ソード2", assetFile: "8b0f6f55f0e2cd3392ed85c87baa9367.svg", rotationCenterX: 11.37492499999999, rotationCenterY: 11.375 },
-      { name: "^ソード1", assetFile: "3fab5061df024bb73ea1e6350ce81da3.svg", rotationCenterX: 11.37492499999999, rotationCenterY: 11.375 },
-      { name: "^トーテムの加護", assetFile: "eeb35d1f59d40690ae606f7974121030.svg", rotationCenterX: 11.374944999999997, rotationCenterY: 11.375 },
-      { name: "^魔改造", assetFile: "2973cf6fff09bc9954b1b11a56504b62.svg", rotationCenterX: 11.374945000000025, rotationCenterY: 11.375 },
-      { name: "^リジェネ", assetFile: "a302de44eb0e8f7931ef4f40b78c41c1.svg", rotationCenterX: 11.374934999999994, rotationCenterY: 11.375 },
-      { name: "^再生", assetFile: "913c1fba9b25a287de0fdb64283d8163.svg", rotationCenterX: 11.37492499999999, rotationCenterY: 11.375 },
-      { name: "^羽衣の加護", assetFile: "c085336e250c13a547dec45e70af26db.svg", rotationCenterX: 11.374914999999987, rotationCenterY: 11.375 },
-      { name: "^攻撃力アップ", assetFile: "c2410d3f4673a7c6cba48dd1c0826a44.svg", rotationCenterX: 11.37492499999999, rotationCenterY: 11.375 },
-      { name: "^力の祭壇", assetFile: "7949300b7b51c1765fd91ca08f3bbee5.svg", rotationCenterX: 11.374914999999987, rotationCenterY: 11.375 },
-      { name: "^知覚上昇", assetFile: "22ce4047f483654d1e2d9943e5e6a562.svg", rotationCenterX: 11.374905000000012, rotationCenterY: 11.375 },
-      { name: "^灯台", assetFile: "64cbf5c42132d086a8e53da89a2c8fca.svg", rotationCenterX: 11.374905000000012, rotationCenterY: 11.375 },
-      { name: "^爆破の塔", assetFile: "01d183c704e4f2f5ef73100fd2b617da.svg", rotationCenterX: 11.37489500000001, rotationCenterY: 11.375 },
-      { name: "^トリート", assetFile: "2a1a51e68c0a37f939edbd9bf215f779.svg", rotationCenterX: 11.37489499999998, rotationCenterY: 11.375 },
-      { name: "^マップ開発", assetFile: "649efbad5917b71d335af06583205f15.svg", rotationCenterX: 11.37489499999998, rotationCenterY: 11.375 },
-      { name: "^クリスマス1", assetFile: "8d6bc2aab68f7232c7c1e56f2ab0b104.svg", rotationCenterX: 11.37489499999998, rotationCenterY: 11.375 },
-      { name: "^クリスマス2", assetFile: "0e6378de85339efb89610392d1438978.svg", rotationCenterX: 11.37489500000001, rotationCenterY: 11.375 },
-      { name: "^クリスマス3", assetFile: "ffa75ab54f948b67f2ce012df4604733.svg", rotationCenterX: 11.374885000000006, rotationCenterY: 11.375 },
-      { name: "^クリスマス4", assetFile: "95d11d86cb3b419208975e86f7dec4cb.svg", rotationCenterX: 11.37483499999999, rotationCenterY: 11.375 },
-      { name: "^クリスマス5", assetFile: "5507c6c7b73fc058ae2247b8920bad74.svg", rotationCenterX: 11.374855000000025, rotationCenterY: 11.375 },
-      { name: "^クリスマス6", assetFile: "504bdc55afed845bab180b202bb30a75.svg", rotationCenterX: 11.374855000000025, rotationCenterY: 11.375 },
-      { name: "^クリスマス7", assetFile: "6d26b4494a94503a9440877bef3f7c90.svg", rotationCenterX: 11.374855000000025, rotationCenterY: 11.375 },
-      { name: "^クリスマス8", assetFile: "ff6e5c0ea30fd3e0ce4e7c68db9233da.svg", rotationCenterX: 11.374855000000025, rotationCenterY: 11.375 },
-      { name: "^クリスマス9", assetFile: "2cf347caf1f34cd5f3701b13063702ca.svg", rotationCenterX: 11.374855000000025, rotationCenterY: 11.375 },
-      { name: "^アイスブーツ", assetFile: "974115deb1f463db2443b7d02d6b1eb2.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
-      { name: "^オーバーヒート", assetFile: "d2ce12f99760e15611fd02a0d447442f.svg", rotationCenterX: 11.374955, rotationCenterY: 11.375 },
-      { name: "^リジェネカース", assetFile: "55deb46396b4783db1ebde7b2f2becf6.svg", rotationCenterX: 11.374944999999997, rotationCenterY: 11.375 },
-      { name: "^毒", assetFile: "1337a16b5d8a73c30d4f26fca3c878d1.svg", rotationCenterX: 11.375, rotationCenterY: 11.375000000000057 },
-      { name: "^貫通", assetFile: "1e7d4a79c10db107ba8fa02cc024748f.svg", rotationCenterX: 11.375, rotationCenterY: 11.375000000000057 },
-      { name: "^テラ毒", assetFile: "71254012c0e6ff2abc3c13143cbabc8d.svg", rotationCenterX: 11.375, rotationCenterY: 11.375000000000057 },
-      { name: "^ポイズンチャクラム", assetFile: "7343fbffca6cf2f00c26116f663e6e09.svg", rotationCenterX: 11.375, rotationCenterY: 11.375000000000057 },
-      { name: "^ダークデバフ", assetFile: "55f8da27587a18edf4ffec7536521572.svg", rotationCenterX: 11.375, rotationCenterY: 11.375000000000057 },
-      { name: "^呪詛", assetFile: "27ac94e400b753cb3ea1fba2df2a15a5.svg", rotationCenterX: 11.375, rotationCenterY: 11.375000000000057 },
-      { name: "^BP-080", assetFile: "f3bfa7ae5eee5876a50ccba9f453a452.svg", rotationCenterX: 11.375, rotationCenterY: 11.375000000000057 },
-      { name: "^火傷", assetFile: "548caac534b57949fa5e870bdc376257.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
-      { name: "^負傷", assetFile: "b27de212d7f06dcad6db0a8b1f7beb21.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
-      { name: "^ネット", assetFile: "c66f09b8f276a684ba7b2768e3909cd2.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
-      { name: "^鈍化", assetFile: "9d30c03344a1b9bd07063d6429a70b4c.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
-      { name: "^凍傷", assetFile: "6c0ca66f3d59eba77adaa887fa6a62d3.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
-      { name: "^疲労", assetFile: "0ad660de26245740b24cdaf31d9704aa.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
-      { name: "^回復中", assetFile: "08a793601a031e3a7a9b837de24739b5.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
-      { name: "^結束の代償", assetFile: "317caf0f3b97c5b6cabb393200cccc43.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
-      { name: "^結束の代償+", assetFile: "82885b656f2115aa7240ef1b30f2d653.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
-      { name: "^負のジェムエネルギー", assetFile: "b185a80b9e59dde2e3565218065c9fb2.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
-      { name: "^めまい", assetFile: "658f3242ca2a16e417c8a70944df7cc8.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
-      { name: "^視野ダウン", assetFile: "1f57baed0416050259df4a012d5f7bd8.svg", rotationCenterX: 11.374904999999984, rotationCenterY: 11.375 },
-      { name: "^熱中症", assetFile: "ef8632d0dd9140ca24dcc32f5d23c002.svg", rotationCenterX: 11.37489500000001, rotationCenterY: 11.375 },
-      { name: "^粉雪", assetFile: "cc31c9a47bd1f2055f6f391bf5cf358e.svg", rotationCenterX: 11.37489499999998, rotationCenterY: 11.375 },
-      { name: "^スノードーム", assetFile: "d7f8f6a28e9561e069776124eebcec4a.svg", rotationCenterX: 11.37489499999998, rotationCenterY: 11.375 },
-      { name: "^JJ-100", assetFile: "df6388e5d0c05ce81ab03ca809762ca9.svg", rotationCenterX: 11.37489500000001, rotationCenterY: 11.375 },
-      { name: "^防御力減少", assetFile: "8b578fe32feeed356091e10bdcfd6b55.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
-      { name: "^耐爆減少", assetFile: "ee23effeced2917cb29bda210497387e.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
-      { name: "^力の塗り薬1", assetFile: "6725e5583f25c72a560216551d343988.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
-      { name: "Chat menu1", assetFile: "1210adc4aba449999be7fe49467331a1.svg", rotationCenterX: 0.428001472234115, rotationCenterY: -13.37156108108519 },
-      { name: "Chat menu2", assetFile: "68441477639aabec4d396e41748b27fc.svg", rotationCenterX: 0.5452844167023443, rotationCenterY: -13.37156108108519 },
-      { name: "Chat 呼びかけ1", assetFile: "4f905054987a1d4633dacb5f1dd9e2ef.svg", rotationCenterX: 0.42800999999985834, rotationCenterY: -13.371557162170404 },
-      { name: "Chat 呼びかけ2", assetFile: "2848a2055f2db06a90b9ceead960b133.svg", rotationCenterX: 0.44713487852743583, rotationCenterY: -13.371556182441708 },
-      { name: "Chat 返事1", assetFile: "261c6e41fe31b7e7e4ef55237cb01e50.svg", rotationCenterX: 0.42800499999987096, rotationCenterY: -13.3715581418991 },
-      { name: "Chat 返事2", assetFile: "ec420f0714503c977f47084a5cd15bd8.svg", rotationCenterX: 0.7100908889363495, rotationCenterY: -13.3715581418991 },
-      { name: "Chat チーム1", assetFile: "6fc43061d6febfa6a3b43f96350f7426.svg", rotationCenterX: 0.37443857142855563, rotationCenterY: -16.81389112739015 },
-      { name: "Chat チーム2", assetFile: "746aa2616f2b7cc3cb33b4e15cc8b05d.svg", rotationCenterX: 0.42800147223394447, rotationCenterY: -13.371563243255594 },
-      { name: "Chat エモート1", assetFile: "1c512cc5fde1c15bbd6c432ff141972c.svg", rotationCenterX: 0.3977866666666898, rotationCenterY: -15.722587625516269 },
-      { name: "Chat エモート2", assetFile: "8da8ab3ca198d7cd1bb4e67d98c8d3d5.svg", rotationCenterX: 0.4280014722339729, rotationCenterY: -13.371555202713012 },
-      { name: "Chat こんにちは", assetFile: "4a7728db63171067e625cb558c0d7d1c.svg", rotationCenterX: 38.27140499999999, rotationCenterY: 11.981410979728679 },
-      { name: "Chat 装備いいね", assetFile: "160b3b9ac982b7e7dda8c29b009aa96e.svg", rotationCenterX: 38.27140499999999, rotationCenterY: 11.981410979728679 },
-      { name: "Chat こっちにきて", assetFile: "3eb5d76eac25077fd3d732130b6d7b2f.svg", rotationCenterX: 37.85387, rotationCenterY: 9.883770459136997 },
-      { name: "Chat ちょっと待って", assetFile: "a35c5fbd8add29ca293f09e9354a177a.svg", rotationCenterX: 37.446060000000045, rotationCenterY: 8.38550677963255 },
-      { name: "Chat 抜けます", assetFile: "a679ed916e28c6a6951cb3be3ddac956.svg", rotationCenterX: 30.655204999999995, rotationCenterY: 11.981410979728707 },
-      { name: "Chat 一旦戻ります", assetFile: "2f376681d5e9bdfee97f5ae234516f5a.svg", rotationCenterX: 37.85387, rotationCenterY: 9.88377522956847 },
-      { name: "Chat はい", assetFile: "555144be2e05fa5d000ecebc0375c10a.svg", rotationCenterX: 15.422800000000024, rotationCenterY: 11.981411959457404 },
-      { name: "Chat いいえ", assetFile: "5e7c54df90ec0d746bd3723860b39954.svg", rotationCenterX: 23.039005000000003, rotationCenterY: 11.981410979728707 },
-      { name: "Chat ありがとう！", assetFile: "7fdda6e7223940afe3d3b728629be982.svg", rotationCenterX: 38.105715000000004, rotationCenterY: 9.949532822456376 },
-      { name: "Chat ごめんなさい", assetFile: "4866bbd9307b69d0450a89068f1931a0.svg", rotationCenterX: 37.603229999999996, rotationCenterY: 9.818332266311643 },
-      { name: "Chat 間違えました", assetFile: "c119773123566f46d1d66e6b6b97e7fb.svg", rotationCenterX: 37.85387, rotationCenterY: 9.8837752295685 },
-      { name: "Chat チームを組もう", assetFile: "3c29343668e97eaa7444449346693471.svg", rotationCenterX: 38.450639999999964, rotationCenterY: 8.610468225479138 },
-      { name: "Chat チームに入れて", assetFile: "ad5c2fce8a35f8074e3a4db702a8da4d.svg", rotationCenterX: 37.94905, rotationCenterY: 8.498142668914795 },
-      { name: "Chat パーティーしよう", assetFile: "17a2c3926c9de07dd480886be029f7b4.svg", rotationCenterX: 37.97219443872572, rotationCenterY: 7.4095278110503955 },
-      { name: "Chat チーム抜けます", assetFile: "d3b04af3c7d66b760409cf937174d44c.svg", rotationCenterX: 37.697554999999994, rotationCenterY: 8.441827630500796 },
-      { name: "Chat ここを守ろう", assetFile: "31107ab19f243e1fc4cfcb256191c8ce.svg", rotationCenterX: 38.356359999999995, rotationCenterY: 10.014970785713189 },
-      { name: "Chat 編成真似して", assetFile: "6e0fa2bdab20b163d83e880d1783806c.svg", rotationCenterX: 38.35635500000001, rotationCenterY: 10.014966571426385 },
-      { name: "Chat ガントリック", assetFile: "9a621d251dc5967401348b905c94bada.svg", rotationCenterX: 42.83614, rotationCenterY: 10.080418748970033 },
-      { name: "Chat エンジョイ！", assetFile: "2cb7f54a35ace9d2a31a800e3dfea38b.svg", rotationCenterX: 42.00051704132082, rotationCenterY: 9.88377522956847 },
-      { name: "Chat ワイパー", assetFile: "2ae34fc7acdaaa8f52041d5fd23f2873.svg", rotationCenterX: 35.68189583786008, rotationCenterY: 11.981410979728707 },
-      { name: "Chat プロペラ", assetFile: "53a14e6904165b5c98ed40f8c0b83750.svg", rotationCenterX: 35.68189583786008, rotationCenterY: 11.981410979728707 },
-      { name: "Chat 拍手！", assetFile: "265c46f90b34aff0364333f20efeb4c3.svg", rotationCenterX: 28.06569583786012, rotationCenterY: 11.981410979728679 },
-      { name: "TACT-AIM record", assetFile: "77ee833bad5c4fb16d42e73b238b32af.svg", rotationCenterX: 46.758890703032506, rotationCenterY: 46.739790703032554 },
-      { name: "Calamity record", assetFile: "4fc6f6e2bd33ddf287482be62c0d1034.svg", rotationCenterX: 46.62514915714661, rotationCenterY: 46.62515035151628 },
-      { name: "Nightmare record", assetFile: "cef06167429eb3108bbf23762d6f283c.svg", rotationCenterX: 46.758888165371104, rotationCenterY: 46.73979123489792 },
-      { name: "TACT-AIM banner", assetFile: "49d1461975ee3cf7e2331480d949d04b.svg", rotationCenterX: 264.308485, rotationCenterY: 327.92708 },
-      { name: "Calamity banner", assetFile: "d5e4ed17889715d505942721faea1261.svg", rotationCenterX: 264.308475, rotationCenterY: 327.92708 },
-      { name: "Nightmare banner", assetFile: "647159cbbdc5b6711dd6578b66c5c9da.svg", rotationCenterX: 235, rotationCenterY: 75.25 },
-      { name: "Status frame", assetFile: "67c11d97ffb36baca1c35090cec1d5be.svg", rotationCenterX: 64.84999999999997, rotationCenterY: 85.50713999999995 },
-      { name: "Status background", assetFile: "6a3335af81ef0cec1196ad7a7f23d07a.svg", rotationCenterX: 61.94247999999999, rotationCenterY: 85.17077499999999 },
-      { name: "Character info1", assetFile: "549e0f01441594f2ca92d7108db612e2.svg", rotationCenterX: 242.0167916806891, rotationCenterY: 180.85415 },
-      { name: "Character info2", assetFile: "312ac93c1d71f79aa756509b04b743cb.svg", rotationCenterX: 252.70599365234375, rotationCenterY: 180.85415 },
-      { name: "Character info3", assetFile: "27dee1260ae8cf3f5b7a96f2e0e37e8b.svg", rotationCenterX: 242.01679356834373, rotationCenterY: 180.85415 },
-      { name: "Character info4", assetFile: "6fdb2dd3b1471e29c08cb45236417749.svg", rotationCenterX: 242.01679852634376, rotationCenterY: 180.85415 },
-      { name: "Character info5", assetFile: "8892d15cef94223ca588ef3ddd97de09.svg", rotationCenterX: 241.0041841004184, rotationCenterY: 180.85415 },
-      { name: "Character info6", assetFile: "7b2ab45db961f4b265c6fdb08418b8fa.svg", rotationCenterX: 241.0041891213184, rotationCenterY: 180.85415 },
-      { name: "Character info7", assetFile: "3bb911fa6000ada27825d19ccf6a252d.svg", rotationCenterX: 240, rotationCenterY: 180.85415 },
-      { name: "Character info8", assetFile: "678991edce873538539497759ac8d0b3.svg", rotationCenterX: 240, rotationCenterY: 180.85415 },
-      { name: "Character info9", assetFile: "4c5e6da0f85aff105df87500f183bfd5.svg", rotationCenterX: 240, rotationCenterY: 180.85415 },
-      { name: "Character info10", assetFile: "8fa39ed5f277d1727ad59c320432beb2.svg", rotationCenterX: 241.0041891631184, rotationCenterY: 180.85415 },
-      { name: "Character info11", assetFile: "95a101fe851a2b5d599fceee14564d96.svg", rotationCenterX: 241.00418920491842, rotationCenterY: 180.85415 },
-      { name: "Character info12", assetFile: "90d22f33fe59e75a9db2765e77f80eb2.svg", rotationCenterX: 241.00418933031844, rotationCenterY: 180.85415 },
-      { name: "キャラUI説明1", assetFile: "fd08eff337d02477ad3c4060c60fe9af.svg", rotationCenterX: 242.0167915966891, rotationCenterY: 180.85415 },
-      { name: "キャラUI説明2", assetFile: "c7f86a6d54e0f5e8df59136cb782d48f.svg", rotationCenterX: 252.70599365234375, rotationCenterY: 180.85415 },
-      { name: "キャラUI説明3", assetFile: "0e2a9820c95a478b10bbd070ec5f8e9e.svg", rotationCenterX: 242.01679852634376, rotationCenterY: 180.85415 },
-      { name: "キャラUI説明4", assetFile: "451f42137e43fc163f8cbd1315cdbb08.svg", rotationCenterX: 242.01679852634376, rotationCenterY: 180.85415 },
-      { name: "キャラUI説明5", assetFile: "0d11e55acb449d621cf4f6508f71534e.svg", rotationCenterX: 241.0041891213184, rotationCenterY: 180.85415 },
-      { name: "キャラUI説明6", assetFile: "0c2840f06ca778b6dc0e87309c48b74b.svg", rotationCenterX: 241.0041891631184, rotationCenterY: 180.85415 },
-      { name: "キャラUI説明7", assetFile: "b49316d997f8b2c9993cbf8f68774ffd.svg", rotationCenterX: 240, rotationCenterY: 180.85415 },
-      { name: "キャラUI説明8", assetFile: "873a796b602689a3db1e4643a6147434.svg", rotationCenterX: 240, rotationCenterY: 180.85415 },
-      { name: "キャラUI説明9", assetFile: "103390421ec42b0d517756550cba500a.svg", rotationCenterX: 240, rotationCenterY: 180.85415 },
-      { name: "キャラUI説明10", assetFile: "711fae0a1c60c36e168f8445f3547770.svg", rotationCenterX: 241.00418920491842, rotationCenterY: 180.85415 },
-      { name: "キャラUI説明11", assetFile: "140d32688db02df354625c55c7a76654.svg", rotationCenterX: 241.00418924671843, rotationCenterY: 180.85415 },
-      { name: "キャラUI説明12", assetFile: "1b61f88b916485c47d0927415415a2e8.svg", rotationCenterX: 241.00418937211845, rotationCenterY: 180.85415 },
-      { name: "Weapon shop background", assetFile: "9025d7319873099ab949712d9dc4966c.svg", rotationCenterX: 235.26990641001484, rotationCenterY: 115.043945 },
-      { name: "Sub weapon shop background", assetFile: "cd797925ed266b3fa9ea42ae944b9d0c.svg", rotationCenterX: 235.26990641001484, rotationCenterY: 115.043945 },
-      { name: "Cursed shop background", assetFile: "35d719e1d8f8d128422543c45f2be3a4.svg", rotationCenterX: 235.26990782002966, rotationCenterY: 115.043945 },
-      { name: "Tektite icon", assetFile: "8ee2dbb740d662c33d7b784f5f8acc1c.svg", rotationCenterX: 18.967230000000086, rotationCenterY: 22.050705153126756 },
-      { name: "*怒り", assetFile: "73f48f99cc2f5f2b4e75fa87216a5661.svg", rotationCenterX: 56.25, rotationCenterY: -4.559853152313224 },
-      { name: "*オーバークロック", assetFile: "86cf6a17f2cc1941d2bbc866ef1a11a3.svg", rotationCenterX: 54.68642, rotationCenterY: -4.55987271743777 },
-      { name: "*狙撃ワープ", assetFile: "d0b5988fb5fa05ba5098cc001d4c9e36.svg", rotationCenterX: 56.25, rotationCenterY: -4.55986278320313 },
-      { name: "*落石注意", assetFile: "60dec12ab7c482659a119136ba34c6ef.svg", rotationCenterX: 56.25, rotationCenterY: -4.559853152313224 },
-      { name: "*トゲトゲブースト", assetFile: "9e2fffdb5d2690035d361194be05da2d.svg", rotationCenterX: 56.25, rotationCenterY: -4.559880869750998 },
-      { name: "*スーパーバリア", assetFile: "b7d1f402849294ea6772a7d1c504f921.svg", rotationCenterX: 56.25, rotationCenterY: -4.559867717437726 },
-      { name: "*煙玉", assetFile: "b383a6d5e78d563e6543c45e55cc7159.svg", rotationCenterX: 56.25, rotationCenterY: -4.559868152313243 },
-      { name: "*マキビシショット", assetFile: "88d154ffa495b575d2c5fa9fba435ef9.svg", rotationCenterX: 56.25, rotationCenterY: -4.559875434875494 },
-      { name: "*ライトニングダッシュ", assetFile: "8ff62a213a4ea38a22fb2a852fab72fe.svg", rotationCenterX: 56.25, rotationCenterY: -4.559875434875494 },
-      { name: "*アサシン", assetFile: "22b0e549385a872bc58d6e7363589961.svg", rotationCenterX: 56.25, rotationCenterY: -4.559862717437738 },
-      { name: "*魔改造", assetFile: "a16086df286919d9e6f2cca5eabc3775.svg", rotationCenterX: 56.25, rotationCenterY: -4.5598727832031045 },
-      { name: "*近接カウンター", assetFile: "7478456997113c2a4ad2b1ad996e417f.svg", rotationCenterX: 56.25, rotationCenterY: -4.559875935516345 },
-      { name: "*デストロイヤー", assetFile: "e6b42e233a13074cc54d0330490aa24d.svg", rotationCenterX: 56.25, rotationCenterY: -4.559879087829586 },
-      { name: "*ヒーリングゾーン", assetFile: "b92cdf2ee43ddb08fc01c2b1fca23db4.svg", rotationCenterX: 56.25, rotationCenterY: -4.5598640220641755 },
-      { name: "*神秘のトーテム", assetFile: "5352f3a0c18c3cdc5ba3a4b7fbec02be.svg", rotationCenterX: 56.25, rotationCenterY: -4.559867717437726 },
-      { name: "*羽衣の加護", assetFile: "db03a1e01b8d34910f6b67347d3e4054.svg", rotationCenterX: 56.25, rotationCenterY: -4.559868587188703 },
-      { name: "*破壊レーザー", assetFile: "dc131ae7f6d16fc20274cc5d574e8843.svg", rotationCenterX: 54.39168000000001, rotationCenterY: -4.559880434875538 },
-      { name: "*死神の鎌", assetFile: "e989788b0b7f623ba922b50ca8bebcbb.svg", rotationCenterX: 56.25, rotationCenterY: -4.559877717437757 },
-      { name: "*弾薬箱", assetFile: "b6b317636f286fa1b6cf5a2c7bbd39ff.svg", rotationCenterX: 56.25, rotationCenterY: -4.559880869750998 },
-      { name: "*ハロウィンの魂", assetFile: "5bdb7465d35bb115d34ada6dad587f04.svg", rotationCenterX: 56.25, rotationCenterY: -4.559874022064207 },
-      { name: "*スノードーム", assetFile: "ce0662741bc561888c57d80c9ba1a213.svg", rotationCenterX: 56.25, rotationCenterY: -4.559877609252965 },
-      { name: "*ゴ棒", assetFile: "27d54f94207c229ff9d8a315d79297de.svg", rotationCenterX: 54.391650000000055, rotationCenterY: -4.559880761566205 },
-      { name: "*KIPI", assetFile: "ddaaeb798a1810795f14a37328e1b85c.svg", rotationCenterX: 46.2528650000001, rotationCenterY: -4.559876196441678 },
-      { name: "*Gun", assetFile: "c22646c328f13c6994e21e4484856c3b.svg", rotationCenterX: 224.969905, rotationCenterY: 106.5186030280639 },
-      { name: "*ピストル", assetFile: "42cb4f460a70435acfec1c931cd6aca5.svg", rotationCenterX: 224.96991500000001, rotationCenterY: 106.51859988636016 },
-      { name: "*サイレンサ付ピストル", assetFile: "c371cace8028a91546fba53f74b8660d.svg", rotationCenterX: 224.969905, rotationCenterY: 106.51859977272032 },
-      { name: "*レーザーサイト付ピストル", assetFile: "551dd364acffc125e1fcac81b1f9c64f.svg", rotationCenterX: 224.96991, rotationCenterY: 106.23352177268981 },
-      { name: "*ハンドガン", assetFile: "d6b52b262dae8adaa0ff7f720f1cc8a4.svg", rotationCenterX: 224.96991, rotationCenterY: 106.51859977272032 },
-      { name: "*テラァシューター", assetFile: "49201e221a45c1a195c7d68bea8cdfc8.svg", rotationCenterX: 224.96991, rotationCenterY: 106.51859977272032 },
-      { name: "*マシンガン", assetFile: "12b9944df7113877d4a01adc7217b5c2.svg", rotationCenterX: 224.969905, rotationCenterY: 106.51859988636016 },
-      { name: "*リボルバー", assetFile: "0d0cbd4d8f4b87e36688cd08dc856cc2.svg", rotationCenterX: 224.96991, rotationCenterY: 106.51859988636016 },
-      { name: "*早打ち銃", assetFile: "f1fb4648a78c39a30b0e477b1dc218f3.svg", rotationCenterX: 224.969905, rotationCenterY: 106.51859818176253 },
-      { name: "*コンパクトサブマシンガン", assetFile: "6600151fa7e30c4ea5f6c923c1247044.svg", rotationCenterX: 224.96991, rotationCenterY: 106.51859977272032 },
-      { name: "*ウージー", assetFile: "bc931aa5681f1d2364e18ca46ddf2e65.svg", rotationCenterX: 224.96991, rotationCenterY: 106.51859988636016 },
-      { name: "*スイカSMG", assetFile: "da7875fb9c939626c25d9c306539300a.svg", rotationCenterX: 224.969905, rotationCenterY: 106.51859931816095 },
-      { name: "*Rifle", assetFile: "4eb61976fa764842613a2b66f6b71a6f.svg", rotationCenterX: 224.969895, rotationCenterY: 106.51860454544064 },
-      { name: "*アサルトライフル", assetFile: "95153de378865a2b84f65ee3e3cf8556.svg", rotationCenterX: 224.969895, rotationCenterY: 106.51860488636017 },
-      { name: "*ヘビーアサルトライフル", assetFile: "cf40bd5b8795ffdb2a1265565fb13c79.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
-      { name: "*CS-M", assetFile: "75bae1fcc2dcc55fdb42792fddb9c297.svg", rotationCenterX: 224.969885, rotationCenterY: 106.3685628408432 },
-      { name: "*AK-47", assetFile: "6a599e74ab9974e5dd8fcf6f1e627a52.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859954544064 },
-      { name: "*FA-MAS", assetFile: "4a0279227bfb83ba3c0f50d80ab17b56.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859977272032 },
-      { name: "*ゼンマイ式ライフル", assetFile: "28ea4fef7fc2204c0aeb876816560636.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51860165904998 },
-      { name: "*コインガン", assetFile: "e7ec475dfee752197e82a9b58e978925.svg", rotationCenterX: 224.96989, rotationCenterY: 106.23352177268981 },
-      { name: "*火縄銃", assetFile: "0774e0191621bcd534d865ca45dd3d66.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51860165904998 },
-      { name: "*セミオートライフル", assetFile: "56ee0ae9668c96399a938662e91f64fe.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
-      { name: "*コンバットライフル", assetFile: "78f8f710a8c243bd08901fc81c129765.svg", rotationCenterX: 224.969895, rotationCenterY: 106.51860488636017 },
-      { name: "*ヘキサスコープカスタム", assetFile: "5a891692d347fddbf7ef7fd75483ffda.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
-      { name: "*エンジンライフル", assetFile: "434789e456cc9293a1448e91b0d3629a.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859977272032 },
-      { name: "*ショットガン", assetFile: "0f98851d69559524acb739328f71bb7a.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860488636017 },
-      { name: "*タクティカルショットガン", assetFile: "ac8d57e14adfcc96002a4fc25ccdedb2.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860477272032 },
-      { name: "*ダブルバレルショットガン", assetFile: "52fde2c6a907c9b10433ff86ce334545.svg", rotationCenterX: 224.96989, rotationCenterY: 106.36855897724152 },
-      { name: "*Sniper", assetFile: "f964127fd29708e46cec62bb53564ea4.svg", rotationCenterX: 224.969895, rotationCenterY: 106.51860477272032 },
-      { name: "*スナイパーライフル", assetFile: "89a1d605d5829f7d2439bc64b1c8efd3.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860477272032 },
-      { name: "*サイレンサ付スナイパーライフル", assetFile: "337c3eb4451711a50bb4ae7e79dcad35.svg", rotationCenterX: 224.96989, rotationCenterY: 106.23352177268981 },
-      { name: "*レーザーサイト付スナイパーライフル", assetFile: "3cdde3a5982d94ea9bc7eebd295d1918.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
-      { name: "*シャドウスナイパー", assetFile: "9d9062fdb18d104484dc7b1a62cd6e27.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
-      { name: "*レーザーキャノン", assetFile: "ef3ef5bce0825a979aff8849ecfc916f.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
-      { name: "*ショットスナイパー", assetFile: "ad3289e92d0fb4759e2ecd718ed9603f.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859965908048 },
-      { name: "*銛スナイパー", assetFile: "ad2a8a170f1ddbf0f2a364d89753a574.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
-      { name: "*Magic", assetFile: "a48eb8a2cfaaad9aa015a16da052622b.svg", rotationCenterX: 224.969895, rotationCenterY: 106.5186044318008 },
-      { name: "*空の魔導書", assetFile: "a0d54afd88b2a856544803076f3a668a.svg", rotationCenterX: 224.969895, rotationCenterY: 106.51860409088127 },
-      { name: "*炎の魔導書", assetFile: "4b684b6bcd80d5cc73087a03a6b7acf9.svg", rotationCenterX: 224.969895, rotationCenterY: 106.51860386360158 },
-      { name: "*幻夢のハープ", assetFile: "a483b4a895fb98886257bed6018e07ff.svg", rotationCenterX: 224.9699, rotationCenterY: 106.51859988636016 },
-      { name: "*マジックスティック", assetFile: "0ff56909ab24ee15b325d6f369c420a3.svg", rotationCenterX: 224.969895, rotationCenterY: 106.51860386360158 },
-      { name: "*自然の奇跡", assetFile: "6c7f5f9aa698183cbbc5952f2a6baff9.svg", rotationCenterX: 224.9699, rotationCenterY: 106.51859988636016 },
-      { name: "*ラピッドレーザー", assetFile: "00f93bdcaa71ccfd4ef77479da1ba90c.svg", rotationCenterX: 224.9699, rotationCenterY: 106.51859477272032 },
-      { name: "*水晶玉", assetFile: "0256cac14ca9a0b7e464993303069d9e.svg", rotationCenterX: 224.96989, rotationCenterY: 106.23352177268981 },
-      { name: "*大地の杖", assetFile: "66dee7f240290bc795adc7082998c91b.svg", rotationCenterX: 224.9699, rotationCenterY: 106.51859988636016 },
-      { name: "*魔法の水", assetFile: "860dc7d245f7677dae9efb54aaa8d5e9.svg", rotationCenterX: 224.9699, rotationCenterY: 106.51859988636016 },
-      { name: "*Launcher", assetFile: "22be75fa429551cef67ea937be8c6d34.svg", rotationCenterX: 224.969895, rotationCenterY: 106.51860306812269 },
-      { name: "*ロケットランチャー", assetFile: "77fb9bb5f0c57b68a8f2d7216177df1a.svg", rotationCenterX: 224.969895, rotationCenterY: 106.51860488636017 },
-      { name: "*四連ロケットランチャー", assetFile: "056ae2f45676e205e0cbfd1c12d796a2.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51860165904998 },
-      { name: "*擲弾発射機", assetFile: "c3c28ea8283289db5ea20be2a1c61bc7.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
-      { name: "*ネットランチャー", assetFile: "8e62d42dd92b3d2f34bf3f1138bc5624.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
-      { name: "*バレットミニガン", assetFile: "016e7ce21449f79a8480800d1bb2a7f7.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859977272032 },
-      { name: "*ボールバズーカ", assetFile: "a2a01935ad65e2af12d05916375d5660.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859977272032 },
-      { name: "*イオンバズーカ", assetFile: "07c1fae9032deb35b029e1516319f63c.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859965908048 },
-      { name: "*スノーボールキャノン", assetFile: "09f2528f6c80a98d1add3213db666137.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859965908048 },
-      { name: "*Strike", assetFile: "0640d71f9c63f454c26282ac49ab6256.svg", rotationCenterX: 224.969895, rotationCenterY: 106.518602840843 },
-      { name: "*大剣", assetFile: "dceb6506d2e1bc0f8bf4b24f99b6b3dd.svg", rotationCenterX: 224.969895, rotationCenterY: 106.51860272720316 },
-      { name: "*騎士の剣", assetFile: "055adc3054a58f01e2cdc5e369d5c677.svg", rotationCenterX: 224.9699, rotationCenterY: 106.51859988636016 },
-      { name: "*Dual", assetFile: "96b1e4141b6a3162b5274159d2251010.svg", rotationCenterX: 224.9699, rotationCenterY: 106.51859988636016 },
-      { name: "*デュアルピストル", assetFile: "ab005b4676e22560b976214607a55ff1.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859977272032 },
-      { name: "*デュアルショットガン", assetFile: "5e0a2b50f5e9b0799ad0ffaf27692131.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859954544064 },
-      { name: "*Bomb", assetFile: "b4026efa6197dd2340e14b3bde57d6e2.svg", rotationCenterX: 224.969895, rotationCenterY: 106.51860488636017 },
-      { name: "*手榴弾", assetFile: "93d06f591cd73277bdabbc66490421f4.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860488636017 },
-      { name: "*ポテトマッシャー", assetFile: "db4f0b3a77cb674ab9cf0ad58daed384.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860409088127 },
-      { name: "*強化型ポテトマッシャー", assetFile: "23e5c0c4f560e84e3b5a6c0e7e2ca9bd.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
-      { name: "*ミニ手榴弾", assetFile: "48d10fae02f6efa857719b289102f9a3.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860488636017 },
-      { name: "*フラッシュボム", assetFile: "f3ea272d067c57c0c89be04f68859663.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860488636017 },
-      { name: "*モロトフカクテル", assetFile: "358bdd69fa822fa8097655cb47649bc3.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860420452111 },
-      { name: "*パワーボム", assetFile: "e25def14a4b08e65ad1b5efb55cb2ae8.svg", rotationCenterX: 224.96989, rotationCenterY: 106.23352177268981 },
-      { name: "*サンライトボム", assetFile: "ff064004a18d71c63b7fe0979029a296.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
-      { name: "*トリック", assetFile: "37e10d26d4c8a0ad8c735b4716bf3f36.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51860154541014 },
-      { name: "*Throw", assetFile: "0ec24698df900b19e72efa433c325387.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860477272032 },
-      { name: "*投擲用ナイフ", assetFile: "ae01ce0e46af48f8d4be26cee150608c.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860477272032 },
-      { name: "*ポイズンチャクラム", assetFile: "831e5c16b364e0cb6a37782b97b33e5f.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860454544064 },
-      { name: "*追尾ミサイル", assetFile: "33ae4ede0dc194b6a31a85f659c90391.svg", rotationCenterX: 224.969885, rotationCenterY: 106.36856181808471 },
-      { name: "*つらら", assetFile: "5d391c1232b43359788e95758e763174.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860477272032 },
-      { name: "*Trap", assetFile: "9c904e11736fc056791215fe0bf41967.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860465908048 },
-      { name: "*地雷", assetFile: "7545824402a1822d47bf44dd5148a41c.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860488636017 },
-      { name: "*Sマイン", assetFile: "00019361be24eea76941666e5de08287.svg", rotationCenterX: 224.96989, rotationCenterY: 106.23352177268981 },
-      { name: "*ファイヤーマイン", assetFile: "097cc66aafd17a6e64e5635897423224.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51860165904998 },
-      { name: "*パワーマイン", assetFile: "6155109db15ac554439cfa4668b248ea.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859977272032 },
-      { name: "*スモークマイン", assetFile: "764dfbdafd072936c16edc33fd85a450.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51860154541014 },
-      { name: "*クレイモア", assetFile: "c03389fff6227bd2e3212c9897fc8347.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
-      { name: "*レーザートラップ", assetFile: "9e0a163edf1298b5479df32df2d52f4a.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51860165904998 },
-      { name: "*かまくら", assetFile: "beb88029347379079a518224dbe94038.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51860154541014 },
-      { name: "*Heal", assetFile: "96737fb97347e172514faf24f34f9f06.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860477272032 },
-      { name: "*包帯", assetFile: "a899b8488edf5b3c3098e1710540ea41.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860488636017 },
-      { name: "*救急箱", assetFile: "2c4b87245bde2a4a2522917b25b0073c.svg", rotationCenterX: 224.96989, rotationCenterY: 106.36855693172456 },
-      { name: "*リジェネタブレット", assetFile: "77e7bc3fb4b489dcd08d63d7e3112b17.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860454544064 },
-      { name: "*絆創膏", assetFile: "15662a596629ec785d87637a6bcc9c26.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859977272032 },
-      { name: "*Buff", assetFile: "7365865fd054558e1dc6172da267a714.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860454544064 },
-      { name: "*力の塗り薬", assetFile: "34f641b66eae6b1cfa8edf1c4ab6ef80.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860420452111 },
-      { name: "*スパークリングドリンク", assetFile: "960647268a43985546759aced046905e.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860420452111 },
-      { name: "*ソードポーション", assetFile: "e8e324fee966cd89b236616ae1170266.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860409088127 },
-      { name: "*護身のポーション", assetFile: "66fa521328e79ec04a9991444155c17c.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860465908048 },
-      { name: "*アーマーポーション", assetFile: "5e20192ae96fda6433cf8c074b494e8b.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636016 },
-      { name: "*視界ポーション", assetFile: "98ee4971bc0370353b43ce410730b683.svg", rotationCenterX: 224.96989, rotationCenterY: 106.5185994318008 },
-      { name: "*バッテリー", assetFile: "7aae18e90f690e6d1b1b54e14de65d6a.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859931816095 },
-      { name: "*トリート", assetFile: "b8fda0c516ac7f0e11915357b6cecd77.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859965908048 },
-      { name: "*幸福のポーチ", assetFile: "682c2bef2143341a1f97ab65dc4f220c.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859954544064 },
-      { name: "*アイスブーツ", assetFile: "20dddd025c7bc30f56fe480c3db4b0b1.svg", rotationCenterX: 224.96989, rotationCenterY: 106.5185994318008 },
-      { name: "*Spell", assetFile: "c28c0859d0ac18d8582c09cc7edf3bea.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859704521172 },
-      { name: "*賢者の石", assetFile: "0ddb5a37dd3b6e65a0da96a1b1c25f89.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859477272032 },
-      { name: "*マジックインゴット", assetFile: "d8621715a059a26b768733142259d10e.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859488636016 },
-      { name: "*メイジジェム", assetFile: "32e8563ff4d5d0d4ebf0444bb3e66158.svg", rotationCenterX: 224.96988500000003, rotationCenterY: 106.51858977272029 },
-      { name: "*ダークオーブ", assetFile: "35670257a4f49ba1140d47784dc2a855.svg", rotationCenterX: 224.96989365234373, rotationCenterY: 106.51858735572813 },
-      { name: "*Guard", assetFile: "aece98436970aafbc47ebafd23cc4074.svg", rotationCenterX: 224.969885, rotationCenterY: 106.36855738613124 },
-      { name: "*クイックガード", assetFile: "0e64b9e3d82f8269a4b4046d88b437ab.svg", rotationCenterX: 224.969885, rotationCenterY: 106.36855534061428 },
-      { name: "*ラージガード", assetFile: "174d3312dd986215971e16f4fa83dc3a.svg", rotationCenterX: 224.969885, rotationCenterY: 106.36855738613124 },
-      { name: "*サークルガード", assetFile: "a01d4606bc067e3a4e2e5f3a8fae431d.svg", rotationCenterX: 224.969885, rotationCenterY: 106.36856329509732 },
-      { name: "*ウォールガード", assetFile: "2033fd02d9cf03f16c7ff31da4b917fd.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860488636017 },
-      { name: "*レーザーガード", assetFile: "43f8a81c6261549d621ee7dcef32626c.svg", rotationCenterX: 224.969885, rotationCenterY: 106.5186029541778 },
-      { name: "*ポイズンガード", assetFile: "1a0c1c9ba93c73f95f3a3ca152929935.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860488636017 },
-      { name: "*ステルスガード", assetFile: "02d981f181e43c83d979371798093a13.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860488636017 },
-      { name: "*Team", assetFile: "2bea5510ff62f7ab2d293892973e5b07.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859704521172 },
-      { name: "*シェアパック", assetFile: "58be4d868e1bed8a57cc92a700e4b199.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859488636016 },
-      { name: "*回復スプレー", assetFile: "d82ef53d644671558f1d56ed5e1b35b0.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859488636016 },
-      { name: "*力の祭壇", assetFile: "1c65fd9e7415d344920992332ce66ce5.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859488636016 },
-      { name: "*シェアバリア", assetFile: "46380aca6d7d79ed46f9a624cfd9189d.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859488636016 },
-      { name: "*灯台", assetFile: "add1b74c112b67492e17affa0cad4c33.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859488636016 },
-      { name: "*雷の塔", assetFile: "72fa87d1c91388bd41b94ca2ccd95796.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859488636016 },
-      { name: "*爆破の塔", assetFile: "149a0d70d8b770393310e65361a456c7.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859465908048 },
-      { name: "*ライフクリスタル", assetFile: "84a6b1d88045f8fd2948e1104ddbc827.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859488636016 },
-      { name: "*お祓い棒", assetFile: "57fc9cb875b0841127359ffc180fc187.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859488636016 },
-      { name: "*Curse", assetFile: "d401b755dc123eafaa8f2aa50cd90684.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860488636017 },
-      { name: "*US-144", assetFile: "e892e1fa29772d97cc0fa198f44ab48a.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860465908048 },
-      { name: "*TM-016", assetFile: "85ffda1b660170951511920147f484c7.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860454544064 },
-      { name: "*JJ-100", assetFile: "bf8308a5fe0e1121c6a022bc9b912525.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860409088127 },
-      { name: "*BS-000", assetFile: "583fea7c72a59f32a77fe05e2b682c7a.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860488636017 },
-      { name: "*BP-080", assetFile: "f3697141c53030cff4a89b9fae5765fe.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51860488636017 },
-      { name: "Cat banner", assetFile: "f6df9377309799135b667bbbdee5022b.svg", rotationCenterX: 235.5, rotationCenterY: 57.49999 },
-      { name: "*ショルダーファン", assetFile: "c4c6e127a212a87b86ed816a2bf704a5.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859977272032 },
-      { name: "*ワープボム", assetFile: "efb75f0e4d9cc37df947e17a3f043d3f.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859977272032 },
-      { name: "*ラバーチャーム", assetFile: "e749250d4048cd19a6cf632328e2f1f0.svg", rotationCenterX: 224.96989, rotationCenterY: 106.51859988636015 },
-      { name: "*マジックワープ", assetFile: "b913a25038e2cc7bd11bfe2d6fdf748a.svg", rotationCenterX: 224.969885, rotationCenterY: 106.51859454544064 },
-      { name: "Cat Bot banner", assetFile: "6cd6be8b90b62abf41142bf8d01bb44b.svg", rotationCenterX: 240.5, rotationCenterY: 180.5 },
-      { name: "Golden Bot banner", assetFile: "0b3fa188efc7e197971d386c2da7190b.svg", rotationCenterX: 235.5, rotationCenterY: 57.61583999999996 },
-      { name: "Gobo banner", assetFile: "cdb8dfe88d1f385722919928fef3b7f4.svg", rotationCenterX: 235.50000000000006, rotationCenterY: 57.49999 },
-      { name: "Spiky Gobo banner", assetFile: "d39887e42e32a187fe26696dadd5eca9.svg", rotationCenterX: 235.5, rotationCenterY: 57.9606 },
-      { name: "Lava Gobo banner", assetFile: "ff2515a82c2327fbf54ccf66d46ac9ef.svg", rotationCenterX: 235.83333, rotationCenterY: 58.24401 },
-      { name: "Giga banner", assetFile: "f66f2910887c799b0e432435bfac70e6.svg", rotationCenterX: 235.5, rotationCenterY: 57.85740500000004 },
-      { name: "Ninja Giga banner", assetFile: "45795a3c1659416b8bac68cb7ade9f9e.svg", rotationCenterX: 235.5, rotationCenterY: 58.26623107347697 },
-      { name: "Lightning Giga banner", assetFile: "709aa41a8541e1f3596a678c9dfd402f.svg", rotationCenterX: 235.2945, rotationCenterY: 57.96556182799226 },
-      { name: "Nano banner", assetFile: "9a1b5d0b5a90d9afe0d63f1cbe1b5fb4.svg", rotationCenterX: 235.5, rotationCenterY: 58.23949497205773 },
-      { name: "Dark Nano banner", assetFile: "3f0427c2aa69108c23e23ad37606cca9.svg", rotationCenterX: 235.5, rotationCenterY: 58.759739999999994 },
-      { name: "Combat Nano banner", assetFile: "ffeda05760e160915f2100fafefdf1c4.svg", rotationCenterX: 235.5, rotationCenterY: 57.870090000000005 },
-      { name: "Pico banner", assetFile: "862c59d9c104a7ffb48abaa1a74364d0.svg", rotationCenterX: 235.5, rotationCenterY: 57.75425378011268 },
-      { name: "Cyborg Pico banner", assetFile: "55e707fca9d7f89857b2c927899773a7.svg", rotationCenterX: 235.5, rotationCenterY: 57.54497342057314 },
-      { name: "Shield Pico banner", assetFile: "e8541839ca54543833f167dca4ad2811.svg", rotationCenterX: 235.5, rotationCenterY: 57.883335 },
-      { name: "Military Pico banner", assetFile: "2b3becf6af7d4d19906baf011d0b799a.svg", rotationCenterX: 236.05189611111112, rotationCenterY: 57.750020000000006 },
-      { name: "Tera banner", assetFile: "f8fc2f29855f6f41311ec669dbf4168c.svg", rotationCenterX: 235.5, rotationCenterY: 58.26622994164593 },
-      { name: "Bio Tera banner", assetFile: "5790c7beff4af1b28a3b40645d6722e4.svg", rotationCenterX: 235.5, rotationCenterY: 57.65490759487719 },
-      { name: "Sacred Tera banner", assetFile: "889df4114deee887087a01924b400505.svg", rotationCenterX: 235.89563000000007, rotationCenterY: 61.63696500000002 },
-      { name: "Pumpkin banner", assetFile: "18167c868edd483b35bb318418949c7c.svg", rotationCenterX: 235.5, rotationCenterY: 58.663465 },
-      { name: "Snowman banner", assetFile: "31fc6d4b14fceaa8e61e91253d2d3cdd.svg", rotationCenterX: 235.5, rotationCenterY: 57.70354499999999 },
-      { name: "April Cat banner", assetFile: "69e8325fee5f9aab0ad44294a5d4da59.svg", rotationCenterX: 235.5, rotationCenterY: 66.33659013385774 },
-      { name: "The Player banner", assetFile: "6faa4b2059df2caeb1f65d64b2c0b60b.svg", rotationCenterX: 238.91753166666666, rotationCenterY: 63.96954833333329 },
-      { name: "Cheat stopper info", assetFile: "1c365f4dcedbc27a7890c6673abe56ca.svg", rotationCenterX: 89.92847999999998, rotationCenterY: 103.3038400473633 },
-      { name: "What's new", assetFile: "823b9109b2737997eaf6a1aca574b728.svg", rotationCenterX: 226.37830439673712, rotationCenterY: 107.97670605111534 },
-      { name: "What's festival", assetFile: "5cf63fa9345805f11c73d326629876e7.svg", rotationCenterX: 225.18536646060943, rotationCenterY: 102.33122209472657 },
-      { name: "What's maintenancing", assetFile: "a34d4c8e371b1c05e74c4063563a2a7a.svg", rotationCenterX: 4.645370000000014, rotationCenterY: 114.83644500000008 },
-      { name: "Rank bar", assetFile: "c1a355176f23c507e44585a72ff02c88.svg", rotationCenterX: 187.53839000000002, rotationCenterY: 190.127305 },
-      { name: "Rank background", assetFile: "f8fa16ea74d41d4b403bcac4eac075d2.svg", rotationCenterX: 279.6706180646517, rotationCenterY: 198.627295 },
-      { name: "Rank frame", assetFile: "2499b166a50cd229a7a86663be8b5c18.svg", rotationCenterX: 266.4699080646517, rotationCenterY: 183.127305 },
-      { name: "Rank plate1", assetFile: "ff12991d214d7b866955c816d7f466b5.svg", rotationCenterX: 66.66310532774347, rotationCenterY: 17.53222500000001 },
-      { name: "Rank plate2", assetFile: "d0c70213aaf4ec80533196356dcc561a.svg", rotationCenterX: 66.66309565548707, rotationCenterY: 17.53222500000001 },
-      { name: "Rank plate3", assetFile: "9be1f9d35d18d520b16b1bfb55a7b80b.svg", rotationCenterX: 66.66309565548707, rotationCenterY: 17.53222500000001 },
-      { name: "Rank plate4", assetFile: "98a3eedf3bcb38350afb0646d76c03a8.svg", rotationCenterX: 66.29807, rotationCenterY: 17.594414999999998 },
-      { name: "Rank plate5", assetFile: "8015d2c0079945b97ccd6d25c1cc3e48.svg", rotationCenterX: 66.29807500000001, rotationCenterY: 17.558670000000006 },
-      { name: "Rank plate6", assetFile: "ccd0985cc41a6210cc7d9e02274c7d35.svg", rotationCenterX: 66.29807500000001, rotationCenterY: 17.594414999999998 },
-      { name: "Rank plate7", assetFile: "895a1b3a3a003f21ff9fc5d9933b5041.svg", rotationCenterX: 66.66362999999998, rotationCenterY: 17.5 },
-      { name: "Rank plate8", assetFile: "2c0650881b7f5301225a0ac7cba3c82c.svg", rotationCenterX: 66.66363000000001, rotationCenterY: 17.5 },
-      { name: "Rank plate9", assetFile: "686e549fb187a9c0acfeb41d2148ff72.svg", rotationCenterX: 66.66363000000001, rotationCenterY: 17.5 },
-      { name: "Rank plate10", assetFile: "12f0a577a08afe663f7f28f05646f6ea.svg", rotationCenterX: 66.53827500000003, rotationCenterY: 17.50000000000003 },
-      { name: "Rank plate11", assetFile: "0258ec47e5356793c1155dbe27f68bab.svg", rotationCenterX: 66.538285, rotationCenterY: 17.50000000000003 },
-      { name: "Rank plate12", assetFile: "51214497133efbf15a96b79f7d28d257.svg", rotationCenterX: 66.538275, rotationCenterY: 17.5 },
-      { name: "Rank plate13", assetFile: "27dc6a26bf5ad32bc196359631ece5fa.svg", rotationCenterX: 66.64371499999999, rotationCenterY: 17.60766000000001 },
-      { name: "Rank plate14", assetFile: "c384e9924eb9c06c51c217fecd515e62.svg", rotationCenterX: 66.64370500000001, rotationCenterY: 17.60766000000001 },
-      { name: "Rank plate15", assetFile: "f6e9cce8e3a49cd75ea97ea1d2400c6c.svg", rotationCenterX: 66.64369500000001, rotationCenterY: 17.60766000000001 },
-      { name: "Tutorial frame", assetFile: "a1218ae0f2c948337b114a1ffa8b509a.svg", rotationCenterX: -8.79400499999997, rotationCenterY: -122.14585499999998 },
-      { name: "Tutorial bar", assetFile: "cb945b03da14f395b167f3a6a33d6e58.svg", rotationCenterX: -8.794004999999999, rotationCenterY: -122.14585499999998 },
-      { name: "Tutorial1", assetFile: "972afc2d45b67adb197fff156d7797eb.svg", rotationCenterX: -15.663669999999968, rotationCenterY: -124.59129679542536 },
-      { name: "Tutorial2", assetFile: "672cab9691c9ab1ef02ff0451b4cfce1.svg", rotationCenterX: -15.47055760525339, rotationCenterY: -124.59128859085075 },
-      { name: "Tutorial3", assetFile: "27b1087a4a174266c421c5be35ed392b.svg", rotationCenterX: -15.663664999999895, rotationCenterY: -124.59129218170148 },
-      { name: "Tutorial4", assetFile: "8929f8b86e7b1865bd32436af0d5b5fc.svg", rotationCenterX: -15.663664999999924, rotationCenterY: -124.59128859085075 },
-      { name: "Tutorial5", assetFile: "2403b6a4b65b01d70df4bbd8bf54d07d.svg", rotationCenterX: -15.66366999999994, rotationCenterY: -124.81612717178348 },
-      { name: "Tutorial6", assetFile: "2ad5d9036dfa3dd99c0d6ff8b165ad90.svg", rotationCenterX: -15.663669999999911, rotationCenterY: -124.59129038627611 },
-      { name: "Tutorial7", assetFile: "62e2628a72858be567c3c93f1dd653f6.svg", rotationCenterX: -15.663669999999911, rotationCenterY: -124.59129038627611 },
-      { name: "Tutorial8", assetFile: "32d3ab76fa555e5644478a3a064e52ab.svg", rotationCenterX: -15.663669999999968, rotationCenterY: -124.59129679542536 },
-      { name: "Tutorial9", assetFile: "b2a6c1a25b814eef51e5fc2122f50a32.svg", rotationCenterX: -15.663664999999924, rotationCenterY: -124.59128859085075 },
-      { name: "チュートリアル1", assetFile: "9e12287fa44f540911466a9cf0378a48.svg", rotationCenterX: -15.47055760525339, rotationCenterY: -124.59128859085075 },
-      { name: "チュートリアル2", assetFile: "ca88447ec60f58abeb6cd34df54217ba.svg", rotationCenterX: -15.663664999999924, rotationCenterY: -124.59128859085075 },
-      { name: "チュートリアル3", assetFile: "6a5fe1ebb488eef1e29977f251b1a4d7.svg", rotationCenterX: -15.663664999999895, rotationCenterY: -124.59129218170148 },
-      { name: "チュートリアル4", assetFile: "5946068f77de9b6be1806d96835c2984.svg", rotationCenterX: -15.663664999999924, rotationCenterY: -124.59128859085075 },
-      { name: "チュートリアル5", assetFile: "10a88f644451e382d78e019613ecea5a.svg", rotationCenterX: -15.663664999999867, rotationCenterY: -124.8161281532287 },
-      { name: "チュートリアル6", assetFile: "3f58655e91e2804672bff1da105ef0f9.svg", rotationCenterX: -15.663664999999952, rotationCenterY: -124.59128859085075 },
-      { name: "チュートリアル7", assetFile: "d4787950adc32b8a8aa3021bce885ce7.svg", rotationCenterX: -15.663664999999924, rotationCenterY: -124.59129218170148 },
-      { name: "チュートリアル8", assetFile: "b25a0e57c1319d5baa66b1041349656e.svg", rotationCenterX: -15.663664999999895, rotationCenterY: -124.5912957725522 },
-      { name: "チュートリアル9", assetFile: "57d48c9937d81b27dda3a368ccc6f26f.svg", rotationCenterX: -15.663664999999952, rotationCenterY: -124.59128859085075 },
-      { name: "Mobile control", assetFile: "f07f8eea3e3bf19e1ab3810f544d0d74.svg", rotationCenterX: 91.75001, rotationCenterY: 56.19686500000002 },
-      { name: "Mobile cursor", assetFile: "50417bfc5396b26921417a84c8ca5bfd.svg", rotationCenterX: 15.5, rotationCenterY: 15.499995000000013 },
-      { name: "Mobile command", assetFile: "913abe1833e2e2540b586d6ffefba03e.svg", rotationCenterX: 62.000005000000016, rotationCenterY: 42.19687000000002 },
-      { name: "Mobile", assetFile: "3a27eeb3d4ea118101c7e590c9e00bd2.svg", rotationCenterX: 28.58731508791712, rotationCenterY: 38.04754717334657 },
-      { name: "~ウッドポット", assetFile: "bf46d1b8bab5eaa5084c94ed041b4541.svg", rotationCenterX: 12.571394999999967, rotationCenterY: 16.56487333879008 },
-      { name: "~ストーンゴーレム", assetFile: "9c42c3b7ab78fe14f656bbe62e1767bc.svg", rotationCenterX: 17.598913559031615, rotationCenterY: 18.156220570509646 },
-      { name: "~アイアンロケット", assetFile: "0edc668594269ceaabee77418350ff3f.svg", rotationCenterX: 19.01432428571428, rotationCenterY: 13.170492527199286 },
-      { name: "~urukazu", assetFile: "fae487faf93bcc2008ab233be89d9c50.svg", rotationCenterX: 20.2858709016958, rotationCenterY: 22.34914999999998 },
-      { name: "~Takomaru-s", assetFile: "db36cdb4f23cb8f28654efae9e29d861.svg", rotationCenterX: 15.60987705400845, rotationCenterY: 17.876774164222297 },
-      { name: "~011208tree", assetFile: "ea90006bb6ed718a81b84f3e8c3d197c.svg", rotationCenterX: 23.510354999999976, rotationCenterY: 24.008137462490538 },
-      { name: "~uk-400*", assetFile: "f967359dad9f7dcd701900269013b79d.svg", rotationCenterX: 19.72404590873981, rotationCenterY: 19.724045908739782 },
-      { name: "~uk-4001", assetFile: "b9be82f428916aa6250fdeaeb51377bb.svg", rotationCenterX: 19.72404304155478, rotationCenterY: 19.724042822438577 },
-      { name: "~uk-4002", assetFile: "3344f48d11cd1a95adc15a84cb31a3f1.svg", rotationCenterX: 19.72404304155478, rotationCenterY: 19.724042822438577 },
-      { name: "*ウッドポット", assetFile: "354efe0f8ab150d4aef8c789bbdd9fa9.svg", rotationCenterX: 116.11850661566972, rotationCenterY: 101.99795322658534 },
-      { name: "*ストーンゴーレム", assetFile: "aabfd27746aa8f26a7b59443abea7d6f.svg", rotationCenterX: 116.11850161566971, rotationCenterY: 101.99794496768948 },
-      { name: "*アイアンロケット", assetFile: "7c9c7041d3d15f345ea4c7864afa69ba.svg", rotationCenterX: 116.11850661566972, rotationCenterY: 101.99794670879362 },
-      { name: "*ゴールドエレメント", assetFile: "5a3dc29d8a4b8d939b6a97ff4fb217a0.svg", rotationCenterX: 116.11850661566972, rotationCenterY: 102.46240689979552 },
-      { name: "*ジェットユニコーン", assetFile: "5f6e59d987fe3f491d53a080bef2f20f.svg", rotationCenterX: 119.17417161566972, rotationCenterY: 102.46240844989777 },
-      { name: "ピストル", assetFile: "7e9d458e9572913d9292de3d5eb377a1.svg", rotationCenterX: 6.4642749999999864, rotationCenterY: 5.25 },
-      { name: "サイレンサ付ピストル", assetFile: "ae983778f1d389ccee5cf8e055ac34fe.svg", rotationCenterX: 6.595237499999911, rotationCenterY: 5.666666666666657 },
-      { name: "レーザーサイト付ピストル", assetFile: "103a1bcb827eefb9155153da2f100f00.svg", rotationCenterX: 6.464229999999986, rotationCenterY: 5.25 },
-      { name: "ハンドガン", assetFile: "14b3e3cc231b4b4c2b4b4c37319060d9.svg", rotationCenterX: 7.034909999999996, rotationCenterY: 6.467630000000014 },
-      { name: "テラァシューター", assetFile: "720ecc3dbebe5b4fb8d9062311479c9a.svg", rotationCenterX: 8.888959999999997, rotationCenterY: 10.32038 },
-      { name: "リボルバー", assetFile: "854cb4180ab7789bdab3ee2dcf3dd897.svg", rotationCenterX: 12.949669999999998, rotationCenterY: 7.748639999999995 },
-      { name: "早打ち銃", assetFile: "0a243c88dd5c8b108619f14601a262b1.svg", rotationCenterX: 9.529082932352082, rotationCenterY: 6.698629363147461 },
-      { name: "コンパクトサブマシンガン", assetFile: "0bf1c2c9beecf3bd71e6c4814d15f847.svg", rotationCenterX: 15.03313, rotationCenterY: 5.813050000000004 },
-      { name: "×コンパクトサブマシンガン", assetFile: "3a97542eadb1a9b5a65525d0c13160ed.svg", rotationCenterX: 14.417929898560146, rotationCenterY: 5.813050000000004 },
-      { name: "ウージー", assetFile: "a7fd31b71b7cb628195d21dbe189fb9a.svg", rotationCenterX: 14.678570000000008, rotationCenterY: 5.813050000000004 },
-      { name: "デュアルピストル", assetFile: "7e9d458e9572913d9292de3d5eb377a1.svg", rotationCenterX: 6.464259999999996, rotationCenterY: 5.25 },
-      { name: "<デュアルピストル", assetFile: "7e9d458e9572913d9292de3d5eb377a1.svg", rotationCenterX: 6.464259999999996, rotationCenterY: 5.25 },
-      { name: "デュアルショットガン", assetFile: "ed947d2d97f4fbe3c4e42aaf42386ea6.svg", rotationCenterX: 9.726184999999987, rotationCenterY: 6.357142857142918 },
-      { name: "<デュアルショットガン", assetFile: "ed947d2d97f4fbe3c4e42aaf42386ea6.svg", rotationCenterX: 9.726186428571395, rotationCenterY: 6.357142857142918 },
-      { name: "BS-000", assetFile: "e5a0cf3e5c184df0d5d9a2f87db54897.svg", rotationCenterX: 11.851400000000012, rotationCenterY: 8.628387010344767 },
-      { name: "<BS-000", assetFile: "e5a0cf3e5c184df0d5d9a2f87db54897.svg", rotationCenterX: 11.851400000000012, rotationCenterY: 8.628387010344767 },
-      { name: "マシンガン", assetFile: "e54ed82f2ad6135eebe139d2334468ee.svg", rotationCenterX: 6.345234999999917, rotationCenterY: 6.250000833333274 },
-      { name: "スイカSMG", assetFile: "2906f145840cc4250b9dd881e07d66ec.svg", rotationCenterX: 6.464259999999996, rotationCenterY: 10.807841428580332 },
-      { name: "アサルトライフル", assetFile: "fdc01b478e9a941d364ae49012fbf212.svg", rotationCenterX: 16.107139999999987, rotationCenterY: 5.666664999999995 },
-      { name: "ヘビーアサルトライフル", assetFile: "1c2069f5996673bee00f298df1b3c3df.svg", rotationCenterX: 23.892860000000013, rotationCenterY: 5.666629999999998 },
-      { name: "CS-M", assetFile: "23769f687d0ca787dbd1094b90e8e47d.svg", rotationCenterX: 18.345235000000002, rotationCenterY: 5.666654999999963 },
-      { name: "×CS-M", assetFile: "23769f687d0ca787dbd1094b90e8e47d.svg", rotationCenterX: 18.345235000000002, rotationCenterY: 5.666654999999992 },
-      { name: "AK-47", assetFile: "97ef2baf730bb98d999bce91d9ebc08f.svg", rotationCenterX: 18.75, rotationCenterY: 5.666654999999963 },
-      { name: "FA-MAS", assetFile: "095ac176cd0dfb75fd7aa3174fdc357e.svg", rotationCenterX: 16.728669999999994, rotationCenterY: 5.605169999999987 },
-      { name: "ゼンマイ式ライフル", assetFile: "d1fb6adcdbd4b1414e1b6fc09f7e81c3.svg", rotationCenterX: 16.107139999999987, rotationCenterY: 6.257107502469296 },
-      { name: "コインガン", assetFile: "fea23fe4fc61859b9e6e56efa2054ddc.svg", rotationCenterX: 16.02221, rotationCenterY: 8.32958758636002 },
-      { name: "火縄銃", assetFile: "c03e811587e7b361a099337b8ef43d3f.svg", rotationCenterX: 16.107139999999987, rotationCenterY: 5.683269154783176 },
-      { name: "セミオートライフル", assetFile: "9aab3e87da489f676e690a05b6ce4967.svg", rotationCenterX: 18.24484000000001, rotationCenterY: 7.696319999999986 },
-      { name: "コンバットライフル", assetFile: "cd83ca5ca653cbf638cfe5115012b228.svg", rotationCenterX: 16.25, rotationCenterY: 7.625 },
-      { name: "ヘキサスコープカスタム", assetFile: "6d56ff6eb13424958f59b7ce085315c2.svg", rotationCenterX: 16.32670999999999, rotationCenterY: 8.743433816113424 },
-      { name: "エンジンライフル", assetFile: "e90e572ae8f958489267dfafe175b846.svg", rotationCenterX: 16.337015000000008, rotationCenterY: 10.278013636363625 },
-      { name: "×エンジンライフル", assetFile: "c8c40a2c4a2dbff1e8bbba589b8f4f18.svg", rotationCenterX: 16.337005000000005, rotationCenterY: 10.278023636363628 },
-      { name: "スナイパーライフル", assetFile: "6779e8cd5bedc6188914b63b889720bd.svg", rotationCenterX: 16.148765000000026, rotationCenterY: 5.291654999999878 },
-      { name: "レーザーサイト付スナイパーライフル", assetFile: "f4a05af100efbf2a6561f3b0f36ac67a.svg", rotationCenterX: 16.14874499999999, rotationCenterY: 5.29164499999996 },
-      { name: "サイレンサ付スナイパーライフル", assetFile: "09ce837807bcbec2c40a82d374004e20.svg", rotationCenterX: 16.134890000000013, rotationCenterY: 5.624959999999987 },
-      { name: "銛スナイパー", assetFile: "c9a2815a9f0f299151fd4ac6bcb0bfc3.svg", rotationCenterX: 22.45805999999999, rotationCenterY: 6.395679999999999 },
-      { name: "シャドウスナイパー", assetFile: "26ea005a8bc4ddacedcabbbadc5f9a35.svg", rotationCenterX: 17.434480000000008, rotationCenterY: 8.455250000000007 },
-      { name: "ショットスナイパー", assetFile: "c9901d3594781ba7d19873ac00a800e8.svg", rotationCenterX: 20.920605000000023, rotationCenterY: 5.769402708276374 },
-      { name: "レーザーキャノン", assetFile: "f550a3c9d57651c1dff72ecbb6480ea8.svg", rotationCenterX: 22.713985953233504, rotationCenterY: 10.626103333333333 },
-      { name: "US-144", assetFile: "3c4516ccd95dc46854d9f50069bf9f4e.svg", rotationCenterX: 26.749365178037976, rotationCenterY: 6.142029788830968 },
-      { name: "ショットガン", assetFile: "351d471f00920db4d2f3fadddb7aa9aa.svg", rotationCenterX: 19.440470000000005, rotationCenterY: 6.666659999999979 },
-      { name: "タクティカルショットガン", assetFile: "ad1a9abe9afba60437cbc49e19e62aa0.svg", rotationCenterX: 19.440470000000005, rotationCenterY: 6.8333299999999895 },
-      { name: "ダブルバレルショットガン", assetFile: "ae292d8d9cad47cf3ef5e716adc6ad96.svg", rotationCenterX: 19.440470000000005, rotationCenterY: 7.180710000000005 },
-      { name: "ロケットランチャー", assetFile: "ad1588ddf4196d563f7aac550205affa.svg", rotationCenterX: 22.161193755356862, rotationCenterY: 10.295907203446632 },
-      { name: "四連ロケットランチャー", assetFile: "4f386c23799af69779cf12286c54bca8.svg", rotationCenterX: 18.12428, rotationCenterY: 15.006490000000014 },
-      { name: "擲弾発射機", assetFile: "1382d78ce19bc54857e8bf1ca43e1d70.svg", rotationCenterX: 21.994529999999997, rotationCenterY: 7.201989999999995 },
-      { name: "ネットランチャー", assetFile: "ebd0ea577d24bb060337bcc14a02324e.svg", rotationCenterX: 16.84075999999999, rotationCenterY: 14.187531629438325 },
-      { name: "バレットミニガン", assetFile: "725b80b9a8bec3e194a04a00b91d2fec.svg", rotationCenterX: 17.885088722167126, rotationCenterY: 13.346499999999992 },
-      { name: "×バレットミニガン", assetFile: "f0b098ed4a6d4c7c21db945c3085b059.svg", rotationCenterX: 17.88508605131767, rotationCenterY: 13.346499999999992 },
-      { name: "ボールバズーカ", assetFile: "4d47038d6e8fee3617f63e3ceb6c4431.svg", rotationCenterX: 22.84361000000004, rotationCenterY: 14.177674999999994 },
-      { name: "イオンバズーカ", assetFile: "f051bc9fd5aee2def93ff8abbc4bd759.svg", rotationCenterX: 15.021590254636635, rotationCenterY: 13.831192142857134 },
-      { name: "スノーボールキャノン", assetFile: "9ca1378323adc28e989bd06d18ca5cc3.svg", rotationCenterX: 14.985175000000083, rotationCenterY: 10.205017809151855 },
-      { name: "×スノーボールキャノン", assetFile: "f0cfc061ca3d208af3303e0ca4cf21f7.svg", rotationCenterX: 14.985175000000083, rotationCenterY: 10.20501999999999 },
-      { name: "ロケットフィスト", assetFile: "afc1c1f784c2b39cae3e32b2c3cc94df.svg", rotationCenterX: 18.124281732537014, rotationCenterY: 20.67140051958529 },
-      { name: "大剣", assetFile: "eafe4b51cce251c35bcd4540cb67687e.svg", rotationCenterX: 15.088636726506536, rotationCenterY: 14.663149468821132 },
-      { name: "騎士の剣", assetFile: "7d73f786f287873eeeb3aac6c14525b0.svg", rotationCenterX: 8.297036077553003, rotationCenterY: 10.640444778494043 },
-      { name: "<騎士の剣", assetFile: "f4b30d271952e78da48ea40664e4b689.svg", rotationCenterX: 3.8000399999999956, rotationCenterY: 24.029608901082753 },
-      { name: "手榴弾", assetFile: "ec5aa9112e0f33af20decce3798a927a.svg", rotationCenterX: 4.499932716828198, rotationCenterY: 9.454308333333387 },
-      { name: "包帯", assetFile: "ca6a955d792604a094db5628ec41f88f.svg", rotationCenterX: 7.6799237131104405, rotationCenterY: 12.300805714285701 },
-      { name: "救急箱", assetFile: "23f3bf984a61498f133f3fca59c698dc.svg", rotationCenterX: 5.067129999999992, rotationCenterY: 12.868509999999986 },
-      { name: "回復スプレー", assetFile: "9cca909e208c2ea90304cc6e0b2b7c26.svg", rotationCenterX: 8.80628999999999, rotationCenterY: 8.020559999999989 },
-      { name: "賢者の石", assetFile: "44781b1b6659585dd9da86cd03399557.svg", rotationCenterX: 4.541850000000011, rotationCenterY: 10.129809999999992 },
-      { name: "絆創膏", assetFile: "f70c67c88e686a2a411fd0f98b0f8b82.svg", rotationCenterX: 12.420310216782923, rotationCenterY: 20.04531021678298 },
-      { name: "マジックインゴット", assetFile: "7eeff99617b1582d84a3d2b2bc686072.svg", rotationCenterX: 10.945419042712075, rotationCenterY: 9.426080488264574 },
-      { name: "メイジジェム", assetFile: "3c5c83b8495a3bfd22e2279e16a71bdc.svg", rotationCenterX: 10.748318363343571, rotationCenterY: 16.61202465516712 },
-      { name: "ダークオーブ", assetFile: "d686e5ab41e69a21ee76be3149f5ecb0.svg", rotationCenterX: 14.731740000000059, rotationCenterY: 14.731742500000024 },
-      { name: "フラッシュボム", assetFile: "9178e065f9d9f00d35dbc387f6265870.svg", rotationCenterX: 35.22460000000001, rotationCenterY: 35.22460000000001 },
-      { name: "パワーボム", assetFile: "59ecb30f38d2d7bfa8918b3c868af08d.svg", rotationCenterX: 16.891250000000014, rotationCenterY: 26.22460000000001 },
-      { name: "ミニ手榴弾", assetFile: "ada8988a17ec2c7d0b3e02bf48e9c768.svg", rotationCenterX: 4.133864545134799, rotationCenterY: 8.430421829910642 },
-      { name: "投擲用ナイフ", assetFile: "12b9c5890f0f044a2878403bad8a4e6b.svg", rotationCenterX: 6.546670000000006, rotationCenterY: 4.568189999999987 },
-      { name: "ポイズンチャクラム", assetFile: "2aee6accbaf81954179a0f9f489a79d9.svg", rotationCenterX: 7.4231462526118435, rotationCenterY: 14.982098384984539 },
-      { name: "追尾ミサイル", assetFile: "da6e3facf3569354a044b48891c4e36b.svg", rotationCenterX: 8.271428571428629, rotationCenterY: 10.560408571428553 },
-      { name: "つらら", assetFile: "6eabff17112f901ea09318a8d86b296c.svg", rotationCenterX: 12.604240353993475, rotationCenterY: 5.693325045617939 },
-      { name: "空の魔導書", assetFile: "53b8636ba66a5867c560aa7309277b47.svg", rotationCenterX: 6.993225000000024, rotationCenterY: 21.02270500000003 },
-      { name: "炎の魔導書", assetFile: "662784bf6b1ce3912e216babd25d2a4c.svg", rotationCenterX: 33.375, rotationCenterY: 33.375 },
-      { name: "×炎の魔導書", assetFile: "c69077cee6140307501693e506d001d2.svg", rotationCenterX: 33.375, rotationCenterY: 33.375 },
-      { name: "水晶玉", assetFile: "7e810617d861b64daacde9b7a1571807.svg", rotationCenterX: 4.03225744280482, rotationCenterY: 17.06522000000001 },
-      { name: "マジックスティック", assetFile: "bb23487d548c4b76551b616f672dad2e.svg", rotationCenterX: 10.597264999999993, rotationCenterY: 6.209775000000008 },
-      { name: "大地の杖", assetFile: "13551a4e0fec01fbe8136310e0d3ba25.svg", rotationCenterX: 14.501010000000008, rotationCenterY: 11.047650000000004 },
-      { name: "幻夢のハープ", assetFile: "285d0026300467744822a0a5554a1929.svg", rotationCenterX: 7.663399999999996, rotationCenterY: 16.970349999999996 },
-      { name: "魔法の水", assetFile: "b71c3a36dd310104e8146ce3f466e2c3.svg", rotationCenterX: -5.0851399999999956, rotationCenterY: 16.032610000000005 },
-      { name: "自然の奇跡", assetFile: "e79783bb81c88fa46c5d1e0711342adf.svg", rotationCenterX: 8.35087999999999, rotationCenterY: 9.497960000000006 },
-      { name: "ラピッドレーザー", assetFile: "7e8b8a4c2ba62a77d57483ddd2f4ca68.svg", rotationCenterX: 25.17790041494584, rotationCenterY: 12.559452573275792 },
-      { name: "TM-016", assetFile: "78eb15953c2c3940ed0a0dd1d411e193.svg", rotationCenterX: 13.625325000000004, rotationCenterY: 19.60143299455845 },
-      { name: "JJ-100", assetFile: "9636547f0c648c37bf860375efc4a6d3.svg", rotationCenterX: 28.02682999999996, rotationCenterY: 12.53703999999999 },
-      { name: "BP-080", assetFile: "2901896b010b5a00abbe726962aecb44.svg", rotationCenterX: 8.808485979190607, rotationCenterY: 18.846132599987186 },
-      { name: "モロトフカクテル", assetFile: "d44159765180286bd1ec8917b92b9054.svg", rotationCenterX: 3.744005900687455, rotationCenterY: 5.689578162147569 },
-      { name: "サンライトボム", assetFile: "42c0ecdb707a0ba7c0dbadf60f494702.svg", rotationCenterX: 3.870980000000003, rotationCenterY: 14.412399999999991 },
-      { name: "トリック", assetFile: "503d75b07116b8ff96219635504944da.svg", rotationCenterX: 8.717929999999996, rotationCenterY: 18.52839 },
-      { name: "トリート", assetFile: "35cf49dfd0fddce3f24742f44e23cf0c.svg", rotationCenterX: 8.717929447448569, rotationCenterY: 18.528388616873826 },
-      { name: "幸福のポーチ", assetFile: "6d0e7f2f6d5b3acf1dbc5831d3d26cda.svg", rotationCenterX: 6.993363005614441, rotationCenterY: 10.02517231608931 },
-      { name: "アイスブーツ", assetFile: "8a0a90de9479c1ce9a87b9a90b8ff1a6.svg", rotationCenterX: 5.516737611681975, rotationCenterY: 18.2957846286063 },
-      { name: "ポテトマッシャー", assetFile: "bf70b6ba8ad78e36e0dc072628e60323.svg", rotationCenterX: 11.709724999999992, rotationCenterY: 7.445715000000007 },
-      { name: "強化型ポテトマッシャー", assetFile: "877f0027f7bb9b855e04ef4cfe8e62f0.svg", rotationCenterX: 10.092970000000008, rotationCenterY: 14.936388767016524 },
-      { name: "地雷", assetFile: "06480d66fb8f09494ef93224fea0e3ba.svg", rotationCenterX: 9.822149972946391, rotationCenterY: 17.20040870388584 },
-      { name: "Sマイン", assetFile: "31a2979c7dd5be8a141c9e003637c9c3.svg", rotationCenterX: 8.355193880475781, rotationCenterY: 8.428689999999989 },
-      { name: "ファイヤーマイン", assetFile: "8cef3956ba1ef1ff33a050de022b4c52.svg", rotationCenterX: 10.111023633981006, rotationCenterY: 15.843326869453364 },
-      { name: "パワーマイン", assetFile: "ab259804f60146287e9298207bf1a43c.svg", rotationCenterX: 7.213410000000039, rotationCenterY: 15.284838571428594 },
-      { name: "スモークマイン", assetFile: "4d00d63c84f65f717ae149a4d5307106.svg", rotationCenterX: 3.277788034145857, rotationCenterY: 13.285119474206908 },
-      { name: "レーザートラップ", assetFile: "0aaac1d1eae5370be9aab7d947a67188.svg", rotationCenterX: 9.856349999999992, rotationCenterY: 10.403249467520482 },
-      { name: "かまくら", assetFile: "ee3780e2bbb2d3792095926c3809d6b3.svg", rotationCenterX: 9.069907847409894, rotationCenterY: 17.858621226452385 },
-      { name: "クレイモア", assetFile: "acf5a16a4522f9f3ffeb8b31170ef362.svg", rotationCenterX: 13.734340000000003, rotationCenterY: 14.558819208040575 },
-      { name: "スイッチボム", assetFile: "11fd544542d5b3e42e7475f54d77fa7a.svg", rotationCenterX: 9.519278303961045, rotationCenterY: 15.832731552811765 },
-      { name: "護身のポーション", assetFile: "0cf9870f480065f8d6378c1a5e3a0326.svg", rotationCenterX: 8.495290000000011, rotationCenterY: 15.154403734152936 },
-      { name: "アーマーポーション", assetFile: "7fda7ee26c7809627f258a4434fd33d7.svg", rotationCenterX: 7.256409999999988, rotationCenterY: 13.129953670388232 },
-      { name: "視界ポーション", assetFile: "aa13df242d6d1aab04eb47a5cbb0f059.svg", rotationCenterX: 7.775491666666596, rotationCenterY: 12.144815986629226 },
-      { name: "灯台", assetFile: "a342013f5b2a49d299466e24fd4699d1.svg", rotationCenterX: 11.366039999999998, rotationCenterY: 10.946850000000012 },
-      { name: "バッテリー", assetFile: "3fa7d212b34cc2e83414a4bdfabbe615.svg", rotationCenterX: 11.343128571428565, rotationCenterY: 9.768760000000015 },
-      { name: "雷の塔", assetFile: "e1189db5fefb962b47adc87416dc0e7a.svg", rotationCenterX: 9.471205000000026, rotationCenterY: 14.170210959322162 },
-      { name: "爆破の塔", assetFile: "4c3ca058aa894630032b3a4c0c9c38e2.svg", rotationCenterX: 4.909879264859313, rotationCenterY: 12.560434999999984 },
-      { name: "ライフクリスタル", assetFile: "8631bda0009f6e6ea85843fc346ab500.svg", rotationCenterX: 18.02513122558591, rotationCenterY: 23.428571428571445 },
-      { name: "お祓い棒", assetFile: "9fd5a3d870afeafb9bd563b165c8401c.svg", rotationCenterX: 5.737359999999995, rotationCenterY: 35.17221000000001 },
-      { name: "力のポーション", assetFile: "20c97a50fcf1d9c08553d1dbcf620396.svg", rotationCenterX: 13.974116136991512, rotationCenterY: 13.225110080653764 },
-      { name: "力の塗り薬", assetFile: "6253bb6b666bbd2469e918226774a2f1.svg", rotationCenterX: 6.435154534389994, rotationCenterY: 10.222530000000006 },
-      { name: "スパークリングドリンク", assetFile: "e382821313a3e7e95b5a4226514e02e0.svg", rotationCenterX: 6.141115102209767, rotationCenterY: 15.23433347011354 },
-      { name: "ソードポーション", assetFile: "c444840e2891448cd6ea4d0a925c2740.svg", rotationCenterX: 7.64800377850537, rotationCenterY: 13.257555111634332 },
-      { name: "力の祭壇", assetFile: "16dd3351f8b51fc912004746b0cdc8a1.svg", rotationCenterX: 9.971790705411678, rotationCenterY: 20.90360361963306 },
-      { name: "リジェネタブレット", assetFile: "65743516079d898738f8c99dc43a7624.svg", rotationCenterX: 6.555232095199159, rotationCenterY: 10.408156711010491 },
-      { name: "シェアパック", assetFile: "413a1e85dcd4d93966ece2a8ac84f3fe.svg", rotationCenterX: 8.47684000000001, rotationCenterY: 13.324295000000006 },
-      { name: "シェアバリア", assetFile: "9438747aa1a0980c128ff7911f131a6c.svg", rotationCenterX: 10.753620000000012, rotationCenterY: 10.75363999999999 },
-      { name: "クイックガード", assetFile: "e9001ac5fb767908a09139691cabd85d.svg", rotationCenterX: 16.96873429845752, rotationCenterY: 8.143442831364808 },
-      { name: "ラージガード", assetFile: "5e3bc5660694aeef19870c42ef3a3383.svg", rotationCenterX: 11.438107041902327, rotationCenterY: 11.008187769112766 },
-      { name: "サークルガード", assetFile: "8832a40d0ce4da9c6f0124dd0b1bcbf2.svg", rotationCenterX: 9.619063344888474, rotationCenterY: 20.208395000000024 },
-      { name: "ウォールガード", assetFile: "b95937064db9a16119172ab6c316418e.svg", rotationCenterX: 10.074885525430517, rotationCenterY: 15.457917476554456 },
-      { name: "レーザーガード", assetFile: "974a6fa46aabf21f62090f12449dbd4a.svg", rotationCenterX: 10.19364185031796, rotationCenterY: 16.350819617439583 },
-      { name: "ポイズンガード", assetFile: "9550c44bab88d78b8000abac828ed911.svg", rotationCenterX: 8.294842826087006, rotationCenterY: 12.41774745341607 },
-      { name: "ステルスガード", assetFile: "f1c705c028b2943065bbf482fda4a20a.svg", rotationCenterX: 7.956889999999987, rotationCenterY: 11.916994999999986 },
-      { name: "アキュレートスナイパー", assetFile: "79ab9ccc5f27602bb53104f1c366aa98.svg", rotationCenterX: 21.886259097135934, rotationCenterY: 5.416664999999995 },
-      { name: "@ピストル", assetFile: "23e3ab5fe192790dfa1c375122b70e48.svg", rotationCenterX: 14.498945236206055, rotationCenterY: 16.50766944885254 },
-      { name: "@サイレンサ付ピストル", assetFile: "b3b9676153e95430e9de191f270c2399.svg", rotationCenterX: 16.309166578947355, rotationCenterY: 16.73078289473682 },
-      { name: "@レーザーサイト付ピストル", assetFile: "557a5abf99e5dd1cf9a75096c420a0a6.svg", rotationCenterX: 15.071879999999993, rotationCenterY: 16.739810000000006 },
-      { name: "@ハンドガン", assetFile: "0ee1f946a2fb2659c940c6d2f6c45d44.svg", rotationCenterX: 18.36819, rotationCenterY: 19.880770000000012 },
-      { name: "@テラァシューター", assetFile: "3e19800658fe2db041ee81a6e3ea90f4.svg", rotationCenterX: 17.205209999999994, rotationCenterY: 14.532549999999986 },
-      { name: "@リボルバー", assetFile: "631435417552925ace9728cb7aec9344.svg", rotationCenterX: 15.259453647239809, rotationCenterY: 16.8861 },
-      { name: "@早打ち銃", assetFile: "1ddce6b22a93322969d2f2955ce2786c.svg", rotationCenterX: 17.12066078186035, rotationCenterY: 16.91637420654297 },
-      { name: "@コンパクトサブマシンガン", assetFile: "6903e8205533b5e27f1abc5d9143dedd.svg", rotationCenterX: 17.291251986597842, rotationCenterY: 18.482830000000007 },
-      { name: "@ウージー", assetFile: "89b618c496d19eb87e2c043fc596a71d.svg", rotationCenterX: 16.07480000000001, rotationCenterY: 17.57722000000001 },
-      { name: "@デュアルピストル", assetFile: "ad4e022ee0618eedeb70746d95b3d5a8.svg", rotationCenterX: 19.600580000000008, rotationCenterY: 16.389909999999986 },
-      { name: "@デュアルショットガン", assetFile: "bb4271121031839ec88555c35c5456f9.svg", rotationCenterX: 19.373127164132, rotationCenterY: 17.39593919015371 },
-      { name: "@マシンガン", assetFile: "1a300da569cd607c669d0887fc953f18.svg", rotationCenterX: 13.118849754333496, rotationCenterY: 15.318229675292969 },
-      { name: "@スイカSMG", assetFile: "1d5497c8d5684c9d59b06cd6f7996fd4.svg", rotationCenterX: 19.160415, rotationCenterY: 18.788105 },
-      { name: "@バーストサブマシンガン", assetFile: "e522ddf540a988a8481c70c5e5da4834.svg", rotationCenterX: 12.579370000000011, rotationCenterY: 13.924433241966597 },
-      { name: "@アサルトライフル", assetFile: "050504d3cb384c7a281b7086205145d3.svg", rotationCenterX: 16.248205184936523, rotationCenterY: 16.665279388427734 },
-      { name: "@ヘビーアサルトライフル", assetFile: "eed771ee91273819815e95416de08d7e.svg", rotationCenterX: 17.34141645210636, rotationCenterY: 16.933723636363624 },
-      { name: "@CS-M", assetFile: "1e906b3a56d01938e35d30f0f4d4bce6.svg", rotationCenterX: 18.188116082892293, rotationCenterY: 18.233589999999992 },
-      { name: "@AK-47", assetFile: "b10e4cd98b37b346527bd0a96e07d630.svg", rotationCenterX: 20.3125, rotationCenterY: 20.3125 },
-      { name: "@FA-MAS", assetFile: "6032d1b05d0e25917da753376374ff1a.svg", rotationCenterX: 17.79974999999999, rotationCenterY: 16.537080000000003 },
-      { name: "@ゼンマイ式ライフル", assetFile: "f5aa737d8cbbee7f47a3388b5e1a3c06.svg", rotationCenterX: 19.75872000000001, rotationCenterY: 20.229379999999992 },
-      { name: "@コインガン", assetFile: "9db672cb3ea1161de3e4482f07a80a68.svg", rotationCenterX: 15.429651543409676, rotationCenterY: 17.868539999999996 },
-      { name: "@火縄銃", assetFile: "e775ed1787450614210178e25511d902.svg", rotationCenterX: 17.19193999999999, rotationCenterY: 15.974670000000003 },
-      { name: "@セミオートライフル", assetFile: "4bc1da4a24d7fbc70fc05ac0505eafeb.svg", rotationCenterX: 18.41772922666874, rotationCenterY: 13.745560000000012 },
-      { name: "@コンバットライフル", assetFile: "8a037fc769d4b5b89c6865e2e50f4584.svg", rotationCenterX: 17.341304779052734, rotationCenterY: 16.126070022583008 },
-      { name: "@ヘキサスコープカスタム", assetFile: "c86be828ae7e10396b092c9f88bcc546.svg", rotationCenterX: 18.034539999999993, rotationCenterY: 16.725420000000014 },
-      { name: "@エンジンライフル", assetFile: "5f837f640720d71f7356bc8000286bb3.svg", rotationCenterX: 18.952490658522663, rotationCenterY: 16.770285 },
-      { name: "@スナイパーライフル", assetFile: "1f72d3a58ff104732502fb52abc2f210.svg", rotationCenterX: 17.53012000000001, rotationCenterY: 15.450377774487293 },
-      { name: "@レーザーサイト付スナイパーライフル", assetFile: "3eba6c673879c302902979fa1c143faf.svg", rotationCenterX: 17.530120849609375, rotationCenterY: 15.568499565124512 },
-      { name: "@サイレンサ付スナイパーライフル", assetFile: "d2baea35944fd0c19787b5a5fea56315.svg", rotationCenterX: 18.46762000000001, rotationCenterY: 15.488409999999988 },
-      { name: "@銛スナイパー", assetFile: "878cf697f5f8b3ecf99ed4fe36089021.svg", rotationCenterX: 18.881741034000413, rotationCenterY: 17.239672822918465 },
-      { name: "@シャドウスナイパー", assetFile: "83ab835bd6af4d3f25f317b2bc03eb9a.svg", rotationCenterX: 17.51069000000001, rotationCenterY: 16.112349999999992 },
-      { name: "@ショットスナイパー", assetFile: "a2ec490716a400c476763db769a5779d.svg", rotationCenterX: 18.859918291941085, rotationCenterY: 18.72002356685806 },
-      { name: "@レーザーキャノン", assetFile: "43e9371a1d7ac0a56d3eeac80a7d369f.svg", rotationCenterX: 19.225638333333336, rotationCenterY: 17.463233333333363 },
-      { name: "@US-144", assetFile: "aa4daf538079a87585daecad330c5fb6.svg", rotationCenterX: 31.87098499999999, rotationCenterY: 25.308234999999996 },
-      { name: "@ショットガン", assetFile: "ddca709bbabba3d9481681326741df6c.svg", rotationCenterX: 17.391040802001953, rotationCenterY: 15.481624603271484 },
-      { name: "@タクティカルショットガン", assetFile: "737f87da8fb65e016f701b84020ab02a.svg", rotationCenterX: 15.676240457763669, rotationCenterY: 15.683135032653809 },
-      { name: "@ダブルバレルショットガン", assetFile: "498313b2e71dd1a5a29301584925a2c2.svg", rotationCenterX: 17.5103, rotationCenterY: 16.81989999999999 },
-      { name: "@ロケットランチャー", assetFile: "39b819fba001a2c7077105cb732e30e9.svg", rotationCenterX: 17.494965000000008, rotationCenterY: 19.096298759927635 },
-      { name: "@四連ロケットランチャー", assetFile: "2d2ea97c777140f9df85f31453c4e155.svg", rotationCenterX: 18.101010000000002, rotationCenterY: 16.95582999999999 },
-      { name: "@擲弾発射機", assetFile: "5a77834689e324a4882d285b1ffb8a91.svg", rotationCenterX: 17.15934114910641, rotationCenterY: 16.55967000000001 },
-      { name: "@ネットランチャー", assetFile: "3b17ded87e167eb12fea43726561bf26.svg", rotationCenterX: 16.799620000000004, rotationCenterY: 17.751239999999996 },
-      { name: "@バレットミニガン", assetFile: "d0faf2552ef3cb929f6f45030b4db1ea.svg", rotationCenterX: 18.346179693409027, rotationCenterY: 16.341977823591407 },
-      { name: "@ボールバズーカ", assetFile: "31abcc8ccad7e5c0b0e3352d49b4a9c3.svg", rotationCenterX: 19.021244999999993, rotationCenterY: 19.983899999999835 },
-      { name: "@イオンバズーカ", assetFile: "7758490603acdbe16c380cc72885a3fb.svg", rotationCenterX: 21.50063499999999, rotationCenterY: 18.800625000000025 },
-      { name: "@スノーボールキャノン", assetFile: "d5b58cbdb9c23492e73c01f3b0590541.svg", rotationCenterX: 18.704830000000015, rotationCenterY: 17.5796 },
-      { name: "@大剣", assetFile: "475fb323d1cb63f68514f458a5004298.svg", rotationCenterX: 18.2272747315985, rotationCenterY: 16.969741862020214 },
-      { name: "@騎士の剣", assetFile: "bc4383e75a294eb32beec5f4a7bfdc83.svg", rotationCenterX: 16.3647, rotationCenterY: 16.27546000000001 },
-      { name: "@空の魔導書", assetFile: "14a76de6692f4923ba8c28aa02c3bba2.svg", rotationCenterX: 14.791665077209473, rotationCenterY: 17.503378123750934 },
-      { name: "@炎の魔導書", assetFile: "5d0197e4047693347ca2686e57585d1f.svg", rotationCenterX: 20.921054999999996, rotationCenterY: 20.921054999999996 },
-      { name: "@水晶玉", assetFile: "7731d633c629ce54321c798ef09620e5.svg", rotationCenterX: 17.06519, rotationCenterY: 14.264199999999988 },
-      { name: "@マジックスティック", assetFile: "191c44f1fae8150c1966dc094b7d8c5d.svg", rotationCenterX: 19.558044999999993, rotationCenterY: 18.268040000000013 },
-      { name: "@幻夢のハープ", assetFile: "c981095481c5f09b7f0c046770ec6406.svg", rotationCenterX: 18.15351000000001, rotationCenterY: 19.155130000000014 },
-      { name: "@大地の杖", assetFile: "95a35dd8b8ac2d8ceff2729146a3e3f9.svg", rotationCenterX: 13.428259999999995, rotationCenterY: 14.513530000000003 },
-      { name: "@魔法の水", assetFile: "4c5d13716977191f221e7028bb80ef61.svg", rotationCenterX: 16.032610000000005, rotationCenterY: 16.609289999999987 },
-      { name: "@自然の奇跡", assetFile: "fd8ca5c08bc82f258d29acb9e054a37a.svg", rotationCenterX: 16.79307, rotationCenterY: 16.77668 },
-      { name: "@ラピッドレーザー", assetFile: "345016dad50f59f4bd8d2239b860f6d8.svg", rotationCenterX: 15.07189351136509, rotationCenterY: 17.932680766693863 },
-      { name: "@TM-016", assetFile: "44c07a0ed30bfff52e8461f1e005d173.svg", rotationCenterX: 21.056975021379714, rotationCenterY: 27.125335000000007 },
-      { name: "@JJ-100", assetFile: "f675dc63d72657dcc845c59bb5c69bd5.svg", rotationCenterX: 24.989292165836417, rotationCenterY: 25.017536349130694 },
-      { name: "@BS-000", assetFile: "b6d7008be6adfbf19456eec57e90a6c0.svg", rotationCenterX: 28.37912942535482, rotationCenterY: 22.038464425354846 },
-      { name: "@BP-080", assetFile: "abae8500b7bfbe7d9b9c7158cd32f2e1.svg", rotationCenterX: 17.278384197427727, rotationCenterY: 22.880740000000003 },
-      { name: "@手榴弾", assetFile: "b2ad9235ecdd807d491fca9bec801f43.svg", rotationCenterX: 20.080644607543945, rotationCenterY: 20.080644607543945 },
-      { name: "@ミニ手榴弾", assetFile: "a88d7c0829e0a7e62f3d521d25253a03.svg", rotationCenterX: 15.976244926452637, rotationCenterY: 14.855215072631836 },
-      { name: "@フラッシュボム", assetFile: "7a79dab2298ad5b74279e9641deb963d.svg", rotationCenterX: 35.22460000000001, rotationCenterY: 35.22460000000001 },
-      { name: "@パワーボム", assetFile: "9b6bdec32a75273012e3c7ff3dd5cef9.svg", rotationCenterX: 17.63687999999999, rotationCenterY: 16.654740000000004 },
-      { name: "@ポテトマッシャー", assetFile: "70cc1669f3fcc908bc431129e22d63c7.svg", rotationCenterX: 17.079315185546875, rotationCenterY: 17.072465896606445 },
-      { name: "@強化型ポテトマッシャー", assetFile: "0c1aa3c29691aa022b74c7c9caf29ee0.svg", rotationCenterX: 17.688919999999996, rotationCenterY: 18.22236000000001 },
-      { name: "@モロトフカクテル", assetFile: "cdfc0c4514518683c15f7bfe734f014a.svg", rotationCenterX: 17.41131591796875, rotationCenterY: 14.1233549118042 },
-      { name: "@サンライトボム", assetFile: "523e6377374b0fa1f1c47e5f003b0c34.svg", rotationCenterX: 14.605065000000025, rotationCenterY: 17.16540205395674 },
-      { name: "@トリック", assetFile: "d506fb3cf93cce82956ae5dda309fb43.svg", rotationCenterX: 19.77662000000001, rotationCenterY: 20.310587777777755 },
-      { name: "@投擲用ナイフ", assetFile: "adf46aacfc50d32d8a0c629077c9bf0d.svg", rotationCenterX: 16.979070000000007, rotationCenterY: 14.48911000000001 },
-      { name: "@ポイズンチャクラム", assetFile: "903bd035e2de1ae56b9a92e9f5966708.svg", rotationCenterX: 15.01494836861039, rotationCenterY: 14.831122701107688 },
-      { name: "@追尾ミサイル", assetFile: "4ef78de352e0252091104faeedacdb23.svg", rotationCenterX: 20.493470000000002, rotationCenterY: 20.101074002754643 },
-      { name: "@つらら", assetFile: "2837bb748861cd90b3846e9ad795875a.svg", rotationCenterX: 17.648817658723686, rotationCenterY: 18.311382588048787 },
-      { name: "@ミニタンク", assetFile: "6493fac2d0095e5b0674b0b53b48589f.svg", rotationCenterX: 17.806510000000003, rotationCenterY: 15.180470000000014 },
-      { name: "@地雷", assetFile: "87b7cfa25ebece11f7354e033a53beb7.svg", rotationCenterX: 15.478815078735352, rotationCenterY: 15.478815078735352 },
-      { name: "@Sマイン", assetFile: "c9249165eada81a272cd2e024b478f6d.svg", rotationCenterX: 15.396852771939848, rotationCenterY: 15.49063000000001 },
-      { name: "@ファイヤーマイン", assetFile: "d336021326b961f8a758a4472875993d.svg", rotationCenterX: 17.345646815236705, rotationCenterY: 18.42463336276427 },
-      { name: "@パワーマイン", assetFile: "e08c2ddeae5f616b66402a75d08ee0ff.svg", rotationCenterX: 14.21341000000001, rotationCenterY: 14.21341000000001 },
-      { name: "@スモークマイン", assetFile: "ee53aaed31bff0b74f74635ec1673bd3.svg", rotationCenterX: 13.804699750363511, rotationCenterY: 14.008933031381133 },
-      { name: "@レーザートラップ", assetFile: "434c06af9bc5fd926d27960fad6a59b0.svg", rotationCenterX: 15.652810117666974, rotationCenterY: 15.524804999999986 },
-      { name: "@かまくら", assetFile: "030f46e315244b376417a920e7683383.svg", rotationCenterX: 17.858621226452442, rotationCenterY: 16.440344338094746 },
-      { name: "@クレイモア", assetFile: "87fc49777930c41f3be7beb98d55f15e.svg", rotationCenterX: 15.037980000000005, rotationCenterY: 17.314790573585356 },
-      { name: "@包帯", assetFile: "b885543aa0b8217a0770b3ea2e45c7fb.svg", rotationCenterX: 24.586559295654297, rotationCenterY: 24.586559295654297 },
-      { name: "@救急箱", assetFile: "79e5fea3f5572cbd9dd94fbe21e90d2f.svg", rotationCenterX: 16.904169999999993, rotationCenterY: 16.44618 },
-      { name: "@シェアパック", assetFile: "59da8eb7863b4715b1aa46a93afc8a80.svg", rotationCenterX: 15.129449844360352, rotationCenterY: 16.641185760498047 },
-      { name: "@賢者の石", assetFile: "3f1eea22206b83c23592ce86e1b9e20d.svg", rotationCenterX: 16.012110000000007, rotationCenterY: 17.0539 },
-      { name: "@絆創膏", assetFile: "7652da3e2a5c97257020f429a7971b21.svg", rotationCenterX: 15.75, rotationCenterY: 15.75 },
-      { name: "@マジックインゴット", assetFile: "391d2d529895cdf48ec31555d037ffcd.svg", rotationCenterX: 19.04302999999993, rotationCenterY: 12.522763670552365 },
-      { name: "@メイジジェム", assetFile: "2bf1d5bf362ce19172fc043cb1c96216.svg", rotationCenterX: 20.95804082969363, rotationCenterY: 20.95804082969363 },
-      { name: "@ダークオーブ", assetFile: "3341a0ad6c6d71665ce2167f741a32df.svg", rotationCenterX: 20.95804000000001, rotationCenterY: 20.95804000000001 },
-      { name: "@マジックワープ", assetFile: "31426be46979074940098fe65d54ae41.svg", rotationCenterX: 15.577149999999989, rotationCenterY: 16.64381499999999 },
-      { name: "@シェアバリア", assetFile: "8cd9b16462150767373748ccbdba3b47.svg", rotationCenterX: 19.72095999999999, rotationCenterY: 18.999809999999997 },
-      { name: "@回復スプレー", assetFile: "85df5c81b5277ad8fbbf262fc888f84d.svg", rotationCenterX: 17.956099999999992, rotationCenterY: 18.001193562373118 },
-      { name: "@リジェネタブレット", assetFile: "f4e068b0b997360e5943befdac1f211f.svg", rotationCenterX: 11.836729999999989, rotationCenterY: 15.702529999999996 },
-      { name: "@護身のポーション", assetFile: "9c3b228524bf4ef3fc42d029e2ae7ca4.svg", rotationCenterX: 15.867169999999987, rotationCenterY: 15.841285 },
-      { name: "@アーマーポーション", assetFile: "bbae33d21b0524f76e566772e4b43853.svg", rotationCenterX: 14.51163304161156, rotationCenterY: 14.69095999999999 },
-      { name: "@視界ポーション", assetFile: "3d83f10c8271277fd517ab2b279b3eb5.svg", rotationCenterX: 13.424245000000013, rotationCenterY: 17.108835 },
-      { name: "@灯台", assetFile: "ebc0e56fde61dcf1d76d15f4312941d5.svg", rotationCenterX: 9.236790000000013, rotationCenterY: 19.82289499999999 },
-      { name: "@バッテリー", assetFile: "a3f0fcc62c4dc13671f124dae30f9064.svg", rotationCenterX: 16.76805999999999, rotationCenterY: 16.76805999999999 },
-      { name: "@雷の塔", assetFile: "744c4f6245300726b30d7fb18b748e2d.svg", rotationCenterX: 11.454549999999955, rotationCenterY: 19.72118499999999 },
-      { name: "@爆破の塔", assetFile: "31e57077c7a2ef1a5c61ba7848075959.svg", rotationCenterX: 19.62841457897602, rotationCenterY: 23.084194578975968 },
-      { name: "@ライフクリスタル", assetFile: "9793c8e3a5ff28165ecd3afae1485ffa.svg", rotationCenterX: 21.166660000000007, rotationCenterY: 16.656065000000012 },
-      { name: "@お祓い棒", assetFile: "f129ed2cbaa3059dfd771b18802dcbc7.svg", rotationCenterX: 16.776990000000012, rotationCenterY: 16.28979000000001 },
-      { name: "@力の塗り薬", assetFile: "d0a6e5446b850e44aec392bd76ff5641.svg", rotationCenterX: 10.923388115092678, rotationCenterY: 16.517390514764628 },
-      { name: "@スパークリングドリンク", assetFile: "a6e3fc686a4de6c75c14624a294a6f7a.svg", rotationCenterX: 14.368638855383097, rotationCenterY: 15.953460384310745 },
-      { name: "@ソードポーション", assetFile: "60106f125ca4ee1ec6bbb3721c4573b1.svg", rotationCenterX: 14.511634124834671, rotationCenterY: 14.690960000000047 },
-      { name: "@トリート", assetFile: "092fab71b4efae87ce5e53afda754ac1.svg", rotationCenterX: 20.159445000000034, rotationCenterY: 18.905932777777707 },
-      { name: "@幸福のポーチ", assetFile: "8a2014b41e5ee32b5e3c46c9563a5715.svg", rotationCenterX: 13.388172935318067, rotationCenterY: 15.43189517833838 },
-      { name: "@アイスブーツ", assetFile: "9c83c2d4a0657593ac15def996ed50e4.svg", rotationCenterX: 19.32357863818197, rotationCenterY: 15.849447535315534 },
-      { name: "@力の祭壇", assetFile: "0479ca4aba0bb6fb93715c7db634cbb1.svg", rotationCenterX: 13.727744288173625, rotationCenterY: 16.196633046992105 },
-      { name: "@クイックガード", assetFile: "6016cf620bcc9ce286dbefbb22c57188.svg", rotationCenterX: 17.007454999999993, rotationCenterY: 17.007454999999993 },
-      { name: "@ラージガード", assetFile: "c211410c2520c134a239357fa63714ff.svg", rotationCenterX: 17.856195000000014, rotationCenterY: 17.858859999999993 },
-      { name: "@サークルガード", assetFile: "9413a071bc14ebad1c39dcf4402f98ef.svg", rotationCenterX: 19.85062460669917, rotationCenterY: 19.97718688410913 },
-      { name: "@ウォールガード", assetFile: "002775fad8d69e833c2c01f13fc75fea.svg", rotationCenterX: 18.022019999999998, rotationCenterY: 19.643341030678982 },
-      { name: "@レーザーガード", assetFile: "0820dd702faef1b5199bae500bc555c6.svg", rotationCenterX: 18.545905000000005, rotationCenterY: 18.545895 },
-      { name: "@ポイズンガード", assetFile: "b13a63fa5cb9a3d87af0d0aa63cd814d.svg", rotationCenterX: 18.413690000000003, rotationCenterY: 18.913689999999974 },
-      { name: "@ステルスガード", assetFile: "11677f60d17cbfdd3f0e6dbf85f6d4d3.svg", rotationCenterX: 17.91659323529413, rotationCenterY: 19.916587828698226 },
-      { name: "@アキュレートスナイパー", assetFile: "fb69f3a1da244a3edc5f58454ecbf945.svg", rotationCenterX: 16.902179999999987, rotationCenterY: 19.171359999999993 },
-      { name: "@シールドキャノン", assetFile: "71d9f6ccd0d599c8d671b2c151b26871.svg", rotationCenterX: 20.36434602409068, rotationCenterY: 20.911505508770148 },
-      { name: "@シールドバッシュ", assetFile: "14c3698270862fa2b6b89525fc0b8aae.svg", rotationCenterX: 19.777620000000013, rotationCenterY: 21.259269999999987 },
-      { name: "@シールドファンネル", assetFile: "9d9f06ffc3fa99d2a7c65506c96040c2.svg", rotationCenterX: 15.403989999999993, rotationCenterY: 15.020100000000014 },
-      { name: "@戦車主砲", assetFile: "87c0c7e94f6342fdc7fe47535f56a735.svg", rotationCenterX: 55.17441371468763, rotationCenterY: 20.310024999999996 },
-      { name: "@戦車重機関銃", assetFile: "8ff7f2e8a58348fa8239f2af15784d91.svg", rotationCenterX: 19.720679999999987, rotationCenterY: 16.201359999999994 },
-      { name: "@戦車発火弾", assetFile: "9abf475d0fd5d9f0f4501b7136c46ab4.svg", rotationCenterX: 20.46658172152209, rotationCenterY: 20.874071651571484 },
-      { name: "@怒り", assetFile: "7b2ad0cbaa84c82f6ac33859ba6f2fde.svg", rotationCenterX: 18.168415069580078, rotationCenterY: 18.147354125976562 },
-      { name: "@オーバークロック", assetFile: "ff46aa93f2b3d257e8dbad089769b4b8.svg", rotationCenterX: 20.349199999999996, rotationCenterY: 20.851519999999994 },
-      { name: "@狙撃ワープ", assetFile: "e94406da285a0ea73ea7b251feed41bf.svg", rotationCenterX: 21.19999999999999, rotationCenterY: 21.19999999999999 },
-      { name: "@落石注意", assetFile: "8a55c7f890fa0cf47953a6f6d9497448.svg", rotationCenterX: 18.550064086914062, rotationCenterY: 20.57201639811194 },
-      { name: "@トゲトゲブースト", assetFile: "71cc976718f234f6136cf53a5dd336e1.svg", rotationCenterX: 18.503537120764207, rotationCenterY: 20.34145847380225 },
-      { name: "@スーパーバリア", assetFile: "ecb351e8efac8b36e18d1cd336f83d82.svg", rotationCenterX: 18.865022816349068, rotationCenterY: 18.84718972233526 },
-      { name: "@煙玉", assetFile: "d93ffb3d5eadf6f3f5bed7b50c2449cf.svg", rotationCenterX: 18.117666666666764, rotationCenterY: 16.202041782136234 },
-      { name: "@マキビシショット", assetFile: "155e565b4677e8b8aba5fcbb0c9e46fa.svg", rotationCenterX: 19.285773463792083, rotationCenterY: 20.41156028200365 },
-      { name: "@ライトニングダッシュ", assetFile: "fbc7ea0d1bb36979b0acec7a8420a14e.svg", rotationCenterX: 20.158972194276686, rotationCenterY: 20.25218000000001 },
-      { name: "@アサシン", assetFile: "e77aa5405df43ea3451ea6b7f6124127.svg", rotationCenterX: 20.84550999999999, rotationCenterY: 20.84550999999999 },
-      { name: "@魔改造", assetFile: "43a787398a2137a1848965cd9f5b4e5a.svg", rotationCenterX: 20.349189999999993, rotationCenterY: 20.851519999999994 },
-      { name: "@近接カウンター", assetFile: "210acea5e4a937edd4cf092231d73359.svg", rotationCenterX: 21.22057000000001, rotationCenterY: 21.22057000000001 },
-      { name: "@デストロイヤー", assetFile: "4906584645aabd614308ad9532391420.svg", rotationCenterX: 21.957314999999994, rotationCenterY: 20.474491666666637 },
-      { name: "@ヒーリングゾーン", assetFile: "1f2f133edac4dc126f247995412e81c2.svg", rotationCenterX: 13.615960000000001, rotationCenterY: 18.56674000000001 },
-      { name: "@神秘のトーテム", assetFile: "0c184b0087b5487df19b3b73eb72eb8d.svg", rotationCenterX: 10.057639999999992, rotationCenterY: 19.039449999999988 },
-      { name: "@羽衣の加護", assetFile: "e75aa41d623b74f4839a57ec5f508baa.svg", rotationCenterX: 21.458145000000002, rotationCenterY: 19.924679999999995 },
-      { name: "@破壊レーザー", assetFile: "615b6a22e528d772b1459cba39b67681.svg", rotationCenterX: 17.19825553894043, rotationCenterY: 14.289227749375925 },
-      { name: "@死神の鎌", assetFile: "6c0b0b4d7162c6d4d2e95414e2d5a179.svg", rotationCenterX: 18.484049999999996, rotationCenterY: 18.091430000000003 },
-      { name: "@弾薬箱", assetFile: "a4d2ea646192c407ce3683fc5dc738dc.svg", rotationCenterX: 17.655020000000007, rotationCenterY: 17.314965 },
-      { name: "@ハロウィンの魂", assetFile: "f107a5453e3d66b83d9f965e5326177c.svg", rotationCenterX: 14.46085857142856, rotationCenterY: 19.823676843006496 },
-      { name: "@スノードーム", assetFile: "f5c0098283f0f00f90981c894a5c2c26.svg", rotationCenterX: 20.424810000000008, rotationCenterY: 20.42480999999998 },
-      { name: "@ゴ棒", assetFile: "67be4a44e3d2d910c7f5557dd2fa489c.svg", rotationCenterX: 16.1745088667478, rotationCenterY: 19.08930077967767 },
-      { name: "@KIPI", assetFile: "4f2adeb2354a307dd25b362669f7be86.svg", rotationCenterX: 15.531695815578047, rotationCenterY: 17.895393533286978 },
-      { name: "+シールドキャノン", assetFile: "71d9f6ccd0d599c8d671b2c151b26871.svg", rotationCenterX: 20.36434602409068, rotationCenterY: 20.911505508770148 },
-      { name: "+戦車", assetFile: "21aa07e54bd890f4a2e88d3d82a7ba4a.svg", rotationCenterX: 47.13226710174075, rotationCenterY: 21.660204459408817 },
-      { name: "テラァシューター見た目", assetFile: "60a8da88280a99ace5f37ebbf0447dec.svg", rotationCenterX: 20.37227999999999, rotationCenterY: 5.27485999999999 },
-      { name: ":スイカSMG", assetFile: "ccf7c1af87a788ec075397aa61374934.svg", rotationCenterX: 19.243294482758586, rotationCenterY: 4.20447999999999 },
-      { name: ":AK-47", assetFile: "a82ddb276472ff3f627413b3c7c1e643.svg", rotationCenterX: 55.334489822387724, rotationCenterY: 5.054181388032845 },
-      { name: ":FA-MAS", assetFile: "a85457071e33a9c5daf6fa55c3a2d269.svg", rotationCenterX: 25.111088059962952, rotationCenterY: 9.9375 },
-      { name: ":コインガン", assetFile: "4c89ad7080b2e3725cd0885320f727a1.svg", rotationCenterX: 10.950423333333305, rotationCenterY: 4.55953161843442 },
-      { name: ":銛スナイパー", assetFile: "d1b1c83ea4c1b67e3a4f8bfb9dd41c9a.svg", rotationCenterX: 56.19542000000001, rotationCenterY: 7.591810924590305 },
-      { name: ":US-144", assetFile: "1756460a5217a08650d1e9f2dacc4875.svg", rotationCenterX: 3.091199999999958, rotationCenterY: 9.835942499999959 },
-      { name: ":BS-0001", assetFile: "71fc5ba92df022ee5dc97ebe8c97ad9f.svg", rotationCenterX: 29.87227999999999, rotationCenterY: 6.785717142857152 },
-      { name: "BS-0001エフェクト", assetFile: "ba9411b227e702b240887a6f3efc4b58.svg", rotationCenterX: 8.071428571428555, rotationCenterY: 7.285714285714306 },
-      { name: ":BS-0002", assetFile: "e7a8c60b829aff480cd51e33570dda3f.svg", rotationCenterX: 9.21428571428575, rotationCenterY: 9.214285714285722 },
-      { name: "BSガード", assetFile: "35c60d12868eb44a3b6e5d74e7daf4dd.svg", rotationCenterX: 24.928570000000036, rotationCenterY: 24.928570000000008 },
-      { name: ":ロケット", assetFile: "faa1751f4988ed7fdbcd89a302f3393f.svg", rotationCenterX: 50.26259726798054, rotationCenterY: 5.199003472891178 },
-      { name: ":四連ロケットランチャー", assetFile: "b5231b2cb7049234f571ecfde8ad9731.svg", rotationCenterX: 43.50466, rotationCenterY: 5.631930000000011 },
-      { name: ":擲弾発射機", assetFile: "5967084e59f92a34118916a368475c9e.svg", rotationCenterX: 13.479150000000004, rotationCenterY: 12.5 },
-      { name: ":ネットランチャー", assetFile: "d475979563ba5ce924443449c75bdfbf.svg", rotationCenterX: 10.979150000000004, rotationCenterY: 10 },
-      { name: ":バレットミニガン", assetFile: "2b7f2330a3389a07b45f9bb88da0ab1f.svg", rotationCenterX: 41.77198999999996, rotationCenterY: 4.750004999999987 },
-      { name: "ボールバズーカ見た目", assetFile: "bc7fcf869298b2866cf045ae71a8dde2.svg", rotationCenterX: 105.74999999999994, rotationCenterY: 105.75 },
-      { name: "イオンバズーカ見た目", assetFile: "88054872d634720c127e86e8851295a2.svg", rotationCenterX: 105.74999999999994, rotationCenterY: 105.75 },
-      { name: ":スノーボールキャノン", assetFile: "686163e285622656595c5458beb628cc.svg", rotationCenterX: 9, rotationCenterY: 9 },
-      { name: ":コンバットライフル", assetFile: "5c7a3bd9225db442635f8bc5a7aa4ad3.svg", rotationCenterX: 21.681483562474142, rotationCenterY: 9.9375 },
-      { name: ":ヘキサスコープカスタム", assetFile: "1f8c106ff0d0dbce44d4c5bc52333d98.svg", rotationCenterX: 15.969234973316304, rotationCenterY: 5.954780242580057 },
-      { name: ":エンジンライフル", assetFile: "67b077d91e804fbe2c6e4eafef8d2022.svg", rotationCenterX: 57.39536777777778, rotationCenterY: 5.350004999999953 },
-      { name: ":ダブルバレルショットガン", assetFile: "71f2d986f0a95197a4c95cdcc7b5d6c1.svg", rotationCenterX: 17.30279999999999, rotationCenterY: 3.7748599999999897 },
-      { name: ":手榴弾", assetFile: "31b3d39fc573a38ccc914afd1f11ed69.svg", rotationCenterX: 28.1666666666666, rotationCenterY: 16.989197530864203 },
-      { name: ":フラッシュボム", assetFile: "9fbff4d7f9ec3bc602fc3496ffbde74b.svg", rotationCenterX: 26.22460000000001, rotationCenterY: 26.22459999999998 },
-      { name: ":パワーボム", assetFile: "38e2cf4c1929506079c3a2aeca801980.svg", rotationCenterX: 26.22460000000001, rotationCenterY: 26.22460000000001 },
-      { name: ":ミニ手榴弾", assetFile: "53a5b4b2072630998c2a285ce31a1a26.svg", rotationCenterX: 12.094969163001196, rotationCenterY: 7.808188906456081 },
-      { name: ":モロトフカクテル", assetFile: "7494c8f60432c279597d06b0743d94ae.svg", rotationCenterX: 16.022831717342456, rotationCenterY: 6.2178506614481535 },
-      { name: ":ポテトマッシャー", assetFile: "474b61c71182699ea2f6286fd8e07fbe.svg", rotationCenterX: 28.70973657925714, rotationCenterY: 7.445703712612811 },
-      { name: ":強化型ポテトマッシャー", assetFile: "9037e467ace6d122e5dab98eefd769f7.svg", rotationCenterX: 28.84298000000001, rotationCenterY: 14.936398767016527 },
-      { name: ":サンライトボム", assetFile: "a867ccf180293734e599296bd09bb07d.svg", rotationCenterX: 14.470672860275897, rotationCenterY: 14.41240120552834 },
-      { name: ":トリック", assetFile: "594dc1b6401bc31082dc2537e323ea23.svg", rotationCenterX: 20.778389999999973, rotationCenterY: 20.808983836873693 },
-      { name: ":投擲用ナイフ", assetFile: "a141fdbc7b872e7826ed03fee6dba70f.svg", rotationCenterX: 21.643357608217713, rotationCenterY: 5.297949869741217 },
-      { name: "ポイズンチャクラム見た目", assetFile: "dd35eaeabf78850c2a7bb83d11270bd0.svg", rotationCenterX: 17.81694999999999, rotationCenterY: 17.81694999999999 },
-      { name: ":追尾ミサイル", assetFile: "d53e70f03ced724a2c53ee0513d4c589.svg", rotationCenterX: 44.398463685395114, rotationCenterY: 10.033849511889429 },
-      { name: ":つらら", assetFile: "1789447f07f376ac2858a2bdf05d0349.svg", rotationCenterX: 31.729240353993504, rotationCenterY: 5.693325045617939 },
-      { name: ":回復スプレー", assetFile: "3a59fbc9171bec6cbcd02813ef98d8e4.svg", rotationCenterX: 11.606290000000001, rotationCenterY: 8.020559999999989 },
-      { name: "地雷 inv", assetFile: "87b7cfa25ebece11f7354e033a53beb7.svg", rotationCenterX: 15.478815078735352, rotationCenterY: 15.478815078735352 },
-      { name: "Sマイン inv", assetFile: "ee2ec4fc6e235c91b4dc5e8df26a9ec7.svg", rotationCenterX: 11.328272951078247, rotationCenterY: 11.328272951078276 },
-      { name: "ファイヤーマイン見た目", assetFile: "a68738ddd71b8acd826cad58aef2c033.svg", rotationCenterX: 14.927969999999988, rotationCenterY: 14.927970000000045 },
-      { name: "パワーマイン見た目", assetFile: "e08c2ddeae5f616b66402a75d08ee0ff.svg", rotationCenterX: 14.21341000000001, rotationCenterY: 14.21341000000001 },
-      { name: "スモークマイン見た目", assetFile: "3702a014ec3922ac5ca8fe81efa97e59.svg", rotationCenterX: 11.91515950172419, rotationCenterY: 11.584459057595353 },
-      { name: "レーザートラップ見た目", assetFile: "5fd7eda5926ba99b2ba70db5bc59a318.svg", rotationCenterX: 12.87059936523437, rotationCenterY: 13.099999999999994 },
-      { name: ":かまくら", assetFile: "94580b0eebfdaff293e86a47b65b47e8.svg", rotationCenterX: 23.623740000000083, rotationCenterY: 23.62373999999997 },
-      { name: ":雪玉", assetFile: "4c1b7f6a4e107911baa2ea5373f3e527.svg", rotationCenterX: 10.122396562478457, rotationCenterY: 10 },
-      { name: "クレイモア inv", assetFile: "9e06021bcb2966a164dd9280f88966af.svg", rotationCenterX: 11.904560000000004, rotationCenterY: 13.17007000000001 },
-      { name: "スイッチボム inv", assetFile: "a29135ad0a17bfe425d943af4f899c55.svg", rotationCenterX: 12.550600000000003, rotationCenterY: 12.55060499999999 },
-      { name: ":力の祭壇", assetFile: "642c15541fca3527640ba16781c66d99.svg", rotationCenterX: 132.5, rotationCenterY: 132.5 },
-      { name: ":灯台", assetFile: "0b15b672b1bca6b14cd0ce6ed4a0341e.svg", rotationCenterX: 198.5, rotationCenterY: 198.5 },
-      { name: ":雷の塔", assetFile: "bd7c1b974a6d83ec956c2c7aff2da0d1.svg", rotationCenterX: 158.56635, rotationCenterY: 158.56635 },
-      { name: ":爆破の塔", assetFile: "190b46caa8055c45a126947caa2285bf.svg", rotationCenterX: 132.5, rotationCenterY: 132.5 },
-      { name: "Gライフクリスタル", assetFile: "eb1175668c9ec3726b539446a0f88e0e.svg", rotationCenterX: 35.71427499999999, rotationCenterY: 35.71428499999999 },
-      { name: "不活性クリスタル", assetFile: "75109e9c2a7ad353fdf52c5df7a33432.svg", rotationCenterX: 14.775962987678952, rotationCenterY: 14.775962987679009 },
-      { name: ":ロケットフィスト", assetFile: "fe03f4b11c2dca5ab7330b041eba6be3.svg", rotationCenterX: 25.56396000000001, rotationCenterY: 14.802000555651063 },
-      { name: ":マジックスティック", assetFile: "ebca8b4d964d6c68500f7bed55b2a4da.svg", rotationCenterX: 20.156499360259403, rotationCenterY: 4.994117647170441 },
-      { name: ":魔法の水", assetFile: "c948234db666686a30c6660e87c1216c.svg", rotationCenterX: 17.588208553908856, rotationCenterY: 4.570549999999997 },
-      { name: ":空の魔導書", assetFile: "f1fa5671736c3cd78518365fbb9afb97.svg", rotationCenterX: 21.85119499999999, rotationCenterY: 6.327045785568885 },
-      { name: "大地の杖 inv", assetFile: "56faed0f297cf3b4f5b4952d34e31eef.svg", rotationCenterX: 19.519270000000006, rotationCenterY: 19.519270000000006 },
-      { name: ":水晶玉", assetFile: "ce0ef4cf683462e5669cc92a76efc1ec.svg", rotationCenterX: 10.707609999999988, rotationCenterY: 10.707609999999988 },
-      { name: ":幻夢のハープ", assetFile: "c5cdc393e4bf711ee0025787b80da726.svg", rotationCenterX: 13.02964, rotationCenterY: 16.336839999999995 },
-      { name: ":自然の奇跡", assetFile: "ff3b147b38a9279fad651f8258b78f60.svg", rotationCenterX: 23.664330000000007, rotationCenterY: 4.554931205326909 },
-      { name: "ラピッドレーザーの光", assetFile: "74ebee1126dbc4c212ef9688fe531c67.svg", rotationCenterX: 9.589523720178533, rotationCenterY: 9.589523720178562 },
-      { name: ":ダークオーブ", assetFile: "92803764f7a79d10b1122e01d6adbd98.svg", rotationCenterX: 14.731740000000002, rotationCenterY: 14.731747499999983 },
-      { name: "TM-016 B", assetFile: "38043383f54b99e22fb66bc516524040.svg", rotationCenterX: 15.396420000000006, rotationCenterY: 14.89430333333334 },
-      { name: "TM-016 S", assetFile: "d8a211e7866b304bab9506193c9c42d3.svg", rotationCenterX: 52.21551500000001, rotationCenterY: 59.884885 },
-      { name: ":JJ-100", assetFile: "718100da5997697eb44719b21ab911ba.svg", rotationCenterX: 159.0000000000001, rotationCenterY: 159 },
-      { name: ":GBP-080", assetFile: "e9758ee08a71d7f04099fffb9730fe77.svg", rotationCenterX: 55.74999999999997, rotationCenterY: 55.74999999999997 },
-      { name: ":Sシェアパック", assetFile: "4b52a05aa5720b57d194fbfdcfaebd39.svg", rotationCenterX: 10.834275952380949, rotationCenterY: 6.8820547619047545 },
-      { name: ":シェアバリア", assetFile: "9438747aa1a0980c128ff7911f131a6c.svg", rotationCenterX: 10.753600000000006, rotationCenterY: 10.753629999999987 },
-      { name: ":Sシェアバリア", assetFile: "9438747aa1a0980c128ff7911f131a6c.svg", rotationCenterX: 10.753600000000006, rotationCenterY: 10.753629999999987 },
-      { name: "Cクイックガード", assetFile: "b17d1c1a0d5698348a905bab6dd1c6ae.svg", rotationCenterX: -11.562547526343792, rotationCenterY: 26.96453651543706 },
-      { name: "Cラージガード", assetFile: "6616033a5b22c26d706ace66b9afdc90.svg", rotationCenterX: -8.46110999999999, rotationCenterY: 28.311300865983384 },
-      { name: "Sラージガード", assetFile: "122a196920cee0da18dda74735be6d29.svg", rotationCenterX: -8.46111000000002, rotationCenterY: 28.311300865983384 },
-      { name: "Cサークルガード", assetFile: "05080f423a48c1fb207fba12df866a10.svg", rotationCenterX: -15.300940000000196, rotationCenterY: 28.601479985574827 },
-      { name: "1Sサークルガード", assetFile: "16db07c2238ed2b9567d7fb916ab407d.svg", rotationCenterX: 4.357805000000013, rotationCenterY: 29.456274098990974 },
-      { name: "2Sサークルガード", assetFile: "6de228063431910a329d37340173fb6a.svg", rotationCenterX: 4.358482371328478, rotationCenterY: 37.07173520528329 },
-      { name: "Gウォールガード", assetFile: "51e97119a706f5cfe2290bbafe1a362a.svg", rotationCenterX: 24.972219999999993, rotationCenterY: 24.972219999999993 },
-      { name: "Cレーザーガード", assetFile: "4d101944217ad58c40e8eec7096dec65.svg", rotationCenterX: -6.568186687917205, rotationCenterY: 31.48028653789754 },
-      { name: "Cポイズンガード", assetFile: "8119573e979d07cc2269104f4483f2d1.svg", rotationCenterX: -6.4067346031746695, rotationCenterY: 26.25 },
-      { name: "Cステルスガード", assetFile: "a7ee3e6f7077d06164f909216a060091.svg", rotationCenterX: -10.202675, rotationCenterY: 25.027780000000007 },
-      { name: "ガード欠片見た目", assetFile: "c3097544a8e501c64e3af3599a4bbfaa.svg", rotationCenterX: 7.458691524907863, rotationCenterY: 8.345340749161352 },
-      { name: ":アキュレートスナイパー", assetFile: "7592118771b4e5bf2e95219d1cd2cfae.svg", rotationCenterX: 52.19071175374091, rotationCenterY: 7.132787276186633 },
-      { name: "シールドキャノン見た目", assetFile: "f2c602dab2266b654d38aea869e2d8ff.svg", rotationCenterX: 62.61110499999998, rotationCenterY: 10.483150000000023 },
-      { name: "シールドバッシュ見た目", assetFile: "6658d16e07d37c203be267883b4db11b.svg", rotationCenterX: 129.97550962035515, rotationCenterY: 42.148900000000026 },
-      { name: "シールドバッシュエフェクト見た目", assetFile: "e92b0b88a077c389aa07212a5722271c.svg", rotationCenterX: 17.60811000000001, rotationCenterY: 40.900000000000006 },
-      { name: "ファンネルポッド", assetFile: "678a8dc4ddf7c801b87cebed4a63c735.svg", rotationCenterX: 26.28268, rotationCenterY: 9.630009999999999 },
-      { name: "ファンネルポッドガード", assetFile: "fd0e5258f5a68f30f24f387969c0ea45.svg", rotationCenterX: 27.30000000000001, rotationCenterY: 27.30000000000001 },
-      { name: ":シールドファンネル", assetFile: "ac4e52941691be4ed2a864e06402a168.svg", rotationCenterX: 26.191331680203717, rotationCenterY: 8.721249999999998 },
-      { name: ":戦車主砲", assetFile: "669ec0066e57ba871cae7bb63baac794.svg", rotationCenterX: 3.750000000000057, rotationCenterY: 3.749994999999984 },
-      { name: "戦車重機関銃見た目", assetFile: "15cce9999c500c2419b7936ee3a4e735.svg", rotationCenterX: 2.4999999999999716, rotationCenterY: 2.499965000000003 },
-      { name: "戦車発煙弾見た目", assetFile: "4d19f9015a8de8e32f76d995d44fb11e.svg", rotationCenterX: 18.582759857177734, rotationCenterY: 4.850379943847656 },
-      { name: "戦車火炎弾見た目", assetFile: "2750338d905a5565ef03f9a8529b8146.svg", rotationCenterX: 18.582759857177734, rotationCenterY: 4.850379943847656 },
-      { name: ":Gobo spike", assetFile: "55f46bc8fb07f2d0d7b86842fcce5a83.svg", rotationCenterX: 20.25, rotationCenterY: 9.9375 },
-      { name: ":飛び散りボム", assetFile: "b7b9f2b6010708f1dce4124b6728eee4.svg", rotationCenterX: 11.541719999999998, rotationCenterY: 7.445709999999991 },
-      { name: ":スパイクボール", assetFile: "ff96c05038962514fbb90a58c6b270a2.svg", rotationCenterX: 18.469233941930412, rotationCenterY: 17.537019392278978 },
-      { name: ":デストロイヤー", assetFile: "8d4fc849b5a2b1ccfd403926738e20ac.svg", rotationCenterX: 21.5641149999999, rotationCenterY: 19.357634999999988 },
-      { name: "デストロイヤー光", assetFile: "85a1ec45aabd4bbdc02654381ed187d2.svg", rotationCenterX: -32.82257500000003, rotationCenterY: 6.194784999999939 },
-      { name: ":デストロイヤーレーザー", assetFile: "a17b682b614a2f77774abac3f2962391.svg", rotationCenterX: 34.12499166666669, rotationCenterY: 4.666666666666686 },
-      { name: "バリア見た目", assetFile: "22dd22c0056e0a1c6977c67b1c2f2c4d.svg", rotationCenterX: 105.9433747310805, rotationCenterY: 105.95964531342422 },
-      { name: "ヒーリングゾーン本体見た目", assetFile: "e12dd00d41ba41430c8c3d5d954d8b04.svg", rotationCenterX: 132.5000000000001, rotationCenterY: 132.49999999999983 },
-      { name: "ヒーリングゾーン見た目", assetFile: "6622e527820f1f71b135cdc4a1585ca8.svg", rotationCenterX: 105.74999999999994, rotationCenterY: 105.74999999999994 },
-      { name: "神秘のトーテム本体見た目", assetFile: "a0b2eb8240e86d66d172e6d36f38ffdc.svg", rotationCenterX: 132.5, rotationCenterY: 132.5 },
-      { name: "神秘のトーテム見た目", assetFile: "4d7f21481eb19f85f310ac9ccbb2a4ed.svg", rotationCenterX: 105.75, rotationCenterY: 105.75 },
-      { name: "死神の鎌見た目", assetFile: "0b58b7fc1d338e8dbde514fad1e35b06.svg", rotationCenterX: 34.90599, rotationCenterY: 8.922200000000004 },
-      { name: "マキビシ見た目", assetFile: "aad8e971064b08fe56528ca43c38bc29.svg", rotationCenterX: 11.31586776369764, rotationCenterY: 13.055581188040577 },
-      { name: "羽衣の加護見た目", assetFile: "fdc478e94e519d3046dd5b4510be40d2.svg", rotationCenterX: 104.79197613336842, rotationCenterY: 105.55799785792433 },
-      { name: ":近接カウンター", assetFile: "19870c18f406a4a4d5961c1d2518a829.svg", rotationCenterX: 54.94394782579772, rotationCenterY: 14.31740429326996 },
-      { name: ":Pumpkin soul", assetFile: "51da3cc17889378555e5a7847cf558ae.svg", rotationCenterX: 32.979497612174754, rotationCenterY: 9.063864694041087 },
-      { name: ":スノードーム", assetFile: "c7450856514df7aa0c5d809cebeac4b3.svg", rotationCenterX: 133.5, rotationCenterY: 133.5 },
-      { name: ":ゴ棒", assetFile: "712fedf05fd3f9d87f7246bcfd7c9fc0.svg", rotationCenterX: 31.119414213135855, rotationCenterY: 4.48965814591574 },
-      { name: ":KIPI missile", assetFile: "b34965f425d1cd5ab0d1130a0639c9ee.svg", rotationCenterX: 48.98633878515966, rotationCenterY: 6.728812846487102 },
-      { name: "迫撃砲弾見た目", assetFile: "1ee978c9718d3bbf0ba0d82ae3785893.svg", rotationCenterX: 14.41666333333339, rotationCenterY: 14.41666333333336 },
-      { name: "ミサイル見た目", assetFile: "ab5b4dd98fc8114ed872b398157ce9e1.svg", rotationCenterX: 30.23966980769228, rotationCenterY: 7.334559999999982 },
-      { name: "ジェム波動", assetFile: "c7830be0d13d194ac93e6a8c4a019b8f.svg", rotationCenterX: 100.814055, rotationCenterY: 100.814055 },
-      { name: "ジェム波動2", assetFile: "7f80aef36ff65cc67a00fc87c592405e.svg", rotationCenterX: 122.13666499999998, rotationCenterY: 122.13666646071323 },
-      { name: ":Money", assetFile: "b9a0a40c8e4c7abcad72acd0304356db.svg", rotationCenterX: 15.277780000000007, rotationCenterY: 15.277777777777771 },
-      { name: ":Money star", assetFile: "28ab1684d4d7f679efe9db10bd2cdbae.svg", rotationCenterX: 15.277780000000007, rotationCenterY: 15.277777777777771 },
-      { name: ":Tektite", assetFile: "07aef82d92db4238f57cbc9ba34e6fba.svg", rotationCenterX: 20.25, rotationCenterY: 16.333333333333343 },
-      { name: ":Present", assetFile: "e275bd6a4af4db1a708bea27896db375.svg", rotationCenterX: 15.277780000000007, rotationCenterY: 15.277780000000007 },
-      { name: "サンタ見た目", assetFile: "de4c2240840af9c3c392cdd643e6d6b9.svg", rotationCenterX: 5.488024999999993, rotationCenterY: 11.630518022471279 },
-      { name: "爆発見た目", assetFile: "8e510b405a8b4ccd50b804322724233d.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
-      { name: "煙見た目", assetFile: "f8da9bf3fe15e9a0f4b7e4b536ca5c5b.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
-      { name: "スモーク見た目", assetFile: "27ad19a0778342df7112a848471010c6.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
-      { name: "フラッシュ爆発見た目", assetFile: "0076bd2ec873d2572440756e20c11fc6.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
-      { name: "粉雪爆発見た目", assetFile: "84e54a4d1a0b96c8963e8312fe012fa8.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
-      { name: "火炎爆発見た目", assetFile: "82799aab3d96dc0587fa2eed60ea3465.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
-      { name: "ダーク爆発見た目", assetFile: "8621928bf00de552af6321a6d94a854e.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
-      { name: "護身見た目", assetFile: "e08ef381bd87964be6e9550f3932b9b5.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
-      { name: "攻撃見た目", assetFile: "e16d279c38a5071a2ce8ccdd84ae1309.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
-      { name: "速度見た目", assetFile: "e35a1e995d8808686bda07646d4590af.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
-      { name: "シールドエフェクト見た目", assetFile: "571a767cf5eec2c510eeb516d9224bc2.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
-      { name: "視野エフェクト見た目", assetFile: "cd3dfb969b409b2e0eeb0bf08ab71142.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
-      { name: "回復エフェクト見た目", assetFile: "2a95715ca72fcb4d65759b7f8d301fa5.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
-      { name: "自然回復短縮エフェクト見た目", assetFile: "26c5733e818a80caaa1020d0035cded8.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
-      { name: "スパークリングドリンクエフェクト見た目", assetFile: "26794ed47a2563cddd1925a3774b73c4.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
-      { name: "エネルギーエフェクト見た目", assetFile: "68167f2450dd7efbe86951b67eaa32c2.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
-      { name: "毒ガス見た目", assetFile: "f0d3617e737f41b4bcb655679bcc641d.svg", rotationCenterX: 106, rotationCenterY: 106 },
-      { name: "弱バリア見た目", assetFile: "6cdc82599c22da1ba4b524c588bcc425.svg", rotationCenterX: 101, rotationCenterY: 101 },
-      { name: "鉄球見た目", assetFile: "af3fe7123dd253533bb9059c73ed3c95.svg", rotationCenterX: 106.00000000000003, rotationCenterY: 106.00000000000003 },
-      { name: "ネット見た目", assetFile: "d235759e3a8ccec1a4e5f7362979970b.svg", rotationCenterX: 105.7868, rotationCenterY: 105.7868 },
-      { name: ":エネルギーボール", assetFile: "814920b76404129040eff3b79d1c715e.svg", rotationCenterX: 14.115345183616398, rotationCenterY: 14.115340000000003 },
-      { name: "自キル", assetFile: "ad9573857bdcdc75758fd45056d85da6.svg", rotationCenterX: 23.25, rotationCenterY: 23.25 },
-      { name: "チームキル", assetFile: "7592c484d829180fabd2b25d52cfb96a.svg", rotationCenterX: 23.25, rotationCenterY: 23.25 },
-      { name: "他キル", assetFile: "f02ab126e4b56c2339b55909dbb9677e.svg", rotationCenterX: 23.25, rotationCenterY: 23.25 },
-      { name: "スキル発動", assetFile: "1ba5594e180fbd1ccbe123fbfbfdd667.svg", rotationCenterX: 36.30348587036133, rotationCenterY: 36.30348587036133 },
-      { name: "重心付正三角形", assetFile: "d138488941b22c95f03f7a742f1fe91f.svg", rotationCenterX: 17.80769076923073, rotationCenterY: 20.401708076923114 },
-      { name: "帰還用ヘリコプター胴体", assetFile: "2496aa6c3fe430e34715c7c91506e181.svg", rotationCenterX: 95.05491794554283, rotationCenterY: 25.526355000000024 },
-      { name: "帰還用ヘリコプター羽", assetFile: "6e3ed74d7a825a6e09380b9d4a5092f2.svg", rotationCenterX: 62.01799228333155, rotationCenterY: 60.46927499999998 },
-      { name: "Report bell", assetFile: "0b701058dd3e23dfcccf604021e96e7e.svg", rotationCenterX: 14.5, rotationCenterY: 17.16666666666663 },
-      { name: "Kill effect", assetFile: "a124d6dbb74fb37dfde34fa9d9397eac.svg", rotationCenterX: 70.92554191489364, rotationCenterY: 15.844017094017119 },
-      { name: "狙撃センサー", assetFile: "1adaeef0dbad4e4ec0ce81e665aff3a6.svg", rotationCenterX: 55.75, rotationCenterY: 168.25 },
-      { name: "スキルゲージアイコン", assetFile: "e22da51578570615377d8b1bbb8ce5b2.svg", rotationCenterX: 5.604173425748996, rotationCenterY: 8.908004637087515 },
-      { name: ":魔剣", assetFile: "19d3250ac7fe5984a69b8bac9de92094.svg", rotationCenterX: 11.585203953414151, rotationCenterY: 4.025565700697086 },
+      { name: "Font a", assetFile: "0aca18d8cefdeb1c3b5c2191a871142d.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font b", assetFile: "5e25a9b675b41c279329887194aa1c3f.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font c", assetFile: "fe75e8686636d8d3e23d4cbd266c94bb.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font d", assetFile: "5f086061c9f0056bc315cdecd48144cd.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font e", assetFile: "65de918069d69223ff4d329a30293103.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font f", assetFile: "46b5533b56f1fed2552ff5f4f77b85d7.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font g", assetFile: "f935203f0d098a2b0966003eee884502.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font h", assetFile: "cd488eac911dea7a717fcfef78391db5.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font i", assetFile: "73ee8640ea6349beeb9d8ec90eef6dbe.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font j", assetFile: "f612e85761ab559c5ee25983c20c5fd6.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font k", assetFile: "123f1168cf3bf79df1f30cce71b03f6d.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font l", assetFile: "ad6aedd95e2c3615ef4506f8d7a0b452.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font m", assetFile: "937c232e28b21dd9158ee8292305d3cb.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font n", assetFile: "7ed97929022d0c5ed427fa43cdca634f.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font o", assetFile: "019c090f405308f1671f6c1b312844ef.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font p", assetFile: "836082b8775f269b326d7fc7291c1e97.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font q", assetFile: "c0ffa348aef876b263168900daa34a0e.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font r", assetFile: "5f78f363ff6fb7de234bf9b357e1512a.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font s", assetFile: "ff340c77abab154651571bc22bc50b25.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font t", assetFile: "8afd5d3eb52f6d1c3679835456ca8138.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font u", assetFile: "79cb636aee5c1fa566538083985fabd0.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font v", assetFile: "149db439905a902715ff7add1292f8c6.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font w", assetFile: "340a2d23f1dde62d11e1522c59405c4a.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font x", assetFile: "5056c91c04108c54a6ddb25794fccd71.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font y", assetFile: "6c65644a3281acc59a08fb9b1d433d75.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font z", assetFile: "e59ad9191821206b1b821a9ef56504c0.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font A", assetFile: "5a06ed21a139f25bd0a23d20a5e5e052.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font B", assetFile: "aaaa86a9a45699ea9e1d5dc2e137df24.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font C", assetFile: "b524299eb3a81e96d9848fbcf32123f5.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font D", assetFile: "ca6b94f7a368535721599043611d8350.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font E", assetFile: "1437974e06459b84773a958caf1da493.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font F", assetFile: "5729d9d3fa926c70dd84e57f2aa5f763.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font G", assetFile: "d409ddacf54f13100d9ffb017bc59dcb.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font H", assetFile: "32b164414d0ecd31c60f0d95f1a94e2b.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font I", assetFile: "aef1adfacefdc3a71b9946be25209037.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font J", assetFile: "1cd85f4d3a4cf0ed64723fbacfe491ee.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font K", assetFile: "538b3b2f709b132f297dbb8e15859868.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font L", assetFile: "280b2a32bbca7097fa57ce9d0a5d40b1.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font M", assetFile: "34536cc054b9584f21478908ebe19dd7.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font N", assetFile: "6c9f8828503a98812a7f52b4ea12308c.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font O", assetFile: "3f0f28b8c60e135ee35d7dcb6e108efa.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font P", assetFile: "4812829dc889c90f8cea0861064a0f41.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font Q", assetFile: "99cef5da06e3277da046fa5400527782.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font R", assetFile: "9246f0b8565d0bf71528aa116fbeb703.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font S", assetFile: "09db360c0a2c2e92f64a3c00e8cc021b.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font T", assetFile: "9493bb24f56db71882c381aa274eb5ea.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font U", assetFile: "99193f92e9f0a24e9127a00244dda9fd.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font V", assetFile: "61769c80f4339c2e1a97c334a5358154.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font W", assetFile: "f484da0b212b79560858324231be8b80.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font X", assetFile: "19289c0f2aedaeb6aebd3e06b26bba79.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font Y", assetFile: "0dd3950d2cb20c891fb8ddaea7847141.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font Z", assetFile: "71142148611983920c55b484212e0797.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font 0", assetFile: "fd8eba5dca83b23561b9517b763fcb82.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font 1", assetFile: "5c70ffcf21a40ed06b295ca0dd05b8d7.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font 2", assetFile: "1f112f0290971f7aae4dbaacfc2ffbb1.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font 3", assetFile: "1c259630a00e7addc6066d362aa9ce3a.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font 4", assetFile: "1eb984c040f24d6d026061050ac5cc78.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font 5", assetFile: "37d92673853807af0de4fa31a7cf00d8.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font 6", assetFile: "a7fb282a332bbf160abb08229d7ad723.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font 7", assetFile: "eec04ad1c61e04ad46112a360e1ac1d3.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font 8", assetFile: "3a58e92b4d5ce96c28667ae73d6da934.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font 9", assetFile: "509c265066daa1802455dea7caa8e3b8.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font -", assetFile: "a9c5777e568b09ffe847e6bc8bbb5605.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font ?", assetFile: "d2f79817504154a13e0c27425da0f83b.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font _", assetFile: "b93ffc4a6d2a706ebe89534f65c0e6a0.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font !", assetFile: "59a04b4e93dddf19e02c7680258f226b.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font #", assetFile: "7fd3411fb288e37b58e36b0b50a37485.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font %", assetFile: "8c0b1e9db47879ec6e23522983064869.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font &", assetFile: "c59c0611eaa3814e9c59c255d3e2e003.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font '", assetFile: "4b3ed8d03bab3863f2108d865325f7e2.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font (", assetFile: "f87ff26fffbd83fb6773b94e66e93f2d.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font )", assetFile: "079395b5fddb8c66a2d8838669265d64.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font \"", assetFile: "6a1249ac21faf792c6d6d3e514e89497.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font @", assetFile: "ebab74c0dae45c3ef31a01bc1a11a59b.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font [", assetFile: "4b584054832d1a48f1aad377db3c9f41.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font ]", assetFile: "7b0c0daef57c359d77aab003134bff0a.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font *", assetFile: "11f1ea383a60622c9b624e8170ac16ef.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font +", assetFile: "9bafe46bec99f3a2489e9186cc8ef957.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font ;", assetFile: "67bd3ba5aa850400f06947129a6dd0e3.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font :", assetFile: "b2039c2494de2dd633cf42edcc679d39.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font ,", assetFile: "385e006d47c23f54133a9eb7149220f0.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font .", assetFile: "59474c20c89f4cdb8b1ea242aba8a923.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font /", assetFile: "a79bf830ba5ac1392a9e917fee737461.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font \\", assetFile: "fd35096ef5741ac3697b4cb22ce98e13.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font <", assetFile: "2ff4e15d42332824141d766c2dc0d1c4.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font >", assetFile: "9465f4ea319c65abfe07d0776e121064.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Font =", assetFile: "d87cb6dad438e39d0265285bb224f011.svg", rotationCenterX: 25, rotationCenterY: 25 },
+      { name: "Pen", assetFile: "0b2526f8f7264a76277bde0ed0ca84d7.svg", rotationCenterX: 0, rotationCenterY: 0 },
+      { name: "Small", assetFile: "77917214d79ef28f4fddac89fa069c61.svg", rotationCenterX: 265.5496, rotationCenterY: 197.982 },
+      { name: "Wall", assetFile: "35ec7a0c34d8b3d10e6cb6f73c652d7d.svg", rotationCenterX: 24.9286, rotationCenterY: 24.9286 },
+      { name: "Grid wall", assetFile: "ae9d77ad53cb2666d4bb2aeaa5b709c5.svg", rotationCenterX: 24.9286, rotationCenterY: 24.9286 },
+      { name: "Shield", assetFile: "4dfff400af97e329c062b89d810f8d18.svg", rotationCenterX: 24.3036, rotationCenterY: 24.3036 },
+      { name: "Door", assetFile: "506f42a46e06c944ceb1bae8bd66287a.svg", rotationCenterX: 24.9286, rotationCenterY: 24.9286 },
+      { name: "Bush", assetFile: "3384c10c0d03c976cdcceedca483fbcf.svg", rotationCenterX: 24.9286, rotationCenterY: 24.9286 },
+      { name: "Mud", assetFile: "9756d5a014a4b5cd07e8f3e7bb0a8791.svg", rotationCenterX: 24.9286, rotationCenterY: 24.9286 },
+      { name: "Booster", assetFile: "efc9ca8a0b324d7906f12c7471052413.svg", rotationCenterX: 19.8452, rotationCenterY: 14.8696 },
+      { name: "Map pointer", assetFile: "b749e7cbd9f64521cc3cbd9a9c197985.svg", rotationCenterX: 25.0173, rotationCenterY: 25.0433 },
+      { name: "PVP manager", assetFile: "80824eb3a60913a80a17190f7862805f.svg", rotationCenterX: 25.0639, rotationCenterY: 24.9968 },
+      { name: "Spike wall", assetFile: "fae19324ad5ec3d443bdecdcde35fe3b.svg", rotationCenterX: 35.3571, rotationCenterY: 35.3571 },
+      { name: "Warp1", assetFile: "b52a6920a0640e42a9f019b49c38f37f.svg", rotationCenterX: 49.8543, rotationCenterY: 49.8543 },
+      { name: "Auto buffer", assetFile: "2c33fb84fad5e7a464729984744106d5.svg", rotationCenterX: 24.4285, rotationCenterY: 24.9286 },
+      { name: "Teaming machine", assetFile: "ac1ba00586c7c2730d8073dd7c883241.svg", rotationCenterX: 24.9286, rotationCenterY: 24.9286 },
+      { name: "Information base", assetFile: "04418ab5e697e37bec2320539f9accbb.svg", rotationCenterX: 24.9968, rotationCenterY: 25.0433 },
+      { name: "Locker", assetFile: "348be896ffa08288614a37c954dd85f6.svg", rotationCenterX: 24.9286, rotationCenterY: 24.9286 },
+      { name: "Minigame hub1", assetFile: "f889303affc3fe04bb1e2139087a2b3d.svg", rotationCenterX: 24.9968, rotationCenterY: 25.0433 },
+      { name: "Minigame hub2", assetFile: "b9aa063831ded8c7ccbd9cf139345c7d.svg", rotationCenterX: 24.9968, rotationCenterY: 25.0433 },
+      { name: "Record player", assetFile: "6979a9cfe968eaa3acb142b1922cc662.svg", rotationCenterX: 25.025, rotationCenterY: 25.025 },
+      { name: "Flash wall0", assetFile: "2ae7dc6c23d9a31e4e3c0cc27d48d380.svg", rotationCenterX: 24.9286, rotationCenterY: 24.9286 },
+      { name: "Flash wall1", assetFile: "afea83fd59ec9b43a775533cf4ce7572.svg", rotationCenterX: 24.9286, rotationCenterY: 24.9286 },
+      { name: "Heal wall0", assetFile: "8d7528c45b004ef842086d24b5c6428e.svg", rotationCenterX: 24.9286, rotationCenterY: 24.9286 },
+      { name: "Heal wall1", assetFile: "a2b34ad9539e9f3888e7a77232b834f7.svg", rotationCenterX: 24.9286, rotationCenterY: 24.9286 },
+      { name: "Laser wall", assetFile: "344d385c6a83e696bd3128fd48afe3b1.svg", rotationCenterX: 35.2543, rotationCenterY: 35.2543 },
+      { name: "Laser wall0", assetFile: "066c2013d5edbb78b28455713ef02c17.svg", rotationCenterX: 18.7457, rotationCenterY: 12.5509 },
+      { name: "Laser wall1", assetFile: "114492dc022bba3652af7ae5d7595d78.svg", rotationCenterX: 18.7457, rotationCenterY: 12.5509 },
+      { name: "Energy wall0", assetFile: "827646f624b38897a7972b82fb1ec275.svg", rotationCenterX: 24.9286, rotationCenterY: 24.9286 },
+      { name: "Energy wall1", assetFile: "8c0fa5cc97f058d76cfa98d6ed56bbcb.svg", rotationCenterX: 24.9286, rotationCenterY: 24.9286 },
+      { name: "Warp floor0", assetFile: "a4d8c9898a8f89da2fbdee50ec8a4675.svg", rotationCenterX: 24.9726, rotationCenterY: 24.9726 },
+      { name: "Warp floor1", assetFile: "d4eb6cd202bc262a4172c6962e8b5d86.svg", rotationCenterX: 24.9726, rotationCenterY: 24.9726 },
+      { name: "Warp light", assetFile: "9f0680adfcfa9daf522aa144fcb25623.svg", rotationCenterX: 46.6559, rotationCenterY: 46.6559 },
+      { name: "Team gem0", assetFile: "3be27c9d72357148703299a1c3f9211c.svg", rotationCenterX: 20.1076, rotationCenterY: 20.1076 },
+      { name: "Team gem1", assetFile: "b3ff1ec608387275b4e0a96d465162fa.svg", rotationCenterX: 24.5556, rotationCenterY: 24.5556 },
+      { name: "Telescope", assetFile: "a1f63dd1e1ea05d090338832635bafcc.svg", rotationCenterX: 25.5235, rotationCenterY: 25.4681 },
+      { name: "Skill spot0", assetFile: "1f0b1376e7307d6623742d99f51ea608.svg", rotationCenterX: 21.875, rotationCenterY: 21.875 },
+      { name: "Skill spot1", assetFile: "063b86b732738db17849bab12f8692d4.svg", rotationCenterX: 21.875, rotationCenterY: 21.875 },
+      { name: "Skill spot2", assetFile: "063b86b732738db17849bab12f8692d4.svg", rotationCenterX: 21.875, rotationCenterY: 21.875 },
+      { name: "Reporter", assetFile: "54d7ac5a7d94b61d76d64995a7bfe9a3.svg", rotationCenterX: 25.2387, rotationCenterY: 25.2008 },
+      { name: "Computer", assetFile: "f71be23d48e32ccdb07c541349f8b99b.svg", rotationCenterX: 25.0173, rotationCenterY: 25.0433 },
+      { name: "Turret base", assetFile: "574368ad5d783080e6fbf73accca1fb9.svg", rotationCenterX: 50.1454, rotationCenterY: 50.1454 },
+      { name: "Turret gage1", assetFile: "fadbcd62cc63f8dfb73fb6f705fb5f16.svg", rotationCenterX: 45.3954, rotationCenterY: 0 },
+      { name: "Turret gage2", assetFile: "fb45ccb976f66561b2c2d9626340f19c.svg", rotationCenterX: 45.3954, rotationCenterY: 0 },
+      { name: "Turret1", assetFile: "c3be5cc9967b7ebd916e5e34ba6bd155.svg", rotationCenterX: 35.4973, rotationCenterY: 35.4478 },
+      { name: "Turret2", assetFile: "effee268633f4d11f6a5af52bfee8f7a.svg", rotationCenterX: 35.9084, rotationCenterY: 35.4478 },
+      { name: "Dart", assetFile: "521200702c025c4dee23a0ef0b7ee7e7.svg", rotationCenterX: 24.9286, rotationCenterY: 24.9286 },
+      { name: "Ice", assetFile: "d5b32afa1d1205e7f4f45f30d54b1cd6.svg", rotationCenterX: 24.9286, rotationCenterY: 24.9286 },
+      { name: "Poison", assetFile: "1d21aa3ce86a3343aaff5e7100413d4c.svg", rotationCenterX: 24.9286, rotationCenterY: 24.9286 },
+      { name: "Warp2", assetFile: "55023678ff56412148fc3d381c9fedd2.svg", rotationCenterX: 39.8027, rotationCenterY: 39.8027 },
+      { name: "Guy", assetFile: "3171737c21a6cc1b53772ded952b00a1.svg", rotationCenterX: 15.5, rotationCenterY: 32.5 },
+      { name: "Schedule1", assetFile: "31339ce793b3dbfd19a741e0cedaf490.svg", rotationCenterX: 15.0564, rotationCenterY: 48.25 },
+      { name: "Schedule2", assetFile: "37216baa708af552d77f6b83d6d0b0f3.svg", rotationCenterX: 15.0564, rotationCenterY: 48.25 },
+      { name: "Schedule3", assetFile: "fc875d03693817d0221f11ff8dc8f9ff.svg", rotationCenterX: 15.0564, rotationCenterY: 48.25 },
+      { name: "Display buff", assetFile: "c01b2a05852da9b4c031cfc0bd111e71.svg", rotationCenterX: 12.663, rotationCenterY: 10.7419 },
+      { name: "Center lock on", assetFile: "28a70efa6a9554f5c514c0349eacd2b2.svg", rotationCenterX: 13.1429, rotationCenterY: 13.1428 },
+      { name: "Center lock on0", assetFile: "6f78010acd551bb99bc35231753ced6d.svg", rotationCenterX: 13.1429, rotationCenterY: 13.1428 },
+      { name: "Center lock on1", assetFile: "e10f6177bfd68808bb8432ba0f9e115b.svg", rotationCenterX: 13.1429, rotationCenterY: 13.1428 },
+      { name: "Center lock on2", assetFile: "2c166c4578a9a7d68efb28ba612c3e0c.svg", rotationCenterX: 13.1429, rotationCenterY: 13.1428 },
+      { name: "Center lock on3", assetFile: "fe336cd2f09d7e5c09be4e6017545d78.svg", rotationCenterX: 13.1429, rotationCenterY: 13.1428 },
+      { name: "Side lock on", assetFile: "3ab851b45db9741f234c7dc819a3096d.svg", rotationCenterX: 13.1428, rotationCenterY: 13.1428 },
+      { name: "Buff", assetFile: "bd94f3c10b8cae9d7c879178e2d36dfe.svg", rotationCenterX: -19.875, rotationCenterY: 7.375 },
+      { name: "Debuff", assetFile: "b7d8fbd281c7e301c4ea55ac4caf2df9.svg", rotationCenterX: -19.875, rotationCenterY: 7.375 },
+      { name: "Cat body", assetFile: "f7ef00a34e9212d91100757ed853bb68.svg", rotationCenterX: 15.5, rotationCenterY: 21.4167 },
+      { name: "Cat body+", assetFile: "0ccab25c3eb5b86ff536073047ea8c30.svg", rotationCenterX: 23.7531, rotationCenterY: 26.1825 },
+      { name: "Cat hand", assetFile: "a13ddcaa3b95bdf647f6adfb10c67699.svg", rotationCenterX: 14.0481, rotationCenterY: 14.048 },
+      { name: "Cat Bot body", assetFile: "0312f4b16e4a338b4a71c6ce74f6da31.svg", rotationCenterX: 16.8476, rotationCenterY: 23.2787 },
+      { name: "Cat Bot body+", assetFile: "b7c86128f693f48684d6238adbc73b2c.svg", rotationCenterX: 27.1964, rotationCenterY: 23.2787 },
+      { name: "Cat Bot hand", assetFile: "b98add01c7459403167b896d4cec2835.svg", rotationCenterX: 14.048, rotationCenterY: 14.048 },
+      { name: "Golden Bot body", assetFile: "9f5ecb477188d02b8d0d809c90d5b8ae.svg", rotationCenterX: 16.8476, rotationCenterY: 23.2787 },
+      { name: "Golden Bot body+", assetFile: "7888b976f0a58d9cee38cf46c845ed5f.svg", rotationCenterX: 19.5281, rotationCenterY: 23.2787 },
+      { name: "Golden Bot hand", assetFile: "1c363c100626374feac20962c8f11722.svg", rotationCenterX: 14.048, rotationCenterY: 14.048 },
+      { name: "Gobo body", assetFile: "9babed03f4798f298c8fe37f71d28113.svg", rotationCenterX: 29.5, rotationCenterY: 21.4167 },
+      { name: "Gobo body+", assetFile: "9359e485d73537fef319dd7566ccb650.svg", rotationCenterX: 29.5001, rotationCenterY: 21.4166 },
+      { name: "Gobo hand", assetFile: "7c89306f5dbd432751e4aaf4b9381ff1.svg", rotationCenterX: 14.048, rotationCenterY: 14.048 },
+      { name: "Spiky Gobo body", assetFile: "fb11642a878fe70b27ba9a9126f7f587.svg", rotationCenterX: 31.1308, rotationCenterY: 22.2468 },
+      { name: "Spiky Gobo body+", assetFile: "c57ca06595be5fdb4906da00340831b6.svg", rotationCenterX: 32.3675, rotationCenterY: 24.1218 },
+      { name: "Spiky Gobo hand", assetFile: "c626ba0830af4207a681cf985add3cc2.svg", rotationCenterX: 14.048, rotationCenterY: 14.048 },
+      { name: "Spiky Gobo hand+", assetFile: "30814cb2bcb597b357520d720aea37f3.svg", rotationCenterX: 14.048, rotationCenterY: 14.048 },
+      { name: "Lava Gobo body", assetFile: "be433d3633bd54615f45b801c9a25b88.svg", rotationCenterX: 29.5, rotationCenterY: 21.514 },
+      { name: "Lava Gobo body+", assetFile: "aba5d83fd8fde61ff6ad07dccdd34f5a.svg", rotationCenterX: 29.5, rotationCenterY: 21.5141 },
+      { name: "Lava Gobo hand", assetFile: "c15675b1426589a026971ea15aa79569.svg", rotationCenterX: 14.048, rotationCenterY: 14.048 },
+      { name: "Lava Gobo hand+", assetFile: "bd3aac6de5cf1c9d4918392c53b3fa2f.svg", rotationCenterX: 14.048, rotationCenterY: 14.048 },
+      { name: "Giga body", assetFile: "0ad5dc6de1e0709eb5f1a6c955108054.svg", rotationCenterX: 25.4033, rotationCenterY: 21.4561 },
+      { name: "Giga body+", assetFile: "8fde2c44aecad6f683aa6b0ed771451b.svg", rotationCenterX: 25.4033, rotationCenterY: 21.4561 },
+      { name: "Giga hand", assetFile: "3da104ab072ea04a2f63704d24edd89e.svg", rotationCenterX: 14.048, rotationCenterY: 14.048 },
+      { name: "Ninja Giga body", assetFile: "162c87a0c8b5857997c5c071c0f4a476.svg", rotationCenterX: 29.5, rotationCenterY: 25.2163 },
+      { name: "Ninja Giga body+", assetFile: "5a1c72da7851fb96c507d09e39592496.svg", rotationCenterX: 29.5, rotationCenterY: 25.2163 },
+      { name: "Ninja Giga hand", assetFile: "cc31cfd7abf1a52cbcc4b77405e316a0.svg", rotationCenterX: 14.048, rotationCenterY: 14.048 },
+      { name: "Ninja Giga hand+", assetFile: "9bbf74b3e489028c6c01a5a2cb7c5711.svg", rotationCenterX: 14.048, rotationCenterY: 14.048 },
+      { name: "Lightning Giga body", assetFile: "d198db43bbe31225715b94e20989b97e.svg", rotationCenterX: 25.4032, rotationCenterY: 22.4829 },
+      { name: "Lightning Giga body+", assetFile: "0c14dfb0ccdcaae509e04334f2306b0a.svg", rotationCenterX: 25.4032, rotationCenterY: 22.4829 },
+      { name: "Lightning Giga hand", assetFile: "8169fc4e03f49e7f7116722bad5b2ea5.svg", rotationCenterX: 14.048, rotationCenterY: 14.048 },
+      { name: "Lightning Giga hand+", assetFile: "851a6c9cd2c953b68eddd0b129cc1e77.svg", rotationCenterX: 14.048, rotationCenterY: 14.048 },
+      { name: "Nano body", assetFile: "770d1c7bce1739523df17e9322f14bc7.svg", rotationCenterX: 17.8943, rotationCenterY: 21.4166 },
+      { name: "Nano body+", assetFile: "7f32b2ddfdf2a70d474b5bce9af469f3.svg", rotationCenterX: 17.8943, rotationCenterY: 21.4166 },
+      { name: "Nano hand", assetFile: "f69aa577eae4b17ee7251f77023f3ee2.svg", rotationCenterX: 14.048, rotationCenterY: 14.048 },
+      { name: "Dark Nano body", assetFile: "634add6480cb5f984ebad5fe0095391c.svg", rotationCenterX: 20.4336, rotationCenterY: 21.5904 },
+      { name: "Dark Nano body+", assetFile: "cea09eb495cc05f66dcca7046f1f2842.svg", rotationCenterX: 20.4336, rotationCenterY: 21.5904 },
+      { name: "Dark Nano hand", assetFile: "f69aa577eae4b17ee7251f77023f3ee2.svg", rotationCenterX: 14.048, rotationCenterY: 14.048 },
+      { name: "Combat Nano body", assetFile: "29e7e2421a01d0314f8079239f1374ea.svg", rotationCenterX: 20.1196, rotationCenterY: 21.6167 },
+      { name: "Combat Nano body+", assetFile: "1391c97b590e1ab237576919321ac5fb.svg", rotationCenterX: 20.1195, rotationCenterY: 21.8659 },
+      { name: "Combat Nano hand", assetFile: "ad0d44cc78f8976aa9ee6c09bd901c5c.svg", rotationCenterX: 14.048, rotationCenterY: 14.0481 },
+      { name: "Pico body", assetFile: "92c2cbf96284d5276827c3b62424947d.svg", rotationCenterX: 21.6164, rotationCenterY: 24.3333 },
+      { name: "Pico body+", assetFile: "dc743a94aae8ee3806c5d517841d304d.svg", rotationCenterX: 21.6164, rotationCenterY: 24.3333 },
+      { name: "Pico hand", assetFile: "a18ba36b729bb3089a047fedd1c8c51d.svg", rotationCenterX: 14.048, rotationCenterY: 14.048 },
+      { name: "Cyborg Pico body", assetFile: "f6788cf4addc16962cfea50c990f02c5.svg", rotationCenterX: 23.2, rotationCenterY: 24.3333 },
+      { name: "Cyborg Pico body+", assetFile: "014e9d3f5a84f58fd54619aeef6a1e70.svg", rotationCenterX: 29.4, rotationCenterY: 24.3333 },
+      { name: "Cyborg Pico hand", assetFile: "04158f44c8fec5a408a1d70fe482cf7f.svg", rotationCenterX: 14.048, rotationCenterY: 14.048 },
+      { name: "Shield Pico body", assetFile: "8e27ff66befbe610c89005335d1cd4bc.svg", rotationCenterX: 21.6718, rotationCenterY: 26.0616 },
+      { name: "Shield Pico body+", assetFile: "52f62462d531bf0a12342e59f7aa68e3.svg", rotationCenterX: 21.6415, rotationCenterY: 26.0616 },
+      { name: "Shield Pico hand", assetFile: "72a4eec9a4b70b95e22765ba4159308f.svg", rotationCenterX: 14.048, rotationCenterY: 14.048 },
+      { name: "Shield Pico hand+", assetFile: "2404acfad9c9f377bcc66f923c99a9a3.svg", rotationCenterX: 14.048, rotationCenterY: 14.0481 },
+      { name: "Military Pico body", assetFile: "67e193e4e4d416e6ddc36a44aff97dbe.svg", rotationCenterX: 21.5939, rotationCenterY: 24.3333 },
+      { name: "Military Pico body+", assetFile: "f4b93de53d7f708020fa143d01cfb4aa.svg", rotationCenterX: 21.5939, rotationCenterY: 24.3333 },
+      { name: "Military Pico hand", assetFile: "03bcf0f0cde86d0ced9aa67adf92edc9.svg", rotationCenterX: 14.048, rotationCenterY: 14.0481 },
+      { name: "Tera body", assetFile: "ab0b34525e61f5213633d5b90ece3f9b.svg", rotationCenterX: 25.6462, rotationCenterY: 21.8663 },
+      { name: "Tera body+", assetFile: "ec357d9dca82072aac540cecc98911cd.svg", rotationCenterX: 25.1, rotationCenterY: 26.9167 },
+      { name: "Tera hand", assetFile: "3bfce97176113b257954ec3af6ae1bde.svg", rotationCenterX: 14.048, rotationCenterY: 14.0481 },
+      { name: "Bio Tera body", assetFile: "92e93c545799cd55733b789ffe87646a.svg", rotationCenterX: 25.6462, rotationCenterY: 21.8663 },
+      { name: "Bio Tera body+", assetFile: "93242134ddd2f19f6bcc03c7b37d0384.svg", rotationCenterX: 27.6065, rotationCenterY: 21.8663 },
+      { name: "Bio Tera hand", assetFile: "29cdf9eb6121a854cf4fcbeec6e5ce26.svg", rotationCenterX: 14.048, rotationCenterY: 14.048 },
+      { name: "Sacred Tera body", assetFile: "2364f3b20efade204a250700921f63ed.svg", rotationCenterX: 28.1525, rotationCenterY: 25.3525 },
+      { name: "Sacred Tera body+", assetFile: "acec21566b42624eb2fcb42f71361727.svg", rotationCenterX: 28.5829, rotationCenterY: 25.3525 },
+      { name: "Sacred Tera hand", assetFile: "71d0ce59c2afda79fa5e060627803463.svg", rotationCenterX: 14.048, rotationCenterY: 14.048 },
+      { name: "Pumpkin body", assetFile: "dd9b57df87c75fe1fec522d900f286e8.svg", rotationCenterX: 52.6218, rotationCenterY: 52.6218 },
+      { name: "Pumpkin body+", assetFile: "e2b6d64f289d31ef8c0a90b47869ca77.svg", rotationCenterX: 52.6218, rotationCenterY: 52.6218 },
+      { name: "Pumpkin hand", assetFile: "62b787b0345caa49c7b0179182ea54d5.svg", rotationCenterX: 14.048, rotationCenterY: 14.0481 },
+      { name: "Snowman body", assetFile: "874b44004be1c68194c83c05cae2775d.svg", rotationCenterX: 25.472, rotationCenterY: 21.4166 },
+      { name: "Snowman body+", assetFile: "a05991fefcb4e3ddfa2d455b827417d4.svg", rotationCenterX: 25.4721, rotationCenterY: 21.4166 },
+      { name: "Snowman hand", assetFile: "fd0e05a5af9de4b85442b5b91b5a9955.svg", rotationCenterX: 14.048, rotationCenterY: 14.0481 },
+      { name: "April Cat body", assetFile: "2802047f6f16c548290d1c83661d65c5.svg", rotationCenterX: 15.5, rotationCenterY: 21.4166 },
+      { name: "April Cat body+", assetFile: "7b18d4284acdd71d604f12cdb24f21df.svg", rotationCenterX: 23.5478, rotationCenterY: 21.5595 },
+      { name: "April Cat hand", assetFile: "dd12294bf6665a36aca6823d93540adf.svg", rotationCenterX: 14.0481, rotationCenterY: 14.048 },
+      { name: "The Player body", assetFile: "d4b0ec9553f144844eaf184e4fa64049.svg", rotationCenterX: 17.075, rotationCenterY: 17.075 },
+      { name: "The Player body+", assetFile: "3d4cc9b85297b00067ebf87167756a63.svg", rotationCenterX: 17.075, rotationCenterY: 17.075 },
+      { name: "Shield Cannon body", assetFile: "971b27d6b5a59adb56e2c1dd867dd209.svg", rotationCenterX: 36, rotationCenterY: 33.1613 },
+      { name: "Shield Cannon", assetFile: "b527673cd979d822e0f604e00142096e.svg", rotationCenterX: 25.0383, rotationCenterY: 30.448 },
+      { name: "Tank body", assetFile: "43075ba4b83936f66055e90a383dbc21.svg", rotationCenterX: 48.8237, rotationCenterY: 18.8709 },
+      { name: "Tank hand1", assetFile: "e50cbe0b2cdef619ba730b68977f9e3a.svg", rotationCenterX: -23.121, rotationCenterY: 4.7745 },
+      { name: "Tank hand2", assetFile: "f43fe13b015f086916e49ff2b7c3f15d.svg", rotationCenterX: 49.1094, rotationCenterY: 21.8501 },
+      { name: "Alien body", assetFile: "85eff24936a5478acb4071fd83666a71.svg", rotationCenterX: 16.8476, rotationCenterY: 23.2787 },
+      { name: "Alien hand", assetFile: "04158f44c8fec5a408a1d70fe482cf7f.svg", rotationCenterX: 14.048, rotationCenterY: 14.0481 },
+      { name: "^平和", assetFile: "9f735d0663676f3a5b0958f53b0cab8d.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^スタートダッシュ", assetFile: "8f6676c516691c5c102a832669fe3eed.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^モバイル", assetFile: "6073410191d3866d8aaf6ec946f7c19d.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^ショップ", assetFile: "128f44ba010e91f52dfc60bfc388bd15.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^ジェムエネルギー", assetFile: "c514780f8dd23caabb5385f181c17862.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^怒り", assetFile: "08bded8390b7dcace0095223a2b9a66a.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^落石注意", assetFile: "c4822977790333c4ad951d5c5c26e9fb.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^ダッシュ", assetFile: "d6d91a340e095006d0c7d4d7e9b082c6.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^アサシン", assetFile: "66fe269d203c105f058baf141c6688b0.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^急速充電", assetFile: "7863cd8ade16298de3ce742edf4aba2f.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^雷の塔", assetFile: "8ad9d477ff7a27d296a6f9738a4f9973.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^弾薬箱", assetFile: "450da3f5e3dc57ca09b05ef22222e81f.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^オーバークロック", assetFile: "c3326a49b2bcd3be7a8047f6e80c3a38.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^メイジジェム", assetFile: "5591c82bdd29825863ff1f77499cc614.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^力の塗り薬2", assetFile: "2fcac49ef703de99d7baae65a1880c78.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^お守り", assetFile: "ddc84312e03a774d3a8f790070ac91ce.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^ブースト", assetFile: "a124debbee9143fa8122b555055059dc.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^ライトニングダッシュ", assetFile: "4e5c1da67fb4c01d1ee935c155e83f99.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^護身", assetFile: "e02ec6a4d5ae7b0d596ed69a2b52841a.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^護身+", assetFile: "6b76a790dd8839aedfbd948cff85d063.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^シェアバリア", assetFile: "26bd99e8b9024c42fa56cb1506648af3.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^スーパーバリア", assetFile: "b004e6662c1d1a426a19942ede8e01b5.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^耐爆", assetFile: "3b2b58f962c71f655e40d28c1c329610.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^耐弾", assetFile: "61be79a3649c02b8788645a5a978669b.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^シールド3", assetFile: "cdb461fe6d9713ff6519a5191f8a0942.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^シールド2", assetFile: "487f5a3d83ae75ea318666b833847bbb.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^シールド1", assetFile: "311005d1be6a4bec9eb05134e203ac05.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^ソード3", assetFile: "079473be375777c2e42ac36a2703589f.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^ソード2", assetFile: "49fc7eee9902a91380c689517cd362d0.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^ソード1", assetFile: "94d3d062e6b209e98aac2c720af3395d.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^トーテムの加護", assetFile: "a7957f50c42f5548beef88e628dfaaf9.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^魔改造", assetFile: "2c65dd6aa86d9d326dbe0db6bd7d3c6f.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^リジェネ", assetFile: "bbba72697af1e7f9413b99db733f01a8.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^再生", assetFile: "ffd0b5b960d9969bd3a12c36c37c0df1.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^羽衣の加護", assetFile: "fc2892e367cd580801e2e37b4db54fd6.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^ほろ酔い2", assetFile: "321fc6a468f43fe7671682ab77e789c0.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^ほろ酔い1", assetFile: "7faad5cfc9ee2db0a871dd2e3054206a.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^力の祭壇", assetFile: "dd12a7809c57c32d153f4cd2bd839e11.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^知覚上昇", assetFile: "8c2f6050aefe693606042e24198c6550.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^灯台", assetFile: "04c347cc907e6bb0634171abb7c422b0.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^爆破の塔", assetFile: "07cfff801504cc2ea89609a30412a83a.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^トリート", assetFile: "b4969de7f89c41f28be834356284c032.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^マップ開発", assetFile: "647f715be418255a01f9b78bc048137a.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^クリスマス1", assetFile: "8e34180e71c245d150a2e5da988b936c.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^クリスマス2", assetFile: "1748c8878060c8b3e01a15f5c92040cd.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^クリスマス3", assetFile: "a98388847194730016297a51b5e4c2ea.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^クリスマス4", assetFile: "911463c0f225f2c0a74fe4f47b708859.svg", rotationCenterX: 11.3748, rotationCenterY: 11.375 },
+      { name: "^クリスマス5", assetFile: "7186b4130cbd8d58e06a9ff7df4dea8a.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^クリスマス6", assetFile: "f171d4a6cb7fe529d488438a87ea3483.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^クリスマス7", assetFile: "c446a23f5b3465ff267dd30324f619a3.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^クリスマス8", assetFile: "4b66c9c84192fa272cf9374c6ce4033b.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^クリスマス9", assetFile: "c7a286f8b57b3607e8f6851f6607473d.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^アイスブーツ", assetFile: "c7e1a5fe609110ea6d79272b706974d3.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^オーバーヒート", assetFile: "285943c7fb1a575ad267a924c5992300.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^リジェネカース", assetFile: "5bf76a9dbf84a4025e50f665ab08ccba.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^毒", assetFile: "8b700cf3639dfdacb612632b8e2e2637.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^貫通", assetFile: "681ff41816d261544c12a8c4b014972e.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^テラ毒", assetFile: "b33c9758ed1feb8dfd9c181b52fb1f66.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^ポイズンチャクラム", assetFile: "e28b267be405a6994c1a3b28b83debeb.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^ダークデバフ", assetFile: "df31fb03b048c2589624052e2c70bf05.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^呪詛", assetFile: "f4f8a0b6ae1e5a63be0531b24097dc60.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^BP-080", assetFile: "c33ca79186cccd38cefbeed579967cd1.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^火傷", assetFile: "32fd93e66e18a6543dd90bac998eb3c6.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^負傷", assetFile: "0bb8e3f553e81619edfe1cc91f97998c.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^ネット", assetFile: "4c4a21925bea847fdfd43a90c60fe2d0.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^鈍化", assetFile: "0b802832801b4b9e1902c1ab19cc2aec.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^凍傷", assetFile: "a8e3175582f38db0dc91260dababdedf.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^疲労", assetFile: "0254cefe8ee936fca012aac08b317228.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^回復中", assetFile: "dbe68ea0831c72c4522754c9819f43ff.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^結束の代償", assetFile: "c4f2a5603b35295e260cce3594854d9b.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^結束の代償+", assetFile: "1eca91aca41e44d92b60f779bad42833.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^負のジェムエネルギー", assetFile: "ce15c328cb0838823840f0256b43147d.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^めまい", assetFile: "b6ddc6867b83e1ca578d00022c59ef82.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^視野ダウン", assetFile: "6881bcf473e87b5047cbef9fc6224596.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^熱中症", assetFile: "18363e9fe93f16709bdff3fb3bbc8934.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^粉雪", assetFile: "237b7228b876b3f1539af71340842736.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^スノードーム", assetFile: "b8e8d8a2be05b133d4302bb2fbcf52ca.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^JJ-100", assetFile: "c4fa33c42c2a129a0925e6701ff5dd77.svg", rotationCenterX: 11.3749, rotationCenterY: 11.375 },
+      { name: "^防御力減少", assetFile: "410c8dc600b41f84b5104942ed5ee4cb.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^耐爆減少", assetFile: "7963a05cef73207b13d4c632841919fb.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "^力の塗り薬1", assetFile: "03f8384ab585887199daa4084a360207.svg", rotationCenterX: 11.375, rotationCenterY: 11.375 },
+      { name: "Chat menu1", assetFile: "70a9df9ab33018554e7b40a38db00669.svg", rotationCenterX: 0.428, rotationCenterY: -13.3716 },
+      { name: "Chat menu2", assetFile: "91ce0ef69a54654d3b1811325655c553.svg", rotationCenterX: 0.5453, rotationCenterY: -13.3716 },
+      { name: "Chat 呼びかけ1", assetFile: "595a7450fe18398fcd16885c29d5fa25.svg", rotationCenterX: 0.428, rotationCenterY: -13.3716 },
+      { name: "Chat 呼びかけ2", assetFile: "d47ddf3723a16e74a0060564c3817348.svg", rotationCenterX: 0.4471, rotationCenterY: -13.3716 },
+      { name: "Chat 返事1", assetFile: "e975785e35db1e98d32fc6fcc7a58ad9.svg", rotationCenterX: 0.428, rotationCenterY: -13.3716 },
+      { name: "Chat 返事2", assetFile: "9b8174927ca70e2d1d278e18621205b6.svg", rotationCenterX: 0.7101, rotationCenterY: -13.3716 },
+      { name: "Chat チーム1", assetFile: "691a1056e0f18491a54d748de976572b.svg", rotationCenterX: 0.3744, rotationCenterY: -16.8139 },
+      { name: "Chat チーム2", assetFile: "b89d6bd1196541469d6ee34b55bf0575.svg", rotationCenterX: 0.428, rotationCenterY: -13.3716 },
+      { name: "Chat エモート1", assetFile: "cdb278d92c62c74ac31d5a02f87e7fec.svg", rotationCenterX: 0.3978, rotationCenterY: -15.7226 },
+      { name: "Chat エモート2", assetFile: "d380ab83d4b4d73f443b3944f982ef16.svg", rotationCenterX: 0.428, rotationCenterY: -13.3716 },
+      { name: "Chat こんにちは", assetFile: "a961a265f3f39e2be61a348909560924.svg", rotationCenterX: 38.2714, rotationCenterY: 11.9814 },
+      { name: "Chat 装備いいね", assetFile: "298ced4691cff851454e64cf60c02e0f.svg", rotationCenterX: 38.2714, rotationCenterY: 11.9814 },
+      { name: "Chat こっちにきて", assetFile: "057cfc86e00817cf08ef9a7eacc50bd9.svg", rotationCenterX: 37.8539, rotationCenterY: 9.8838 },
+      { name: "Chat ちょっと待って", assetFile: "eb49f827843ee807e2d095b79758c080.svg", rotationCenterX: 37.4461, rotationCenterY: 8.3855 },
+      { name: "Chat 抜けます", assetFile: "b0ce381cf1d6f8545158302e09f7a42f.svg", rotationCenterX: 30.6552, rotationCenterY: 11.9814 },
+      { name: "Chat 一旦戻ります", assetFile: "59dc6b4ef46b9e90648f77e46771ca44.svg", rotationCenterX: 37.8539, rotationCenterY: 9.8838 },
+      { name: "Chat はい", assetFile: "9cf4ac10c9f5d2da2a87e7bc8e1dde74.svg", rotationCenterX: 15.4228, rotationCenterY: 11.9814 },
+      { name: "Chat いいえ", assetFile: "5ffd7f008080e1cac3544f82bc1fa5e5.svg", rotationCenterX: 23.039, rotationCenterY: 11.9814 },
+      { name: "Chat ありがとう！", assetFile: "400bebbaf6a365e1beed6e3a7e1754dd.svg", rotationCenterX: 38.1057, rotationCenterY: 9.9495 },
+      { name: "Chat ごめんなさい", assetFile: "8a6c196f3ae207b7eb2c6c953a3e220c.svg", rotationCenterX: 37.6032, rotationCenterY: 9.8183 },
+      { name: "Chat 間違えました", assetFile: "0a2d697560bd92f64ba126d2bbc419fe.svg", rotationCenterX: 37.8539, rotationCenterY: 9.8838 },
+      { name: "Chat チームを組もう", assetFile: "bc5559b12281d8e62aef5c7843f65192.svg", rotationCenterX: 38.4506, rotationCenterY: 8.6105 },
+      { name: "Chat チームに入れて", assetFile: "a2e8065caa958a58752efca008e63796.svg", rotationCenterX: 37.949, rotationCenterY: 8.4981 },
+      { name: "Chat パーティーしよう", assetFile: "a700151e2e778d49e56ef9be97dd26fe.svg", rotationCenterX: 37.9722, rotationCenterY: 7.4095 },
+      { name: "Chat チーム抜けます", assetFile: "52e24cc1e0e88bcd6ec76b5cba6a694a.svg", rotationCenterX: 37.6976, rotationCenterY: 8.4418 },
+      { name: "Chat ここを守ろう", assetFile: "4b8d62787fafccec3351493cb3119969.svg", rotationCenterX: 38.3564, rotationCenterY: 10.015 },
+      { name: "Chat 編成真似して", assetFile: "d8193e2ec60e11583508cdf797ce1625.svg", rotationCenterX: 38.3564, rotationCenterY: 10.015 },
+      { name: "Chat ガントリック", assetFile: "01aa91c3c253b5c296b8759df4a8fd53.svg", rotationCenterX: 42.8361, rotationCenterY: 10.0804 },
+      { name: "Chat エンジョイ！", assetFile: "92221475062f4c873e3d6d9fdcf4e6b5.svg", rotationCenterX: 42.0005, rotationCenterY: 9.8838 },
+      { name: "Chat ワイパー", assetFile: "b4a5f7384162a5ae61c4bc32fc416bbe.svg", rotationCenterX: 35.6819, rotationCenterY: 11.9814 },
+      { name: "Chat プロペラ", assetFile: "6916020c6406d4fad97f470eaf44d3e3.svg", rotationCenterX: 35.6819, rotationCenterY: 11.9814 },
+      { name: "Chat 拍手！", assetFile: "5d600efe33df91e60478d67742bbad62.svg", rotationCenterX: 28.0657, rotationCenterY: 11.9814 },
+      { name: "TACT-AIM record", assetFile: "4a313a310084abcc1543999bcf452008.svg", rotationCenterX: 46.7589, rotationCenterY: 46.7398 },
+      { name: "Calamity record", assetFile: "7f7813163b11a92f7bbf6bd1ba780b71.svg", rotationCenterX: 46.6251, rotationCenterY: 46.6252 },
+      { name: "Nightmare record", assetFile: "de21b6846519a8c13b6b18dced2bece4.svg", rotationCenterX: 46.7589, rotationCenterY: 46.7398 },
+      { name: "TACT-AIM banner", assetFile: "c43b53f344825927bd72c7871473d824.svg", rotationCenterX: 264.3085, rotationCenterY: 327.9271 },
+      { name: "Calamity banner", assetFile: "cf4fcd0fe0c093a5677ddb2cc1abaf58.svg", rotationCenterX: 264.3085, rotationCenterY: 327.9271 },
+      { name: "Nightmare banner", assetFile: "2e2a68036db37bc41fab48ac6f3f2b5b.svg", rotationCenterX: 235, rotationCenterY: 75.25 },
+      { name: "Status frame", assetFile: "7f64851fcbdf7762a5f2d08d34ac6957.svg", rotationCenterX: 64.85, rotationCenterY: 85.5071 },
+      { name: "Status background", assetFile: "94ce012fd52f3091564c9744e5c0b52e.svg", rotationCenterX: 61.9425, rotationCenterY: 85.1708 },
+      { name: "Character info1", assetFile: "73d82be7cb3491097c46375a9e1fb9aa.png", rotationCenterX: 480, rotationCenterY: 360 },
+      { name: "Character info2", assetFile: "52fec9349876c1f1b649fd0e9828ef07.png", rotationCenterX: 480, rotationCenterY: 360 },
+      { name: "Character info3", assetFile: "9c4333d45a0cbe6bed22a01a9259ca24.png", rotationCenterX: 480, rotationCenterY: 360 },
+      { name: "Character info4", assetFile: "bc5d86196dc9a19b87982894bcaa23dd.png", rotationCenterX: 480, rotationCenterY: 360 },
+      { name: "Character info5", assetFile: "7af84b7a9f642e246c28fde491cb473a.png", rotationCenterX: 480, rotationCenterY: 360 },
+      { name: "Character info6", assetFile: "2b0aeeaf1f1dbca8f802c669edd311d8.png", rotationCenterX: 480, rotationCenterY: 360 },
+      { name: "Character info7", assetFile: "310d77d62781c2b61ce6c36b76221190.png", rotationCenterX: 480, rotationCenterY: 360 },
+      { name: "Character info8", assetFile: "cd3595eb7a4bfe2f3af4312d868389af.png", rotationCenterX: 480, rotationCenterY: 360 },
+      { name: "Character info9", assetFile: "bffdd48b72f28d58320e32c387612fef.png", rotationCenterX: 480, rotationCenterY: 360 },
+      { name: "Character info10", assetFile: "c05eae5d4b2ef1aa1d416db32eece408.png", rotationCenterX: 480, rotationCenterY: 360 },
+      { name: "Character info11", assetFile: "233a8cf4d8d64d600d341f135df01dd8.png", rotationCenterX: 480, rotationCenterY: 360 },
+      { name: "Character info12", assetFile: "30dc574b9532a3de3e0c31370a48bfb3.png", rotationCenterX: 480, rotationCenterY: 360 },
+      { name: "キャラUI説明1", assetFile: "58e1ec42e31f309bf8d174991894a12d.png", rotationCenterX: 480, rotationCenterY: 360 },
+      { name: "キャラUI説明2", assetFile: "078c7d61618e3fa5ca98ae4a113d43ae.png", rotationCenterX: 480, rotationCenterY: 360 },
+      { name: "キャラUI説明3", assetFile: "dc4886422636e5ab47f157bbda2ad8e3.png", rotationCenterX: 480, rotationCenterY: 360 },
+      { name: "キャラUI説明4", assetFile: "74c60e1503fe1f4531178751d1ce76c3.png", rotationCenterX: 480, rotationCenterY: 360 },
+      { name: "キャラUI説明5", assetFile: "6972bee56e0c2e9cc326898ae9473a44.png", rotationCenterX: 480, rotationCenterY: 360 },
+      { name: "キャラUI説明6", assetFile: "bd653e7e5d6bc56a0142d8c969577f58.png", rotationCenterX: 480, rotationCenterY: 360 },
+      { name: "キャラUI説明7", assetFile: "48bd35037e05f8f950633950a13f2b16.png", rotationCenterX: 480, rotationCenterY: 360 },
+      { name: "キャラUI説明8", assetFile: "0b258fd80998df8dc426ecece66d0cf4.png", rotationCenterX: 480, rotationCenterY: 360 },
+      { name: "キャラUI説明9", assetFile: "6fe32b283113550493d5633f91e6c3b7.png", rotationCenterX: 480, rotationCenterY: 360 },
+      { name: "キャラUI説明10", assetFile: "095aaaae77c96384cddd06edead13095.png", rotationCenterX: 480, rotationCenterY: 360 },
+      { name: "キャラUI説明11", assetFile: "d74ae1952263933dd8a53d5659256dc9.png", rotationCenterX: 480, rotationCenterY: 360 },
+      { name: "キャラUI説明12", assetFile: "475d37f6785d399fda64ff3313a68b56.png", rotationCenterX: 480, rotationCenterY: 360 },
+      { name: "Weapon shop background", assetFile: "7f186137862224f7e36fcf8bf2f032b3.svg", rotationCenterX: 235.2699, rotationCenterY: 115.0439 },
+      { name: "Sub weapon shop background", assetFile: "51b2ed55eabcc195626ddd71105511d4.svg", rotationCenterX: 235.2699, rotationCenterY: 115.0439 },
+      { name: "Cursed shop background", assetFile: "24eab93f9f0ff9cacd588e8991af53c9.svg", rotationCenterX: 235.2699, rotationCenterY: 115.0439 },
+      { name: "Tektite icon", assetFile: "219b7482f49c3ba36a8a3e29146fdae8.svg", rotationCenterX: 18.9672, rotationCenterY: 22.0507 },
+      { name: "*怒り", assetFile: "dc607df3565ebfc19696348b9fbeb6da.svg", rotationCenterX: 56.25, rotationCenterY: -4.5599 },
+      { name: "*オーバークロック", assetFile: "ec11ab4ecc1721534e42ca4f6ad3f143.svg", rotationCenterX: 54.6864, rotationCenterY: -4.5599 },
+      { name: "*狙撃ワープ", assetFile: "8decb3430798973631615bc2671787e6.svg", rotationCenterX: 56.25, rotationCenterY: -4.5599 },
+      { name: "*落石注意", assetFile: "0fdd1fe381ac8a3ea499e591be980720.svg", rotationCenterX: 56.25, rotationCenterY: -4.5599 },
+      { name: "*トゲトゲブースト", assetFile: "9762f1d889c597e4fd035b09b608ce52.svg", rotationCenterX: 56.25, rotationCenterY: -4.5599 },
+      { name: "*スーパーバリア", assetFile: "0a796ddb56f2cae63eba7c65d1e718b9.svg", rotationCenterX: 56.25, rotationCenterY: -4.5599 },
+      { name: "*煙玉", assetFile: "0fc030b20bfd6581d31d9152de8f5ca4.svg", rotationCenterX: 56.25, rotationCenterY: -4.5599 },
+      { name: "*マキビシショット", assetFile: "06e0d14878a5d164bbae4824db4493a0.svg", rotationCenterX: 56.25, rotationCenterY: -4.5599 },
+      { name: "*ライトニングダッシュ", assetFile: "65b70741c9db726ae3c1568772a03076.svg", rotationCenterX: 56.25, rotationCenterY: -4.8754 },
+      { name: "*アサシン", assetFile: "168ff86e2e68bce199196deb8dbef5f6.svg", rotationCenterX: 56.25, rotationCenterY: -4.5599 },
+      { name: "*魔改造", assetFile: "39e77668339bde3ae43aec58a70c3f26.svg", rotationCenterX: 56.25, rotationCenterY: -4.5599 },
+      { name: "*近接カウンター", assetFile: "2e86de7b360d9da76d8e465065308387.svg", rotationCenterX: 56.25, rotationCenterY: -4.5599 },
+      { name: "*デストロイヤー", assetFile: "2cad4eb549aabce6f3576c5bbbcb4e0f.svg", rotationCenterX: 56.25, rotationCenterY: -4.5599 },
+      { name: "*ヒーリングゾーン", assetFile: "1fc8ba657a77536e9a16befaf950bf2d.svg", rotationCenterX: 56.25, rotationCenterY: -4.5599 },
+      { name: "*神秘のトーテム", assetFile: "89366ade7b910da0023f762b28e6ca6b.svg", rotationCenterX: 56.25, rotationCenterY: -4.5599 },
+      { name: "*羽衣の加護", assetFile: "6d5038eaab03cbe1a3505f51d6db9279.svg", rotationCenterX: 56.25, rotationCenterY: -4.5599 },
+      { name: "*破壊レーザー", assetFile: "6fa1a7014ddd9d01e160d6ad871e82ad.svg", rotationCenterX: 54.3917, rotationCenterY: -4.5599 },
+      { name: "*死神の鎌", assetFile: "171e5185b2fe344353502e7dcdb710a2.svg", rotationCenterX: 56.25, rotationCenterY: -4.5599 },
+      { name: "*弾薬箱", assetFile: "7a93e03e48dc5cfa1b27e804da04d5d2.svg", rotationCenterX: 56.25, rotationCenterY: -4.5599 },
+      { name: "*ハロウィンの魂", assetFile: "9772dc0e31033eeb79fbafb8b41f99bc.svg", rotationCenterX: 56.25, rotationCenterY: -4.5599 },
+      { name: "*スノードーム", assetFile: "184990cd359ac5386004557d90deb1c2.svg", rotationCenterX: 56.25, rotationCenterY: -4.5599 },
+      { name: "*ゴ棒", assetFile: "a56baf8b0eb1bebdb75351ccc51905b7.svg", rotationCenterX: 54.3917, rotationCenterY: -4.5599 },
+      { name: "*KIPI", assetFile: "58f9de15e580dcc6acb36e9699aff273.svg", rotationCenterX: 46.2529, rotationCenterY: -4.5599 },
+      { name: "*Gun", assetFile: "ec9d5ff9b7c949de2315d87b24fa210e.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*ピストル", assetFile: "0663153a887236f32455d48e06d838ee.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*サイレンサ付ピストル", assetFile: "12b77ea661706a77b4b0bae435f8ae56.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*レーザーサイト付ピストル", assetFile: "dea63665eed113a63ff72f51798bb460.svg", rotationCenterX: 224.9699, rotationCenterY: 106.2335 },
+      { name: "*ハンドガン", assetFile: "1ddf0681ed2931c1eb013970a87c23da.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*テラァシューター", assetFile: "05277512032b3624c9c6d3519a333fe9.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*マシンガン", assetFile: "dcad595f8c9ff0bca5605a5a5f22f12e.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*リボルバー", assetFile: "11ab09c1b7c2185b5f5120d842d6f013.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*早打ち銃", assetFile: "b0071507c0e0845d6c8d7045de89e951.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*コンパクトサブマシンガン", assetFile: "09aec780b8d8af66deaf944187e9dc98.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*ウージー", assetFile: "d935d757759508e7264f30dac4ea87d4.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*スイカSMG", assetFile: "f41326f78a50dfd41f6b2b7882180849.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*Rifle", assetFile: "ef10a68d5e14282c60a271c37ba34133.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*アサルトライフル", assetFile: "f4c9fcdb40fb1c5d446ec27d7597dc73.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*ヘビーアサルトライフル", assetFile: "9eea6128d82f871c8217d998d185fb2b.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*CS-M", assetFile: "37620f330c3d38c8307c0657db8ad3d2.svg", rotationCenterX: 224.9699, rotationCenterY: 106.3686 },
+      { name: "*AK-47", assetFile: "6bca749d6013fd0df8685d41226b5fbb.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*FA-MAS", assetFile: "c04bdbe9f66c75a2010517767e7eec6a.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*ゼンマイ式ライフル", assetFile: "8529c3a8bccec9f309fe58cb661a10ce.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*コインガン", assetFile: "5e56882ef54a7e86930c35b961004147.svg", rotationCenterX: 224.9699, rotationCenterY: 106.2335 },
+      { name: "*火縄銃", assetFile: "9a7acccbc299f82110bc6efcd5cd6ba7.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*セミオートライフル", assetFile: "63c9c26dfed261471807234cc0985458.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*コンバットライフル", assetFile: "0f2a01b1532a5b4b3110a29d311aa77f.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*ヘキサスコープカスタム", assetFile: "731784f68f291ab7f3c4862be0eef8dc.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*エンジンライフル", assetFile: "1f29f2680dccaa83927846d2745995e9.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*ショットガン", assetFile: "624ff8e929b61ab3b860078c2a802ec5.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*タクティカルショットガン", assetFile: "e5a44c572dc15cb206fa5954eb776bc6.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*ダブルバレルショットガン", assetFile: "2a8f64e33f6be05aacd935998d293252.svg", rotationCenterX: 224.9699, rotationCenterY: 106.3686 },
+      { name: "*Sniper", assetFile: "8ea679bdd4534800f574ba8bc4a67001.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*スナイパーライフル", assetFile: "ff7600e6d09ea714af9cf75ca897233c.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*サイレンサ付スナイパーライフル", assetFile: "edea9282b378bdd2448942a24967e373.svg", rotationCenterX: 224.9699, rotationCenterY: 106.2335 },
+      { name: "*レーザーサイト付スナイパーライフル", assetFile: "2e8d5bcf1f878f7054589fd49d83d1e9.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*シャドウスナイパー", assetFile: "f85109c5df56ec0252b841c0a11e76ac.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*レーザーキャノン", assetFile: "f994c78c808356b52cf88f5ec33a7811.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*ショットスナイパー", assetFile: "abd7895ef9526831c1a903acdc5173bf.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*銛スナイパー", assetFile: "21d950f756a9214fd5fac436904c8826.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*Magic", assetFile: "f7f8d59c38141b8d2f175797defefefc.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*空の魔導書", assetFile: "339427efc23bbf486b5d0a9a2b169480.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*炎の魔導書", assetFile: "87289d05755f6986eb61db9ea2839997.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*幻夢のハープ", assetFile: "503d89feb42f337195556152ad497aa7.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*マジックスティック", assetFile: "5ec562235a1f0094aece9b8750cb858d.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*自然の奇跡", assetFile: "9658c73415146f8df381dd651b71b2c4.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*ラピッドレーザー", assetFile: "85982c403605d877489ad1fac81ad084.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*水晶玉", assetFile: "c07c7e3970722f316bde7189b2539679.svg", rotationCenterX: 224.9699, rotationCenterY: 106.2335 },
+      { name: "*大地の杖", assetFile: "ea921722104b1ffb91b00bc50a7b9426.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*魔法の水", assetFile: "5e86e6982135fc3a8798f16ac1d8dda4.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*Launcher", assetFile: "27bc3ba93e2eba97594a740e72d64e57.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*ロケットランチャー", assetFile: "74f01ebad302f08acebd5ad53dc28ef1.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*四連ロケットランチャー", assetFile: "ddda711ee51497fba3f5723b0555de0b.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*擲弾発射機", assetFile: "becc5afecac0f566d96e1b917f898c14.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*ネットランチャー", assetFile: "e35c5d1eb44c4417f69b817e572652d9.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*バレットミニガン", assetFile: "e7e93f5e323fc0e0a100f6e6d70ec1bf.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*ボールバズーカ", assetFile: "a10aaa20889299b0d394854ad3d81284.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*イオンバズーカ", assetFile: "30c50f22ab132ac8957013263fb3e53d.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*スノーボールキャノン", assetFile: "7db2864df86e43b6f1f6f5c9125d1ca9.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*Strike", assetFile: "4769b74a917ddf9ed2642b1e0f466c1d.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*大剣", assetFile: "c9eefd227d2a039b8a055a7977001adb.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*騎士の剣", assetFile: "868bffc501d14f7e9630d67d38e1199e.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*Dual", assetFile: "44375f7a5366151490b171d804bcef8f.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*デュアルピストル", assetFile: "9fb6bf835dec554d5fd759de34ba8a64.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*デュアルショットガン", assetFile: "9bad61c1a99025b028b82369bf518125.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*Bomb", assetFile: "e1153e0a84d22058970cfcc9791caa8d.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*手榴弾", assetFile: "24398199236001ec949390673273c1c0.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*ポテトマッシャー", assetFile: "3b24681447c335e6e23fc7af187b9162.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*強化型ポテトマッシャー", assetFile: "68c4bc5482393b5e6199c1449e46caca.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*ミニ手榴弾", assetFile: "bcd4c06ca1553126f382fd6773dee602.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*フラッシュボム", assetFile: "ec7be3d7ff1ad7366bea1f68fa04c684.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*モロトフカクテル", assetFile: "7df7924f2c8d8435f6b4d8f51821f8fa.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*パワーボム", assetFile: "d9c955cdb0a04a1b3aa1522951ee71e5.svg", rotationCenterX: 224.9699, rotationCenterY: 106.2335 },
+      { name: "*サンライトボム", assetFile: "2a80dc97a01b411598a11c49c43a5b1c.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*トリック", assetFile: "a3035fd6cc4a01977fef4ed139ea3751.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*Throw", assetFile: "1a79e6ce57176dda3c885367aae316d4.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*投擲用ナイフ", assetFile: "5913dce0473dabf98892f8c8cc467b5f.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*ポイズンチャクラム", assetFile: "2a782948f23aa5c838b85dfef9f19bdf.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*追尾ミサイル", assetFile: "23021be1658cb7f783f32ba3f03bdf9e.svg", rotationCenterX: 224.9699, rotationCenterY: 106.3686 },
+      { name: "*つらら", assetFile: "3b910e35a01e76bb084deea29f91c52b.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*Trap", assetFile: "de7847970eea56676273d47b4eba68a6.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*地雷", assetFile: "0d760b35141e9ef8c5e6b62df337e51d.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*Sマイン", assetFile: "4e00c7abdac5f95b0014ba547935704f.svg", rotationCenterX: 224.9699, rotationCenterY: 106.2335 },
+      { name: "*ファイヤーマイン", assetFile: "967770cff43e820268708d4dfe57513c.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*パワーマイン", assetFile: "7aba79b3f2ca8b510274c934bcb25c2f.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*スモークマイン", assetFile: "6e429525c93395dce9ca7565bb54e5fc.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*クレイモア", assetFile: "ccb7e70fbf0d071b8ca2fff2afe61f90.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*レーザートラップ", assetFile: "5d5a40d1ca2f55bec4cd7383fefac643.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*かまくら", assetFile: "46e0342b4d203adc2fdfc134eb7a8db6.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*Heal", assetFile: "a0ac4256c21b061401c8d0b4b1370982.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*包帯", assetFile: "d6fa37f01c2f5f5196dd9386101d3f84.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*救急箱", assetFile: "d02478bb225b18201c57803c5d84965f.svg", rotationCenterX: 224.9699, rotationCenterY: 106.3686 },
+      { name: "*リジェネタブレット", assetFile: "cf2e2e9ccbad448081001110b82f5019.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*絆創膏", assetFile: "ad73e007a91ab38dbcc8017efd51ae73.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*Buff", assetFile: "1f98214df19567c5955c127d54627ca5.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*力の塗り薬", assetFile: "ef9485b15fa4f1a47844a7bc33f0e5a6.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*スパークリングドリンク", assetFile: "6e2366308be52ece01832930095d41ec.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*ソードポーション", assetFile: "bb4db9ae91ff5fb537f424c70c53ae3c.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*護身のポーション", assetFile: "6c4e0b8683c2e99dbe53ceac1293abcc.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*アーマーポーション", assetFile: "0bcbe3f5577e8e2f9d11d484dd3b32fa.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*視界ポーション", assetFile: "e57c45bf296e9bfb85fd1e9dd9c8044b.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*バッテリー", assetFile: "69abbd466e5db37ad2093956776e0fd2.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*トリート", assetFile: "e176ecec4afcad4fb0c5c854a47b9907.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*幸福のポーチ", assetFile: "9e0dc8d7b3335d68cb25d426400f6aab.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*アイスブーツ", assetFile: "cc3ebcaf7657cc38b0adad35010e33b7.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*Spell", assetFile: "ed686a56cfaae139055dffd042df2fc5.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*賢者の石", assetFile: "325466aaf518726ad47e1638e0aeb09e.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*マジックインゴット", assetFile: "79cf4e97a0e7e4db972da9244aa14bab.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*メイジジェム", assetFile: "7c01aa955e9f63e1a4241591ab9fb6dd.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*ダークオーブ", assetFile: "aedde31783fc841702e43f989e86aeed.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*Guard", assetFile: "6cbd75d95f8d24c5475ba249e8828a7f.svg", rotationCenterX: 224.9699, rotationCenterY: 106.3686 },
+      { name: "*クイックガード", assetFile: "a3fcdd1ae7019fea44fb4109c5390cee.svg", rotationCenterX: 224.9699, rotationCenterY: 106.3686 },
+      { name: "*ラージガード", assetFile: "440560d8ac6b686ef178415c37b01e4e.svg", rotationCenterX: 224.9699, rotationCenterY: 106.3686 },
+      { name: "*サークルガード", assetFile: "4b84bf908d10e038ee8f0bc3373c842d.svg", rotationCenterX: 224.9699, rotationCenterY: 106.3686 },
+      { name: "*ウォールガード", assetFile: "f3cdc727cb9594d00b18c7e9413b44d7.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*レーザーガード", assetFile: "49ab8b4fd9fd050953c8fd5c3459f7d2.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*ポイズンガード", assetFile: "4cd6570fe8933acff3bd256335bb66a1.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*ステルスガード", assetFile: "0e6a321432249bac291432541bb0e609.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*Team", assetFile: "3ae60de3accb7f4343bbc56edbe52824.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*シェアパック", assetFile: "4f519f471b78e4fee30314d6b30ce076.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*回復スプレー", assetFile: "f52f9abd50aaae38b258939fa22e4dac.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*力の祭壇", assetFile: "952bb975bb529079eda444d6ec88b8df.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*シェアバリア", assetFile: "d64aaee78d73d0bf9fa86612097b8770.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*灯台", assetFile: "ad68a0cd795fc40750d70bf1b9745fe5.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*雷の塔", assetFile: "36c118f3aa4e196f9b4a11ee405ecbf9.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*爆破の塔", assetFile: "dc99473d09824e48018fd5619f9eb4e6.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*ライフクリスタル", assetFile: "fb49be6b1b8f73f23a663c8a99675cb5.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*お祓い棒", assetFile: "82ba5afc2d4afea1221d5afd9cf379d8.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*Curse", assetFile: "a33ca4343941b1b0909cc4631b2e1263.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*US-144", assetFile: "f3bf652d9a8c6d6f353fc3ea100332d2.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*TM-016", assetFile: "1ee642fc5412adb68c02b22eafcd4fb6.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*JJ-100", assetFile: "b23c0312e183d625af6e1212f95cc7e1.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*BS-000", assetFile: "031ba3bf0de2daef533837badb0232da.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*BP-080", assetFile: "c8665cbbdda52cdb73eac70b5fcb57f4.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "Cat banner", assetFile: "523afe7ba524f0b46a21b5a214c6e79a.svg", rotationCenterX: 235.5, rotationCenterY: 57.5 },
+      { name: "*ショルダーファン", assetFile: "f55a3414162e10d0c97885251557e9c2.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*ワープボム", assetFile: "09e996bcc6ef449aa76c72cb423f8485.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*ラバーチャーム", assetFile: "c2e674f05fbd17f457e3f8e85f0e49dc.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "*マジックワープ", assetFile: "ce892ef069fcd8cdca8d8a9c9d99a72a.svg", rotationCenterX: 224.9699, rotationCenterY: 106.5186 },
+      { name: "Cat Bot banner", assetFile: "edc5eb0b6466480f2b4687457222c1bc.svg", rotationCenterX: 240.5, rotationCenterY: 180.5 },
+      { name: "Golden Bot banner", assetFile: "745a22a4000d4a34005314e56fa780dc.svg", rotationCenterX: 235.5, rotationCenterY: 57.6158 },
+      { name: "Gobo banner", assetFile: "cb20589767fc058a5d0f9673422a9632.svg", rotationCenterX: 235.5, rotationCenterY: 57.5 },
+      { name: "Spiky Gobo banner", assetFile: "d4f3d9bdd664198483b6464c8c8fc56e.svg", rotationCenterX: 235.5, rotationCenterY: 57.9606 },
+      { name: "Lava Gobo banner", assetFile: "49e4305eb42cdf83292fe82031b3f52d.svg", rotationCenterX: 235.8333, rotationCenterY: 58.244 },
+      { name: "Giga banner", assetFile: "e9c5f99e81667ce486e51566c5383e5e.svg", rotationCenterX: 235.5, rotationCenterY: 57.8574 },
+      { name: "Ninja Giga banner", assetFile: "baeecc4ef9e2223209aa6cfa0d1d903d.svg", rotationCenterX: 235.5, rotationCenterY: 58.2662 },
+      { name: "Lightning Giga banner", assetFile: "f9cc81fe369cbbe197c4b1c75237552c.svg", rotationCenterX: 235.2945, rotationCenterY: 57.9656 },
+      { name: "Nano banner", assetFile: "978498746c3b9a5367d595db9afa5207.svg", rotationCenterX: 235.5, rotationCenterY: 58.2395 },
+      { name: "Dark Nano banner", assetFile: "4e5ddb6f7647004c0559e2c50e3c7e64.svg", rotationCenterX: 235.5, rotationCenterY: 58.7597 },
+      { name: "Combat Nano banner", assetFile: "5f89512f713091e6fdb3ce60f347f0e7.svg", rotationCenterX: 235.5, rotationCenterY: 57.8701 },
+      { name: "Pico banner", assetFile: "230802f0c5db1cc52c35d3ee1784693b.svg", rotationCenterX: 235.5, rotationCenterY: 57.7543 },
+      { name: "Cyborg Pico banner", assetFile: "13fbab396d60e8144c1df37f6dc2dd59.svg", rotationCenterX: 235.5, rotationCenterY: 57.545 },
+      { name: "Shield Pico banner", assetFile: "b70381f957322dc7f50f3e004a580fea.svg", rotationCenterX: 235.5, rotationCenterY: 57.8833 },
+      { name: "Military Pico banner", assetFile: "8d59d71980d57d7181a412446f12fab4.svg", rotationCenterX: 236.0519, rotationCenterY: 57.75 },
+      { name: "Tera banner", assetFile: "f33408bd7a40e15a08fc2b46ee555b85.svg", rotationCenterX: 235.5, rotationCenterY: 58.2662 },
+      { name: "Bio Tera banner", assetFile: "e8c825a12850338121617d3436089586.svg", rotationCenterX: 235.5, rotationCenterY: 57.6549 },
+      { name: "Sacred Tera banner", assetFile: "534dad3a0d186321695f5f45f5c2685a.svg", rotationCenterX: 235.8956, rotationCenterY: 61.637 },
+      { name: "Pumpkin banner", assetFile: "371247a41db60af8d6a95282c3c5aac3.svg", rotationCenterX: 235.5, rotationCenterY: 58.6635 },
+      { name: "Snowman banner", assetFile: "ce46655c2899355f27ae0cfe5e403cce.svg", rotationCenterX: 235.5, rotationCenterY: 57.7035 },
+      { name: "April Cat banner", assetFile: "9183486460ba4894b31b3d949e2f4a7e.svg", rotationCenterX: 235.5, rotationCenterY: 66.3366 },
+      { name: "The Player banner", assetFile: "0664c2d4cff3a59272410e83e16c69d9.svg", rotationCenterX: 238.9175, rotationCenterY: 63.9695 },
+      { name: "Cheat stopper info", assetFile: "49c2c0ad212c3cee859b85572c82841f.svg", rotationCenterX: 89.9285, rotationCenterY: 103.3038 },
+      { name: "What's new", assetFile: "5c6b8e4c5a498bb5b248b95d64cb6236.svg", rotationCenterX: 226.38435777777775, rotationCenterY: 107.87656137724983 },
+      { name: "What's festival", assetFile: "999b057e5d056beb6de9bf959e26aa03.svg", rotationCenterX: 225.1854, rotationCenterY: 102.33120302368164 },
+      { name: "What's maintenancing", assetFile: "4d867b245766d1d63de14b4c68626303.svg", rotationCenterX: 4.6454, rotationCenterY: 114.8364 },
+      { name: "Rank bar", assetFile: "76d8ad98f27a9a79c7954d27c059a110.svg", rotationCenterX: 187.5384, rotationCenterY: 190.1273 },
+      { name: "Rank background", assetFile: "c663724c94839da58b7991d44fb2be7a.svg", rotationCenterX: 279.6706, rotationCenterY: 198.6273 },
+      { name: "Rank frame", assetFile: "41b3fdf6a149fc96036a37018ae483f2.svg", rotationCenterX: 266.4699, rotationCenterY: 183.1273 },
+      { name: "Rank plate1", assetFile: "773ac6cb6b8b8e897a4a16bc6c6990f2.svg", rotationCenterX: 66.6631, rotationCenterY: 17.5322 },
+      { name: "Rank plate2", assetFile: "f4187fcc7f6526e83d15680cc79241b2.svg", rotationCenterX: 66.6631, rotationCenterY: 17.5322 },
+      { name: "Rank plate3", assetFile: "45b5dda58be069b9e0cfccc700197ea3.svg", rotationCenterX: 66.6631, rotationCenterY: 17.5322 },
+      { name: "Rank plate4", assetFile: "47500dc4fa560de377d286792fae41d8.svg", rotationCenterX: 66.2981, rotationCenterY: 17.5944 },
+      { name: "Rank plate5", assetFile: "abc72574aac0332e2828205add76efb8.svg", rotationCenterX: 66.2981, rotationCenterY: 17.5587 },
+      { name: "Rank plate6", assetFile: "db79497da8c57d323af8ca614d74c052.svg", rotationCenterX: 66.2981, rotationCenterY: 17.5944 },
+      { name: "Rank plate7", assetFile: "120c16c51d73773f045589bfe7127ba0.svg", rotationCenterX: 66.6636, rotationCenterY: 17.5 },
+      { name: "Rank plate8", assetFile: "4e9045939315df3c9ef023e84f652b78.svg", rotationCenterX: 66.6636, rotationCenterY: 17.5 },
+      { name: "Rank plate9", assetFile: "b6dc0fe3322eabc4ac43a0c1cde47efb.svg", rotationCenterX: 66.6636, rotationCenterY: 17.5 },
+      { name: "Rank plate10", assetFile: "d3234dbfb6dc01c7b37f1b455f843006.svg", rotationCenterX: 66.5383, rotationCenterY: 17.5 },
+      { name: "Rank plate11", assetFile: "e5991583a7d0eb02f2f6577a88c357e6.svg", rotationCenterX: 66.5383, rotationCenterY: 17.5 },
+      { name: "Rank plate12", assetFile: "f3445b0fdb5ae1741c9ec7bc2e5011ab.svg", rotationCenterX: 66.5383, rotationCenterY: 17.5 },
+      { name: "Rank plate13", assetFile: "df1ff53ad8dd4f603c5cbc674aba60c5.svg", rotationCenterX: 66.6437, rotationCenterY: 17.6077 },
+      { name: "Rank plate14", assetFile: "35e13428a084a41209a96315ddd67887.svg", rotationCenterX: 66.6437, rotationCenterY: 17.6077 },
+      { name: "Rank plate15", assetFile: "ad7dcc0f3cd4027b28a0229f06e6e482.svg", rotationCenterX: 66.6437, rotationCenterY: 17.6077 },
+      { name: "Tutorial frame", assetFile: "322333129f5bf0e988a7579fd4c6d4de.svg", rotationCenterX: -8.794, rotationCenterY: -122.1459 },
+      { name: "Tutorial bar", assetFile: "04acb2298167f15f8d526144b507c0f6.svg", rotationCenterX: -8.794, rotationCenterY: -122.1459 },
+      { name: "Tutorial1", assetFile: "c052f7956154391577cec4e95b8a60f0.svg", rotationCenterX: -15.6637, rotationCenterY: -124.5913 },
+      { name: "Tutorial2", assetFile: "6f30759e3c5b5d8a04781e1cb60dce1d.svg", rotationCenterX: -15.4706, rotationCenterY: -124.5913 },
+      { name: "Tutorial3", assetFile: "faab80315547d1eb77f62d195ef73bd2.svg", rotationCenterX: -15.6637, rotationCenterY: -124.5913 },
+      { name: "Tutorial4", assetFile: "9acda9762ca529af362f18c71bda67ce.svg", rotationCenterX: -15.6637, rotationCenterY: -124.5913 },
+      { name: "Tutorial5", assetFile: "179f21e76f93588215cfe7a55fcc3ffa.svg", rotationCenterX: -15.6637, rotationCenterY: -124.8161 },
+      { name: "Tutorial6", assetFile: "6f99a53cc06a6214845c9d43e6365f9b.svg", rotationCenterX: -15.6637, rotationCenterY: -124.5913 },
+      { name: "Tutorial7", assetFile: "41fc2688fc4b806b34a66f50a4e82574.svg", rotationCenterX: -15.6637, rotationCenterY: -124.5913 },
+      { name: "Tutorial8", assetFile: "2cd7d6651a0b849d1a35a240bfa6d3ab.svg", rotationCenterX: -15.6637, rotationCenterY: -124.5913 },
+      { name: "Tutorial9", assetFile: "85defba6c6fc319cd06c100ab04b1266.svg", rotationCenterX: -15.6637, rotationCenterY: -124.5913 },
+      { name: "チュートリアル1", assetFile: "8e7f39374467ac942a334321552fa5ec.svg", rotationCenterX: -15.4706, rotationCenterY: -124.5913 },
+      { name: "チュートリアル2", assetFile: "a79387446f641b837378f39e19af5b2f.svg", rotationCenterX: -15.6637, rotationCenterY: -124.5913 },
+      { name: "チュートリアル3", assetFile: "ec48d3612557cdb9098221690ee5d661.svg", rotationCenterX: -15.6637, rotationCenterY: -124.5913 },
+      { name: "チュートリアル4", assetFile: "9e2fbd0b3b59022180edb782ef9e8467.svg", rotationCenterX: -15.6637, rotationCenterY: -124.5913 },
+      { name: "チュートリアル5", assetFile: "69e341c184b3ad2a88bc830f0b61f81c.svg", rotationCenterX: -15.6637, rotationCenterY: -124.8161 },
+      { name: "チュートリアル6", assetFile: "985e15b22ecdea7d838e4c80b23b6f9d.svg", rotationCenterX: -15.6637, rotationCenterY: -124.5913 },
+      { name: "チュートリアル7", assetFile: "d04ce9b0eeaf05f5b459c19412eb1a5b.svg", rotationCenterX: -15.6637, rotationCenterY: -124.5913 },
+      { name: "チュートリアル8", assetFile: "c855b6f47c99b63dc09b5dcb1cd4b684.svg", rotationCenterX: -15.6637, rotationCenterY: -124.5913 },
+      { name: "チュートリアル9", assetFile: "44ba064da515fd109f81723a3848ecfd.svg", rotationCenterX: -15.6637, rotationCenterY: -124.5913 },
+      { name: "Mobile control", assetFile: "d45b041f11d011fce26145027e613ee5.svg", rotationCenterX: 91.75, rotationCenterY: 56.1969 },
+      { name: "Mobile cursor", assetFile: "7a98389f82d55c8920be254fc800846e.svg", rotationCenterX: 15.5, rotationCenterY: 15.5 },
+      { name: "Mobile command", assetFile: "f4abd284266dfc862f98f95fe40cc27c.svg", rotationCenterX: 62, rotationCenterY: 42.1969 },
+      { name: "Mobile", assetFile: "c73a763825f46b975d949a1b201cbc88.svg", rotationCenterX: 28.5873, rotationCenterY: 38.0475 },
+      { name: "~ウッドポット", assetFile: "c6734d74947b39f359515dd243220374.svg", rotationCenterX: 12.5714, rotationCenterY: 16.5649 },
+      { name: "~ストーンゴーレム", assetFile: "66cd17f698bc84a5af44e58f36d50e82.svg", rotationCenterX: 17.5989, rotationCenterY: 18.1562 },
+      { name: "~アイアンロケット", assetFile: "df639982cab5341b74fac6b8ce9ac6e0.svg", rotationCenterX: 19.0143, rotationCenterY: 13.1705 },
+      { name: "~urukazu", assetFile: "970685c487edf3d61ced70ac498dacfb.svg", rotationCenterX: 20.2859, rotationCenterY: 22.3491 },
+      { name: "~Takomaru-s", assetFile: "a0b03cfd39bd98211338d75a40d3d4bc.svg", rotationCenterX: 15.6099, rotationCenterY: 17.8768 },
+      { name: "~011208tree", assetFile: "2b7e43dd88a1cad770d96b3ae6569e60.svg", rotationCenterX: 23.5104, rotationCenterY: 24.0081 },
+      { name: "~uk-400*", assetFile: "a8f8e31cbf6b8597bfa4dd3850cebb02.svg", rotationCenterX: 19.724, rotationCenterY: 19.724 },
+      { name: "~uk-4001", assetFile: "3b4175cc6f842beef7648ac9847a9b57.svg", rotationCenterX: 19.724, rotationCenterY: 19.724 },
+      { name: "~uk-4002", assetFile: "e1f68b86fbca3c5b3293847b394a6e8d.svg", rotationCenterX: 19.724, rotationCenterY: 19.724 },
+      { name: "*ウッドポット", assetFile: "0907cadc4d809a8f231d89d2fdacf515.svg", rotationCenterX: 116.1185, rotationCenterY: 101.998 },
+      { name: "*ストーンゴーレム", assetFile: "86b1fbcefa6fbb740f26c10bc956f854.svg", rotationCenterX: 116.1185, rotationCenterY: 101.9979 },
+      { name: "*アイアンロケット", assetFile: "e507b68f2a5e1859a18ffec74c0432ba.svg", rotationCenterX: 116.1185, rotationCenterY: 101.9979 },
+      { name: "*ゴールドエレメント", assetFile: "181792f73450edb4ab35cb16787d1bf5.svg", rotationCenterX: 116.1185, rotationCenterY: 102.4624 },
+      { name: "*ジェットユニコーン", assetFile: "f868f390202577bb4b1d4297794bf5ba.svg", rotationCenterX: 119.1742, rotationCenterY: 102.4624 },
+      { name: "ピストル", assetFile: "60c75ed62073f53ab95b0d4fb0206534.svg", rotationCenterX: 6.4643, rotationCenterY: 5.25 },
+      { name: "サイレンサ付ピストル", assetFile: "158ecb784fcd75eb3ecad89b5e8332a6.svg", rotationCenterX: 6.5952, rotationCenterY: 5.6667 },
+      { name: "レーザーサイト付ピストル", assetFile: "27acbd6051face5d1cb1a014a732135a.svg", rotationCenterX: 6.4642, rotationCenterY: 5.25 },
+      { name: "ハンドガン", assetFile: "3864bc6f43105878317d2b86302c3029.svg", rotationCenterX: 7.0349, rotationCenterY: 6.4676 },
+      { name: "テラァシューター", assetFile: "f966e92c0d7a8cabb24d2eefb88fb33c.svg", rotationCenterX: 8.889, rotationCenterY: 10.3204 },
+      { name: "リボルバー", assetFile: "90a4b33a7629fc5f927245cc4f52aa35.svg", rotationCenterX: 12.9497, rotationCenterY: 7.7486 },
+      { name: "早打ち銃", assetFile: "adf035c3473156e80ae474d43a823b64.svg", rotationCenterX: 9.5291, rotationCenterY: 6.6986 },
+      { name: "コンパクトサブマシンガン", assetFile: "edfd7948b0447af56473e190cbe125f9.svg", rotationCenterX: 15.0331, rotationCenterY: 5.8131 },
+      { name: "×コンパクトサブマシンガン", assetFile: "d268e9a8166483aca4f8ce0efad60778.svg", rotationCenterX: 14.4179, rotationCenterY: 5.8131 },
+      { name: "ウージー", assetFile: "8776cea265d6ec9062c43a8d7ea1e4bb.svg", rotationCenterX: 14.6786, rotationCenterY: 5.8131 },
+      { name: "デュアルピストル", assetFile: "9864d12004ea2e3592eef272c9c680b3.svg", rotationCenterX: 6.4643, rotationCenterY: 5.25 },
+      { name: "<デュアルピストル", assetFile: "9864d12004ea2e3592eef272c9c680b3.svg", rotationCenterX: 6.4643, rotationCenterY: 5.25 },
+      { name: "デュアルショットガン", assetFile: "a3e4fdfb934a1a4b611ba5f75c57eeee.svg", rotationCenterX: 9.7262, rotationCenterY: 6.3571 },
+      { name: "<デュアルショットガン", assetFile: "d4a5d6ea3276ee594506b4927eb7cc30.svg", rotationCenterX: 9.7262, rotationCenterY: 6.3571 },
+      { name: "BS-000", assetFile: "58c26dbeacae58791e01be553676c3b9.svg", rotationCenterX: 11.8514, rotationCenterY: 8.6284 },
+      { name: "<BS-000", assetFile: "58c26dbeacae58791e01be553676c3b9.svg", rotationCenterX: 11.8514, rotationCenterY: 8.6284 },
+      { name: "マシンガン", assetFile: "ebe24d93e6b76c937350ff5aa525c332.svg", rotationCenterX: 6.3452, rotationCenterY: 6.25 },
+      { name: "スイカSMG", assetFile: "9f150daea8ecbc0b4f34d4ca19d8e880.svg", rotationCenterX: 6.4643, rotationCenterY: 10.8078 },
+      { name: "アサルトライフル", assetFile: "03c8be11ab7943b227bcabbdb398ef51.svg", rotationCenterX: 16.1071, rotationCenterY: 5.6667 },
+      { name: "ヘビーアサルトライフル", assetFile: "40535bd2c30c0cd2248ab8941ed24c36.svg", rotationCenterX: 23.8929, rotationCenterY: 5.6666 },
+      { name: "CS-M", assetFile: "611296c336d504d7eff4f7a1e3c801d1.svg", rotationCenterX: 18.3452, rotationCenterY: 5.6667 },
+      { name: "×CS-M", assetFile: "6dcd5605adb736d127c07268df102a01.svg", rotationCenterX: 18.3452, rotationCenterY: 5.6667 },
+      { name: "AK-47", assetFile: "8973e31e9cbfd9c3745ff9d986e43ee6.svg", rotationCenterX: 18.75, rotationCenterY: 5.6667 },
+      { name: "FA-MAS", assetFile: "4117c0e97ec69cb2293eb0fcc7393f1b.svg", rotationCenterX: 16.7287, rotationCenterY: 5.6052 },
+      { name: "ゼンマイ式ライフル", assetFile: "3eca42d3a88c3b460df7c84873880869.svg", rotationCenterX: 16.1071, rotationCenterY: 6.2571 },
+      { name: "コインガン", assetFile: "49f7f0031e5d1c5b2e02b36fe5dd7e4a.svg", rotationCenterX: 16.0222, rotationCenterY: 8.3296 },
+      { name: "火縄銃", assetFile: "a211f198cb55521b370376d7b7acdc6c.svg", rotationCenterX: 16.1071, rotationCenterY: 5.6833 },
+      { name: "セミオートライフル", assetFile: "56a36332c1e860b91ee072ab8e959f66.svg", rotationCenterX: 18.2448, rotationCenterY: 7.6963 },
+      { name: "コンバットライフル", assetFile: "b276298670dc4649153abf180cc07b30.svg", rotationCenterX: 16.25, rotationCenterY: 7.625 },
+      { name: "ヘキサスコープカスタム", assetFile: "cd6222547a3cd0183596363b30a9f6e0.svg", rotationCenterX: 16.3267, rotationCenterY: 8.7434 },
+      { name: "エンジンライフル", assetFile: "2c2cccfdf407098ff0239a03e6569231.svg", rotationCenterX: 16.337, rotationCenterY: 10.278 },
+      { name: "×エンジンライフル", assetFile: "253f53b0bfa857a040865ab42620aad8.svg", rotationCenterX: 16.337, rotationCenterY: 10.278 },
+      { name: "スナイパーライフル", assetFile: "27d6cda3af67132f076e7e6a45b4eb85.svg", rotationCenterX: 16.1488, rotationCenterY: 5.2917 },
+      { name: "レーザーサイト付スナイパーライフル", assetFile: "4090bf2a2fbd2a066965c4b48fd4488c.svg", rotationCenterX: 16.1487, rotationCenterY: 5.2916 },
+      { name: "サイレンサ付スナイパーライフル", assetFile: "bc522563274c387fca7e29183bfc7c58.svg", rotationCenterX: 16.1349, rotationCenterY: 5.625 },
+      { name: "銛スナイパー", assetFile: "b16aca59683efffdc2ee7ef4f277fc8c.svg", rotationCenterX: 22.4581, rotationCenterY: 6.3957 },
+      { name: "シャドウスナイパー", assetFile: "258bc1fd5208bf739ef0d5ba98dd9a15.svg", rotationCenterX: 17.4345, rotationCenterY: 8.4553 },
+      { name: "ショットスナイパー", assetFile: "973cc19556402ac3297a20c13164e204.svg", rotationCenterX: 20.9206, rotationCenterY: 5.7694 },
+      { name: "レーザーキャノン", assetFile: "8d1d7d66ae9b96b962bcf264f92fd40f.svg", rotationCenterX: 22.714, rotationCenterY: 10.6261 },
+      { name: "US-144", assetFile: "29e961b314217abb3888ac83591dee9c.svg", rotationCenterX: 26.7494, rotationCenterY: 6.142 },
+      { name: "ショットガン", assetFile: "7a0dd7cb0bb546ccabfc7313f0d5e962.svg", rotationCenterX: 19.4405, rotationCenterY: 6.6667 },
+      { name: "タクティカルショットガン", assetFile: "d819442c374b7527212522f671c274d3.svg", rotationCenterX: 19.4405, rotationCenterY: 6.8333 },
+      { name: "ダブルバレルショットガン", assetFile: "a10f9f8b0b25e6bf739f55953c732688.svg", rotationCenterX: 19.4405, rotationCenterY: 7.1807 },
+      { name: "ロケットランチャー", assetFile: "a85f85ce921a3f7942c16afe585f91e2.svg", rotationCenterX: 22.1612, rotationCenterY: 10.2959 },
+      { name: "四連ロケットランチャー", assetFile: "186713a6ed6de03433f001b35f221d55.svg", rotationCenterX: 18.1243, rotationCenterY: 15.0065 },
+      { name: "擲弾発射機", assetFile: "a125b0ede57446e4d8d811b2bfa9006a.svg", rotationCenterX: 21.9945, rotationCenterY: 7.202 },
+      { name: "ネットランチャー", assetFile: "e978c6abd14d202adc9cc58a89092335.svg", rotationCenterX: 16.8408, rotationCenterY: 14.1875 },
+      { name: "バレットミニガン", assetFile: "0ecb4b2565a1a56f4a8a1f814aef8486.svg", rotationCenterX: 17.8851, rotationCenterY: 13.3465 },
+      { name: "×バレットミニガン", assetFile: "747f7408503883b9e2a49595a03df211.svg", rotationCenterX: 17.8851, rotationCenterY: 13.3465 },
+      { name: "ボールバズーカ", assetFile: "18bff9f19dea5f73dc8fba17145376f4.svg", rotationCenterX: 22.8436, rotationCenterY: 14.1777 },
+      { name: "イオンバズーカ", assetFile: "b99f56da274fa9592a313dbadade9d91.svg", rotationCenterX: 15.0216, rotationCenterY: 13.8312 },
+      { name: "スノーボールキャノン", assetFile: "82864f758e063d8bfec5bfc6780a4390.svg", rotationCenterX: 14.9852, rotationCenterY: 10.205 },
+      { name: "×スノーボールキャノン", assetFile: "f7e397633a2f8f19d334edda794ce345.svg", rotationCenterX: 14.9852, rotationCenterY: 10.205 },
+      { name: "ロケットフィスト", assetFile: "df643c422284d465b87d7b4c9abdb46a.svg", rotationCenterX: 18.1243, rotationCenterY: 20.6714 },
+      { name: "大剣", assetFile: "f78ecb9218b71889bdccaddfa36e88b9.svg", rotationCenterX: 15.0886, rotationCenterY: 14.6631 },
+      { name: "騎士の剣", assetFile: "04b8d71b3f8773feac6b926755a7fcaa.svg", rotationCenterX: 8.297, rotationCenterY: 10.6404 },
+      { name: "<騎士の剣", assetFile: "acd5630e8cee2e78ceff15581ca46575.svg", rotationCenterX: 3.8, rotationCenterY: 24.0296 },
+      { name: "手榴弾", assetFile: "23bc187824878d2b24edc4f95ae66f7e.svg", rotationCenterX: 4.4999, rotationCenterY: 9.4543 },
+      { name: "包帯", assetFile: "9d9aca799c1cf414068709a422defb8e.svg", rotationCenterX: 7.6799, rotationCenterY: 12.3008 },
+      { name: "救急箱", assetFile: "69fa2c22d05a4d1e7ecd88b2ee29f826.svg", rotationCenterX: 5.0671, rotationCenterY: 12.8685 },
+      { name: "回復スプレー", assetFile: "ce6de225d7621519abeccce33bab431d.svg", rotationCenterX: 8.8063, rotationCenterY: 8.0206 },
+      { name: "賢者の石", assetFile: "7bb72ed74454de02c25267833326a66c.svg", rotationCenterX: 4.5419, rotationCenterY: 10.1298 },
+      { name: "絆創膏", assetFile: "168176bcad872d452216562b1fb8fdd5.svg", rotationCenterX: 12.4203, rotationCenterY: 20.0453 },
+      { name: "マジックインゴット", assetFile: "13d3bd1a72f146c75bd9a0aca9f43728.svg", rotationCenterX: 10.9454, rotationCenterY: 9.4261 },
+      { name: "メイジジェム", assetFile: "a43a5105fe53dab737e9d60244b29fb3.svg", rotationCenterX: 10.7483, rotationCenterY: 16.612 },
+      { name: "ダークオーブ", assetFile: "c9d0fffdf9f4f75a831b717d15b77557.svg", rotationCenterX: 14.7317, rotationCenterY: 14.7317 },
+      { name: "フラッシュボム", assetFile: "ac7d40223a725f8325e63ff0787f888a.svg", rotationCenterX: 35.2246, rotationCenterY: 35.2246 },
+      { name: "パワーボム", assetFile: "df98b9c320252c6ea11a40a694b8a366.svg", rotationCenterX: 16.8913, rotationCenterY: 26.2246 },
+      { name: "ミニ手榴弾", assetFile: "8c2f23023f203a803d5ffc8ab507cc2a.svg", rotationCenterX: 4.1339, rotationCenterY: 8.4304 },
+      { name: "投擲用ナイフ", assetFile: "c08719a9545e455c770833c7da50750c.svg", rotationCenterX: 6.5467, rotationCenterY: 4.5682 },
+      { name: "ポイズンチャクラム", assetFile: "1a7f215b870643171070c584a5a90376.svg", rotationCenterX: 7.4231, rotationCenterY: 14.9821 },
+      { name: "追尾ミサイル", assetFile: "2fefe8ce7b57eecbad83f7b61bf6a272.svg", rotationCenterX: 8.2714, rotationCenterY: 10.5604 },
+      { name: "つらら", assetFile: "7eb00c720a6a37387ccae67804f341f5.svg", rotationCenterX: 12.6042, rotationCenterY: 5.6933 },
+      { name: "空の魔導書", assetFile: "dd898ef3128f38d2818733cf321b4029.svg", rotationCenterX: 6.9932, rotationCenterY: 21.0227 },
+      { name: "炎の魔導書", assetFile: "c1ea4f57a8dba1f0be629f2c705157ce.svg", rotationCenterX: 33.375, rotationCenterY: 33.375 },
+      { name: "×炎の魔導書", assetFile: "21b2fc5a0cde59450ecad3b954559b7c.svg", rotationCenterX: 33.375, rotationCenterY: 33.375 },
+      { name: "水晶玉", assetFile: "6bed2f106af3ced07c55250ca402922e.svg", rotationCenterX: 4.0323, rotationCenterY: 17.0652 },
+      { name: "マジックスティック", assetFile: "b9730b6983b85be0745da94128b1b20d.svg", rotationCenterX: 10.5973, rotationCenterY: 6.2098 },
+      { name: "大地の杖", assetFile: "76b93de8394001ba9d71f22e3e44ada4.svg", rotationCenterX: 14.501, rotationCenterY: 11.0477 },
+      { name: "幻夢のハープ", assetFile: "4a8c0a94202c73feeb279da5ffeba384.svg", rotationCenterX: 7.6634, rotationCenterY: 16.9703 },
+      { name: "魔法の水", assetFile: "c067d0da8d8227244ba9ae5265932c3a.svg", rotationCenterX: -5.0851, rotationCenterY: 16.0326 },
+      { name: "自然の奇跡", assetFile: "524feb3db87d76a1eb16b7ebe6f76910.svg", rotationCenterX: 8.3509, rotationCenterY: 9.498 },
+      { name: "ラピッドレーザー", assetFile: "931160aed6c7a83c5db623d8d1373061.svg", rotationCenterX: 25.1779, rotationCenterY: 12.5595 },
+      { name: "TM-016", assetFile: "10db467d6dc37964dfa0b777a4774d35.svg", rotationCenterX: 13.6253, rotationCenterY: 19.6014 },
+      { name: "JJ-100", assetFile: "36ef8eae1e24e772ff552d037b464886.svg", rotationCenterX: 28.0268, rotationCenterY: 12.537 },
+      { name: "BP-080", assetFile: "e69e07a4f1ecb3208531472ae9bfa04d.svg", rotationCenterX: 8.8085, rotationCenterY: 18.8461 },
+      { name: "モロトフカクテル", assetFile: "91a2fd9e651e2432f97945456b1bb19d.svg", rotationCenterX: 3.744, rotationCenterY: 5.6896 },
+      { name: "サンライトボム", assetFile: "23c57565624e8b1fa0d21ec2496b6fc3.svg", rotationCenterX: 3.871, rotationCenterY: 14.4124 },
+      { name: "トリック", assetFile: "2c47382a46fba89222daec4f48abb09c.svg", rotationCenterX: 8.7179, rotationCenterY: 18.5284 },
+      { name: "トリート", assetFile: "be1e267dcb57e5e7722681510482f3ce.svg", rotationCenterX: 8.7179, rotationCenterY: 18.5284 },
+      { name: "幸福のポーチ", assetFile: "3a2cfe3f330d52c10d82c0c57119329d.svg", rotationCenterX: 6.9934, rotationCenterY: 10.0252 },
+      { name: "アイスブーツ", assetFile: "0b08a87bf26691ab22142b2efb915ef3.svg", rotationCenterX: 5.5167, rotationCenterY: 18.2958 },
+      { name: "ポテトマッシャー", assetFile: "3e16cec47a9c42afe99e86c3f700971d.svg", rotationCenterX: 11.7097, rotationCenterY: 7.4457 },
+      { name: "強化型ポテトマッシャー", assetFile: "4b3c025e87635ddbb0df7d0c226a483f.svg", rotationCenterX: 10.093, rotationCenterY: 14.9364 },
+      { name: "地雷", assetFile: "44a395671ac35f67d24dfa048df73e3f.svg", rotationCenterX: 9.8221, rotationCenterY: 17.2004 },
+      { name: "Sマイン", assetFile: "44745698c52d3d4552cb55cd2c7a22d2.svg", rotationCenterX: 8.3552, rotationCenterY: 8.4287 },
+      { name: "ファイヤーマイン", assetFile: "6336ab9c4826bbaac7c48511e7599068.svg", rotationCenterX: 10.111, rotationCenterY: 15.8433 },
+      { name: "パワーマイン", assetFile: "92dc431ecae5a9efcfff9388eda0f202.svg", rotationCenterX: 7.2134, rotationCenterY: 15.2848 },
+      { name: "スモークマイン", assetFile: "c432bd2449f42f34392e2d343ba79310.svg", rotationCenterX: 3.2778, rotationCenterY: 13.2851 },
+      { name: "レーザートラップ", assetFile: "b474cc52b8a8caec7f0709f339da5bdf.svg", rotationCenterX: 9.8563, rotationCenterY: 10.4032 },
+      { name: "かまくら", assetFile: "7a00454df7f93ff2d850aa79da5f5be1.svg", rotationCenterX: 9.0699, rotationCenterY: 17.8586 },
+      { name: "クレイモア", assetFile: "ba5953021362b39f3400330224edb0a6.svg", rotationCenterX: 13.7343, rotationCenterY: 14.5588 },
+      { name: "スイッチボム", assetFile: "9f034ed7be91fe146526fb257316c747.svg", rotationCenterX: 9.5193, rotationCenterY: 15.8327 },
+      { name: "護身のポーション", assetFile: "58a18de4c961b2126b997a8df9530817.svg", rotationCenterX: 8.4953, rotationCenterY: 15.1544 },
+      { name: "アーマーポーション", assetFile: "94ecdc63ac0188135ea8025ddb33e6c9.svg", rotationCenterX: 7.2564, rotationCenterY: 13.13 },
+      { name: "視界ポーション", assetFile: "d96a5ae801d79a358cd474ca1e718978.svg", rotationCenterX: 7.7755, rotationCenterY: 12.1448 },
+      { name: "灯台", assetFile: "2abeee26db4aef9413ead17d8b327713.svg", rotationCenterX: 11.366, rotationCenterY: 10.9469 },
+      { name: "バッテリー", assetFile: "981ccddcd76bcca9793370ef174c6d2b.svg", rotationCenterX: 11.3431, rotationCenterY: 9.7688 },
+      { name: "雷の塔", assetFile: "80f9223678c7428789fc349f0451496e.svg", rotationCenterX: 9.4712, rotationCenterY: 14.1702 },
+      { name: "爆破の塔", assetFile: "f0710d1903435f5b002e85e560c13d5d.svg", rotationCenterX: 4.9099, rotationCenterY: 12.5604 },
+      { name: "ライフクリスタル", assetFile: "7095be532306a03423e002ad60ac83d2.svg", rotationCenterX: 18.0251, rotationCenterY: 23.4286 },
+      { name: "お祓い棒", assetFile: "a8bf61912c8b11c8d97bfec95df0884b.svg", rotationCenterX: 5.7374, rotationCenterY: 35.1722 },
+      { name: "力のポーション", assetFile: "313dd7e66deca3b5c7c0be41df199ce6.svg", rotationCenterX: 13.9741, rotationCenterY: 13.2251 },
+      { name: "力の塗り薬", assetFile: "f6b026163a0a3b91d22f6ddfa78963b2.svg", rotationCenterX: 6.4352, rotationCenterY: 10.2225 },
+      { name: "スパークリングドリンク", assetFile: "3d42d5d43a0cb2e798bc2f3f4485025f.svg", rotationCenterX: 6.1411, rotationCenterY: 15.2343 },
+      { name: "ソードポーション", assetFile: "d62888aaeaecf0abc47617c218baf989.svg", rotationCenterX: 7.648, rotationCenterY: 13.2576 },
+      { name: "力の祭壇", assetFile: "c9a28501b54560d9ce1e7351feab02c1.svg", rotationCenterX: 9.9718, rotationCenterY: 20.9036 },
+      { name: "リジェネタブレット", assetFile: "ec69a41aedcef8bbd0311bed1f973931.svg", rotationCenterX: 6.5552, rotationCenterY: 10.4082 },
+      { name: "シェアパック", assetFile: "bf005b6632ae8c5177eb0c4d628d6aee.svg", rotationCenterX: 8.4768, rotationCenterY: 13.3243 },
+      { name: "シェアバリア", assetFile: "ce9866072a61a1549573fab5da9a5436.svg", rotationCenterX: 10.7536, rotationCenterY: 10.7536 },
+      { name: "クイックガード", assetFile: "b4233793fba1e381c96be98a1230bea0.svg", rotationCenterX: 16.9687, rotationCenterY: 8.1434 },
+      { name: "ラージガード", assetFile: "4d49f8ad61ddb5994c63a927bcc25f76.svg", rotationCenterX: 11.4381, rotationCenterY: 11.0082 },
+      { name: "サークルガード", assetFile: "7358ef677ed4e0f61684f792110e6506.svg", rotationCenterX: 9.6191, rotationCenterY: 20.2084 },
+      { name: "ウォールガード", assetFile: "c5549f2db392d5d37aef4e4bca8e4eab.svg", rotationCenterX: 10.0749, rotationCenterY: 15.4579 },
+      { name: "レーザーガード", assetFile: "dc6c5510b204e7938935649aea93ba73.svg", rotationCenterX: 10.1936, rotationCenterY: 16.3508 },
+      { name: "ポイズンガード", assetFile: "3f4632681e5d790008bc0989d375bef1.svg", rotationCenterX: 8.2948, rotationCenterY: 12.4177 },
+      { name: "ステルスガード", assetFile: "56bfe63171128b46ddcfb49dbc6766a2.svg", rotationCenterX: 7.9569, rotationCenterY: 11.917 },
+      { name: "アキュレートスナイパー", assetFile: "bdd17a7fbaf1ef879605de5207e13d85.svg", rotationCenterX: 21.8863, rotationCenterY: 5.4167 },
+      { name: "@ピストル", assetFile: "020d793c2a0c6c517dc22698b9a93441.svg", rotationCenterX: 14.4989, rotationCenterY: 16.5077 },
+      { name: "@サイレンサ付ピストル", assetFile: "f68209a39a15297240844ff36ca77da4.svg", rotationCenterX: 16.3092, rotationCenterY: 16.7308 },
+      { name: "@レーザーサイト付ピストル", assetFile: "d53eee4b3d19f557d979f736c3f38965.svg", rotationCenterX: 15.0719, rotationCenterY: 16.7398 },
+      { name: "@ハンドガン", assetFile: "087f19bbe68a1f79e8dae68b765277d4.svg", rotationCenterX: 18.3682, rotationCenterY: 19.8808 },
+      { name: "@テラァシューター", assetFile: "ea084c40d3f3f422f6fd3371c8006c41.svg", rotationCenterX: 17.2052, rotationCenterY: 14.5325 },
+      { name: "@リボルバー", assetFile: "fa9394e78de16b198cb37e5565ac9760.svg", rotationCenterX: 15.2595, rotationCenterY: 16.8861 },
+      { name: "@早打ち銃", assetFile: "605082efb36c6a312e3c431db9eccbb6.svg", rotationCenterX: 17.1207, rotationCenterY: 16.9164 },
+      { name: "@コンパクトサブマシンガン", assetFile: "0a93cf6c68b4c88194266794b4a5d2bc.svg", rotationCenterX: 17.2913, rotationCenterY: 18.4828 },
+      { name: "@ウージー", assetFile: "53081457927bd776d0235562ff6e1580.svg", rotationCenterX: 16.0748, rotationCenterY: 17.5772 },
+      { name: "@デュアルピストル", assetFile: "d6b86720b9ce860f59a271f15796c750.svg", rotationCenterX: 19.6006, rotationCenterY: 16.3899 },
+      { name: "@デュアルショットガン", assetFile: "b57edd0a42caf573ad3d3877070b1247.svg", rotationCenterX: 19.3731, rotationCenterY: 17.3959 },
+      { name: "@マシンガン", assetFile: "dec7e02405558f04077f42680c953c5f.svg", rotationCenterX: 13.1188, rotationCenterY: 15.3182 },
+      { name: "@スイカSMG", assetFile: "c630d48cb1387df49facc3054c06d26b.svg", rotationCenterX: 19.1604, rotationCenterY: 18.7881 },
+      { name: "@バーストサブマシンガン", assetFile: "94a9b2a49ddb23c51f8482f062d87f70.svg", rotationCenterX: 12.5794, rotationCenterY: 13.9244 },
+      { name: "@アサルトライフル", assetFile: "f73acf98e6879b7f2614bb2e17755aee.svg", rotationCenterX: 16.2482, rotationCenterY: 16.6653 },
+      { name: "@ヘビーアサルトライフル", assetFile: "340c635c31b9d5569cb9dbd0a690fc44.svg", rotationCenterX: 17.3414, rotationCenterY: 16.9337 },
+      { name: "@CS-M", assetFile: "d9e8eeb1ff653a3aa26793c9555f4a20.svg", rotationCenterX: 18.1881, rotationCenterY: 18.2336 },
+      { name: "@AK-47", assetFile: "67f32db2ab15bcb88e7dba49b0d43572.svg", rotationCenterX: 20.3125, rotationCenterY: 20.3125 },
+      { name: "@FA-MAS", assetFile: "70873f34baa6debe780a41c528a5a324.svg", rotationCenterX: 17.7997, rotationCenterY: 16.5371 },
+      { name: "@ゼンマイ式ライフル", assetFile: "2733232bd6e8622851f4649b09b06092.svg", rotationCenterX: 19.7587, rotationCenterY: 20.2294 },
+      { name: "@コインガン", assetFile: "eb2cc0e5d1302c92e0eabdf34cc3e4fc.svg", rotationCenterX: 15.4297, rotationCenterY: 17.8685 },
+      { name: "@火縄銃", assetFile: "eea3854468a63af6ebee6a8aa4b30970.svg", rotationCenterX: 17.1919, rotationCenterY: 15.9747 },
+      { name: "@セミオートライフル", assetFile: "be67c2d28842fa813c7068a972806b56.svg", rotationCenterX: 18.4177, rotationCenterY: 13.7456 },
+      { name: "@コンバットライフル", assetFile: "1dac335094d5acca69b49ee5f419d8b3.svg", rotationCenterX: 17.3413, rotationCenterY: 16.1261 },
+      { name: "@ヘキサスコープカスタム", assetFile: "f34e14af00ae4a499f9e67e430bc2df2.svg", rotationCenterX: 18.0345, rotationCenterY: 16.7254 },
+      { name: "@エンジンライフル", assetFile: "858cd393e5dfaa47a2070fe07c4aede7.svg", rotationCenterX: 18.9525, rotationCenterY: 16.7703 },
+      { name: "@スナイパーライフル", assetFile: "e424cf450b84f20538881d079d0265aa.svg", rotationCenterX: 17.5301, rotationCenterY: 15.4504 },
+      { name: "@レーザーサイト付スナイパーライフル", assetFile: "789cf6b21d93d693b0ada2f8e10cea51.svg", rotationCenterX: 17.5301, rotationCenterY: 15.5685 },
+      { name: "@サイレンサ付スナイパーライフル", assetFile: "e20d08302abeb72609f6d0e9f064d11b.svg", rotationCenterX: 18.4676, rotationCenterY: 15.4884 },
+      { name: "@銛スナイパー", assetFile: "300c2bb9feff7b09e51b9f4ffc13bf0a.svg", rotationCenterX: 18.8817, rotationCenterY: 17.2397 },
+      { name: "@シャドウスナイパー", assetFile: "2a3e71efdab2708aae384741e8087ac5.svg", rotationCenterX: 17.5107, rotationCenterY: 16.1123 },
+      { name: "@ショットスナイパー", assetFile: "920bc1c0021fb30adae6698089250fc6.svg", rotationCenterX: 18.8599, rotationCenterY: 18.72 },
+      { name: "@レーザーキャノン", assetFile: "e9fdef83a80fc486fa248214a6df09c6.svg", rotationCenterX: 19.2256, rotationCenterY: 17.4632 },
+      { name: "@US-144", assetFile: "09a264be037872bea74ea05eb4975182.svg", rotationCenterX: 31.871, rotationCenterY: 25.3082 },
+      { name: "@ショットガン", assetFile: "ad012f4efa45cea6ff421f4a1826e9d6.svg", rotationCenterX: 17.391, rotationCenterY: 15.4816 },
+      { name: "@タクティカルショットガン", assetFile: "56e690cbc4b8773fac64e65d1342df3d.svg", rotationCenterX: 15.6762, rotationCenterY: 15.6831 },
+      { name: "@ダブルバレルショットガン", assetFile: "b91c3545d1d39efbe424906012732cfa.svg", rotationCenterX: 17.5103, rotationCenterY: 16.8199 },
+      { name: "@ロケットランチャー", assetFile: "19ed6120402cc2459782d43f7feb1bf6.svg", rotationCenterX: 17.495, rotationCenterY: 19.0963 },
+      { name: "@四連ロケットランチャー", assetFile: "fc8b28ce4fd3311077ca405d911583f6.svg", rotationCenterX: 18.101, rotationCenterY: 16.9558 },
+      { name: "@擲弾発射機", assetFile: "c891366f09390fb5c8a432e549638e97.svg", rotationCenterX: 17.1593, rotationCenterY: 16.5597 },
+      { name: "@ネットランチャー", assetFile: "2f748798128dd77cc2808a7f8aea5f53.svg", rotationCenterX: 16.7996, rotationCenterY: 17.7512 },
+      { name: "@バレットミニガン", assetFile: "dbab68e5b3aa8acf039b07d0b1f1b549.svg", rotationCenterX: 18.3462, rotationCenterY: 16.342 },
+      { name: "@ボールバズーカ", assetFile: "db6b622c1f2817e8dac142b19f3854e3.svg", rotationCenterX: 19.0212, rotationCenterY: 19.9839 },
+      { name: "@イオンバズーカ", assetFile: "78a904c546ef2abc1d133d92bfd45c8f.svg", rotationCenterX: 21.5006, rotationCenterY: 18.8006 },
+      { name: "@スノーボールキャノン", assetFile: "2598a91455adf4796fc92ec0d7b52be3.svg", rotationCenterX: 18.7048, rotationCenterY: 17.5796 },
+      { name: "@大剣", assetFile: "ab204157d68bf341758eee0a5910b394.svg", rotationCenterX: 18.2273, rotationCenterY: 16.9697 },
+      { name: "@騎士の剣", assetFile: "8af2f947eeb860f9a62baeb6cccfc778.svg", rotationCenterX: 16.3647, rotationCenterY: 16.2755 },
+      { name: "@空の魔導書", assetFile: "1ee1664cb00117fa407a492f5d3f62b8.svg", rotationCenterX: 14.7917, rotationCenterY: 17.5034 },
+      { name: "@炎の魔導書", assetFile: "e651bb486a6696803e0652be01fa4c25.svg", rotationCenterX: 20.9211, rotationCenterY: 20.9211 },
+      { name: "@水晶玉", assetFile: "88dc15f5e8095a8f3d6e4889d01749af.svg", rotationCenterX: 17.0652, rotationCenterY: 14.2642 },
+      { name: "@マジックスティック", assetFile: "80d7dcff87ae412cdac33f6d993aef0b.svg", rotationCenterX: 19.558, rotationCenterY: 18.268 },
+      { name: "@幻夢のハープ", assetFile: "befa5b05cf888bf10862cd3e157b9d6f.svg", rotationCenterX: 18.1535, rotationCenterY: 19.1551 },
+      { name: "@大地の杖", assetFile: "7d8597ae03ecf1c763320c0d88ef1510.svg", rotationCenterX: 13.4283, rotationCenterY: 14.5135 },
+      { name: "@魔法の水", assetFile: "ea4d9d1772612031240800dda1ab8cc9.svg", rotationCenterX: 16.0326, rotationCenterY: 16.6093 },
+      { name: "@自然の奇跡", assetFile: "802b7db10750c3c060752f19053a244b.svg", rotationCenterX: 16.7931, rotationCenterY: 16.7767 },
+      { name: "@ラピッドレーザー", assetFile: "512185f92a9c01e1f0fc3ecaca57fe97.svg", rotationCenterX: 15.0719, rotationCenterY: 17.9327 },
+      { name: "@TM-016", assetFile: "72926e78360915445faab76dad93ed22.svg", rotationCenterX: 21.057, rotationCenterY: 27.1253 },
+      { name: "@JJ-100", assetFile: "c688ebd73e9b558b15bfd830adb9febf.svg", rotationCenterX: 24.9893, rotationCenterY: 25.0175 },
+      { name: "@BS-000", assetFile: "d3698a8e5fe7bb353379c9b1671926ec.svg", rotationCenterX: 28.3791, rotationCenterY: 22.0385 },
+      { name: "@BP-080", assetFile: "88b215ad6eccaae66c5bc5847bf3dcdd.svg", rotationCenterX: 17.2784, rotationCenterY: 22.8807 },
+      { name: "@手榴弾", assetFile: "9a7c4f682ac8a1c1a02b31102f7bbdb0.svg", rotationCenterX: 20.0806, rotationCenterY: 20.0806 },
+      { name: "@ミニ手榴弾", assetFile: "d4577642e9813a1d88a1ba67f0f0e812.svg", rotationCenterX: 15.9762, rotationCenterY: 14.8552 },
+      { name: "@フラッシュボム", assetFile: "a4565558021d839cfb1d95002d7540a9.svg", rotationCenterX: 35.2246, rotationCenterY: 35.2246 },
+      { name: "@パワーボム", assetFile: "d83d5ede1a7fe5b311fdd5937e3a03b6.svg", rotationCenterX: 17.6369, rotationCenterY: 16.6547 },
+      { name: "@ポテトマッシャー", assetFile: "7de9395f72f732fa4a1835fe3b542fec.svg", rotationCenterX: 17.0793, rotationCenterY: 17.0725 },
+      { name: "@強化型ポテトマッシャー", assetFile: "2fdf000e7f29d9441ce73be3647ad98e.svg", rotationCenterX: 17.6889, rotationCenterY: 18.2224 },
+      { name: "@モロトフカクテル", assetFile: "041552b9e66d4ed8003e0d176d9039f4.svg", rotationCenterX: 17.4113, rotationCenterY: 14.1234 },
+      { name: "@サンライトボム", assetFile: "4d253b80eafc4d6dc426345b82f5d261.svg", rotationCenterX: 14.6051, rotationCenterY: 17.1654 },
+      { name: "@トリック", assetFile: "3c31a3ad5edbd520d51f331ade62ac8a.svg", rotationCenterX: 19.7766, rotationCenterY: 20.3106 },
+      { name: "@投擲用ナイフ", assetFile: "bd1804fc5574d0a7dbb596ecec4aa822.svg", rotationCenterX: 16.9791, rotationCenterY: 14.4891 },
+      { name: "@ポイズンチャクラム", assetFile: "21c740de2f5e30bc3e3fbe5144f89f6b.svg", rotationCenterX: 15.0149, rotationCenterY: 14.8311 },
+      { name: "@追尾ミサイル", assetFile: "6c10ec4d019bb9f9d4e389d564f051b4.svg", rotationCenterX: 20.4935, rotationCenterY: 20.1011 },
+      { name: "@つらら", assetFile: "329009adc5ab1a8e53f6f5d31495373c.svg", rotationCenterX: 17.6488, rotationCenterY: 18.3114 },
+      { name: "@ミニタンク", assetFile: "75d0a3ec87b4812040ec65b9eee3a1b3.svg", rotationCenterX: 17.8065, rotationCenterY: 15.1805 },
+      { name: "@地雷", assetFile: "6ba54e7275a05d421a12683388108ced.svg", rotationCenterX: 15.4788, rotationCenterY: 15.4788 },
+      { name: "@Sマイン", assetFile: "7d20da483b0bc60b90a87d775dc49285.svg", rotationCenterX: 15.3969, rotationCenterY: 15.4906 },
+      { name: "@ファイヤーマイン", assetFile: "712a622d0c69241142e155187a4788fb.svg", rotationCenterX: 17.3456, rotationCenterY: 18.4246 },
+      { name: "@パワーマイン", assetFile: "e31c038c3ffb91e401e64be5d6140345.svg", rotationCenterX: 14.2134, rotationCenterY: 14.2134 },
+      { name: "@スモークマイン", assetFile: "ab0ae08a3f74e370ce99cbcfabaa351d.svg", rotationCenterX: 13.8047, rotationCenterY: 14.0089 },
+      { name: "@レーザートラップ", assetFile: "aef129c9aec8f93e9cc54ad511689de7.svg", rotationCenterX: 15.6528, rotationCenterY: 15.5248 },
+      { name: "@かまくら", assetFile: "68267c30323022007e4763258f6547b0.svg", rotationCenterX: 17.8586, rotationCenterY: 16.4403 },
+      { name: "@クレイモア", assetFile: "b6ea5bfa7d2b6edfc4ca765de893948b.svg", rotationCenterX: 15.038, rotationCenterY: 17.3148 },
+      { name: "@包帯", assetFile: "a4d5a8a51b031eed70a8d4dab882c028.svg", rotationCenterX: 24.5866, rotationCenterY: 24.5866 },
+      { name: "@救急箱", assetFile: "695bcc6e700b257ddd36003a5bf68553.svg", rotationCenterX: 16.9042, rotationCenterY: 16.4462 },
+      { name: "@シェアパック", assetFile: "6eafc8a234e5707a1f359cfe5c04a7ef.svg", rotationCenterX: 15.1294, rotationCenterY: 16.6412 },
+      { name: "@賢者の石", assetFile: "1197f01f923f8f7e4534741bcbde85d9.svg", rotationCenterX: 16.0121, rotationCenterY: 17.0539 },
+      { name: "@絆創膏", assetFile: "5e04139370a9902ecc283a5902efc042.svg", rotationCenterX: 15.75, rotationCenterY: 15.75 },
+      { name: "@マジックインゴット", assetFile: "b6132faa8cc308ea4a4f8fe1a47c8ce6.svg", rotationCenterX: 19.043, rotationCenterY: 12.5228 },
+      { name: "@メイジジェム", assetFile: "64a7adccc9f85209074a106a4e2dbe89.svg", rotationCenterX: 20.958, rotationCenterY: 20.958 },
+      { name: "@ダークオーブ", assetFile: "eddf658a2ccd556134c8552d2b9e6373.svg", rotationCenterX: 20.958, rotationCenterY: 20.958 },
+      { name: "@マジックワープ", assetFile: "9ce6c65c4444f2b9ead7e54c23d5a614.svg", rotationCenterX: 15.5771, rotationCenterY: 16.6438 },
+      { name: "@シェアバリア", assetFile: "fa721771421f196b2fe9175a1726743f.svg", rotationCenterX: 19.721, rotationCenterY: 18.9998 },
+      { name: "@回復スプレー", assetFile: "51b370e649aa9bbe541fca87f183cbb6.svg", rotationCenterX: 17.9561, rotationCenterY: 18.0012 },
+      { name: "@リジェネタブレット", assetFile: "f1936c83dd8fee2a478f4b9c5891f10c.svg", rotationCenterX: 11.8367, rotationCenterY: 15.7025 },
+      { name: "@護身のポーション", assetFile: "09356376347733e1f8e3f0ce7939cea9.svg", rotationCenterX: 15.8672, rotationCenterY: 15.8413 },
+      { name: "@アーマーポーション", assetFile: "e2cd7a33f4565f150538430053a147bc.svg", rotationCenterX: 14.5116, rotationCenterY: 14.691 },
+      { name: "@視界ポーション", assetFile: "bfee3c4cc9ae75c47390ae16c02c832a.svg", rotationCenterX: 13.4242, rotationCenterY: 17.1088 },
+      { name: "@灯台", assetFile: "6e263d372d1707c751f77dbc2d94b73d.svg", rotationCenterX: 9.2368, rotationCenterY: 19.8229 },
+      { name: "@バッテリー", assetFile: "afcac76eb6136136e13f6b88052cde90.svg", rotationCenterX: 16.7681, rotationCenterY: 16.7681 },
+      { name: "@雷の塔", assetFile: "62e420e0cb14ab9c526a6a336de65dd8.svg", rotationCenterX: 11.4545, rotationCenterY: 19.7212 },
+      { name: "@爆破の塔", assetFile: "6883ba8c41509b6d30018da33242e917.svg", rotationCenterX: 19.6284, rotationCenterY: 23.0842 },
+      { name: "@ライフクリスタル", assetFile: "cf2980df2ccdd6cc507b17f675f1ac0d.svg", rotationCenterX: 21.1667, rotationCenterY: 16.6561 },
+      { name: "@お祓い棒", assetFile: "c746e23a6327d13996bdb589813fbf94.svg", rotationCenterX: 16.777, rotationCenterY: 16.2898 },
+      { name: "@力の塗り薬", assetFile: "bd3d4ee00fcc96f4d1e1c5573f19ca7b.svg", rotationCenterX: 10.9234, rotationCenterY: 16.5174 },
+      { name: "@スパークリングドリンク", assetFile: "70a4f3a1684baa5cb494e14225e17ea2.svg", rotationCenterX: 14.3686, rotationCenterY: 15.9535 },
+      { name: "@ソードポーション", assetFile: "16d14ef83c494c0619e74533e2702191.svg", rotationCenterX: 14.5116, rotationCenterY: 14.691 },
+      { name: "@トリート", assetFile: "fe2a12ca40532ac7154d9518ace8410d.svg", rotationCenterX: 20.1594, rotationCenterY: 18.9059 },
+      { name: "@幸福のポーチ", assetFile: "76f16dff111357184fed2760a1d18d32.svg", rotationCenterX: 13.3882, rotationCenterY: 15.4319 },
+      { name: "@アイスブーツ", assetFile: "8ca3796ea9f6059f197f5c61a0876a48.svg", rotationCenterX: 19.3236, rotationCenterY: 15.8494 },
+      { name: "@力の祭壇", assetFile: "326a9f543fb0b1b3087ab888093f9b8d.svg", rotationCenterX: 13.7277, rotationCenterY: 16.1966 },
+      { name: "@クイックガード", assetFile: "6c4161dbebf5103682b17aa9a8a15e2b.svg", rotationCenterX: 17.0075, rotationCenterY: 17.0075 },
+      { name: "@ラージガード", assetFile: "2e119a7c47c3044042cb5ed805fd741a.svg", rotationCenterX: 17.8562, rotationCenterY: 17.8589 },
+      { name: "@サークルガード", assetFile: "ed6e96152157260c82adc9e5c048f6cc.svg", rotationCenterX: 19.8506, rotationCenterY: 19.9772 },
+      { name: "@ウォールガード", assetFile: "de92364c1229ad827edec91168109228.svg", rotationCenterX: 18.022, rotationCenterY: 19.6433 },
+      { name: "@レーザーガード", assetFile: "4066affc0c6d98bf07055f79d2215865.svg", rotationCenterX: 18.5459, rotationCenterY: 18.5459 },
+      { name: "@ポイズンガード", assetFile: "4467c20c687846e3be486624e07ee057.svg", rotationCenterX: 18.4137, rotationCenterY: 18.9137 },
+      { name: "@ステルスガード", assetFile: "3185d3e6c4a74d21b871c4b60f7dd505.svg", rotationCenterX: 17.9166, rotationCenterY: 19.9166 },
+      { name: "@アキュレートスナイパー", assetFile: "04b7f6853538b37a2975c01b39abf834.svg", rotationCenterX: 16.9022, rotationCenterY: 19.1714 },
+      { name: "@シールドキャノン", assetFile: "6a7665b28bff49bc070df93403c197a3.svg", rotationCenterX: 20.3643, rotationCenterY: 20.9115 },
+      { name: "@シールドバッシュ", assetFile: "fa4ed05b41ddbf107a6169fae549a203.svg", rotationCenterX: 19.7776, rotationCenterY: 21.2593 },
+      { name: "@シールドファンネル", assetFile: "bca028dd1c0c402bee24919750e5ba11.svg", rotationCenterX: 15.404, rotationCenterY: 15.0201 },
+      { name: "@戦車主砲", assetFile: "879d3608a90bbab62333db7c15a5b9a2.svg", rotationCenterX: 55.1744, rotationCenterY: 20.31 },
+      { name: "@戦車重機関銃", assetFile: "975761c1d41c954f8278ff3ecc075591.svg", rotationCenterX: 19.7207, rotationCenterY: 16.2014 },
+      { name: "@戦車発火弾", assetFile: "de12763e8b22136e4dae33a134b78ef4.svg", rotationCenterX: 20.4666, rotationCenterY: 20.8741 },
+      { name: "@怒り", assetFile: "b269f10ebac8111375fffa99ac15c7ad.svg", rotationCenterX: 18.1684, rotationCenterY: 18.1474 },
+      { name: "@オーバークロック", assetFile: "3b0fee720cc86449c3931f188d249b0c.svg", rotationCenterX: 20.3492, rotationCenterY: 20.8515 },
+      { name: "@狙撃ワープ", assetFile: "e9c49b3158419dbfdf9fbf2fce2961ae.svg", rotationCenterX: 21.2, rotationCenterY: 21.2 },
+      { name: "@落石注意", assetFile: "ceff2ccb8a6e2624632be33f9e34e9a1.svg", rotationCenterX: 18.5501, rotationCenterY: 20.572 },
+      { name: "@トゲトゲブースト", assetFile: "e45fbff4abff94f91817072cf0ce2762.svg", rotationCenterX: 18.5035, rotationCenterY: 20.3415 },
+      { name: "@スーパーバリア", assetFile: "8ec3c3e65e8f32de175423f7f117c214.svg", rotationCenterX: 18.865, rotationCenterY: 18.8472 },
+      { name: "@煙玉", assetFile: "a34f7c58fabfa3c967c16e118a7de60a.svg", rotationCenterX: 18.1177, rotationCenterY: 16.202 },
+      { name: "@マキビシショット", assetFile: "ddad9e252987e840bc7134102b21b0cb.svg", rotationCenterX: 19.2858, rotationCenterY: 20.4116 },
+      { name: "@ライトニングダッシュ", assetFile: "30dc3bdfdd0f020d10b7e2d5bbbd3740.svg", rotationCenterX: 20.159, rotationCenterY: 20.2522 },
+      { name: "@アサシン", assetFile: "06f10ab8ce13183c9cf4b7592d266af1.svg", rotationCenterX: 20.8455, rotationCenterY: 20.8455 },
+      { name: "@魔改造", assetFile: "5fe43aafb06fa92fa53d837a36150c32.svg", rotationCenterX: 20.3492, rotationCenterY: 20.8515 },
+      { name: "@近接カウンター", assetFile: "dc39b83ccb2601a87a629cc8a6772feb.svg", rotationCenterX: 21.2206, rotationCenterY: 21.2206 },
+      { name: "@デストロイヤー", assetFile: "f9f2066664e6695c0e614f7ac9a3d61a.svg", rotationCenterX: 21.9573, rotationCenterY: 20.4745 },
+      { name: "@ヒーリングゾーン", assetFile: "71b1b128af74b227cb96771c8899c5bc.svg", rotationCenterX: 13.616, rotationCenterY: 18.5667 },
+      { name: "@神秘のトーテム", assetFile: "42788eb69ee0cba735f2ac0dc28e34fb.svg", rotationCenterX: 10.0576, rotationCenterY: 19.0394 },
+      { name: "@羽衣の加護", assetFile: "fa342b6bc7dd7e5f36519840230a8f55.svg", rotationCenterX: 21.4581, rotationCenterY: 19.9247 },
+      { name: "@破壊レーザー", assetFile: "532aeb7822ad515f41b08e3d83b647b8.svg", rotationCenterX: 17.1983, rotationCenterY: 14.2892 },
+      { name: "@死神の鎌", assetFile: "3322d7b16ad47a8fca06acb02f564f1c.svg", rotationCenterX: 18.484, rotationCenterY: 18.0914 },
+      { name: "@弾薬箱", assetFile: "3bd851159b75401cb8cf2221d8105678.svg", rotationCenterX: 17.655, rotationCenterY: 17.315 },
+      { name: "@ハロウィンの魂", assetFile: "f246552c27b6a67f54393d62e0a5987c.svg", rotationCenterX: 14.4609, rotationCenterY: 19.8237 },
+      { name: "@スノードーム", assetFile: "98177f253a3f383e594d89fbd115a0e3.svg", rotationCenterX: 20.4248, rotationCenterY: 20.4248 },
+      { name: "@ゴ棒", assetFile: "3e1154f4d9e1e33ddd58c3bead702edb.svg", rotationCenterX: 16.1745, rotationCenterY: 19.0893 },
+      { name: "@KIPI", assetFile: "1869d7052fc516e8c7b025bdf0503710.svg", rotationCenterX: 15.5317, rotationCenterY: 17.8954 },
+      { name: "+シールドキャノン", assetFile: "6a7665b28bff49bc070df93403c197a3.svg", rotationCenterX: 20.3643, rotationCenterY: 20.9115 },
+      { name: "+戦車", assetFile: "8b13a26df63fd5880f291b095e64b08f.svg", rotationCenterX: 47.1323, rotationCenterY: 21.6602 },
+      { name: "テラァシューター見た目", assetFile: "1a7ced583fcceb6abb496bf1213783a5.svg", rotationCenterX: 20.3723, rotationCenterY: 5.2749 },
+      { name: ":スイカSMG", assetFile: "6e36c074bbf9b6bce805da58946bdc7c.svg", rotationCenterX: 19.2433, rotationCenterY: 4.2045 },
+      { name: ":AK-47", assetFile: "af72a2f70234fe13569d34fddc1f7633.svg", rotationCenterX: 55.3345, rotationCenterY: 5.0542 },
+      { name: ":FA-MAS", assetFile: "c8ce59471a44bca3a79b90e717c64b4c.svg", rotationCenterX: 25.0911, rotationCenterY: 9.9375 },
+      { name: ":コインガン", assetFile: "6280f6ef05c5926f3808cacba2312b3b.svg", rotationCenterX: 10.9504, rotationCenterY: 4.5595 },
+      { name: ":銛スナイパー", assetFile: "99ddf6bbaa20c4ca7212752dfd56e508.svg", rotationCenterX: 56.1954, rotationCenterY: 7.5918 },
+      { name: ":US-144", assetFile: "ac8c0c26a8708d21ace5b04d7e1d80bb.svg", rotationCenterX: 3.0912, rotationCenterY: 9.8359 },
+      { name: ":BS-0001", assetFile: "447da970c56c7f9572b4efae6de10a91.svg", rotationCenterX: 29.8723, rotationCenterY: 6.7857 },
+      { name: "BS-0001エフェクト", assetFile: "99f3765f288fc527704e4c59e73d013b.svg", rotationCenterX: 8.0714, rotationCenterY: 7.2857 },
+      { name: ":BS-0002", assetFile: "0cbbcc679c42e2f5a682bdbe4ceca31c.svg", rotationCenterX: 9.2143, rotationCenterY: 9.2143 },
+      { name: "BSガード", assetFile: "093cf579bf5c3aec9bd8e517bdf68399.svg", rotationCenterX: 24.9286, rotationCenterY: 24.9286 },
+      { name: ":ロケット", assetFile: "3aeba601e3c216449b4a566f890f8c4c.svg", rotationCenterX: 50.2626, rotationCenterY: 5.199 },
+      { name: ":四連ロケットランチャー", assetFile: "82b490680b3a4c00602853c77de9abc8.svg", rotationCenterX: 43.5047, rotationCenterY: 5.6319 },
+      { name: ":擲弾発射機", assetFile: "4056a1eb82257a106fa15bbf08fb2719.svg", rotationCenterX: 13.4792, rotationCenterY: 12.5 },
+      { name: ":ネットランチャー", assetFile: "b7275a0b7af84b8b991b84c1aec624ba.svg", rotationCenterX: 10.9792, rotationCenterY: 10 },
+      { name: ":バレットミニガン", assetFile: "df31a4feb2f1375a6f003b826f96e18b.svg", rotationCenterX: 41.772, rotationCenterY: 4.75 },
+      { name: "イオンバズーカ見た目", assetFile: "1eeac1b3df61c4d9d374816c164aa3ef.svg", rotationCenterX: 105.75, rotationCenterY: 105.75 },
+      { name: ":スノーボールキャノン", assetFile: "8383a485a47d2b3c5b985c105505e052.svg", rotationCenterX: 9, rotationCenterY: 9 },
+      { name: ":コンバットライフル", assetFile: "517c783c779715289120728e1e716fc0.svg", rotationCenterX: 21.6815, rotationCenterY: 9.9375 },
+      { name: ":ヘキサスコープカスタム", assetFile: "b8af79b8cb513bc59cec009cc257700c.svg", rotationCenterX: 15.9692, rotationCenterY: 5.9548 },
+      { name: ":エンジンライフル", assetFile: "e448183d4ed5aeb8d263e5d4bafaad9e.svg", rotationCenterX: 57.3954, rotationCenterY: 5.35 },
+      { name: ":手榴弾", assetFile: "789626c82962172676fa772643c8e27f.svg", rotationCenterX: 28.1667, rotationCenterY: 16.9892 },
+      { name: ":フラッシュボム", assetFile: "28ce9326e9cf243ebf5a7be8ecba4c7a.svg", rotationCenterX: 26.2246, rotationCenterY: 26.2246 },
+      { name: ":パワーボム", assetFile: "7ef3a27826d05f7c8a0cb1a4787c6f64.svg", rotationCenterX: 26.2246, rotationCenterY: 26.2246 },
+      { name: ":ミニ手榴弾", assetFile: "f503fe12ee33b4c4ef8288a731f8b414.svg", rotationCenterX: 12.095, rotationCenterY: 7.8082 },
+      { name: ":モロトフカクテル", assetFile: "e902b55770102b17000c8fd30b0e9720.svg", rotationCenterX: 16.0228, rotationCenterY: 6.2179 },
+      { name: ":ポテトマッシャー", assetFile: "aee815a9a50da8e7e84362579baefe17.svg", rotationCenterX: 28.7097, rotationCenterY: 7.4457 },
+      { name: ":強化型ポテトマッシャー", assetFile: "4074947b719501856479bc9fff1b8df5.svg", rotationCenterX: 28.843, rotationCenterY: 14.9364 },
+      { name: ":サンライトボム", assetFile: "10c4801b98f4ccfde2ec6158812f39a2.svg", rotationCenterX: 14.4707, rotationCenterY: 14.4124 },
+      { name: ":トリック", assetFile: "e9b15e5fe42c3eef6c45ab5564db9224.svg", rotationCenterX: 20.7784, rotationCenterY: 20.809 },
+      { name: ":投擲用ナイフ", assetFile: "60fb74204de41fdda78bc96b438f1cca.svg", rotationCenterX: 21.6434, rotationCenterY: 5.2979 },
+      { name: "ポイズンチャクラム見た目", assetFile: "74d6174b4582aa8f428d666061b01734.svg", rotationCenterX: 17.8169, rotationCenterY: 17.8169 },
+      { name: ":追尾ミサイル", assetFile: "92208a4c2f39b7c7494d9840cfab42b7.svg", rotationCenterX: 44.3985, rotationCenterY: 10.0338 },
+      { name: ":つらら", assetFile: "4eb9f6dc7a5ae255c413ed5183a606b4.svg", rotationCenterX: 31.7292, rotationCenterY: 5.6933 },
+      { name: ":回復スプレー", assetFile: "ff8c63046a3faeb9029fdb2b4d6f0c0a.svg", rotationCenterX: 11.6063, rotationCenterY: 8.0206 },
+      { name: "地雷 inv", assetFile: "6ba54e7275a05d421a12683388108ced.svg", rotationCenterX: 15.4788, rotationCenterY: 15.4788 },
+      { name: "Sマイン inv", assetFile: "730e1f80a77f3616e0fafc08877d7360.svg", rotationCenterX: 11.3283, rotationCenterY: 11.3283 },
+      { name: "ファイヤーマイン見た目", assetFile: "23d72185708c9486828820310cd1af06.svg", rotationCenterX: 14.928, rotationCenterY: 14.928 },
+      { name: "パワーマイン見た目", assetFile: "e31c038c3ffb91e401e64be5d6140345.svg", rotationCenterX: 14.2134, rotationCenterY: 14.2134 },
+      { name: "スモークマイン見た目", assetFile: "6449887321761a2372360329ade547d4.svg", rotationCenterX: 11.9152, rotationCenterY: 11.5845 },
+      { name: "レーザートラップ見た目", assetFile: "1aaea1805750348f51ea90f2e86705e8.svg", rotationCenterX: 12.8706, rotationCenterY: 13.1 },
+      { name: ":かまくら", assetFile: "e3d158d3a0f0bafa21b61c843ce28510.svg", rotationCenterX: 23.6237, rotationCenterY: 23.6237 },
+      { name: ":雪玉", assetFile: "a4721efda37ac4a63ca3ab9adc5a14b0.svg", rotationCenterX: 10.1224, rotationCenterY: 10 },
+      { name: "クレイモア inv", assetFile: "6d89a6a4ce7c08efe499a8662622b611.svg", rotationCenterX: 11.9046, rotationCenterY: 13.1701 },
+      { name: "スイッチボム inv", assetFile: "b6ffae3bef096942bed74aafc854cc88.svg", rotationCenterX: 12.5506, rotationCenterY: 12.5506 },
+      { name: ":力の祭壇", assetFile: "81760b99987d81d57ef7109ba3bfba26.svg", rotationCenterX: 132.5, rotationCenterY: 132.5 },
+      { name: ":灯台", assetFile: "820ebd7de6aa7ea9fa8094da2600c104.svg", rotationCenterX: 198.5, rotationCenterY: 198.5 },
+      { name: ":雷の塔", assetFile: "715c9bf52ac77f4dd9bab1c3e81514b1.svg", rotationCenterX: 158.5663, rotationCenterY: 158.5663 },
+      { name: ":爆破の塔", assetFile: "9b39b5ca09469f0e680a9d84e60b9deb.svg", rotationCenterX: 132.5, rotationCenterY: 132.5 },
+      { name: "Gライフクリスタル", assetFile: "153a8180943a27ffafb6749b92404e12.svg", rotationCenterX: 35.7143, rotationCenterY: 35.7143 },
+      { name: "不活性クリスタル", assetFile: "b27bf20dce1838da31e7c726c12b3e24.svg", rotationCenterX: 14.776, rotationCenterY: 14.776 },
+      { name: ":マジックスティック", assetFile: "b8ddbe9fa45d3b07c01b99c208625ddc.svg", rotationCenterX: 20.1565, rotationCenterY: 4.9941 },
+      { name: ":魔法の水", assetFile: "0344afd5731c64bf2a45633abfcbafa7.svg", rotationCenterX: 17.5882, rotationCenterY: 4.5705 },
+      { name: ":空の魔導書", assetFile: "0d5f930deb7301d77b48a194d4ce214f.svg", rotationCenterX: 21.8512, rotationCenterY: 6.327 },
+      { name: ":水晶玉", assetFile: "f9afbd21213c7345292675f8cb1aafe0.svg", rotationCenterX: 10.7076, rotationCenterY: 10.7076 },
+      { name: ":幻夢のハープ", assetFile: "5d5a143b58b5452ed19cd1f6fa761e80.svg", rotationCenterX: 13.0296, rotationCenterY: 16.3368 },
+      { name: ":自然の奇跡", assetFile: "40b297d543ae30ad6bf17a78f55d59a5.svg", rotationCenterX: 23.6643, rotationCenterY: 4.5549 },
+      { name: "ラピッドレーザーの光", assetFile: "4ebe421939fa23109a7555e180f68d03.svg", rotationCenterX: 9.5895, rotationCenterY: 9.5895 },
+      { name: ":ダークオーブ", assetFile: "bb5787399f61911b1000b5936d47b8df.svg", rotationCenterX: 14.7317, rotationCenterY: 14.7317 },
+      { name: "TM-016 B", assetFile: "69742e24d585126c7d6cb6940a0b75f5.svg", rotationCenterX: 15.3964, rotationCenterY: 14.8943 },
+      { name: "TM-016 S", assetFile: "f26bb42d48b22f1a573e92aaedc2bbb3.svg", rotationCenterX: 52.2155, rotationCenterY: 59.8849 },
+      { name: ":JJ-100", assetFile: "05671f4f511511cc438c60f060945793.svg", rotationCenterX: 159, rotationCenterY: 159 },
+      { name: ":GBP-080", assetFile: "9b28b5422de6429d8e12db4dec73ce05.svg", rotationCenterX: 55.75, rotationCenterY: 55.75 },
+      { name: ":Sシェアパック", assetFile: "0a2fab95a89d0492bd995de55bc3a92a.svg", rotationCenterX: 10.8343, rotationCenterY: 6.8821 },
+      { name: ":シェアバリア", assetFile: "947c4fd271635fed969c2bbfc09a3edc.svg", rotationCenterX: 10.7536, rotationCenterY: 10.7536 },
+      { name: ":Sシェアバリア", assetFile: "947c4fd271635fed969c2bbfc09a3edc.svg", rotationCenterX: 10.7536, rotationCenterY: 10.7536 },
+      { name: "Cクイックガード", assetFile: "025a59509eecf7d07b257a22699aab2c.svg", rotationCenterX: -11.5625, rotationCenterY: 26.9645 },
+      { name: "Cラージガード", assetFile: "8e0afbcb3a25f2fcb5cabeb58ae909da.svg", rotationCenterX: -8.4611, rotationCenterY: 28.3113 },
+      { name: "Sラージガード", assetFile: "046c837c922ad73b858efe336619e752.svg", rotationCenterX: -8.4611, rotationCenterY: 28.3113 },
+      { name: "Cサークルガード", assetFile: "e64dace65b5cd13466120492c4a52f64.svg", rotationCenterX: -15.3009, rotationCenterY: 28.6015 },
+      { name: "1Sサークルガード", assetFile: "02661e02b5d7a689ff400b0a16b4e0b2.svg", rotationCenterX: 4.3578, rotationCenterY: 29.4563 },
+      { name: "2Sサークルガード", assetFile: "c7ee6c801fea54b4ca2a15d331545844.svg", rotationCenterX: 4.3585, rotationCenterY: 37.0717 },
+      { name: "Gウォールガード", assetFile: "f5228ca053984805f2469e0d83e4e534.svg", rotationCenterX: 24.9722, rotationCenterY: 24.9722 },
+      { name: "Cレーザーガード", assetFile: "7644eec358a45c38630498305c653653.svg", rotationCenterX: -6.5682, rotationCenterY: 31.4803 },
+      { name: "Cポイズンガード", assetFile: "28b7409d7a5539bad3c750cad3ce8d1c.svg", rotationCenterX: -6.4067, rotationCenterY: 26.25 },
+      { name: "Cステルスガード", assetFile: "0435bb2ce285e77862fbe08f769ec837.svg", rotationCenterX: -10.2027, rotationCenterY: 25.0278 },
+      { name: "ガード欠片見た目", assetFile: "021e1960307aa2461fb36a23ddcb7c99.svg", rotationCenterX: 7.4587, rotationCenterY: 8.3453 },
+      { name: ":アキュレートスナイパー", assetFile: "e0b16249c80120f91f9e22f390aa80f3.svg", rotationCenterX: 52.1907, rotationCenterY: 7.1328 },
+      { name: "シールドキャノン見た目", assetFile: "36411fbe053666f732829ac19936f733.svg", rotationCenterX: 62.6111, rotationCenterY: 10.4832 },
+      { name: "シールドバッシュ見た目", assetFile: "2cc65cad3e7b7241bf87406f70886bf9.svg", rotationCenterX: 129.9755, rotationCenterY: 42.1489 },
+      { name: "シールドバッシュエフェクト見た目", assetFile: "97ad2210bcfb441d035f712e501fe99c.svg", rotationCenterX: 17.6081, rotationCenterY: 40.9 },
+      { name: "ファンネルポッド", assetFile: "7aa27d2b55d2335f9d418bf9ec7d5db4.svg", rotationCenterX: 26.2827, rotationCenterY: 9.63 },
+      { name: "ファンネルポッドガード", assetFile: "a71b4ff2ffd8cd1ae54a761aa6b2e1b3.svg", rotationCenterX: 27.3, rotationCenterY: 27.3 },
+      { name: ":シールドファンネル", assetFile: "c05260b01bdc49b59f7aa823370c0aaa.svg", rotationCenterX: 26.1913, rotationCenterY: 8.7212 },
+      { name: ":戦車主砲", assetFile: "c54c2446108c0bf0d4ce82c5d5704981.svg", rotationCenterX: 3.75, rotationCenterY: 3.75 },
+      { name: "戦車重機関銃見た目", assetFile: "c8cfd4f102744954409ad57f49ed21fe.svg", rotationCenterX: 2.5, rotationCenterY: 2.5 },
+      { name: "戦車発煙弾見た目", assetFile: "a3077fdffdc25a723e3dab2b65a3c294.svg", rotationCenterX: 18.5828, rotationCenterY: 4.8504 },
+      { name: "戦車火炎弾見た目", assetFile: "600855df1bea63b63ff435ed3740bc45.svg", rotationCenterX: 18.5828, rotationCenterY: 4.8504 },
+      { name: ":Gobo spike", assetFile: "246ab58b2471e3e2dc563f5001b87e91.svg", rotationCenterX: 20.25, rotationCenterY: 9.9375 },
+      { name: ":飛び散りボム", assetFile: "07c4ff61b73365b10785ba3544afb1d5.svg", rotationCenterX: 11.5417, rotationCenterY: 7.4457 },
+      { name: ":スパイクボール", assetFile: "031671e6a82fe9ea3369738520aa786e.svg", rotationCenterX: 18.4692, rotationCenterY: 17.537 },
+      { name: ":デストロイヤー", assetFile: "9dea47161a15426d74d33b58f1860cdd.svg", rotationCenterX: 21.5641, rotationCenterY: 19.3576 },
+      { name: "デストロイヤー光", assetFile: "2c3942c28a883eedd3cb90e0a19b976a.svg", rotationCenterX: -32.8226, rotationCenterY: 6.1948 },
+      { name: ":デストロイヤーレーザー", assetFile: "8dbd420bce48f39993ad5d3e9b01c8b6.svg", rotationCenterX: 34.125, rotationCenterY: 4.6667 },
+      { name: "バリア見た目", assetFile: "bdb7c914dec87631fd2f1b67fb9e9bb9.svg", rotationCenterX: 105.9434, rotationCenterY: 105.9596 },
+      { name: "ヒーリングゾーン本体見た目", assetFile: "e3d05441abf8bedaa45d70cdea05c25e.svg", rotationCenterX: 132.5, rotationCenterY: 132.5 },
+      { name: "ヒーリングゾーン見た目", assetFile: "b8bfa26a34a919f9a8181ac5af466334.svg", rotationCenterX: 105.75, rotationCenterY: 105.75 },
+      { name: "神秘のトーテム本体見た目", assetFile: "8edd508464b7db45137cfb8a8ed2d403.svg", rotationCenterX: 132.5, rotationCenterY: 132.5 },
+      { name: "神秘のトーテム見た目", assetFile: "6e82923d6cc206d6610eb36b88402a63.svg", rotationCenterX: 105.75, rotationCenterY: 105.75 },
+      { name: "死神の鎌見た目", assetFile: "8ddebd7610b8b9cf09ff2f0f7c518cb5.svg", rotationCenterX: 34.906, rotationCenterY: 8.9222 },
+      { name: "マキビシ見た目", assetFile: "645193f1187cb29778ba9df631a5e580.svg", rotationCenterX: 11.3159, rotationCenterY: 13.0556 },
+      { name: "羽衣の加護見た目", assetFile: "3e8e5987d976dc60e5f04972ff8a9936.svg", rotationCenterX: 104.792, rotationCenterY: 105.558 },
+      { name: ":近接カウンター", assetFile: "7166897cc3ef0aa794d3cbe1ff4147c8.svg", rotationCenterX: 54.9439, rotationCenterY: 14.3174 },
+      { name: ":Pumpkin soul", assetFile: "730ed6eb5aef7be8511b1ce5ecac5fdc.svg", rotationCenterX: 32.9795, rotationCenterY: 9.0639 },
+      { name: ":スノードーム", assetFile: "d94d0f9d29b419bcd91181fa58f073e9.svg", rotationCenterX: 133.5, rotationCenterY: 133.5 },
+      { name: ":ゴ棒", assetFile: "3dd21ac4005e2a69fede644ccff3e6b7.svg", rotationCenterX: 31.1194, rotationCenterY: 4.4897 },
+      { name: ":KIPI missile", assetFile: "23dfb2a5cf03472fa8d6218d82798edc.svg", rotationCenterX: 48.9863, rotationCenterY: 6.7288 },
+      { name: "迫撃砲弾見た目", assetFile: "9c1f185a6513060abb54e552a944611a.svg", rotationCenterX: 14.4167, rotationCenterY: 14.4167 },
+      { name: "ミサイル見た目", assetFile: "6953c15d2945b424f7ed00bbd8064604.svg", rotationCenterX: 30.2397, rotationCenterY: 7.3346 },
+      { name: "ジェム波動", assetFile: "f9b8e5e999d34b131ae52a58a9ebb78b.svg", rotationCenterX: 100.8141, rotationCenterY: 100.8141 },
+      { name: "ジェム波動2", assetFile: "22e748cf528db7e8a6f6ef75e9f4aef9.svg", rotationCenterX: 122.1367, rotationCenterY: 122.1367 },
+      { name: ":Money", assetFile: "62e03a470ca75641fbe49420de2150a7.svg", rotationCenterX: 15.2778, rotationCenterY: 15.2778 },
+      { name: ":Money star", assetFile: "bd448ef94dde8df0b74ac45064ec2127.svg", rotationCenterX: 15.2778, rotationCenterY: 15.2778 },
+      { name: ":Tektite", assetFile: "0cab263477867e880ba53f322cf15361.svg", rotationCenterX: 20.25, rotationCenterY: 16.3333 },
+      { name: ":Present", assetFile: "e7a65b7598e35cbc68ec8cf6d944a7ef.svg", rotationCenterX: 15.2778, rotationCenterY: 15.2778 },
+      { name: "サンタ見た目", assetFile: "c9403bff5646b76a9f0c6e01d89d4454.svg", rotationCenterX: 5.488, rotationCenterY: 11.6305 },
+      { name: "爆発見た目", assetFile: "2299480b70fdf2c07d398241fdb8fb4b.svg", rotationCenterX: 106, rotationCenterY: 106 },
+      { name: "粉雪爆発見た目", assetFile: "d25972835863a6e81474cf744e7d7530.svg", rotationCenterX: 106, rotationCenterY: 106 },
+      { name: "ダーク爆発見た目", assetFile: "76a1c6c9a56ea85595a334934128c85e.svg", rotationCenterX: 106, rotationCenterY: 106 },
+      { name: "弱バリア見た目", assetFile: "7ec9b7d3ae381a036e67c5628f2cff1e.svg", rotationCenterX: 101, rotationCenterY: 101 },
+      { name: "ネット見た目", assetFile: "4282230d64ca30bd8094a94eb16b56d0.svg", rotationCenterX: 105.7868, rotationCenterY: 105.7868 },
+      { name: ":エネルギーボール", assetFile: "b47aef01a89a955defff9a9146c9529c.svg", rotationCenterX: 14.1153, rotationCenterY: 14.1153 },
+      { name: "自キル", assetFile: "b171d14f6fd960719b14d5de072066fe.svg", rotationCenterX: 23.25, rotationCenterY: 23.25 },
+      { name: "チームキル", assetFile: "31a78f28bc0988d9edcd779e315f57a0.svg", rotationCenterX: 23.25, rotationCenterY: 23.25 },
+      { name: "他キル", assetFile: "2746bd4a8adabf88bc699a0fb38c5462.svg", rotationCenterX: 23.25, rotationCenterY: 23.25 },
+      { name: "スキル発動", assetFile: "737706571f6fce1883b30379a0b8bb43.svg", rotationCenterX: 36.3035, rotationCenterY: 36.3035 },
+      { name: "重心付正三角形", assetFile: "81e41f28cf8ed18bdb6f4013b55b3dae.svg", rotationCenterX: 17.8077, rotationCenterY: 20.4017 },
+      { name: "帰還用ヘリコプター胴体", assetFile: "7b79db107fb7df0ca66a752cd18d9e00.svg", rotationCenterX: 95.0549, rotationCenterY: 25.5264 },
+      { name: "帰還用ヘリコプター羽", assetFile: "b1de28a5ab575ba6a4f369837ccca0eb.svg", rotationCenterX: 62.018, rotationCenterY: 60.4693 },
+      { name: "Report bell", assetFile: "3d2467e5ed70eeea85f35ffdec3e064f.svg", rotationCenterX: 14.5, rotationCenterY: 17.1667 },
+      { name: "Kill effect", assetFile: "b22326260c7c3a8c84ea6585999e67fe.svg", rotationCenterX: 70.9255, rotationCenterY: 15.844 },
+      { name: "狙撃センサー", assetFile: "dedc6942dd3c5dcd4ccd005acc20bbec.svg", rotationCenterX: 55.75, rotationCenterY: 168.25 },
+      { name: "スキルゲージアイコン", assetFile: "c22aea39472c9431577d654bd494abe1.svg", rotationCenterX: 5.6042, rotationCenterY: 8.908 },
+      { name: "UI label / Mobile: OFF", assetFile: "e7116a5760ac430b2b160cef2fc8138e.svg", rotationCenterX: 93.5, rotationCenterY: 25 },
+      { name: "UI label / Mobile: ON", assetFile: "cd8c52c902264aefa76f7ff86c0b9f23.svg", rotationCenterX: 86, rotationCenterY: 25 },
+      { name: "UI label / Next", assetFile: "17daa620cdbda07cef7cbd4b1444f58c.svg", rotationCenterX: 49, rotationCenterY: 25 },
+      { name: "UI label / Team is full", assetFile: "109ae44ff271c7c857c69bfe5c1369d6.svg", rotationCenterX: 97.5, rotationCenterY: 25 },
+      { name: "UI label / Team request", assetFile: "d9fb44f0dc894c78e821bf06213f987f.svg", rotationCenterX: 108.5, rotationCenterY: 25 },
+      { name: "UI label / Sending...", assetFile: "7ce3b61f1538c339c5334a4ad2d049e4.svg", rotationCenterX: 83.5, rotationCenterY: 25 },
+      { name: "UI label / Status", assetFile: "563d27e1d91d81cb1334292ce52e4b27.svg", rotationCenterX: 62, rotationCenterY: 25 },
+      { name: "UI label / New team", assetFile: "6fd06cc6aaa99cef54f724fb7884c74b.svg", rotationCenterX: 81, rotationCenterY: 25 },
+      { name: "UI label / Team skill", assetFile: "1c670f27c4ba08c842339e54a3768f42.svg", rotationCenterX: 86.5, rotationCenterY: 25 },
+      { name: "UI label / OFF", assetFile: "c97654e427169e51b20caa9bdda391ca.svg", rotationCenterX: 42, rotationCenterY: 25 },
+      { name: "UI label / ON", assetFile: "b3f2d54919234ec8e8f8dc3764cf2118.svg", rotationCenterX: 34.5, rotationCenterY: 25 },
+      { name: "UI label / Free", assetFile: "2728eaa875ce9d2699c5dab0be92cc6e.svg", rotationCenterX: 47, rotationCenterY: 25 },
+      { name: "UI label / Private", assetFile: "5732b517937b53cd1c6213d9307eea39.svg", rotationCenterX: 65.5, rotationCenterY: 25 },
+      { name: "UI label / Back", assetFile: "3dadda8ce7a0425caf2065d8b166f0c3.svg", rotationCenterX: 47.5, rotationCenterY: 25 },
     ];
     this.loadCostumeImages();
     this.sounds = [
-      { name: "コイン", assetFile: "65f288cceaea2acbefc24b6fcf26328c.wav" },
-      { name: "テクタイト", assetFile: "dbd2ab018683b851fca684d1b1300b08.wav" },
-      { name: "やられる", assetFile: "27a4ce867c2ed8d17aa61411838bd238.wav" },
-      { name: "復活", assetFile: "3d385bd20b113e45bb61ebd2f0265353.wav" },
-      { name: "爆発", assetFile: "b85d7878afadd41fde480f403df2118c.wav" },
-      { name: "食らう", assetFile: "f9d7c0281414d973eb610d451b5f0057.wav" },
-      { name: "シールド", assetFile: "635ae409e71a531266fe63acc4b4629f.wav" },
-      { name: "投げる", assetFile: "0a6413759b7af80b13e07460e252f117.wav" },
-      { name: "ワープ", assetFile: "7edfcb8723fa4a5c7fa75b34b019756c.wav" },
-      { name: "サブ回復", assetFile: "0f52dd6c15b191df05e0a7fadc536ffa.wav" },
-      { name: "倒す", assetFile: "0b8ed98175d929eae66ddd33fc818870.wav" },
-      { name: "ピストル", assetFile: "47e26cd0260d4e76cadadcd7b70dc532.wav" },
-      { name: "アサルトライフル", assetFile: "1b2135909c92401b97c5060be6509c9c.wav" },
-      { name: "マシンガン", assetFile: "b9a2e66191518d9cb48f3b3a019af998.wav" },
-      { name: "スナイパーライフル", assetFile: "b3037c156c2f4491e7dae1a4c6857b93.wav" },
-      { name: "デストロイヤー", assetFile: "892a5aac2fb072b3c6f87e52510a13e8.wav" },
-      { name: "ロケットランチャー", assetFile: "69dbc0c1f34cf667431807ff75f19ef7.wav" },
-      { name: "シールドキャノン", assetFile: "7a30e4a0b31216979855b8d0f6d09f88.wav" },
-      { name: "シールドバッシュ", assetFile: "571a3064e2f3e437683ed7385f6a33de.wav" },
-      { name: "シールドファンネル", assetFile: "9718910517afc41bcdea97ccf13043e1.wav" },
-      { name: "ショットガン", assetFile: "7b00f81c9bae12073bb4404e1a42cab7.wav" },
-      { name: "ロックオン", assetFile: "ea4adca7250b36fa19439e4626d0ebb9.wav" },
-      { name: "火炎放射器", assetFile: "b37ef9fd04d2c53c4fbb9103ee5e4f32.wav" },
-      { name: "バフ", assetFile: "bd0b008d0333fa780e214df904586806.wav" },
-      { name: "投てき", assetFile: "c759249042b0bf999134f70169995c81.wav" },
-      { name: "銛スナイパー", assetFile: "db9684e82b0ae960eba101cb0961f742.wav" },
-      { name: "早打ち銃", assetFile: "5f5e8c82bd83a8b9fd9edc32030cbd81.wav" },
-      { name: "迫撃砲", assetFile: "1a0664981cae1abcf8aa27d85bd7c19e.wav" },
-      { name: "購入", assetFile: "b05e2939fcd2f2fb2a5eee8402013191.wav" },
-      { name: "回復", assetFile: "ded43f9689c20dc131459c3d712b8b32.wav" },
-      { name: "レーザー", assetFile: "070bfe69d5c432239f5e2e1d5f805819.wav" },
-      { name: "ミサイル", assetFile: "bf6911c79a4d6788bdde9cceee2c821b.wav" },
-      { name: "ショットスナイパー", assetFile: "86e0f72b04028ed0c046420a84625b87.wav" },
-      { name: "ページ移動", assetFile: "6308239aaeffd4d5fc9f4ab3e142cead.wav" },
-      { name: "コンバットライフル", assetFile: "7783f507c49e24a211160df64b06f98f.wav" },
-      { name: "セレクト", assetFile: "5ae48addb1e7c317b2561171d52991aa.wav" },
-      { name: "CS-M", assetFile: "19e47401480dbd3b8448c086266422da.wav" },
-      { name: "狙撃センサー", assetFile: "10eed3b68e75c3b8655bbd3968e4a14f.wav" },
-      { name: "重ヒット音", assetFile: "20a40630e19e70105292e1e6dc699898.wav" },
-      { name: "軽ヒット音", assetFile: "d4f6cc1fdcbb15f1fd1c16c0499ffbeb.wav" },
-      { name: "コンパクトサブマシンガン", assetFile: "eb3e140654f0f7b49c44d4104c646887.wav" },
-      { name: "ヘキサスコープカスタム", assetFile: "86d3e5cd160a00dd51bc004c7cad7ab2.wav" },
-      { name: "FA-MAS", assetFile: "957b5a95c0be38df03f5cfa4d6aadef6.wav" },
-      { name: "ヘビーアサルトライフル", assetFile: "d8b67c8f4ed0d00b2fc45657a2b5bd4c.wav" },
-      { name: "セミオートライフル", assetFile: "58432fee3a5264dea1afbbfb87302205.wav" },
-      { name: "ハンドガン", assetFile: "20d04937eb66721702a0ae953626805e.wav" },
-      { name: "バレットミニガン", assetFile: "78565c1d8da80d94096909f61b7ea32a.wav" },
-      { name: "ヘリコプター", assetFile: "19389bc0a610c3bca91a7128d96c4c63.wav" },
-      { name: "エンジンライフル", assetFile: "3794ae6a1e1d262dcddd253b7b68461e.wav" },
-      { name: "ウージー", assetFile: "0f8b0a127b394293d4fbb5c16b9e26ac.wav" },
-      { name: "ゼンマイ式ライフル", assetFile: "30176f9fa0b6901814d390ccca0ac438.wav" },
-      { name: "タクティカルショットガン", assetFile: "5683133b5883eb14cf768d0825efc21c.wav" },
-      { name: "幻夢のハープ", assetFile: "13783ed69c5f2dfb13081e48edc3800c.wav" },
-      { name: "空の魔導書", assetFile: "2a6e25a998dae4630cd606ed233b2a8c.wav" },
-      { name: "マジックスティック", assetFile: "048920a5f1e35f158c988e31d49c2fd7.wav" },
-      { name: "火縄銃", assetFile: "02c6f12d025c8d8bbee094884e1bf185.wav" },
-      { name: "スキル満タン", assetFile: "e3f0b80290225024e439f82d7fe85d8d.wav" },
-      { name: "スキル使用", assetFile: "0466ff8af5dd1776f1476dda8225dfb9.wav" },
-      { name: "ヒールウェーブ", assetFile: "917790c687cf4d9c580bf87d95cb7c24.wav" },
-      { name: "回復ヒット音", assetFile: "568fa8eb57430cb7dc92bc739232cc6a.wav" },
-      { name: "破壊レーザー", assetFile: "0879bfff8b3506895e7f2b04c5118947.wav" },
-      { name: "液晶パネル", assetFile: "85820458c1b5f3faf025920dea3b594d.wav" },
-      { name: "大地の杖", assetFile: "24e321f33b545fd96893ea815b00d422.wav" },
-      { name: "魔法の水", assetFile: "018161ccf558ec81ae91ba0f4951a08b.wav" },
-      { name: "自然の奇跡", assetFile: "9d8f2b61ef8fd19e542a4e96f25fea2a.wav" },
-      { name: "水晶玉", assetFile: "0fcbe184b587bc7d79d16338e50fc42e.wav" },
-      { name: "バリア", assetFile: "1683f7cbb51c2c88634be9a2894c77a1.wav" },
-      { name: "戦車主砲", assetFile: "3673c3ade21222a7c21200520b749723.wav" },
-      { name: "戦車重機関銃", assetFile: "d96cd6f6017aaae3b24f002cc5423959.wav" },
-      { name: "戦車発火弾", assetFile: "48d5ef98bef922019c2b1eed70d960a9.wav" },
-      { name: "走行", assetFile: "206dc0e2c022d31ba8a1e01f26de32cf.wav" },
-      { name: "テラァシューター", assetFile: "878ea7b04f1184c99745cf532cc003b2.wav" },
-      { name: "擲弾発射機", assetFile: "98c10c75d5bd89c0c4a290a74ff7c725.wav" },
-      { name: "斬撃", assetFile: "94f459ac8ffe8df18d98e654607f29d9.wav" },
-      { name: "設置", assetFile: "afd0bd7e93aada351617f7a72ec93de2.wav" },
-      { name: "シャドウスナイパー", assetFile: "dec4b1fe551de631326ea7262c54dfc8.wav" },
-      { name: "Pop", assetFile: "78a4ee4e8b06f7125c97db72e82f5e42.wav" },
-      { name: "迫撃砲ロックオン", assetFile: "d4d1282f008d30e72e5c441b5b6861d1.wav" },
-      { name: "インベントリ切り替え", assetFile: "77317fc38b8f78f1799eca90ab2177ec.wav" },
-      { name: "US-144", assetFile: "a287e1b3df6554cb6d023922122ec9b3.wav" },
-      { name: "TM-016", assetFile: "19ba8e097698626d80927345497c1c39.wav" },
-      { name: "JJ-100", assetFile: "136232df8f387ae13c834ba7a90d557d.wav" },
-      { name: "BS-000", assetFile: "aad82248c2d04bf908238122380e3bf1.wav" },
-      { name: "BSガード", assetFile: "9fbc0a7d838bac7111907dcef2dca43e.wav" },
-      { name: "スイカSMG", assetFile: "40289e4beb2ff8a3085d8c3f3ccbe44c.wav" },
-      { name: "炎の魔導書", assetFile: "83c76d69829bf500ab1ab3f3eb7df740.wav" },
-      { name: "ラピッドレーザー", assetFile: "abaa23adb653f72c577ef31aebbaf7c1.wav" },
-      { name: "ラピッドレーザー発射", assetFile: "17e27156be44cf6693d5d4dc416dfc5f.wav" },
-      { name: "エネルギー", assetFile: "27159330580522b1c00afec254c0aa05.wav" },
-      { name: "スノーボールキャノン", assetFile: "265b125d0ac7625a96e8180f3931fc94.wav" },
-      { name: "イオンバズーカ", assetFile: "f4f05f10e42ef24c5a6114c86be004a6.wav" },
-      { name: "インゴット", assetFile: "a0e90b6d04862136acdb307967819711.wav" },
-      { name: "ダークオーブ", assetFile: "e5e69e7711369d553017b261d10e8a21.wav" },
-      { name: "ブースト", assetFile: "1f677c90defb2dac32537b31704c9f29.wav" },
-      { name: "ガード（小）", assetFile: "bd991e670d9314521cd068806aacef9b.wav" },
-      { name: "ガード（大）", assetFile: "f1c45bdf72daec311d469d3dbe75f5a1.wav" },
-      { name: "ガード破壊", assetFile: "ff23decf7b0de671001454ed5c4c27e0.wav" },
-      { name: "反撃レーザー", assetFile: "a88413f5ae969b0a85fc11bbb50db6a7.wav" },
-      { name: "クイックガード", assetFile: "41d34f6d307def7f6a10efa21e9829ef.wav" },
-      { name: "ラージガード", assetFile: "ad03b7f74eb3453a3f1189ee236b5433.wav" },
-      { name: "サークルガード", assetFile: "3d40e040d360c1f187d33ef85d6efad7.wav" },
-      { name: "レーザーガード", assetFile: "67a71970e9532b776dae48c5d2f694cf.wav" },
-      { name: "ポイズンガード", assetFile: "f843ebd243221f86b4a6468fd5b03375.wav" },
-      { name: "ウォールガード", assetFile: "0cbe28306dedf3b3e024a4ff3ede8e17.wav" },
-      { name: "噴霧", assetFile: "3275f2dca423a8911b96f8b9bf94eb26.wav" },
-      { name: "ボールバズーカ", assetFile: "86f425213c91421633c1830621429de1.wav" },
-      { name: "レーザーキャノン", assetFile: "700e7cb01ca819fab5baf6a3ad50d867.wav" },
-      { name: "AK-47", assetFile: "6e054c64e6d9123c10e90e800d4e6d9b.wav" },
-      { name: "BP-080", assetFile: "620c397a21370bf1ffc65721a29f84ad.wav" },
-      { name: "BPレーザー", assetFile: "80efc54a3083ad318f870e1b4e7c007a.wav" },
-      { name: "アキュレートスナイパー", assetFile: "018d5abde9a09653b2f25667588d0c0c.wav" },
-      { name: "チャージ完了", assetFile: "ca5eef450749e5d17ca44e9bbf99d660.wav" },
-      { name: "チャージ中", assetFile: "86a19231efe401389c95e96209a27017.wav" },
-      { name: "起動", assetFile: "0c5509fe65e236eece3c4866b70f9dcc.wav" },
-      { name: "招待", assetFile: "edf0e0878677104c978aac619e9589e9.wav" },
-      { name: "クイックチャット", assetFile: "f3ea94f779760e8ae3413d42751bd52b.wav" },
-      { name: "ジェム破壊", assetFile: "9029c7a2f795011172e3af421b4e4aa9.wav" },
+      { name: "コイン", assetFile: "10cb089e1f363053b470eff97baf5769.wav" },
+      { name: "テクタイト", assetFile: "e30469068edc6015a288d1af1e17de0c.wav" },
+      { name: "やられる", assetFile: "e1c0b19f4acf9b5e8912d7c550325f4b.wav" },
+      { name: "復活", assetFile: "792bb8cf2d395359f886315fdb3c56ac.wav" },
+      { name: "爆発", assetFile: "3bde64e8764768dbcb6906d1eb7ecc2a.wav" },
+      { name: "食らう", assetFile: "c88062c14a33b3862fd63e922f22f8ab.wav" },
+      { name: "シールド", assetFile: "14bbad0f0930073ea4d56b7fc29314d9.wav" },
+      { name: "投げる", assetFile: "ca84b4622e7de82a8703f8b7e2711cb4.wav" },
+      { name: "ワープ", assetFile: "2d5191d05c09d1e96a43283d3c3b4915.wav" },
+      { name: "サブ回復", assetFile: "f63c3a95639927b2e03040bf378334fb.wav" },
+      { name: "倒す", assetFile: "d8f5787416a113b53319289f302ff456.wav" },
+      { name: "ピストル", assetFile: "d20bfc90534d677d3a98f4c9f98b7387.wav" },
+      { name: "アサルトライフル", assetFile: "b07475bc638ba289d2e15c700469a0be.wav" },
+      { name: "マシンガン", assetFile: "96c50ac2c4e7d5a7b4f831f2bee879ed.wav" },
+      { name: "スナイパーライフル", assetFile: "de1bb042d4e55ba4fdf6e77090a3bc96.wav" },
+      { name: "デストロイヤー", assetFile: "ae25af34b384da9e821fc49b216d76eb.wav" },
+      { name: "ロケットランチャー", assetFile: "a37b0f4e7a2ff258e1e1ebb7e41eee58.wav" },
+      { name: "シールドキャノン", assetFile: "03fee3216897e66be95fbe64d3db4407.wav" },
+      { name: "シールドバッシュ", assetFile: "f68217498247aea7c4ae34c25c1398df.wav" },
+      { name: "シールドファンネル", assetFile: "c9b0b20451677fc081b99a74ecee353b.wav" },
+      { name: "ショットガン", assetFile: "b1b55f81953dc57f0a2f3ee2f5c24611.wav" },
+      { name: "ロックオン", assetFile: "1ab6c9f69ce3038d180fe751c83d972e.wav" },
+      { name: "火炎放射器", assetFile: "8f931da5ecd1f7449949659b0b39c964.wav" },
+      { name: "バフ", assetFile: "8e3b323f0713225b7c104b3d2daa952c.wav" },
+      { name: "投てき", assetFile: "596f46b5c6ddfac51d636fcc5af71318.wav" },
+      { name: "銛スナイパー", assetFile: "0a9c7dbcee97b15187df03e92e07029a.wav" },
+      { name: "早打ち銃", assetFile: "07a8406a72d2f9b5a1708078da04f566.wav" },
+      { name: "迫撃砲", assetFile: "cb2303c485b0e35bee97117839f54038.wav" },
+      { name: "購入", assetFile: "b52f15ded3035b4b4d9b53618809ccc9.wav" },
+      { name: "回復", assetFile: "6d4c56c575b5ea49a97b20ddde0bdc2e.wav" },
+      { name: "レーザー", assetFile: "f4fa15c52db36e8e44d4794bcaf134e4.wav" },
+      { name: "ミサイル", assetFile: "d781211549b5e4f1c52329f0137d5094.wav" },
+      { name: "ショットスナイパー", assetFile: "96200140f33d0874e80ee5ddaf6f3926.wav" },
+      { name: "ページ移動", assetFile: "40c2a4b5d07ecc629244b8afe87005ba.wav" },
+      { name: "コンバットライフル", assetFile: "ca5739eacce71d7fc745457316e1646a.wav" },
+      { name: "セレクト", assetFile: "6f86ee4eddbd170e23d3fe4280bd6cd8.wav" },
+      { name: "CS-M", assetFile: "5e34b09a550eaaca31d65cf0758be29d.wav" },
+      { name: "狙撃センサー", assetFile: "7a9c59e18b8f271586870d428c566e8a.wav" },
+      { name: "重ヒット音", assetFile: "815820848bdc4d6f27538eddc7e967f0.wav" },
+      { name: "軽ヒット音", assetFile: "1015724b2b32fd24c55455630777c95e.wav" },
+      { name: "コンパクトサブマシンガン", assetFile: "2d3f5d78ab1d8f90813078beecdda62b.wav" },
+      { name: "ヘキサスコープカスタム", assetFile: "b288e822f6984842f33f66db55a40cab.wav" },
+      { name: "FA-MAS", assetFile: "59ba9f3f669e4e6b374d13df546df1e4.wav" },
+      { name: "ヘビーアサルトライフル", assetFile: "b605abe0d2b5163bc82956b8c54a4f77.wav" },
+      { name: "セミオートライフル", assetFile: "4a8cadc04b5932803307bd119d2f5711.wav" },
+      { name: "ハンドガン", assetFile: "e702d6d4fdee19a369b559e80f1b0d5b.wav" },
+      { name: "バレットミニガン", assetFile: "2ec8f1485b668fb48438addee0ea351f.wav" },
+      { name: "ヘリコプター", assetFile: "7ab638fa69c195bb946651c3c005f6e9.wav" },
+      { name: "エンジンライフル", assetFile: "afec3f71fe88e5925dc3d36c6683ea07.wav" },
+      { name: "ウージー", assetFile: "199c0a34069a00fef036789b2f5973bf.wav" },
+      { name: "ゼンマイ式ライフル", assetFile: "533a67d01b41403b190cb7f70373758f.wav" },
+      { name: "タクティカルショットガン", assetFile: "fb3c89c1caba16be6b3d2972eaf8344a.wav" },
+      { name: "幻夢のハープ", assetFile: "1dc46d8bd7da7ac5d440a542e1412ff2.wav" },
+      { name: "空の魔導書", assetFile: "e5e5f027bacf1c04b01f33f5dc584d86.wav" },
+      { name: "マジックスティック", assetFile: "ab2026a8b2de35b7ea2bdfe48da0cdb9.wav" },
+      { name: "火縄銃", assetFile: "7aa88611b41561e550d660d3080dd934.wav" },
+      { name: "スキル満タン", assetFile: "08f870c107b7d9e6d4d128760790c5cd.wav" },
+      { name: "スキル使用", assetFile: "494943ec1176aad9443b1a3a79e27723.wav" },
+      { name: "ヒールウェーブ", assetFile: "58b1ad0d42647eec5e08c3b647096e4c.wav" },
+      { name: "回復ヒット音", assetFile: "de994ee677141f898077875c6c8ae30a.wav" },
+      { name: "破壊レーザー", assetFile: "ed127d737261ef72ec6b25701bd5e19d.wav" },
+      { name: "液晶パネル", assetFile: "a1f3db72556b49c38988e811cae4f5e9.wav" },
+      { name: "大地の杖", assetFile: "70c73edc656de9115be71e9bb8510408.wav" },
+      { name: "魔法の水", assetFile: "d8493e424c87b4d5dcf070b3c3c9c609.wav" },
+      { name: "自然の奇跡", assetFile: "e349aa10e74b15d61fddf59804868243.wav" },
+      { name: "水晶玉", assetFile: "aa524c0f65f1f757636481bb47e791c0.wav" },
+      { name: "バリア", assetFile: "34d2dfe6618a8468eeef9c653ea60f34.wav" },
+      { name: "戦車主砲", assetFile: "92506dc3d05dc6e9f9d0d06c2752e4b0.wav" },
+      { name: "戦車重機関銃", assetFile: "c7c639c58d2d803fe69c2b30ec07e104.wav" },
+      { name: "戦車発火弾", assetFile: "5ed68205d938c428c6db5190247ec917.wav" },
+      { name: "走行", assetFile: "6642bb14c1f6bf8cd63e34ebb787f1b3.wav" },
+      { name: "テラァシューター", assetFile: "ae4e683c898c5dd151b3b05e14053979.wav" },
+      { name: "擲弾発射機", assetFile: "9ef318c2053caa7e0bf3dcf8d919e796.wav" },
+      { name: "斬撃", assetFile: "e2b18c93070e2e5230eb36390849d007.wav" },
+      { name: "設置", assetFile: "65a6bb6cce10c1790fa471326067d52b.wav" },
+      { name: "シャドウスナイパー", assetFile: "0258dcf9f06d393ca2566ae761b3c8ac.wav" },
+      { name: "Pop", assetFile: "9a9b49f5c671a401d7cb9fefbc0cd6a7.wav" },
+      { name: "迫撃砲ロックオン", assetFile: "fd721661547da62efacb4d628fbf6df9.wav" },
+      { name: "インベントリ切り替え", assetFile: "936e5d795126580e4539c4d40dabb4cc.wav" },
+      { name: "US-144", assetFile: "598287a54f04c81d7da5807c76dc4855.wav" },
+      { name: "TM-016", assetFile: "80f47e569beac3fa085bbbb922804435.wav" },
+      { name: "JJ-100", assetFile: "fda817bbc5f9aab7a465e38832280021.wav" },
+      { name: "BS-000", assetFile: "5f42ef1ecb810128e6fcadf472530293.wav" },
+      { name: "BSガード", assetFile: "6a1b43d7664600675d541afca5b5203b.wav" },
+      { name: "スイカSMG", assetFile: "4863da9c28817d0e4835528d1b9d89dc.wav" },
+      { name: "炎の魔導書", assetFile: "69c9b492c3d9d19c4a4ef745714cf9e0.wav" },
+      { name: "ラピッドレーザー", assetFile: "1e72f50cdca433857983234366ac0c71.wav" },
+      { name: "ラピッドレーザー発射", assetFile: "2c8c19aefeff768783f171c0e32b3580.wav" },
+      { name: "エネルギー", assetFile: "f631809756733c8fce36f1dabb9374b0.wav" },
+      { name: "スノーボールキャノン", assetFile: "9c717e50cffe590a96de40baec025360.wav" },
+      { name: "イオンバズーカ", assetFile: "96ccfd294cf81ed85dcf192132b768a1.wav" },
+      { name: "インゴット", assetFile: "c0a7ee8e1f4ccab71438149b0ad251be.wav" },
+      { name: "ダークオーブ", assetFile: "57c635ffdb8f85a5d94efedabcd6db67.wav" },
+      { name: "ブースト", assetFile: "03fdd47e033ee79e7873032d7ed1442a.wav" },
+      { name: "ガード（小）", assetFile: "10023ef72a9d881d90d13d6f7602dd4f.wav" },
+      { name: "ガード（大）", assetFile: "780a0033f916297055a962c23513d88e.wav" },
+      { name: "ガード破壊", assetFile: "39e1ddd66bfc3120f0382734bd92419a.wav" },
+      { name: "反撃レーザー", assetFile: "b5093d67c6157a7e48e445f676dd1c47.wav" },
+      { name: "クイックガード", assetFile: "fcf3e8cbbf139d22de10751fbdd4fb4a.wav" },
+      { name: "ラージガード", assetFile: "59ab52abd0bf4a9711186819b5db9e46.wav" },
+      { name: "サークルガード", assetFile: "814a76b048cfbb71d9c1f410bf85fadc.wav" },
+      { name: "レーザーガード", assetFile: "48cc56f22ee455dc6306703fea7d43b9.wav" },
+      { name: "ポイズンガード", assetFile: "682bd089071677283774f4f77fb23007.wav" },
+      { name: "ウォールガード", assetFile: "b231b67af65b3cd626c650921b06e62b.wav" },
+      { name: "噴霧", assetFile: "f3eb984e130262241c507bd984fbb657.wav" },
+      { name: "ボールバズーカ", assetFile: "20b1eb6af7d2ca47077e6e363b5079a5.wav" },
+      { name: "レーザーキャノン", assetFile: "dc350d7e3f7d374a2d5fb6fc2de19fcc.wav" },
+      { name: "AK-47", assetFile: "ee34d332b04af0fc54b691f63b2c8b98.wav" },
+      { name: "BP-080", assetFile: "ddb0492b6038b6acde9accdd77b27d66.wav" },
+      { name: "BPレーザー", assetFile: "62bed2acf32f6e0baa8bedce467186d7.wav" },
+      { name: "アキュレートスナイパー", assetFile: "03f92bb6bb630f5350d2522e9e8f0485.wav" },
+      { name: "チャージ完了", assetFile: "dd62bda018f33c803acb3f0b7ed00968.wav" },
+      { name: "チャージ中", assetFile: "1778f0e3d998b89e9975ab83e3615180.wav" },
+      { name: "起動", assetFile: "0f3bbffca6fd6dc38f4f7c99431eb030.wav" },
+      { name: "招待", assetFile: "f0a0b778ba0ef03014e0ce52261a07dc.wav" },
+      { name: "クイックチャット", assetFile: "77ef4f722b545284cce45758dfbde980.wav" },
+      { name: "ジェム破壊", assetFile: "24ff0986b29009bbafbd51188cde8f5a.wav" },
+      { name: "ジェム攻撃", assetFile: "973391be977e36a49510ff084d6be8d4.wav" },
     ];
     this.x = 0;
     this.y = 25;
@@ -1336,6 +1492,10 @@ export class Pen_All extends Sprite {
 
   varByName(name: string): any {
     switch (name) {
+      case "mod wall r1 hi": return this.mod_wall_r1_hi;
+      case "UF base lead": return this.UF_base_lead;
+      case "mod wall r2 lo": return this.mod_wall_r2_lo;
+      case "Render cache / grid offset": return this.Render_cache___grid_offset;
       case "a": return this.a;
       case "c": return this.c;
       case "b": return this.b;
@@ -1366,10 +1526,8 @@ export class Pen_All extends Sprite {
       case "#Touch": return this.Touch;
       case "Hit?": return this.Hit;
       case "a": return this.a_2;
-      case "c": return this.c_2;
       case "d": return this.d_2;
       case "b": return this.b_2;
-      case "e": return this.e_2;
       case "Temp2": return this.Temp2;
       case "F key": return this.F_key;
       case "Temp3": return this.Temp3;
@@ -1393,6 +1551,77 @@ export class Pen_All extends Sprite {
       case "OtherCP": return this.OtherCP;
       case "Mud?": return this.Mud;
       case "timer temp": return this.timer_temp;
+      case "Text cache / character": return this.Text_cache___character;
+      case "Text cache / scale": return this.Text_cache___scale;
+      case "Text cache / glyph width": return this.Text_cache___glyph_width;
+      case "Render cache / inventory width": return this.Render_cache___inventory_width;
+      case "Render cache / inventory reverse": return this.Render_cache___inventory_reverse;
+      case "Render cache / grid coordinate": return this.Render_cache___grid_coordinate;
+      case "Costume cache / :Money star": return this.Costume_cache____Money_star;
+      case "Costume cache / Bush": return this.Costume_cache___Bush;
+      case "Costume cache / Center lock on": return this.Costume_cache___Center_lock_on;
+      case "Costume cache / Center lock on0": return this.Costume_cache___Center_lock_on0;
+      case "Costume cache / Center lock on1": return this.Costume_cache___Center_lock_on1;
+      case "Costume cache / Center lock on2": return this.Costume_cache___Center_lock_on2;
+      case "Costume cache / Center lock on3": return this.Costume_cache___Center_lock_on3;
+      case "Costume cache / Door": return this.Costume_cache___Door;
+      case "Costume cache / Grid wall": return this.Costume_cache___Grid_wall;
+      case "Costume cache / Guy": return this.Costume_cache___Guy;
+      case "Costume cache / Mud": return this.Costume_cache___Mud;
+      case "Costume cache / Pen": return this.Costume_cache___Pen;
+      case "Costume cache / Side lock on": return this.Costume_cache___Side_lock_on;
+      case "Costume cache / Small": return this.Costume_cache___Small;
+      case "Costume cache / Spike wall": return this.Costume_cache___Spike_wall;
+      case "Costume cache / Wall": return this.Costume_cache___Wall;
+      case "Costume cache / previous costume": return this.Costume_cache___previous_costume;
+      case "UF skew idx": return this.UF_skew_idx;
+      case "UF prev seq": return this.UF_prev_seq;
+      case "UF raw delta": return this.UF_raw_delta;
+      case "UF min off": return this.UF_min_off;
+      case "UF jitter": return this.UF_jitter;
+      case "UF d seq": return this.UF_d_seq;
+      case "UF vel": return this.UF_vel;
+      case "UF lead": return this.UF_lead;
+      case "UF proj": return this.UF_proj;
+      case "UF old vel": return this.UF_old_vel;
+      case "UF obs vel": return this.UF_obs_vel;
+      case "UF best slot": return this.UF_best_slot;
+      case "UF slot count": return this.UF_slot_count;
+      case "UF best count": return this.UF_best_count;
+      case "UF start slot": return this.UF_start_slot;
+      case "UF list idx": return this.UF_list_idx;
+      case "UF expired id": return this.UF_expired_id;
+      case "UF cand slot": return this.UF_cand_slot;
+      case "UF scan off": return this.UF_scan_off;
+      case "UF total recs": return this.UF_total_recs;
+      case "UF slot s": return this.UF_slot_s;
+      case "UF vx": return this.UF_vx;
+      case "UF vy": return this.UF_vy;
+      case "UF old min": return this.UF_old_min;
+      case "mod wall c min": return this.mod_wall_c_min;
+      case "mod wall c max": return this.mod_wall_c_max;
+      case "mod wall gate types": return this.mod_wall_gate_types;
+      case "mod wall mode": return this.mod_wall_mode;
+      case "mod wall new mode": return this.mod_wall_new_mode;
+      case "mod wall cached len": return this.mod_wall_cached_len;
+      case "mod wall battle start": return this.mod_wall_battle_start;
+      case "mod wall battle end": return this.mod_wall_battle_end;
+      case "mod wall lobby end": return this.mod_wall_lobby_end;
+      case "mod wall timer battle": return this.mod_wall_timer_battle;
+      case "mod wall timer lobby": return this.mod_wall_timer_lobby;
+      case "mod wall col min": return this.mod_wall_col_min;
+      case "mod wall col max": return this.mod_wall_col_max;
+      case "mod wall col cached len": return this.mod_wall_col_cached_len;
+      case "mod wall col": return this.mod_wall_col;
+      case "mod wall col end": return this.mod_wall_col_end;
+      case "mod wall idx": return this.mod_wall_idx;
+      case "mod wall idx end": return this.mod_wall_idx_end;
+      case "mod wall r1 lo": return this.mod_wall_r1_lo;
+      case "mod wall r2 hi": return this.mod_wall_r2_hi;
+      case "mod wall pass": return this.mod_wall_pass;
+      case "mod wall r y lo": return this.mod_wall_r_y_lo;
+      case "mod wall r y hi": return this.mod_wall_r_y_hi;
+      case "mod wall r y tmp": return this.mod_wall_r_y_tmp;
       default: return 0;
     }
   }
@@ -1429,6 +1658,7 @@ export class Pen_All extends Sprite {
 
   // hat: event_whenflagclicked (flag)
   *script2(): ScriptGen {
+      yield* this.Build_costume_cache();
       this.rt.penLayer.clear();
       yield* this.Set_val();
       if (B(equals(this.Temp2, "0"))) {
@@ -1662,19 +1892,19 @@ export class Pen_All extends Sprite {
           for (let _rep5 = 0; _rep5 < _cnt5; _rep5++) {
             if (B((!B(this.Quick_chat.contains(this.Chat))))) {
               if (B((B(this.rt.keyIsPressed(S("z"))) || B(equals(G.Mobile_2.item(17), "1"))))) {
-                this.rt.soundPlay("f3ea94f779760e8ae3413d42751bd52b.wav");
+                this.rt.soundPlay("77ef4f722b545284cce45758dfbde980.wav");
                 this.Quick_chat.replace(1, this.Chat);
               }
               if (B((B(this.rt.keyIsPressed(S("x"))) || B(equals(G.Mobile_2.item(18), "1"))))) {
-                this.rt.soundPlay("f3ea94f779760e8ae3413d42751bd52b.wav");
+                this.rt.soundPlay("77ef4f722b545284cce45758dfbde980.wav");
                 this.Quick_chat.replace(2, this.Chat);
               }
               if (B((B(this.rt.keyIsPressed(S("c"))) || B(equals(G.Mobile_2.item(19), "1"))))) {
-                this.rt.soundPlay("f3ea94f779760e8ae3413d42751bd52b.wav");
+                this.rt.soundPlay("77ef4f722b545284cce45758dfbde980.wav");
                 this.Quick_chat.replace(3, this.Chat);
               }
               if (B((B(this.rt.keyIsPressed(S("v"))) || B(equals(G.Mobile_2.item(20), "1"))))) {
-                this.rt.soundPlay("f3ea94f779760e8ae3413d42751bd52b.wav");
+                this.rt.soundPlay("77ef4f722b545284cce45758dfbde980.wav");
                 this.Quick_chat.replace(4, this.Chat);
               }
             }
@@ -1715,77 +1945,6 @@ export class Pen_All extends Sprite {
       }
   }
 
-  // hat: control_if
-  *script16(): ScriptGen {
-  }
-
-  // procedure: "Draw text %s %s %s %s"
-  *Draw_text(text: any, size: any, position: any, X: any): ScriptGen {
-      this.rotationStyle = "don't rotate";
-      if (B((B(equals(position, "R")) || B(equals(position, "C"))))) {
-        this.setX(-220);
-        this.Font_size___Draw.replace(88, "0");
-        const _cnt6 = Math.max(0, Math.floor(N(S(text).length)));
-        for (let _rep6 = 0; _rep6 < _cnt6; _rep6++) {
-          this.Font_size___Draw.replace(88, (N(this.Font_size___Draw.item(88)) + N(1)));
-          if (B(equals(letterOf(text, this.Font_size___Draw.item(88)), "`"))) {
-            yield* this.Pen_mode();
-            this.setX(X);
-            this.changeYBy((N(size) * N(-0.28)));
-          } else {
-            if (B(equals(letterOf(text, this.Font_size___Draw.item(88)), " "))) {
-              yield* this.Pen_mode();
-              this.changeXBy((N(size) * N(0.08)));
-            } else {
-              this.switchCostume((S("Font ") + S(letterOf(text, this.Font_size___Draw.item(88)))));
-              this.Font_size___Draw.replace(89, this.costumeNumberName("number"));
-              yield* this.Pen_mode();
-              this.changeXBy((N((N(size) / N(100))) * N(this.Font_size___Draw.item(this.Font_size___Draw.item(89)))));
-              yield* this.Pen_mode();
-              this.changeXBy((N((N((N(size) / N(100))) * N(this.Font_size___Draw.item(this.Font_size___Draw.item(89))))) + N((N(size) * N(0.02)))));
-            }
-          }
-          if (!this.rt.warpActive) yield;
-        }
-      }
-      yield* this.Pen_mode();
-      if (B(equals(position, "R"))) {
-        this.setX((N(X) - N((N(this.x) + N(220)))));
-      }
-      if (B(equals(position, "C"))) {
-        this.setX((N(X) - N((N((N(this.x) + N(220))) / N(2)))));
-      }
-      this.Font_size___Draw.replace(88, "0");
-      const _cnt7 = Math.max(0, Math.floor(N(S(text).length)));
-      for (let _rep7 = 0; _rep7 < _cnt7; _rep7++) {
-        this.Font_size___Draw.replace(88, (N(this.Font_size___Draw.item(88)) + N(1)));
-        if (B(equals(letterOf(text, this.Font_size___Draw.item(88)), "`"))) {
-          yield* this.Pen_mode();
-          this.setX(X);
-          this.changeYBy((N(size) * N(-0.28)));
-        } else {
-          if (B(equals(letterOf(text, this.Font_size___Draw.item(88)), " "))) {
-            yield* this.Pen_mode();
-            this.changeXBy((N(size) * N(0.08)));
-          } else {
-            this.switchCostume((S("Font ") + S(letterOf(text, this.Font_size___Draw.item(88)))));
-            this.Font_size___Draw.replace(89, this.costumeNumberName("number"));
-            yield* this.Pen_mode();
-            this.changeXBy((N((N(size) / N(100))) * N(this.Font_size___Draw.item(this.Font_size___Draw.item(89)))));
-            this.switchCostume(this.Font_size___Draw.item(89));
-            this.size = N(size);
-            this.stamp();
-            yield* this.Pen_mode();
-            this.changeXBy((N((N((N(size) / N(100))) * N(this.Font_size___Draw.item(this.Font_size___Draw.item(89))))) + N((N(size) * N(0.02)))));
-          }
-        }
-        if (!this.rt.warpActive) yield;
-      }
-      this.rotationStyle = "all around";
-      this.setX(X);
-      yield* this.Pen_mode();
-  }
-
   // procedure: "All %b" (warp)
   *All(UI_closed: any): ScriptGen {
     this.rt.pushWarp();
@@ -1805,21 +1964,27 @@ export class Pen_All extends Sprite {
           G.Bullet_wall.deleteAll();
           this.Player_wall.deleteAll();
           this.Gimmick_wall.deleteAll();
+          this.Gem_wall.deleteAll();
           this.a = "0";
-          const _cnt8 = Math.max(0, Math.floor(N((N(G.Wall___object.length) / N(7)))));
-          for (let _rep8 = 0; _rep8 < _cnt8; _rep8++) {
+          const _cnt6 = Math.max(0, Math.floor(N((N(G.Wall___object.length) / N(7)))));
+          for (let _rep6 = 0; _rep6 < _cnt6; _rep6++) {
             this.b = G.Wall___object.item((N(this.a) + N(2)));
             if (B(equals(S(this.b).length, "1"))) {
               this.b = (S("0") + S(this.b));
             }
+            this.c = G.Wall___object.item((N(this.a) + N(1)));
             if (B(S("01 02 06 20 21 22 24 25 28").toLowerCase().includes(S(this.b).toLowerCase()))) {
-              G.Bullet_wall.add(G.Wall___object.item((N(this.a) + N(1))));
+              G.Bullet_wall.add(this.c);
             }
             if (B(S("01 04 05 06 08 09 10 11 12 13 16 17 18 20 21 22 24 26 28").toLowerCase().includes(S(this.b).toLowerCase()))) {
-              this.Player_wall.add(G.Wall___object.item((N(this.a) + N(1))));
+              this.Player_wall.add(this.c);
             }
             if (B(S("20 21 22 24 28").toLowerCase().includes(S(this.b).toLowerCase()))) {
-              this.Gimmick_wall.add(G.Wall___object.item((N(this.a) + N(1))));
+              this.Gimmick_wall.add(this.c);
+            }
+            if (B(equals(this.b, "28"))) {
+              this.Gem_wall.add(this.c);
+              this.Gem_wall.add("0");
             }
             this.a = N(this.a) + N(7);
             if (!this.rt.warpActive) yield;
@@ -1853,7 +2018,7 @@ export class Pen_All extends Sprite {
         if (B((compare("0", G.Menu.item(15)) < 0))) {
           yield* this.CSM_menu("15", "-1", "C", "0");
           if (B((compare(G.Menu.item(15), "0.1") < 0))) {
-            this.rt.soundPlay("ded43f9689c20dc131459c3d712b8b32.wav");
+            this.rt.soundPlay("6d4c56c575b5ea49a97b20ddde0bdc2e.wav");
             yield* this.Respawn();
           }
           if (B((compare(G.Menu.item(15), "135") < 0))) {
@@ -2073,7 +2238,7 @@ export class Pen_All extends Sprite {
           if (B((compare("0.5", this.a) < 0))) {
             yield* this.Sound("10");
             if (B(equals(G.Inventory_2.item(2), "戦車"))) {
-              this.rt.soundPlay("206dc0e2c022d31ba8a1e01f26de32cf.wav");
+              this.rt.soundPlay("6642bb14c1f6bf8cd63e34ebb787f1b3.wav");
             }
           }
           if (B((B((compare("0.5", this.a) < 0)) || B((compare("0.5", (N(mathop("abs", (N(this.rt.mouse.x) - N(G.Menu.item(54))))) + N(mathop("abs", (N(this.rt.mouse.y) - N(G.Menu.item(55))))))) < 0))))) {
@@ -2189,11 +2354,11 @@ export class Pen_All extends Sprite {
             if (B((B(equals(G.Scoping, "1")) && B((compare("1", G.Skill_point) < 0))))) {
               this.a = G.Inventory_2.item((N(G.Inventory) + N(3)));
               if (B((compare("6", (N(G.Inventory_2.item((N(G.Inventory) + N(4)))) - N(mathop("abs", this.a)))) < 0))) {
-                G.Skill_point = N(G.Skill_point) + N((N(-0.2) * N(G.FPS_temp)));
+                G.Skill_point = N(G.Skill_point) + N((N(-0.23) * N(G.FPS_temp)));
                 if (B((compare("0", this.a) < 0))) {
-                  G.Inventory_2.replace((N(G.Inventory) + N(3)), (N(this.a) + N((N(0.6) * N(G.FPS_temp)))));
+                  G.Inventory_2.replace((N(G.Inventory) + N(3)), (N(this.a) + N((N(0.8) * N(G.FPS_temp)))));
                 } else {
-                  G.Inventory_2.replace((N(G.Inventory) + N(3)), (N(this.a) - N((N(0.6) * N(G.FPS_temp)))));
+                  G.Inventory_2.replace((N(G.Inventory) + N(3)), (N(this.a) - N((N(0.8) * N(G.FPS_temp)))));
                 }
               }
             }
@@ -2215,35 +2380,35 @@ export class Pen_All extends Sprite {
           }
         }
         this.a = this.Players_hit.length;
-        const _cnt9 = Math.max(0, Math.floor(N((N(this.Players_hit.length) / N(2)))));
-        for (let _rep9 = 0; _rep9 < _cnt9; _rep9++) {
+        const _cnt7 = Math.max(0, Math.floor(N((N(this.Players_hit.length) / N(2)))));
+        for (let _rep7 = 0; _rep7 < _cnt7; _rep7++) {
           this.a = N(this.a) + N(-2);
           this.Players_hit.replace((N(this.a) + N(2)), (N(this.Players_hit.item((N(this.a) + N(2)))) + N(1)));
           if (B((compare("60", this.Players_hit.item((N(this.a) + N(2)))) < 0))) {
-            const _cnt10 = Math.max(0, Math.floor(N(2)));
-            for (let _rep10 = 0; _rep10 < _cnt10; _rep10++) {
+            const _cnt8 = Math.max(0, Math.floor(N(2)));
+            for (let _rep8 = 0; _rep8 < _cnt8; _rep8++) {
               this.Players_hit.delete((N(this.a) + N(1)));
               if (!this.rt.warpActive) yield;
             }
           }
           if (!this.rt.warpActive) yield;
         }
-        this.Mud = "0";
         yield* this.Hit_wall();
         if (B(UI_closed)) {
           yield* this.CSM_menu("38", "-1", "C", "0");
           G.Buff_effect.deleteAll();
           G.Buff_effect.add("0");
-          G.Buff_effect.add((N(1) - N((N(this.Mud) * N(0.2)))));
-          const _cnt11 = Math.max(0, Math.floor(N(3)));
-          for (let _rep11 = 0; _rep11 < _cnt11; _rep11++) {
+          G.Buff_effect.add((N(1) - N((N(this.Mud) * N(0.35)))));
+          this.Mud = "0";
+          const _cnt9 = Math.max(0, Math.floor(N(3)));
+          for (let _rep9 = 0; _rep9 < _cnt9; _rep9++) {
             G.Buff_effect.add("1");
             if (!this.rt.warpActive) yield;
           }
           G.Buff_effect.add("0");
           G.Buff_effect.add("0");
-          const _cnt12 = Math.max(0, Math.floor(N(3)));
-          for (let _rep12 = 0; _rep12 < _cnt12; _rep12++) {
+          const _cnt10 = Math.max(0, Math.floor(N(3)));
+          for (let _rep10 = 0; _rep10 < _cnt10; _rep10++) {
             G.Buff_effect.add("1");
             if (!this.rt.warpActive) yield;
           }
@@ -2252,8 +2417,8 @@ export class Pen_All extends Sprite {
           } else {
             G.Buff_effect.add("0.15");
           }
-          const _cnt13 = Math.max(0, Math.floor(N(2)));
-          for (let _rep13 = 0; _rep13 < _cnt13; _rep13++) {
+          const _cnt11 = Math.max(0, Math.floor(N(2)));
+          for (let _rep11 = 0; _rep11 < _cnt11; _rep11++) {
             G.Buff_effect.add("0");
             if (!this.rt.warpActive) yield;
           }
@@ -2288,7 +2453,6 @@ export class Pen_All extends Sprite {
             }
             if (B(equals(mod(this.Frame_cutter, 300), "0"))) {
               this.a = mathop("floor", (N(this.rt.daysSince2000()) + N(0.2666)));
-              this.b = (N((S(letterOf(this.a, (N(S(this.a).length) - N(1)))) + S(letterOf(this.a, S(this.a).length)))) + N((N(letterOf(this.a, S(this.a).length)) - N(letterOf(this.a, (N(S(this.a).length) - N(1)))))));
               this.b = (N(mod(this.a, 4)) * N(2));
               G.Turrets.replace(16, G.Turret_position.item((N(this.b) + N(1))));
               G.Turrets.replace(17, G.Turret_position.item((N(this.b) + N(2))));
@@ -2306,8 +2470,8 @@ export class Pen_All extends Sprite {
           }
           if (B(equals(G.Not_attack, "0"))) {
             this.a = G.Buff_Debuff.length;
-            const _cnt14 = Math.max(0, Math.floor(N((N(G.Buff_Debuff.length) / N(2)))));
-            for (let _rep14 = 0; _rep14 < _cnt14; _rep14++) {
+            const _cnt12 = Math.max(0, Math.floor(N((N(G.Buff_Debuff.length) / N(2)))));
+            for (let _rep12 = 0; _rep12 < _cnt12; _rep12++) {
               this.b = G.Buff_Debuff.item(this.a);
               G.Buff_Debuff.replace(this.a, (N(G.Buff_Debuff.item(this.a)) - N(G.FPS_temp)));
               this.c = G.Buff_Debuff.item((N(this.a) - N(1)));
@@ -2330,8 +2494,8 @@ export class Pen_All extends Sprite {
                   } else {
                     this.c = (N((N(this.Buff_name.itemNum(this.c)) - N(1))) * N(20));
                     this.d = "4";
-                    const _cnt15 = Math.max(0, Math.floor(N(G.Buff_effect.length)));
-                    for (let _rep15 = 0; _rep15 < _cnt15; _rep15++) {
+                    const _cnt13 = Math.max(0, Math.floor(N(G.Buff_effect.length)));
+                    for (let _rep13 = 0; _rep13 < _cnt13; _rep13++) {
                       this.d = N(this.d) + N(1);
                       if (B((B(equals(this.d, "11")) || B(equals(this.d, "16"))))) {
                         this.e = G.Buff.item((N(this.c) + N(this.d)));
@@ -2373,7 +2537,7 @@ export class Pen_All extends Sprite {
                       }
                     }
                   }
-                  G.Menu.replace(7, (N(10) * N(mathop("abs", this.d_2))));
+                  G.Menu.replace(7, (N(40) * N(mathop("abs", this.d_2))));
                   if (B((compare("100", G.Menu.item(7)) < 0))) {
                     G.Menu.replace(7, "100");
                   }
@@ -2384,16 +2548,16 @@ export class Pen_All extends Sprite {
                 if (B((!B(equals(G.Buff.item((N(this.c) + N(3))), "0"))))) {
                   this.d = "0";
                   this.e = "";
-                  const _cnt16 = Math.max(0, Math.floor(N((N(S(G.Buff.item((N(this.c) + N(1)))).length) - N(1)))));
-                  for (let _rep16 = 0; _rep16 < _cnt16; _rep16++) {
+                  const _cnt14 = Math.max(0, Math.floor(N((N(S(G.Buff.item((N(this.c) + N(1)))).length) - N(1)))));
+                  for (let _rep14 = 0; _rep14 < _cnt14; _rep14++) {
                     this.d = N(this.d) + N(1);
                     this.e = (S(this.e) + S(letterOf(G.Buff.item((N(this.c) + N(1))), this.d)));
                     if (!this.rt.warpActive) yield;
                   }
                   yield* this.Put_buff((S(this.e) + S((N(letterOf(G.Buff.item((N(this.c) + N(1))), S(G.Buff.item((N(this.c) + N(1)))).length)) - N(1)))), G.Buff.item((N(this.c) + N(3))));
                 }
-                const _cnt17 = Math.max(0, Math.floor(N(2)));
-                for (let _rep17 = 0; _rep17 < _cnt17; _rep17++) {
+                const _cnt15 = Math.max(0, Math.floor(N(2)));
+                for (let _rep15 = 0; _rep15 < _cnt15; _rep15++) {
                   G.Buff_Debuff.delete((N(this.a) - N(1)));
                   if (!this.rt.warpActive) yield;
                 }
@@ -2403,14 +2567,14 @@ export class Pen_All extends Sprite {
             }
           } else {
             this.a = G.Buff_Debuff.length;
-            const _cnt18 = Math.max(0, Math.floor(N((N(G.Buff_Debuff.length) / N(2)))));
-            for (let _rep18 = 0; _rep18 < _cnt18; _rep18++) {
+            const _cnt16 = Math.max(0, Math.floor(N((N(G.Buff_Debuff.length) / N(2)))));
+            for (let _rep16 = 0; _rep16 < _cnt16; _rep16++) {
               this.b = G.Buff_Debuff.item(this.a);
               G.Buff_Debuff.replace(this.a, (N(G.Buff_Debuff.item(this.a)) - N(G.FPS_temp)));
               this.c = G.Buff_Debuff.item((N(this.a) - N(1)));
               if (B((compare(G.Buff_Debuff.item(this.a), "1") < 0))) {
-                const _cnt19 = Math.max(0, Math.floor(N(2)));
-                for (let _rep19 = 0; _rep19 < _cnt19; _rep19++) {
+                const _cnt17 = Math.max(0, Math.floor(N(2)));
+                for (let _rep17 = 0; _rep17 < _cnt17; _rep17++) {
                   G.Buff_Debuff.delete((N(this.a) - N(1)));
                   if (!this.rt.warpActive) yield;
                 }
@@ -2432,8 +2596,8 @@ export class Pen_All extends Sprite {
         this.Temp1_2.deleteAll();
         this.a = "2";
         this.b = "";
-        const _cnt20 = Math.max(0, Math.floor(N(7)));
-        for (let _rep20 = 0; _rep20 < _cnt20; _rep20++) {
+        const _cnt18 = Math.max(0, Math.floor(N(7)));
+        for (let _rep18 = 0; _rep18 < _cnt18; _rep18++) {
           this.a = N(this.a) + N(1);
           this.b = (S(this.b) + S((N(Math.round(N(G.Motion.item(this.a)))) + N(500))));
           if (!this.rt.warpActive) yield;
@@ -2441,8 +2605,8 @@ export class Pen_All extends Sprite {
         this.Temp1_2.add(this.b);
         this.a = "0";
         this.b = "";
-        const _cnt21 = Math.max(0, Math.floor(N(9)));
-        for (let _rep21 = 0; _rep21 < _cnt21; _rep21++) {
+        const _cnt19 = Math.max(0, Math.floor(N(9)));
+        for (let _rep19 = 0; _rep19 < _cnt19; _rep19++) {
           this.a = N(this.a) + N(1);
           if (B(equals(G.Block_num, "0"))) {
             this.b = (S(this.b) + S(G.My_shot.item(this.a)));
@@ -2454,8 +2618,8 @@ export class Pen_All extends Sprite {
         this.Temp1_2.add(this.b);
         this.a = "0";
         this.b = "";
-        const _cnt22 = Math.max(0, Math.floor(N(6)));
-        for (let _rep22 = 0; _rep22 < _cnt22; _rep22++) {
+        const _cnt20 = Math.max(0, Math.floor(N(6)));
+        for (let _rep20 = 0; _rep20 < _cnt20; _rep20++) {
           this.a = N(this.a) + N(1);
           this.b = (S(this.b) + S(G.My_hit.item(this.a)));
           if (!this.rt.warpActive) yield;
@@ -2494,8 +2658,8 @@ export class Pen_All extends Sprite {
         if (B(equals(this.a, "18"))) {
           this.c = "5";
           this.b = "0";
-          const _cnt23 = Math.max(0, Math.floor(N((N(G.Character_tree.length) / N(10)))));
-          for (let _rep23 = 0; _rep23 < _cnt23; _rep23++) {
+          const _cnt21 = Math.max(0, Math.floor(N((N(G.Character_tree.length) / N(10)))));
+          for (let _rep21 = 0; _rep21 < _cnt21; _rep21++) {
             if (B((compare((N(G.Character_tree.item(this.c)) / N(10)), (N(G.Character_tree.item((N(this.c) + N(1)))) + N(1))) < 0))) {
               this.b = N(this.b) + N(1);
               if (B(equals(G.Character_tree.item(this.c), G.Character_tree.item((N(this.c) + N(1)))))) {
@@ -2542,17 +2706,38 @@ export class Pen_All extends Sprite {
         }
         this.Temp1_2.add(this.a);
         G.World_timer = (N(mod(mathop("floor", (N(this.rt.daysSince2000()) * N(8640000))), 90000)) + N(10000));
-        this.a = (N(mod((N((N(G.World_timer) - N(G.Menu.item(108)))) + N(45000)), 89999)) - N(45000));
-        G.Menu.replace(107, (N(mathop("floor", (N((N(G.X) - N(G.Menu.item(107)))) / N(this.a)))) + N(50)));
-        G.Menu.replace(108, (N(mathop("floor", (N((N(G.Y) - N(G.Menu.item(108)))) / N(this.a)))) + N(50)));
-        if (B((!B((B(equals(S(G.Menu.item(107)).length, "2")) && B(equals(S(G.Menu.item(108)).length, "2"))))))) {
-          G.Menu.replace(107, "50");
-          G.Menu.replace(108, "50");
+        this.a = (N(mod((N((N(G.World_timer) - N(G.Menu.item(109)))) + N(45000)), 89999)) - N(45000));
+        if (B((B((compare(this.a, 4) > 0)) || B((compare(this.a, 0) < 0))))) {
+          if (B((compare(this.a, 0) > 0))) {
+            this.UF_vx = (N(mathop("round", (N((N(G.X) - N(G.Menu.item(107)))) / N(this.a)))) + N(50));
+            this.UF_vy = (N(mathop("round", (N((N(G.Y) - N(G.Menu.item(108)))) / N(this.a)))) + N(50));
+            if (B((compare(this.UF_vx, 10) < 0))) {
+              this.UF_vx = 10;
+            }
+            if (B((compare(this.UF_vx, 90) > 0))) {
+              this.UF_vx = 90;
+            }
+            if (B((compare(this.UF_vy, 10) < 0))) {
+              this.UF_vy = 10;
+            }
+            if (B((compare(this.UF_vy, 90) > 0))) {
+              this.UF_vy = 90;
+            }
+            this.a = this.UF_vx;
+            this.b = this.UF_vy;
+          } else {
+            this.a = 50;
+            this.b = 50;
+          }
+          G.Menu.replace(107, G.X);
+          G.Menu.replace(108, G.Y);
+          G.Menu.replace(109, G.World_timer);
         }
-        G.Cloud_data = (S(G.ID) + S((S(G.World_timer) + S((S(G.Version) + S((S((N(Math.round(N(G.X))) + N(5000))) + S((S((N(Math.round(N(G.Y))) + N(5000))) + S((S(this.Temp1_2.item(1)) + S((S(G.Team_ID) + S((S((N(G.Laser_sight_length) + N(1000))) + S((S(this.Temp1_2.item(2)) + S((S((N((N(G.Character) / N(15))) + N(10))) + S((S((N((B(equals(G.Not_hit, "1")) || B(equals(G.Buff_effect.item(12), "1")))) - N(0))) + S((S(G.Use_item) + S((S(G.Hiding) + S((S(this.Temp1_2.item(4)) + S((S(this.Temp1_2.item(3)) + S((S((N(Math.round(N(G.Health))) + N(2000))) + S((S((N(Math.round(N(G.Max_health))) + N(2000))) + S((S(this.Temp1_2.item(5)) + S((S(Math.round(N((N((N(this.Attack_power) * N(100))) + N(100))))) + S((S(G.Special_skin) + S((S(G.Scoping) + S((S(this.Temp1_2.item(7)) + S((S(G.Team_color) + S((S(G.Team_menu) + S((S((N(Math.round(N(G.Skill_point))) + N(100))) + S((S(G.Lock_on_player) + S((S(G.Object_trigger) + S((S(G.Menu.item(65)) + S((S(this.Chat) + S((S(this.Temp1_2.item(8)) + S((S(this.Turreting) + S((S(G.Special_weapon) + S((S((N(Math.round(N(G.Pet_x))) + N(500))) + S((S((N(Math.round(N(G.Pet_y))) + N(500))) + S((S((N(mod(Math.round(N(G.Pet_direction)), 360)) + N(500))) + S((S((N(Math.round(N(G.Pet_animation))) + N(100))) + S((S(G.Menu.item(105)) + S((S(G.Menu.item(106)) + S((S(G.Menu.item(107)) + S((S(G.Menu.item(108)) + S((S(G.Menu.item(111)) + S((S(this.Temp1_2.item(9)) + S(this.Temp1_2.item(6)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))));
-        G.Menu.replace(107, G.X);
-        G.Menu.replace(108, G.Y);
-        G.Menu.replace(109, G.World_timer);
+        if (B((!B((B(equals(S(this.a).length, 2)) && B(equals(S(this.b).length, 2))))))) {
+          this.a = 50;
+          this.b = 50;
+        }
+        G.Cloud_data = (S(G.ID) + S((S(G.World_timer) + S((S(G.Version) + S((S((N(Math.round(N(G.X))) + N(5000))) + S((S((N(Math.round(N(G.Y))) + N(5000))) + S((S(this.Temp1_2.item(1)) + S((S(G.Team_ID) + S((S((N(G.Laser_sight_length) + N(1000))) + S((S(this.Temp1_2.item(2)) + S((S((N((N(G.Character) / N(15))) + N(10))) + S((S((N((B(equals(G.Not_hit, "1")) || B(equals(G.Buff_effect.item(12), "1")))) - N(0))) + S((S(G.Use_item) + S((S(G.Hiding) + S((S(this.Temp1_2.item(4)) + S((S(this.Temp1_2.item(3)) + S((S((N(Math.round(N(G.Health))) + N(2000))) + S((S((N(Math.round(N(G.Max_health))) + N(2000))) + S((S(this.Temp1_2.item(5)) + S((S(Math.round(N((N((N(this.Attack_power) * N(100))) + N(100))))) + S((S(G.Special_skin) + S((S(G.Scoping) + S((S(this.Temp1_2.item(7)) + S((S(G.Team_color) + S((S(G.Team_menu) + S((S((N(Math.round(N(G.Skill_point))) + N(100))) + S((S(G.Lock_on_player) + S((S(G.Object_trigger) + S((S(G.Menu.item(65)) + S((S(this.Chat) + S((S(this.Temp1_2.item(8)) + S((S(this.Turreting) + S((S(G.Special_weapon) + S((S((N(Math.round(N(G.Pet_x))) + N(500))) + S((S((N(Math.round(N(G.Pet_y))) + N(500))) + S((S((N(mod(Math.round(N(G.Pet_direction)), 360)) + N(500))) + S((S((N(Math.round(N(G.Pet_animation))) + N(100))) + S((S(G.Menu.item(105)) + S((S(G.Menu.item(106)) + S((S(this.a) + S((S(this.b) + S((S(G.Menu.item(111)) + S((S(this.Temp1_2.item(9)) + S(this.Temp1_2.item(6)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))));
         G.Lock_on_player = "0000";
         this.Turreting = "0";
         G.Menu.replace(52, "0");
@@ -2591,6 +2776,7 @@ export class Pen_All extends Sprite {
         if (B(equals(G.Buff_effect.item(13), "0"))) {
           yield* this.Draw_square();
         }
+        yield* this.Laser_sight_2();
         yield* this.Draw_wall___object((N(103) * N(G.Zoom_temp)), (N(6) * N((N(G.Zoom) / N(100)))), (N(5) * N((N(G.Zoom) / N(100)))), (N(G.All_camera_x) / N(50)), (N(G.All_camera_y) / N(50)), (N(50) * N(G.Zoom_temp)));
         if (B(equals(G.TEAMMODE, "0"))) {
           if (B(equals(G.SURVIVAL, "0"))) {
@@ -2612,7 +2798,6 @@ export class Pen_All extends Sprite {
           this.penUp();
         }
         yield* this.Draw_map_object((N((N(G.Turrets.item(16)) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(G.Turrets.item(17)) - N(G.All_camera_y))) * N(G.Zoom_temp)), "15");
-        yield* this.Laser_sight_2();
         if (B((B((compare(G.X, "400") < 0)) && B(UI_closed)))) {
           yield* this.Draw_dummy_rail();
         }
@@ -2669,9 +2854,11 @@ export class Pen_All extends Sprite {
               this.pointInDirection(90);
               this.switchCostume("狙撃センサー");
               this.size = N(100);
-              this.stamp();
+              if (B((B((!B(equals(this.costumeNumberName("name"), "Pen")))) && B((B((compare(mathop("abs", this.x), 480) < 0)) && B((compare(mathop("abs", this.y), 360) < 0))))))) {
+                this.stamp();
+              }
               if (B(equals(G.Menu.item(47), "0"))) {
-                this.rt.soundPlay("10eed3b68e75c3b8655bbd3968e4a14f.wav");
+                this.rt.soundPlay("7a9c59e18b8f271586870d428c566e8a.wav");
               }
               G.Menu.replace(47, "1");
             } else {
@@ -2683,8 +2870,8 @@ export class Pen_All extends Sprite {
           if (B(equals(G.Special_weapon, "1"))) {
             this.Temp1 = G.Special_weapon_2.item((N(G.Special_weapon_2.itemNum(G.Inventory_2.item(2))) + N(2)));
             this.Temp2 = "0";
-            const _cnt24 = Math.max(0, Math.floor(N(5)));
-            for (let _rep24 = 0; _rep24 < _cnt24; _rep24++) {
+            const _cnt22 = Math.max(0, Math.floor(N(5)));
+            for (let _rep22 = 0; _rep22 < _cnt22; _rep22++) {
               if (B((compare(this.Temp2, (N(this.Temp1) * N(6))) < 0))) {
                 if (B(equals(this.Temp2, "0"))) {
                   yield* this.Draw_inventory__a_b_c(this.Temp2, (N(40) + N((N((N(5) - N(this.Temp1))) * N(48)))));
@@ -2836,8 +3023,8 @@ export class Pen_All extends Sprite {
         yield* this.Load_cloud_data("10", (S("=") + S(G.cloudGet("☁ CLOUD10"))));
         this.a = "0";
         this.c = "0";
-        const _cnt25 = Math.max(0, Math.floor(N(this.Cloud_check.length)));
-        for (let _rep25 = 0; _rep25 < _cnt25; _rep25++) {
+        const _cnt23 = Math.max(0, Math.floor(N(this.Cloud_check.length)));
+        for (let _rep23 = 0; _rep23 < _cnt23; _rep23++) {
           this.a = N(this.a) + N(1);
           if (B(equals(this.Cloud_check.item(this.a), ""))) {
             if (B((!B(equals(G.CLOUD.item((N((N((N(this.a) - N(1))) * N(G.Number_of_data))) + N(1))), ""))))) {
@@ -2846,9 +3033,17 @@ export class Pen_All extends Sprite {
           } else {
             this.Cloud_check.replace(this.a, (N(this.Cloud_check.item(this.a)) + N(G.FPS_temp)));
             if (B((compare("90", this.Cloud_check.item(this.a)) < 0))) {
+              this.UF_expired_id = G.CLOUD.item((N((N((N(this.a) - N(1))) * N(G.Number_of_data))) + N(1)));
+              if (B((B((compare(this.Clock_skew.length, 0) > 0)) && B((!B(equals(this.UF_expired_id, ""))))))) {
+                this.UF_skew_idx = this.Clock_skew.itemNum(this.UF_expired_id);
+                if (B((compare(this.UF_skew_idx, 0) > 0))) {
+                  this.Clock_skew.delete(this.UF_skew_idx);
+                  this.Clock_skew.delete(this.UF_skew_idx);
+                }
+              }
               this.b = "0";
-              const _cnt26 = Math.max(0, Math.floor(N(G.Number_of_data)));
-              for (let _rep26 = 0; _rep26 < _cnt26; _rep26++) {
+              const _cnt24 = Math.max(0, Math.floor(N(G.Number_of_data)));
+              for (let _rep24 = 0; _rep24 < _cnt24; _rep24++) {
                 this.b = N(this.b) + N(1);
                 G.CLOUD.replace((N((N((N(this.a) - N(1))) * N(G.Number_of_data))) + N(this.b)), "");
                 if (!this.rt.warpActive) yield;
@@ -2861,8 +3056,8 @@ export class Pen_All extends Sprite {
         this.a = "1";
         G.IDs.deleteAll();
         G.ID_num.deleteAll();
-        const _cnt27 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
-        for (let _rep27 = 0; _rep27 < _cnt27; _rep27++) {
+        const _cnt25 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
+        for (let _rep25 = 0; _rep25 < _cnt25; _rep25++) {
           if (B((!B(equals(G.CLOUD.item(this.a), ""))))) {
             G.IDs.add(G.CLOUD.item(this.a));
             G.ID_num.add(this.a);
@@ -2872,13 +3067,13 @@ export class Pen_All extends Sprite {
         }
         G.Active_players = G.IDs.length;
         this.a = "0";
-        const _cnt28 = Math.max(0, Math.floor(N((N(this.Players_shot.length) / N(2)))));
-        for (let _rep28 = 0; _rep28 < _cnt28; _rep28++) {
+        const _cnt26 = Math.max(0, Math.floor(N((N(this.Players_shot.length) / N(2)))));
+        for (let _rep26 = 0; _rep26 < _cnt26; _rep26++) {
           this.a = N(this.a) + N(2);
           this.Players_shot.replace(this.a, (N(this.Players_shot.item(this.a)) + N(G.FPS_temp)));
           if (B((compare("150", this.Players_shot.item(this.a)) < 0))) {
-            const _cnt29 = Math.max(0, Math.floor(N(2)));
-            for (let _rep29 = 0; _rep29 < _cnt29; _rep29++) {
+            const _cnt27 = Math.max(0, Math.floor(N(2)));
+            for (let _rep27 = 0; _rep27 < _cnt27; _rep27++) {
               this.Players_shot.delete((N(this.a) - N(1)));
               if (!this.rt.warpActive) yield;
             }
@@ -2888,13 +3083,13 @@ export class Pen_All extends Sprite {
         }
         if (B(equals(mod(G.Frame, 3), "0"))) {
           this.a = "0";
-          const _cnt30 = Math.max(0, Math.floor(N((N(this.Team_chat.length) / N(4)))));
-          for (let _rep30 = 0; _rep30 < _cnt30; _rep30++) {
+          const _cnt28 = Math.max(0, Math.floor(N((N(this.Team_chat.length) / N(4)))));
+          for (let _rep28 = 0; _rep28 < _cnt28; _rep28++) {
             this.a = N(this.a) + N(4);
             this.Team_chat.replace(this.a, (N(this.Team_chat.item(this.a)) - N((N(3) * N(G.FPS_temp)))));
             if (B((compare(this.Team_chat.item(this.a), "0") < 0))) {
-              const _cnt31 = Math.max(0, Math.floor(N(4)));
-              for (let _rep31 = 0; _rep31 < _cnt31; _rep31++) {
+              const _cnt29 = Math.max(0, Math.floor(N(4)));
+              for (let _rep29 = 0; _rep29 < _cnt29; _rep29++) {
                 this.Team_chat.delete((N(this.a) - N(3)));
                 if (!this.rt.warpActive) yield;
               }
@@ -2903,12 +3098,12 @@ export class Pen_All extends Sprite {
             if (!this.rt.warpActive) yield;
           }
           this.a = "0";
-          const _cnt32 = Math.max(0, Math.floor(N((N(this.Skill_counter.length) / N(3)))));
-          for (let _rep32 = 0; _rep32 < _cnt32; _rep32++) {
+          const _cnt30 = Math.max(0, Math.floor(N((N(this.Skill_counter.length) / N(3)))));
+          for (let _rep30 = 0; _rep30 < _cnt30; _rep30++) {
             this.Skill_counter.replace((N(this.a) + N(3)), (N(this.Skill_counter.item((N(this.a) + N(3)))) - N((N(3) * N(G.FPS_temp)))));
             if (B((compare(this.Skill_counter.item((N(this.a) + N(3))), "0") < 0))) {
-              const _cnt33 = Math.max(0, Math.floor(N(3)));
-              for (let _rep33 = 0; _rep33 < _cnt33; _rep33++) {
+              const _cnt31 = Math.max(0, Math.floor(N(3)));
+              for (let _rep31 = 0; _rep31 < _cnt31; _rep31++) {
                 this.Skill_counter.delete((N(this.a) + N(1)));
                 if (!this.rt.warpActive) yield;
               }
@@ -2920,8 +3115,8 @@ export class Pen_All extends Sprite {
         }
         this.a = "0";
         G.Menu.replace(87, "0");
-        const _cnt34 = Math.max(0, Math.floor(N((N(G.Blocked_player.length) / N(3)))));
-        for (let _rep34 = 0; _rep34 < _cnt34; _rep34++) {
+        const _cnt32 = Math.max(0, Math.floor(N((N(G.Blocked_player.length) / N(3)))));
+        for (let _rep32 = 0; _rep32 < _cnt32; _rep32++) {
           G.Blocked_player.replace((N(this.a) + N(3)), (N(G.Blocked_player.item((N(this.a) + N(3)))) + N(G.FPS_temp)));
           if (B((B((compare("5", G.Active_players) < 0)) && B((compare((N((N(mathop("ceiling", (N((N(G.Active_players) / N(3))) * N(2)))) - N(1))) * N(2)), S(G.Blocked_player.item((N(this.a) + N(2)))).length) < 0))))) {
             if (B(equals((S("#") + S(G.Menu.item(85))), G.Blocked_player.item((N(this.a) + N(1)))))) {
@@ -2933,8 +3128,8 @@ export class Pen_All extends Sprite {
             }
           }
           if (B((compare("9000", G.Blocked_player.item((N(this.a) + N(3)))) < 0))) {
-            const _cnt35 = Math.max(0, Math.floor(N(3)));
-            for (let _rep35 = 0; _rep35 < _cnt35; _rep35++) {
+            const _cnt33 = Math.max(0, Math.floor(N(3)));
+            for (let _rep33 = 0; _rep33 < _cnt33; _rep33++) {
               G.Blocked_player.delete((N(this.a) + N(1)));
               if (!this.rt.warpActive) yield;
             }
@@ -2945,16 +3140,16 @@ export class Pen_All extends Sprite {
         }
         this.a = "2";
         this.b = G.ID_num.item(G.IDs.itemNum(G.ID));
-        const _cnt36 = Math.max(0, Math.floor(N((N(this.Player_movement.length) / N(4)))));
-        for (let _rep36 = 0; _rep36 < _cnt36; _rep36++) {
+        const _cnt34 = Math.max(0, Math.floor(N((N(this.Player_movement.length) / N(4)))));
+        for (let _rep34 = 0; _rep34 < _cnt34; _rep34++) {
           this.c = this.Player_movement.item((N(this.a) + N(1)));
           this.f = (N(this.Player_movement.item(this.a)) + N(this.c));
           this.e = G.CLOUD.item(this.f);
           this.d = (N(this.Player_movement.item((N(this.a) + N(2)))) - N(this.e));
           if (B((B((compare(mathop("abs", this.d), "2") < 0)) || B(equals((N(this.b) - N(1)), this.Player_movement.item(this.a)))))) {
             G.CLOUD.replace(this.f, (N(this.d) + N(this.e)));
-            const _cnt37 = Math.max(0, Math.floor(N(4)));
-            for (let _rep37 = 0; _rep37 < _cnt37; _rep37++) {
+            const _cnt35 = Math.max(0, Math.floor(N(4)));
+            for (let _rep35 = 0; _rep35 < _cnt35; _rep35++) {
               this.Player_movement.delete((N(this.a) - N(1)));
               if (!this.rt.warpActive) yield;
             }
@@ -2963,7 +3158,11 @@ export class Pen_All extends Sprite {
             if (B((B(equals(this.c, "5")) || B((B(equals(this.c, "8")) || B(equals(this.c, "11"))))))) {
               this.g = (N((N(mod((N(this.d) + N(180)), 360)) - N(180))) / N(2.6));
             } else {
-              this.g = (N(this.d) / N(2));
+              if (B((B(equals(this.c, 3)) || B(equals(this.c, 4))))) {
+                this.g = (N(this.d) / N(1.5));
+              } else {
+                this.g = (N(this.d) / N(2));
+              }
             }
             this.g = (N(this.g) * N(G.FPS_temp));
             if (B((compare(mathop("abs", this.d), mathop("abs", this.g)) < 0))) {
@@ -2977,8 +3176,8 @@ export class Pen_All extends Sprite {
         G.CLOUD.replace((N(this.b) + N(2)), G.X);
         G.CLOUD.replace((N(this.b) + N(3)), G.Y);
         this.a = "3";
-        const _cnt38 = Math.max(0, Math.floor(N(7)));
-        for (let _rep38 = 0; _rep38 < _cnt38; _rep38++) {
+        const _cnt36 = Math.max(0, Math.floor(N(7)));
+        for (let _rep36 = 0; _rep36 < _cnt36; _rep36++) {
           this.a = N(this.a) + N(1);
           this.c = (N(this.b) + N(this.a));
           this.d = (N(G.Motion.item((N(this.a) - N(1)))) - N(G.CLOUD.item(this.c)));
@@ -2990,36 +3189,63 @@ export class Pen_All extends Sprite {
         }
         if (B(equals(Save, "1"))) {
           if (B(equals(S(G.ID).length, "4"))) {
-            this.Temp1 = random(1, 10);
-            if (B(equals(this.Temp1, "1"))) {
-              G.cloudSet("☁ CLOUD1", G.Cloud_data);
-            }
-            if (B(equals(this.Temp1, "2"))) {
-              G.cloudSet("☁ CLOUD2", G.Cloud_data);
-            }
-            if (B(equals(this.Temp1, "3"))) {
-              G.cloudSet("☁ CLOUD3", G.Cloud_data);
-            }
-            if (B(equals(this.Temp1, "4"))) {
-              G.cloudSet("☁ CLOUD4", G.Cloud_data);
-            }
-            if (B(equals(this.Temp1, "5"))) {
-              G.cloudSet("☁ CLOUD5", G.Cloud_data);
-            }
-            if (B(equals(this.Temp1, "6"))) {
-              G.cloudSet("☁ CLOUD6", G.Cloud_data);
-            }
-            if (B(equals(this.Temp1, "7"))) {
-              G.cloudSet("☁ CLOUD7", G.Cloud_data);
-            }
-            if (B(equals(this.Temp1, "8"))) {
-              G.cloudSet("☁ CLOUD8", G.Cloud_data);
-            }
-            if (B(equals(this.Temp1, "9"))) {
-              G.cloudSet("☁ CLOUD9", G.Cloud_data);
-            }
-            if (B(equals(this.Temp1, "10"))) {
-              G.cloudSet("☁ CLOUD10", G.Cloud_data);
+            this.Temp1 = (N(mod(G.ID, 10)) + N(1));
+            if (B((compare(this.Temp1, "6") < 0))) {
+              if (B((compare(this.Temp1, "4") < 0))) {
+                if (B((compare(this.Temp1, "3") < 0))) {
+                  if (B((compare(this.Temp1, "2") < 0))) {
+                    if (B(equals(this.Temp1, "1"))) {
+                      G.cloudSet("☁ CLOUD1", G.Cloud_data);
+                    }
+                  } else {
+                    if (B(equals(this.Temp1, "2"))) {
+                      G.cloudSet("☁ CLOUD2", G.Cloud_data);
+                    }
+                  }
+                } else {
+                  if (B(equals(this.Temp1, "3"))) {
+                    G.cloudSet("☁ CLOUD3", G.Cloud_data);
+                  }
+                }
+              } else {
+                if (B((compare(this.Temp1, "5") < 0))) {
+                  if (B(equals(this.Temp1, "4"))) {
+                    G.cloudSet("☁ CLOUD4", G.Cloud_data);
+                  }
+                } else {
+                  if (B(equals(this.Temp1, "5"))) {
+                    G.cloudSet("☁ CLOUD5", G.Cloud_data);
+                  }
+                }
+              }
+            } else {
+              if (B((compare(this.Temp1, "9") < 0))) {
+                if (B((compare(this.Temp1, "8") < 0))) {
+                  if (B((compare(this.Temp1, "7") < 0))) {
+                    if (B(equals(this.Temp1, "6"))) {
+                      G.cloudSet("☁ CLOUD6", G.Cloud_data);
+                    }
+                  } else {
+                    if (B(equals(this.Temp1, "7"))) {
+                      G.cloudSet("☁ CLOUD7", G.Cloud_data);
+                    }
+                  }
+                } else {
+                  if (B(equals(this.Temp1, "8"))) {
+                    G.cloudSet("☁ CLOUD8", G.Cloud_data);
+                  }
+                }
+              } else {
+                if (B((compare(this.Temp1, "10") < 0))) {
+                  if (B(equals(this.Temp1, "9"))) {
+                    G.cloudSet("☁ CLOUD9", G.Cloud_data);
+                  }
+                } else {
+                  if (B(equals(this.Temp1, "10"))) {
+                    G.cloudSet("☁ CLOUD10", G.Cloud_data);
+                  }
+                }
+              }
             }
           }
         }
@@ -3035,8 +3261,8 @@ export class Pen_All extends Sprite {
         this.b = number;
       }
       this.c = "";
-      const _cnt39 = Math.max(0, Math.floor(N(2)));
-      for (let _rep39 = 0; _rep39 < _cnt39; _rep39++) {
+      const _cnt37 = Math.max(0, Math.floor(N(2)));
+      for (let _rep37 = 0; _rep37 < _cnt37; _rep37++) {
         if (B(equals((S(letterOf(data, (N(this.b) + N(1)))) + S(letterOf(data, (N(this.b) + N(2))))), "00"))) {
           this.c = (S(this.c) + S("="));
         } else {
@@ -3115,7 +3341,7 @@ export class Pen_All extends Sprite {
         if (B((!B(equals(this.Drag_touch, ""))))) {
           if (B(equals(this.Mouse_touch, "Inventory weapon"))) {
             if (B((!B(equals(this.Drag_x, ""))))) {
-              this.rt.soundPlay("77317fc38b8f78f1799eca90ab2177ec.wav");
+              this.rt.soundPlay("936e5d795126580e4539c4d40dabb4cc.wav");
               if (B(equals(this.Drag_touch, "Inventory weapon"))) {
                 if (B((!B(equals(G.Inventory_2.item(this.Touch), ""))))) {
                   yield* this.Set_inventory__T1__T2__T3((N(this.Drag_y) - N(1)), G.Inventory_2.item(this.Touch));
@@ -3159,7 +3385,7 @@ export class Pen_All extends Sprite {
       }
       if (B((B((B(equals(this.Clicking, "1")) && B(equals(this.Mouse_touch, "First UI next")))) || B((compare("0", mathop("abs", this.Mouse_wheel)) < 0))))) {
         if (B((compare(G.Menu.item(50), "2") < 0))) {
-          this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
+          this.rt.soundPlay("40c2a4b5d07ecc629244b8afe87005ba.wav");
           G.Menu.replace(50, (N(G.Menu.item(50)) + N(1)));
           if (B(equals(G.Menu.item(50), "2"))) {
             if (B((B((compare(this.Starter.item((N(this.Starter.length) - N(1))), "4") < 0)) && B((compare(this.Starter.item("last"), (N(this.Starter.itemNum("")) + N(4))) < 0))))) {
@@ -3180,8 +3406,8 @@ export class Pen_All extends Sprite {
           this.b = Math.round(N((N((N(G.Y) + N((N(G.Camera_y) + N((N(this.rt.mouse.y) / N(G.Zoom_temp))))))) / N(50))));
           if (B(G.Wall___object.contains((S(this.a) + S((S("/") + S(this.b))))))) {
             this.a = G.Wall___object.itemNum((S(this.a) + S((S("/") + S(this.b)))));
-            const _cnt40 = Math.max(0, Math.floor(N(7)));
-            for (let _rep40 = 0; _rep40 < _cnt40; _rep40++) {
+            const _cnt38 = Math.max(0, Math.floor(N(7)));
+            for (let _rep38 = 0; _rep38 < _cnt38; _rep38++) {
               G.Wall___object.delete(this.a);
               if (!this.rt.warpActive) yield;
             }
@@ -3201,7 +3427,7 @@ export class Pen_All extends Sprite {
         } else {
           if (B(equals(this.Mouse_touch, "Spawn area"))) {
             if (B((compare(G.Menu.item(92), "0") < 0))) {
-              this.rt.soundPlay("7edfcb8723fa4a5c7fa75b34b019756c.wav");
+              this.rt.soundPlay("2d5191d05c09d1e96a43283d3c3b4915.wav");
               this.rt.broadcast(S("Warp"));
               G.X = G.Menu.item(3);
               G.Y = G.Menu.item(4);
@@ -3220,12 +3446,12 @@ export class Pen_All extends Sprite {
           }
           if (B(equals(this.Mouse_touch, "Turret shot"))) {
             if (B(equals(G.Object_trigger, "0000000"))) {
-              this.rt.soundPlay("d4d1282f008d30e72e5c441b5b6861d1.wav");
+              this.rt.soundPlay("fd721661547da62efacb4d628fbf6df9.wav");
               G.Object_trigger = this.Touch;
             }
           }
           if (B(S(this.Mouse_touch).toLowerCase().includes(S("Inventory mode").toLowerCase()))) {
-            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
+            this.rt.soundPlay("6f86ee4eddbd170e23d3fe4280bd6cd8.wav");
             G.Shield = "0";
             G.Health_timer = "0";
             this.a = letterOf(this.Mouse_touch, S(this.Mouse_touch).length);
@@ -3235,8 +3461,8 @@ export class Pen_All extends Sprite {
               G.Special_skin = this.Inventory_mode.item((N(this.a) + N(4)));
               G.Inventory_2.deleteAll();
               this.b = (N(7) + N((N((N(this.a) - N(1))) * N(30))));
-              const _cnt41 = Math.max(0, Math.floor(N(30)));
-              for (let _rep41 = 0; _rep41 < _cnt41; _rep41++) {
+              const _cnt39 = Math.max(0, Math.floor(N(30)));
+              for (let _rep39 = 0; _rep39 < _cnt39; _rep39++) {
                 this.b = N(this.b) + N(1);
                 G.Inventory_2.add(this.Inventory_mode.item(this.b));
                 if (!this.rt.warpActive) yield;
@@ -3246,12 +3472,12 @@ export class Pen_All extends Sprite {
           }
           if (B(equals(this.Mouse_touch, "Player profile"))) {
             if (B(equals(G.Menu.item(19), "0"))) {
-              this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
+              this.rt.soundPlay("40c2a4b5d07ecc629244b8afe87005ba.wav");
               G.Menu.replace(19, this.Touch);
             }
           }
           if (B(equals(this.Mouse_touch, "Close profile"))) {
-            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
+            this.rt.soundPlay("40c2a4b5d07ecc629244b8afe87005ba.wav");
             G.Menu.replace(19, "0");
           }
           if (B(equals(this.Mouse_touch, "Mobile stick"))) {
@@ -3266,7 +3492,7 @@ export class Pen_All extends Sprite {
             }
           }
           if (B(equals(this.Mouse_touch, "Mobile on/off"))) {
-            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
+            this.rt.soundPlay("6f86ee4eddbd170e23d3fe4280bd6cd8.wav");
             if (B(equals(G.Mobile, "0"))) {
               G.Mobile = "1";
             } else {
@@ -3274,7 +3500,7 @@ export class Pen_All extends Sprite {
             }
           }
           if (B(equals(this.Mouse_touch, "Chat menu"))) {
-            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
+            this.rt.soundPlay("40c2a4b5d07ecc629244b8afe87005ba.wav");
             G.Menu.replace(63, (N(this.Touch) - N(1)));
             G.Menu.replace(91, "0");
           }
@@ -3283,7 +3509,7 @@ export class Pen_All extends Sprite {
             this.Chat = (S(G.Menu.item(63)) + S(this.Touch));
           }
           if (B(equals(this.Mouse_touch, "Chat page"))) {
-            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
+            this.rt.soundPlay("40c2a4b5d07ecc629244b8afe87005ba.wav");
             if (B(equals(G.Menu.item(91), "0"))) {
               G.Menu.replace(91, "1");
             } else {
@@ -3298,7 +3524,7 @@ export class Pen_All extends Sprite {
             }
           }
           if (B(equals(this.Mouse_touch, "Pet page right"))) {
-            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
+            this.rt.soundPlay("40c2a4b5d07ecc629244b8afe87005ba.wav");
             if (B((compare(G.Menu.item(25), (N(G.Menu.item(88)) - N(1))) < 0))) {
               G.Menu.replace(25, (N(G.Menu.item(25)) + N(1)));
               if (B((B((!B(equals(G.Menu.item(89), "0")))) && B(equals((N(G.Menu.item(25)) + N(1)), G.Menu.item(88)))))) {
@@ -3309,7 +3535,7 @@ export class Pen_All extends Sprite {
             }
           }
           if (B(equals(this.Mouse_touch, "Pet page left"))) {
-            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
+            this.rt.soundPlay("40c2a4b5d07ecc629244b8afe87005ba.wav");
             if (B((compare("0", G.Menu.item(25)) < 0))) {
               if (B((B((!B(equals(G.Menu.item(89), "0")))) && B(equals(G.Menu.item(25), G.Menu.item(89)))))) {
                 G.Menu.replace(25, (N(G.Menu.item(88)) - N(2)));
@@ -3325,38 +3551,38 @@ export class Pen_All extends Sprite {
             }
           }
           if (B(equals(this.Mouse_touch, "Pet page button"))) {
-            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
+            this.rt.soundPlay("40c2a4b5d07ecc629244b8afe87005ba.wav");
             G.Menu.replace(25, this.Touch);
           }
           if (B(equals(this.Mouse_touch, "Pet buy"))) {
-            this.rt.soundPlay("b05e2939fcd2f2fb2a5eee8402013191.wav");
+            this.rt.soundPlay("b52f15ded3035b4b4d9b53618809ccc9.wav");
             G.Money = N(G.Money) + N((N(0) - N(G.Pet_data.item((N((N(G.Menu.item(25)) * N(10))) + N(2))))));
             G.Pet_data.replace((N((N(G.Menu.item(25)) * N(10))) + N(3)), "1");
           }
           if (B(equals(this.Mouse_touch, "Pet remove"))) {
-            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
+            this.rt.soundPlay("6f86ee4eddbd170e23d3fe4280bd6cd8.wav");
             G.Select_pet = "-1";
           }
           if (B(equals(this.Mouse_touch, "Pet set"))) {
-            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
+            this.rt.soundPlay("6f86ee4eddbd170e23d3fe4280bd6cd8.wav");
             G.Select_pet = G.Menu.item(25);
           }
           if (B(equals(this.Mouse_touch, "Computer right"))) {
-            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
+            this.rt.soundPlay("40c2a4b5d07ecc629244b8afe87005ba.wav");
             G.Menu.replace(96, (N(G.Menu.item(96)) + N(1)));
             if (B((compare("4", G.Menu.item(96)) < 0))) {
               G.Menu.replace(96, "0");
             }
           }
           if (B(equals(this.Mouse_touch, "Computer left"))) {
-            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
+            this.rt.soundPlay("40c2a4b5d07ecc629244b8afe87005ba.wav");
             G.Menu.replace(96, (N(G.Menu.item(96)) - N(1)));
             if (B((compare(G.Menu.item(96), "0") < 0))) {
               G.Menu.replace(96, "4");
             }
           }
           if (B(equals(this.Mouse_touch, "First UI weapon"))) {
-            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
+            this.rt.soundPlay("6f86ee4eddbd170e23d3fe4280bd6cd8.wav");
             if (B((compare(this.Touch, this.Starter.itemNum("")) < 0))) {
               this.Starter.replace((N(this.Starter.length) - N(1)), this.Touch);
             } else {
@@ -3364,11 +3590,11 @@ export class Pen_All extends Sprite {
             }
           }
           if (B(equals(this.Mouse_touch, "Character info start"))) {
-            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
+            this.rt.soundPlay("40c2a4b5d07ecc629244b8afe87005ba.wav");
             G.Menu.replace(76, "1");
           }
           if (B(equals(this.Mouse_touch, "Character info"))) {
-            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
+            this.rt.soundPlay("40c2a4b5d07ecc629244b8afe87005ba.wav");
             if (B((compare("0", this.rt.mouse.x) < 0))) {
               G.Menu.replace(76, (N(G.Menu.item(76)) + N(1)));
             } else {
@@ -3382,7 +3608,7 @@ export class Pen_All extends Sprite {
             }
           }
           if (B(equals(this.Mouse_touch, "Character change page"))) {
-            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
+            this.rt.soundPlay("40c2a4b5d07ecc629244b8afe87005ba.wav");
             if (B(equals(G.Menu.item(25), "1"))) {
               G.Menu.replace(25, "2");
             } else {
@@ -3390,7 +3616,7 @@ export class Pen_All extends Sprite {
             }
           }
           if (B(equals(this.Mouse_touch, "Character special skin"))) {
-            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
+            this.rt.soundPlay("6f86ee4eddbd170e23d3fe4280bd6cd8.wav");
             if (B(equals(G.Special_skin, "0"))) {
               G.Special_skin = "1";
             } else {
@@ -3398,7 +3624,7 @@ export class Pen_All extends Sprite {
             }
           }
           if (B(equals(this.Mouse_touch, "Character set"))) {
-            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
+            this.rt.soundPlay("6f86ee4eddbd170e23d3fe4280bd6cd8.wav");
             G.Character = (N((N(this.Touch) / N(10))) * N(15));
             G.Special_skin = "0";
             G.Shield = "0";
@@ -3412,7 +3638,7 @@ export class Pen_All extends Sprite {
                 this.Temp1 = (N(G.Money) + N(1));
               }
               if (B((compare(this.Touch, this.Temp1) < 0))) {
-                this.rt.soundPlay("b05e2939fcd2f2fb2a5eee8402013191.wav");
+                this.rt.soundPlay("b52f15ded3035b4b4d9b53618809ccc9.wav");
                 if (B(equals(G.Menu.item(19), "6"))) {
                   G.Tektite = N(G.Tektite) + N((N(0) - N(this.Touch)));
                 } else {
@@ -3425,7 +3651,7 @@ export class Pen_All extends Sprite {
             }
           }
           if (B(equals(this.Mouse_touch, "Shop set"))) {
-            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
+            this.rt.soundPlay("6f86ee4eddbd170e23d3fe4280bd6cd8.wav");
             this.a = G.Shop_menu.item(G.Menu.item(26));
             if (B(G.Inventory_2.contains(this.a))) {
               this.a = G.Inventory_2.itemNum(this.a);
@@ -3445,11 +3671,11 @@ export class Pen_All extends Sprite {
             G.Menu.replace(34, G.Menu.item(28));
           }
           if (B(equals(this.Mouse_touch, "Shop weapon"))) {
-            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
+            this.rt.soundPlay("6f86ee4eddbd170e23d3fe4280bd6cd8.wav");
             G.Menu.replace(26, this.Touch);
           }
           if (B(equals(this.Mouse_touch, "Shop page button"))) {
-            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
+            this.rt.soundPlay("40c2a4b5d07ecc629244b8afe87005ba.wav");
             G.Menu.replace(25, this.Touch);
             if (B(equals(G.Menu.item(19), "1"))) {
               this.a = "0";
@@ -3467,8 +3693,8 @@ export class Pen_All extends Sprite {
             } else {
               this.a = (N(G.Shop_menu.itemNum("Bomb")) - N(1));
               this.b = "0";
-              const _cnt42 = Math.max(0, Math.floor(N((N(G.Shop_menu.length) - N(this.a)))));
-              for (let _rep42 = 0; _rep42 < _cnt42; _rep42++) {
+              const _cnt40 = Math.max(0, Math.floor(N((N(G.Shop_menu.length) - N(this.a)))));
+              for (let _rep40 = 0; _rep40 < _cnt40; _rep40++) {
                 this.a = N(this.a) + N(1);
                 if (B(equals(G.Shop_menu.item((N(this.a) - N(1))), ""))) {
                   this.b = N(this.b) + N(1);
@@ -3484,7 +3710,7 @@ export class Pen_All extends Sprite {
             G.Menu.replace(28, "0");
           }
           if (B((B(equals(this.Mouse_touch, "Shop page right")) || B(equals(this.Mouse_touch, "Shop page left"))))) {
-            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
+            this.rt.soundPlay("40c2a4b5d07ecc629244b8afe87005ba.wav");
             if (B(equals(this.Mouse_touch, "Shop page right"))) {
               G.Menu.replace(25, (N(G.Menu.item(25)) + N(1)));
             } else {
@@ -3524,8 +3750,8 @@ export class Pen_All extends Sprite {
               }
               this.a = (N(G.Shop_menu.itemNum("Bomb")) - N(1));
               this.b = "0";
-              const _cnt43 = Math.max(0, Math.floor(N((N(G.Shop_menu.length) - N(this.a)))));
-              for (let _rep43 = 0; _rep43 < _cnt43; _rep43++) {
+              const _cnt41 = Math.max(0, Math.floor(N((N(G.Shop_menu.length) - N(this.a)))));
+              for (let _rep41 = 0; _rep41 < _cnt41; _rep41++) {
                 this.a = N(this.a) + N(1);
                 if (B(equals(G.Shop_menu.item((N(this.a) - N(1))), ""))) {
                   this.b = N(this.b) + N(1);
@@ -3541,7 +3767,7 @@ export class Pen_All extends Sprite {
             G.Menu.replace(28, "0");
           }
           if (B(equals(this.Mouse_touch, "Turn on team skill"))) {
-            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
+            this.rt.soundPlay("a1f3db72556b49c38988e811cae4f5e9.wav");
             if (B(equals(this.Touch, "1"))) {
               if (B(equals(mod(G.Team_menu, 2), "0"))) {
                 G.Team_menu = "2";
@@ -3557,7 +3783,7 @@ export class Pen_All extends Sprite {
             }
           }
           if (B(equals(this.Mouse_touch, "Turn off team skill"))) {
-            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
+            this.rt.soundPlay("a1f3db72556b49c38988e811cae4f5e9.wav");
             if (B(equals(this.Touch, "1"))) {
               if (B(equals(mod(G.Team_menu, 2), "0"))) {
                 G.Team_menu = "0";
@@ -3573,7 +3799,7 @@ export class Pen_All extends Sprite {
             }
           }
           if (B(equals(this.Mouse_touch, "Change team type"))) {
-            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
+            this.rt.soundPlay("a1f3db72556b49c38988e811cae4f5e9.wav");
             if (B(equals(this.Touch, "1"))) {
               if (B((compare(G.Team_menu, "2") < 0))) {
                 if (B(equals(mod(G.Team_menu, 2), "0"))) {
@@ -3605,15 +3831,15 @@ export class Pen_All extends Sprite {
             }
           }
           if (B((B(equals(this.Mouse_touch, "About team")) || B(equals(this.Mouse_touch, "Change color"))))) {
-            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
+            this.rt.soundPlay("a1f3db72556b49c38988e811cae4f5e9.wav");
             G.Menu.replace(40, this.Touch);
           }
           if (B(equals(this.Mouse_touch, "Back team"))) {
-            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
+            this.rt.soundPlay("a1f3db72556b49c38988e811cae4f5e9.wav");
             G.Menu.replace(40, "0");
           }
           if (B(equals(this.Mouse_touch, "Make team"))) {
-            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
+            this.rt.soundPlay("a1f3db72556b49c38988e811cae4f5e9.wav");
             G.Team_color = G.Menu.item(40);
             G.Team_menu = G.Menu.item(42);
             G.Menu.replace(40, "0");
@@ -3621,9 +3847,9 @@ export class Pen_All extends Sprite {
           }
           if (B((B(equals(this.Mouse_touch, "Join team")) || B(equals(this.Mouse_touch, "Confirm invitation"))))) {
             if (B(equals(this.Mouse_touch, "Join team"))) {
-              this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
+              this.rt.soundPlay("a1f3db72556b49c38988e811cae4f5e9.wav");
             } else {
-              this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
+              this.rt.soundPlay("40c2a4b5d07ecc629244b8afe87005ba.wav");
             }
             G.Team_ID = G.CLOUD.item((N(this.Touch) + N(11)));
             G.Team_color = G.CLOUD.item((N(this.Touch) + N(27)));
@@ -3631,31 +3857,31 @@ export class Pen_All extends Sprite {
             G.Menu.replace(112, "0");
           }
           if (B(equals(this.Mouse_touch, "Send invitation"))) {
-            this.rt.soundPlay("edf0e0878677104c978aac619e9589e9.wav");
+            this.rt.soundPlay("f0a0b778ba0ef03014e0ce52261a07dc.wav");
             G.Menu.replace(111, G.Menu.item(19));
           }
           if (B(equals(this.Mouse_touch, "Ignore invitation"))) {
-            this.rt.soundPlay("6308239aaeffd4d5fc9f4ab3e142cead.wav");
+            this.rt.soundPlay("40c2a4b5d07ecc629244b8afe87005ba.wav");
             G.Ignored_invitation.add(G.Menu.item(112));
             G.Menu.replace(112, "0");
           }
           if (B(equals(this.Mouse_touch, "Leave team"))) {
-            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
+            this.rt.soundPlay("a1f3db72556b49c38988e811cae4f5e9.wav");
             G.Team_ID = G.ID;
             G.Team_color = "0";
             G.Menu.replace(40, "0");
           }
           if (B(equals(this.Mouse_touch, "New team"))) {
-            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
+            this.rt.soundPlay("a1f3db72556b49c38988e811cae4f5e9.wav");
             this.Temp1_2.deleteAll();
-            const _cnt44 = Math.max(0, Math.floor(N(8)));
-            for (let _rep44 = 0; _rep44 < _cnt44; _rep44++) {
+            const _cnt42 = Math.max(0, Math.floor(N(8)));
+            for (let _rep42 = 0; _rep42 < _cnt42; _rep42++) {
               this.Temp1_2.add("0");
               if (!this.rt.warpActive) yield;
             }
             this.a = "1";
-            const _cnt45 = Math.max(0, Math.floor(N(5)));
-            for (let _rep45 = 0; _rep45 < _cnt45; _rep45++) {
+            const _cnt43 = Math.max(0, Math.floor(N(5)));
+            for (let _rep43 = 0; _rep43 < _cnt43; _rep43++) {
               if (B(equals(letterOf(G.Team.item(this.a), 1), "2"))) {
                 this.Temp1_2.replace(G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum((N(G.Team.item(this.a)) - N(20000))))) + N(27))), "1");
               }
@@ -3665,19 +3891,19 @@ export class Pen_All extends Sprite {
             G.Menu.replace(40, this.Temp1_2.itemNum("0"));
           }
           if (B(equals(this.Mouse_touch, "Red team"))) {
-            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
+            this.rt.soundPlay("a1f3db72556b49c38988e811cae4f5e9.wav");
             G.TEAMMODE_2.replace(6, "1");
           }
           if (B(equals(this.Mouse_touch, "Blue team"))) {
-            this.rt.soundPlay("85820458c1b5f3faf025920dea3b594d.wav");
+            this.rt.soundPlay("a1f3db72556b49c38988e811cae4f5e9.wav");
             G.TEAMMODE_2.replace(6, "2");
           }
           if (B(equals(this.Mouse_touch, "Report player"))) {
-            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
+            this.rt.soundPlay("6f86ee4eddbd170e23d3fe4280bd6cd8.wav");
             G.Menu.replace(85, G.Menu.item(16));
           }
           if (B(equals(this.Mouse_touch, "Player block"))) {
-            this.rt.soundPlay("5ae48addb1e7c317b2561171d52991aa.wav");
+            this.rt.soundPlay("6f86ee4eddbd170e23d3fe4280bd6cd8.wav");
             if (B(equals(G.Menu.item(85), "0000"))) {
               G.Menu.replace(85, G.Menu.item(16));
             } else {
@@ -3697,7 +3923,7 @@ export class Pen_All extends Sprite {
 
   // procedure: "Pen mode"
   *Pen_mode(): ScriptGen {
-      this.switchCostume("Pen");
+      this.switchCostume(this.Costume_cache___Pen);
       this.size = N((N(1) / N(0)));
   }
 
@@ -3706,13 +3932,17 @@ export class Pen_All extends Sprite {
       if (B(equals(v_var, G.DATA.item(number)))) {
         return;
       }
+      if (B((compare(S(v_var).length, 10) < 0))) {
+        G.DATA.replace(number, v_var);
+        return;
+      }
       G.DATA.replace(number, v_var);
       this.Pickupped.deleteAll();
       this.b = "2";
-      yield* this.Pick_up_data__b_c("4", v_var);
+      yield* this.Pick_up_fixed_4__b_c(v_var);
       this.Pickupped.add(this.c);
       this.IDX = G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(this.c))) + N((N(G.Number_of_data) - N(1)))));
-      yield* this.Pick_up_data__b_c("5", v_var);
+      yield* this.Pick_up_fixed_5__b_c(v_var);
       this.Pickupped.add(this.c);
       if (B(G.IDs.contains(this.Pickupped.item(1)))) {
         this.IDY = (N(mod((N((N(this.Pickupped.item(2)) - N(G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(this.Pickupped.item(1)))) + N(1)))))) + N(45000)), 89999)) - N(45000));
@@ -3720,35 +3950,35 @@ export class Pen_All extends Sprite {
           return;
         }
       }
-      yield* this.Pick_up_data__b_c("1", v_var);
+      yield* this.Pick_up_fixed_1__b_c(v_var);
       if (B((!B(equals(this.c, G.Version))))) {
         return;
       }
-      const _cnt46 = Math.max(0, Math.floor(N(2)));
-      for (let _rep46 = 0; _rep46 < _cnt46; _rep46++) {
-        yield* this.Pick_up_data__b_c("4", v_var);
+      const _cnt44 = Math.max(0, Math.floor(N(2)));
+      for (let _rep44 = 0; _rep44 < _cnt44; _rep44++) {
+        yield* this.Pick_up_fixed_4__b_c(v_var);
         this.Pickupped.add((N(this.c) - N(5000)));
         if (!this.rt.warpActive) yield;
       }
-      const _cnt47 = Math.max(0, Math.floor(N(7)));
-      for (let _rep47 = 0; _rep47 < _cnt47; _rep47++) {
-        yield* this.Pick_up_data__b_c("3", v_var);
+      const _cnt45 = Math.max(0, Math.floor(N(7)));
+      for (let _rep45 = 0; _rep45 < _cnt45; _rep45++) {
+        yield* this.Pick_up_fixed_3__b_c(v_var);
         this.Pickupped.add((N(this.c) - N(500)));
         if (!this.rt.warpActive) yield;
       }
-      yield* this.Pick_up_data__b_c("4", v_var);
+      yield* this.Pick_up_fixed_4__b_c(v_var);
       this.Pickupped.add(this.c);
       this.d = G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(this.Pickupped.item(1)))) + N(57)));
       if (B((B(G.CSPID.contains(this.Pickupped.item(1))) || B((B((B(equals(this.c, G.Menu.item(85))) && B(equals(G.Menu.item(87), "1")))) || B((B(equals(S(this.d).length, "2")) && B((!B(equals(this.d, G.Date))))))))))) {
         return;
       }
-      yield* this.Pick_up_data__b_c("4", v_var);
+      yield* this.Pick_up_fixed_4__b_c(v_var);
       this.Pickupped.add((N(this.c) - N(1000)));
       this.d = "";
       this.i = (N((B(S(G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(this.Pickupped.item(1)))) + N((N(G.Number_of_data) - N(1)))))).toLowerCase().includes(S("!").toLowerCase())) || B((B(equals(this.Pickupped.item(1), G.Menu.item(85))) && B(equals(G.Menu.item(87), "1")))))) + N(0));
-      const _cnt48 = Math.max(0, Math.floor(N(9)));
-      for (let _rep48 = 0; _rep48 < _cnt48; _rep48++) {
-        yield* this.Pick_up_data__b_c("7", v_var);
+      const _cnt46 = Math.max(0, Math.floor(N(9)));
+      for (let _rep46 = 0; _rep46 < _cnt46; _rep46++) {
+        yield* this.Pick_up_fixed_7__b_c(v_var);
         if (B(equals(this.i, "0"))) {
           if (B((!B(equals(this.c, "0000000"))))) {
             this.d = (S(this.Pickupped.item(1)) + S(this.c));
@@ -3787,21 +4017,21 @@ export class Pen_All extends Sprite {
         if (!this.rt.warpActive) yield;
       }
       this.Pickupped.add(this.c);
-      yield* this.Pick_up_data__b_c("2", v_var);
+      yield* this.Pick_up_fixed_2__b_c(v_var);
       this.Pickupped.add((N((N(this.c) - N(10))) * N(15)));
-      yield* this.Pick_up_data__b_c("1", v_var);
+      yield* this.Pick_up_fixed_1__b_c(v_var);
       this.Pickupped.add(this.c);
-      yield* this.Pick_up_data__b_c("3", v_var);
+      yield* this.Pick_up_fixed_3__b_c(v_var);
       this.Pickupped.add((N(this.c) - N(100)));
-      yield* this.Pick_up_data__b_c("1", v_var);
+      yield* this.Pick_up_fixed_1__b_c(v_var);
       this.Pickupped.add(this.c);
-      yield* this.Pick_up_data__b_c("2", v_var);
+      yield* this.Pick_up_fixed_2__b_c(v_var);
       this.Pickupped.add((N(this.c) + N(1)));
       this.d = "";
       this.g = "-";
-      const _cnt49 = Math.max(0, Math.floor(N(6)));
-      for (let _rep49 = 0; _rep49 < _cnt49; _rep49++) {
-        yield* this.Pick_up_data__b_c("9", v_var);
+      const _cnt47 = Math.max(0, Math.floor(N(6)));
+      for (let _rep47 = 0; _rep47 < _cnt47; _rep47++) {
+        yield* this.Pick_up_fixed_9__b_c(v_var);
         if (B((!B(equals(this.c, "000000000"))))) {
           if (B((!B(this.Players_hit.contains(this.c))))) {
             this.Players_hit.add(this.c);
@@ -3819,8 +4049,8 @@ export class Pen_All extends Sprite {
                     this.f = "240";
                   }
                 }
-                const _cnt50 = Math.max(0, Math.floor(N(5)));
-                for (let _rep50 = 0; _rep50 < _cnt50; _rep50++) {
+                const _cnt48 = Math.max(0, Math.floor(N(5)));
+                for (let _rep48 = 0; _rep48 < _cnt48; _rep48++) {
                   yield* this.Fire(this.Pickupped.item(1), "Gobo spike", this.Pickupped.item(3), this.Pickupped.item(4), this.f, "0", "0", "0", "0", "0");
                   this.f = N(this.f) + N(72);
                   if (!this.rt.warpActive) yield;
@@ -3833,7 +4063,7 @@ export class Pen_All extends Sprite {
               }
               if (B(equals((S(letterOf(this.c, 8)) + S(letterOf(this.c, 9))), "00"))) {
                 if (B((!B(equals(this.rt.username, this.IDX))))) {
-                  this.rt.soundPlay("0b8ed98175d929eae66ddd33fc818870.wav");
+                  this.rt.soundPlay("d8f5787416a113b53319289f302ff456.wav");
                   if (B(equals(G.TEAMMODE_2.item(5), "1"))) {
                     G.MVPpoint.add(G.ID);
                     G.MVPpoint.add(G.TEAMMODE_2.item(21));
@@ -3886,8 +4116,8 @@ export class Pen_All extends Sprite {
                   if (B((B(equals(this.rt.current("MONTH"), "12")) && B((B((compare("3", G.Active_players) < 0)) && B(equals(random(1, 2), "1"))))))) {
                     yield* this.Fire("0000", "Present", this.Pickupped.item(3), this.Pickupped.item(4), random(0, 360), random(5, 10), "0", "0", "0", "0");
                   }
-                  const _cnt51 = Math.max(0, Math.floor(N(mathop("ceiling", (N(random(6, 8)) / N(G.Menu.item(67)))))));
-                  for (let _rep51 = 0; _rep51 < _cnt51; _rep51++) {
+                  const _cnt49 = Math.max(0, Math.floor(N(mathop("ceiling", (N(random(6, 8)) / N(G.Menu.item(67)))))));
+                  for (let _rep49 = 0; _rep49 < _cnt49; _rep49++) {
                     yield* this.Get_mission_point("Money", "1");
                     yield* this.Fire("0000", "Money", this.Pickupped.item(3), this.Pickupped.item(4), random(0, 360), random(5, 10), "0", "0", "0", "0");
                     if (!this.rt.warpActive) yield;
@@ -3895,8 +4125,8 @@ export class Pen_All extends Sprite {
                   this.f = G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(this.Pickupped.item(1)))) + N(44)));
                   if (B((B((B(equals(G.Special_weapon, "1")) && B(equals(random(1, 3), "1")))) || B(equals(this.f, "1"))))) {
                     if (B(equals(this.f, "1"))) {
-                      const _cnt52 = Math.max(0, Math.floor(N(random(2, 3))));
-                      for (let _rep52 = 0; _rep52 < _cnt52; _rep52++) {
+                      const _cnt50 = Math.max(0, Math.floor(N(random(2, 3))));
+                      for (let _rep50 = 0; _rep50 < _cnt50; _rep50++) {
                         yield* this.Get_mission_point("Money", "1");
                         yield* this.Fire("0000", "Money", this.Pickupped.item(3), this.Pickupped.item(4), random(0, 360), random(5, 10), "0", "0", "0", "0");
                         if (!this.rt.warpActive) yield;
@@ -3918,7 +4148,7 @@ export class Pen_All extends Sprite {
               } else {
                 if (B((compare(this.e, "0") < 0))) {
                   if (B(false)) {
-                    this.rt.soundPlay("568fa8eb57430cb7dc92bc739232cc6a.wav");
+                    this.rt.soundPlay("de994ee677141f898077875c6c8ae30a.wav");
                   }
                 } else {
                   G.Menu.replace(99, "1");
@@ -3933,9 +4163,9 @@ export class Pen_All extends Sprite {
                     if (B((compare("400", this.g) < 0))) {
                       yield* this.Get_mission_point("Snipe", "1");
                     }
-                    this.rt.soundPlay("20a40630e19e70105292e1e6dc699898.wav");
+                    this.rt.soundPlay("815820848bdc4d6f27538eddc7e967f0.wav");
                   } else {
-                    this.rt.soundPlay("d4f6cc1fdcbb15f1fd1c16c0499ffbeb.wav");
+                    this.rt.soundPlay("1015724b2b32fd24c55455630777c95e.wav");
                   }
                   if (B(equals(G.Lag_cutter, "0"))) {
                     yield* this.Fire("0", "Damage val", this.Pickupped.item(3), this.Pickupped.item(4), "90", this.e, (N(70) + N((N(this.e) / N(10)))), (N(random(80, 100)) / N(10)), (N(random(-20, 20)) / N(10)), "0");
@@ -3953,8 +4183,8 @@ export class Pen_All extends Sprite {
               if (B((compare("1", G.Menu.item(67)) < 0))) {
                 if (B(equals(this.f, G.Team_ID))) {
                   if (B(equals((S(letterOf(this.c, 8)) + S(letterOf(this.c, 9))), "00"))) {
-                    const _cnt53 = Math.max(0, Math.floor(N(mathop("ceiling", (N(random(4, 6)) / N(G.Menu.item(67)))))));
-                    for (let _rep53 = 0; _rep53 < _cnt53; _rep53++) {
+                    const _cnt51 = Math.max(0, Math.floor(N(mathop("ceiling", (N(random(4, 6)) / N(G.Menu.item(67)))))));
+                    for (let _rep51 = 0; _rep51 < _cnt51; _rep51++) {
                       yield* this.Get_mission_point("Money", "1");
                       yield* this.Fire("0000", "Money", this.Pickupped.item(3), this.Pickupped.item(4), random(0, 360), random(5, 10), "0", "0", "0", "0");
                       if (!this.rt.warpActive) yield;
@@ -4006,34 +4236,34 @@ export class Pen_All extends Sprite {
         if (!this.rt.warpActive) yield;
       }
       this.Pickupped.add(this.c);
-      const _cnt54 = Math.max(0, Math.floor(N(2)));
-      for (let _rep54 = 0; _rep54 < _cnt54; _rep54++) {
-        yield* this.Pick_up_data__b_c("4", v_var);
+      const _cnt52 = Math.max(0, Math.floor(N(2)));
+      for (let _rep52 = 0; _rep52 < _cnt52; _rep52++) {
+        yield* this.Pick_up_fixed_4__b_c(v_var);
         this.Pickupped.add((N(this.c) - N(2000)));
         if (!this.rt.warpActive) yield;
       }
       if (B((B((compare("3000", this.Pickupped.item(21)) < 0)) || B((compare(this.Pickupped.item(22), this.Pickupped.item(21)) < 0))))) {
         return;
       }
-      yield* this.Pick_up_data__b_c("2", v_var);
+      yield* this.Pick_up_fixed_2__b_c(v_var);
       this.Pickupped.add((N(this.c) * N(G.Buff_effect.item(10))));
-      yield* this.Pick_up_data__b_c("3", v_var);
+      yield* this.Pick_up_fixed_3__b_c(v_var);
       this.Pickupped.add((N((N(this.c) - N(100))) / N(100)));
-      const _cnt55 = Math.max(0, Math.floor(N(5)));
-      for (let _rep55 = 0; _rep55 < _cnt55; _rep55++) {
-        yield* this.Pick_up_data__b_c("1", v_var);
+      const _cnt53 = Math.max(0, Math.floor(N(5)));
+      for (let _rep53 = 0; _rep53 < _cnt53; _rep53++) {
+        yield* this.Pick_up_fixed_1__b_c(v_var);
         this.Pickupped.add(this.c);
         if (!this.rt.warpActive) yield;
       }
-      yield* this.Pick_up_data__b_c("3", v_var);
+      yield* this.Pick_up_fixed_3__b_c(v_var);
       this.Pickupped.add((N(this.c) - N(100)));
-      yield* this.Pick_up_data__b_c("4", v_var);
+      yield* this.Pick_up_fixed_4__b_c(v_var);
       this.Pickupped.add(this.c);
-      yield* this.Pick_up_data__b_c("7", v_var);
+      yield* this.Pick_up_fixed_7__b_c(v_var);
       this.Pickupped.add(this.c);
-      yield* this.Pick_up_data__b_c("1", v_var);
+      yield* this.Pick_up_fixed_1__b_c(v_var);
       this.Pickupped.add(this.c);
-      yield* this.Pick_up_data__b_c("2", v_var);
+      yield* this.Pick_up_fixed_2__b_c(v_var);
       this.Pickupped.add(this.c);
       if (B((B((!B(equals(this.c, "00")))) && B((!B(this.Chat_user.contains(this.Pickupped.item(1)))))))) {
         this.f = "1";
@@ -4049,8 +4279,8 @@ export class Pen_All extends Sprite {
             this.Temp1 = this.Chat_2.item((N(this.c) + N(100)));
             this.Temp2 = "0";
             this.Temp3 = "-2";
-            const _cnt56 = Math.max(0, Math.floor(N(S(this.Temp1).length)));
-            for (let _rep56 = 0; _rep56 < _cnt56; _rep56++) {
+            const _cnt54 = Math.max(0, Math.floor(N(S(this.Temp1).length)));
+            for (let _rep54 = 0; _rep54 < _cnt54; _rep54++) {
               this.Temp2 = N(this.Temp2) + N(1);
               this.switchCostume((S("Font ") + S(letterOf(this.Temp1, this.Temp2))));
               this.Temp3 = N(this.Temp3) + N((N((N(this.Font_size___Draw.item(this.costumeNumberName("number"))) * N(2))) + N(2)));
@@ -4065,9 +4295,9 @@ export class Pen_All extends Sprite {
           this.Team_chat.add("120");
         }
       }
-      yield* this.Pick_up_data__b_c("2", v_var);
+      yield* this.Pick_up_fixed_2__b_c(v_var);
       this.e = (N(this.c) - N(10));
-      yield* this.Pick_up_data__b_c("4", v_var);
+      yield* this.Pick_up_fixed_4__b_c(v_var);
       this.Temp1_2.deleteAll();
       if (B((compare(this.e, "10") < 0))) {
         this.c = (N(this.c) - N(1000));
@@ -4089,14 +4319,14 @@ export class Pen_All extends Sprite {
               }
             }
           }
-          const _cnt57 = Math.max(0, Math.floor(N(9)));
-          for (let _rep57 = 0; _rep57 < _cnt57; _rep57++) {
+          const _cnt55 = Math.max(0, Math.floor(N(9)));
+          for (let _rep55 = 0; _rep55 < _cnt55; _rep55++) {
             this.Pickupped.add("-");
             if (!this.rt.warpActive) yield;
           }
         } else {
-          const _cnt58 = Math.max(0, Math.floor(N(this.e)));
-          for (let _rep58 = 0; _rep58 < _cnt58; _rep58++) {
+          const _cnt56 = Math.max(0, Math.floor(N(this.e)));
+          for (let _rep56 = 0; _rep56 < _cnt56; _rep56++) {
             this.Pickupped.add("-");
             if (!this.rt.warpActive) yield;
           }
@@ -4112,52 +4342,52 @@ export class Pen_All extends Sprite {
               }
             }
           }
-          const _cnt59 = Math.max(0, Math.floor(N((N(8) - N(this.e)))));
-          for (let _rep59 = 0; _rep59 < _cnt59; _rep59++) {
+          const _cnt57 = Math.max(0, Math.floor(N((N(8) - N(this.e)))));
+          for (let _rep57 = 0; _rep57 < _cnt57; _rep57++) {
             this.Pickupped.add("-");
             if (!this.rt.warpActive) yield;
           }
         }
-        const _cnt60 = Math.max(0, Math.floor(N(6)));
-        for (let _rep60 = 0; _rep60 < _cnt60; _rep60++) {
+        const _cnt58 = Math.max(0, Math.floor(N(6)));
+        for (let _rep58 = 0; _rep58 < _cnt58; _rep58++) {
           this.Temp1_2.add("-");
           if (!this.rt.warpActive) yield;
         }
       } else {
-        const _cnt61 = Math.max(0, Math.floor(N(9)));
-        for (let _rep61 = 0; _rep61 < _cnt61; _rep61++) {
+        const _cnt59 = Math.max(0, Math.floor(N(9)));
+        for (let _rep59 = 0; _rep59 < _cnt59; _rep59++) {
           this.Pickupped.add("-");
           if (!this.rt.warpActive) yield;
         }
         if (B((!B((B(equals(this.e, "11")) || B(equals(this.e, "15"))))))) {
           this.c = (N(this.c) - N(1000));
         }
-        const _cnt62 = Math.max(0, Math.floor(N((N(this.e) - N(10)))));
-        for (let _rep62 = 0; _rep62 < _cnt62; _rep62++) {
+        const _cnt60 = Math.max(0, Math.floor(N((N(this.e) - N(10)))));
+        for (let _rep60 = 0; _rep60 < _cnt60; _rep60++) {
           this.Temp1_2.add("-");
           if (!this.rt.warpActive) yield;
         }
         this.Temp1_2.add(this.c);
-        const _cnt63 = Math.max(0, Math.floor(N((N(15) - N(this.e)))));
-        for (let _rep63 = 0; _rep63 < _cnt63; _rep63++) {
+        const _cnt61 = Math.max(0, Math.floor(N((N(15) - N(this.e)))));
+        for (let _rep61 = 0; _rep61 < _cnt61; _rep61++) {
           this.Temp1_2.add("-");
           if (!this.rt.warpActive) yield;
         }
       }
-      const _cnt64 = Math.max(0, Math.floor(N(2)));
-      for (let _rep64 = 0; _rep64 < _cnt64; _rep64++) {
-        yield* this.Pick_up_data__b_c("1", v_var);
+      const _cnt62 = Math.max(0, Math.floor(N(2)));
+      for (let _rep62 = 0; _rep62 < _cnt62; _rep62++) {
+        yield* this.Pick_up_fixed_1__b_c(v_var);
         this.Pickupped.add(this.c);
         if (!this.rt.warpActive) yield;
       }
       yield* this.Static_data("-1");
-      const _cnt65 = Math.max(0, Math.floor(N(3)));
-      for (let _rep65 = 0; _rep65 < _cnt65; _rep65++) {
-        yield* this.Pick_up_data__b_c("3", v_var);
+      const _cnt63 = Math.max(0, Math.floor(N(3)));
+      for (let _rep63 = 0; _rep63 < _cnt63; _rep63++) {
+        yield* this.Pick_up_fixed_3__b_c(v_var);
         this.Pickupped.add((N(this.c) - N(500)));
         if (!this.rt.warpActive) yield;
       }
-      yield* this.Pick_up_data__b_c("3", v_var);
+      yield* this.Pick_up_fixed_3__b_c(v_var);
       this.Pickupped.add((N(this.c) - N(100)));
       if (B((!B(equals(this.Temp1_2.item(1), "0000"))))) {
         if (B((!B(S(this.IDX).toLowerCase().includes(S("!").toLowerCase()))))) {
@@ -4165,8 +4395,8 @@ export class Pen_All extends Sprite {
             this.d = "0";
             this.e = "0";
             this.f = G.Blocked_player.itemNum((S("#") + S(this.Temp1_2.item(1))));
-            const _cnt66 = Math.max(0, Math.floor(N((N(S(G.Blocked_player.item((N(this.f) + N(1)))).length) / N(4)))));
-            for (let _rep66 = 0; _rep66 < _cnt66; _rep66++) {
+            const _cnt64 = Math.max(0, Math.floor(N((N(S(G.Blocked_player.item((N(this.f) + N(1)))).length) / N(4)))));
+            for (let _rep64 = 0; _rep64 < _cnt64; _rep64++) {
               if (B(equals((S(letterOf(G.Blocked_player.item((N(this.f) + N(1))), (N(this.d) + N(1)))) + S((S(letterOf(G.Blocked_player.item((N(this.f) + N(1))), (N(this.d) + N(2)))) + S((S(letterOf(G.Blocked_player.item((N(this.f) + N(1))), (N(this.d) + N(3)))) + S(letterOf(G.Blocked_player.item((N(this.f) + N(1))), (N(this.d) + N(4))))))))), this.Pickupped.item(1)))) {
                 this.e = "1";
               }
@@ -4181,45 +4411,43 @@ export class Pen_All extends Sprite {
             G.Blocked_player.add((S("#") + S(this.Temp1_2.item(1))));
             G.Blocked_player.add(this.Pickupped.item(1));
             G.Blocked_player.add("0");
-            if (B(false)) {
-            }
           }
         }
       }
       yield* this.Static_data("");
-      const _cnt67 = Math.max(0, Math.floor(N(2)));
-      for (let _rep67 = 0; _rep67 < _cnt67; _rep67++) {
-        yield* this.Pick_up_data__b_c("1", v_var);
+      const _cnt65 = Math.max(0, Math.floor(N(2)));
+      for (let _rep65 = 0; _rep65 < _cnt65; _rep65++) {
+        yield* this.Pick_up_fixed_1__b_c(v_var);
         this.Pickupped.add(this.c);
         if (!this.rt.warpActive) yield;
       }
-      const _cnt68 = Math.max(0, Math.floor(N(2)));
-      for (let _rep68 = 0; _rep68 < _cnt68; _rep68++) {
-        yield* this.Pick_up_data__b_c("2", v_var);
+      const _cnt66 = Math.max(0, Math.floor(N(2)));
+      for (let _rep66 = 0; _rep66 < _cnt66; _rep66++) {
+        yield* this.Pick_up_fixed_2__b_c(v_var);
         this.Pickupped.add((N(this.c) - N(50)));
         if (!this.rt.warpActive) yield;
       }
-      yield* this.Pick_up_data__b_c("4", v_var);
+      yield* this.Pick_up_fixed_4__b_c(v_var);
       this.Pickupped.add(this.c);
       if (B(equals(this.c, G.ID))) {
         if (B((compare("0", G.ID) < 0))) {
           if (B((!B(G.Team.contains((S("2") + S(G.Team_ID))))))) {
             if (B((!B(G.Ignored_invitation.contains(this.Pickupped.item(1)))))) {
               if (B((!B(equals(G.Menu.item(112), this.Pickupped.item(1)))))) {
-                this.rt.soundPlay("edf0e0878677104c978aac619e9589e9.wav");
+                this.rt.soundPlay("f0a0b778ba0ef03014e0ce52261a07dc.wav");
                 G.Menu.replace(112, this.Pickupped.item(1));
               }
             }
           }
         }
       }
-      const _cnt69 = Math.max(0, Math.floor(N(3)));
-      for (let _rep69 = 0; _rep69 < _cnt69; _rep69++) {
+      const _cnt67 = Math.max(0, Math.floor(N(3)));
+      for (let _rep67 = 0; _rep67 < _cnt67; _rep67++) {
         yield* this.Static_data("0");
         if (!this.rt.warpActive) yield;
       }
       yield* this.Static_data("");
-      yield* this.Pick_up_data__b_c("3", v_var);
+      yield* this.Pick_up_fixed_3__b_c(v_var);
       this.Pickupped.add((N(this.c) - N(550)));
       yield* this.Pick_up_user_name__b_c("b", v_var);
       this.Pickupped.add(this.c);
@@ -4227,8 +4455,8 @@ export class Pen_All extends Sprite {
       if (B(equals(this.a, "-1"))) {
         this.a = "1";
         this.b = "0";
-        const _cnt70 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
-        for (let _rep70 = 0; _rep70 < _cnt70; _rep70++) {
+        const _cnt68 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
+        for (let _rep68 = 0; _rep68 < _cnt68; _rep68++) {
           if (B(equals(G.CLOUD.item(this.a), ""))) {
             this.b = this.a;
           }
@@ -4237,8 +4465,8 @@ export class Pen_All extends Sprite {
         }
         if (B(equals(this.b, "0"))) {
           this.a = "0";
-          const _cnt71 = Math.max(0, Math.floor(N((N(G.Number_of_data) - N(1)))));
-          for (let _rep71 = 0; _rep71 < _cnt71; _rep71++) {
+          const _cnt69 = Math.max(0, Math.floor(N((N(G.Number_of_data) - N(1)))));
+          for (let _rep69 = 0; _rep69 < _cnt69; _rep69++) {
             this.a = N(this.a) + N(1);
             G.CLOUD.add(this.Pickupped.item(this.a));
             if (!this.rt.warpActive) yield;
@@ -4246,13 +4474,13 @@ export class Pen_All extends Sprite {
           this.a = N(this.a) + N(1);
           this.b = letterOf(this.Pickupped.item(this.a), 3);
           this.c = (S(letterOf(this.Pickupped.item(this.a), 1)) + S(letterOf(this.Pickupped.item(this.a), 2)));
-          const _cnt72 = Math.max(0, Math.floor(N(this.b)));
-          for (let _rep72 = 0; _rep72 < _cnt72; _rep72++) {
+          const _cnt70 = Math.max(0, Math.floor(N(this.b)));
+          for (let _rep70 = 0; _rep70 < _cnt70; _rep70++) {
             this.c = (S("!!") + S(this.c));
             if (!this.rt.warpActive) yield;
           }
-          const _cnt73 = Math.max(0, Math.floor(N((N(9) - N(this.b)))));
-          for (let _rep73 = 0; _rep73 < _cnt73; _rep73++) {
+          const _cnt71 = Math.max(0, Math.floor(N((N(9) - N(this.b)))));
+          for (let _rep71 = 0; _rep71 < _cnt71; _rep71++) {
             this.c = (S(this.c) + S("!!"));
             if (!this.rt.warpActive) yield;
           }
@@ -4270,9 +4498,37 @@ export class Pen_All extends Sprite {
       } else {
         this.Cloud_check.replace((N((N(this.a) / N(G.Number_of_data))) + N(1)), "0");
       }
+      this.UF_prev_seq = G.CLOUD.item((N(this.a) + N(2)));
+      this.UF_raw_delta = (N(mod((N((N(G.World_timer) - N(this.Pickupped.item(2)))) + N(45000)), 89999)) - N(45000));
+      this.UF_skew_idx = this.Clock_skew.itemNum(this.Pickupped.item(1));
+      this.UF_min_off = this.UF_raw_delta;
+      if (B((compare(this.UF_skew_idx, 0) > 0))) {
+        this.UF_old_min = this.Clock_skew.item((N(this.UF_skew_idx) + N(1)));
+        if (B((compare(this.UF_raw_delta, this.UF_old_min) < 0))) {
+          this.UF_min_off = this.UF_raw_delta;
+        } else {
+          this.UF_min_off = (N(this.UF_old_min) + N((N((N(this.UF_raw_delta) - N(this.UF_old_min))) * N(0.005))));
+        }
+        this.Clock_skew.replace((N(this.UF_skew_idx) + N(1)), this.UF_min_off);
+      } else {
+        this.Clock_skew.add(this.Pickupped.item(1));
+        this.Clock_skew.add(this.UF_raw_delta);
+      }
+      this.UF_jitter = (N(this.UF_raw_delta) - N(this.UF_min_off));
+      if (B((compare(this.UF_jitter, 0) < 0))) {
+        this.UF_jitter = 0;
+      }
+      if (B((compare(this.UF_jitter, 30) > 0))) {
+        this.UF_jitter = 30;
+      }
+      this.UF_base_lead = (N(12) + N(this.UF_jitter));
+      if (B((compare(this.UF_base_lead, 25) > 0))) {
+        this.UF_base_lead = 25;
+      }
+      this.UF_d_seq = (N(mod((N((N(this.Pickupped.item(2)) - N(this.UF_prev_seq))) + N(45000)), 89999)) - N(45000));
       this.b = "0";
-      const _cnt74 = Math.max(0, Math.floor(N(this.Pickupped.length)));
-      for (let _rep74 = 0; _rep74 < _cnt74; _rep74++) {
+      const _cnt72 = Math.max(0, Math.floor(N(this.Pickupped.length)));
+      for (let _rep72 = 0; _rep72 < _cnt72; _rep72++) {
         this.b = N(this.b) + N(1);
         this.f = G.CLOUD.item((N(this.a) + N(this.b)));
         if (B((B((compare("2", this.b) < 0)) && B((compare(this.b, "12") < 0))))) {
@@ -4282,7 +4538,34 @@ export class Pen_All extends Sprite {
             } else {
               this.c = this.Pickupped.item(this.b);
               if (B((B(equals(this.b, "3")) || B(equals(this.b, "4"))))) {
-                this.c = N(this.c) + N((N((N(this.Pickupped.item((N(this.b) + N(51)))) * N((N(mod((N((N(G.World_timer) - N(this.Pickupped.item(2)))) + N(45000)), 89999)) - N(45000))))) * N((N(G.プレイヤー位置予測機能) / N(100)))));
+                if (B((compare(G.プレイヤー位置予測機能, 0) > 0))) {
+                  this.UF_vel = this.Pickupped.item((N(this.b) + N(51)));
+                  if (B((compare(this.UF_vel, -20) < 0))) {
+                    this.UF_vel = -20;
+                  }
+                  if (B((compare(this.UF_vel, 20) > 0))) {
+                    this.UF_vel = 20;
+                  }
+                  if (B((compare(this.UF_d_seq, 0) > 0))) {
+                    this.UF_obs_vel = (N((N(this.Pickupped.item(this.b)) - N(this.f))) / N(this.UF_d_seq));
+                    if (B((compare(mathop("abs", (N(this.UF_vel) - N(this.UF_obs_vel))), 10) > 0))) {
+                      this.UF_vel = 0;
+                    }
+                  }
+                  this.UF_lead = this.UF_base_lead;
+                  this.UF_old_vel = G.CLOUD.item((N((N(this.a) + N(this.b))) + N(51)));
+                  if (B((compare((N(this.UF_old_vel) * N(this.UF_vel)), 0) < 0))) {
+                    this.UF_lead = 0;
+                  }
+                  this.UF_proj = (N((N(this.UF_vel) * N(this.UF_lead))) * N((N(G.プレイヤー位置予測機能) / N(100))));
+                  if (B((compare(this.UF_proj, -60) < 0))) {
+                    this.UF_proj = -60;
+                  }
+                  if (B((compare(this.UF_proj, 60) > 0))) {
+                    this.UF_proj = 60;
+                  }
+                  this.c = N(this.c) + N(this.UF_proj);
+                }
               }
               yield* this.Add_player_movement((S("@") + S((N(this.a) + N(this.b)))));
             }
@@ -4292,8 +4575,8 @@ export class Pen_All extends Sprite {
             if (B(S(this.f).toLowerCase().includes(S("!").toLowerCase()))) {
               this.c = "0";
               this.d = "";
-              const _cnt75 = Math.max(0, Math.floor(N(10)));
-              for (let _rep75 = 0; _rep75 < _cnt75; _rep75++) {
+              const _cnt73 = Math.max(0, Math.floor(N(10)));
+              for (let _rep73 = 0; _rep73 < _cnt73; _rep73++) {
                 if (B(equals(this.c, letterOf(this.Pickupped.item(this.b), 3)))) {
                   this.d = (S(this.d) + S((S(letterOf(this.Pickupped.item(this.b), 1)) + S(letterOf(this.Pickupped.item(this.b), 2)))));
                 } else {
@@ -4311,8 +4594,8 @@ export class Pen_All extends Sprite {
               } else {
                 this.c = "0";
                 this.e = "";
-                const _cnt76 = Math.max(0, Math.floor(N(20)));
-                for (let _rep76 = 0; _rep76 < _cnt76; _rep76++) {
+                const _cnt74 = Math.max(0, Math.floor(N(20)));
+                for (let _rep74 = 0; _rep74 < _cnt74; _rep74++) {
                   this.c = N(this.c) + N(1);
                   if (B((!B(equals(letterOf(this.d, this.c), "="))))) {
                     this.e = (S(this.e) + S(letterOf(this.d, this.c)));
@@ -4332,22 +4615,11 @@ export class Pen_All extends Sprite {
       }
   }
 
-  // procedure: "Pick up data [b,c] %s %s"
-  *Pick_up_data__b_c(lange: any, data: any): ScriptGen {
-      this.c = "";
-      const _cnt77 = Math.max(0, Math.floor(N(lange)));
-      for (let _rep77 = 0; _rep77 < _cnt77; _rep77++) {
-        this.c = (S(this.c) + S(letterOf(data, this.b)));
-        this.b = N(this.b) + N(1);
-        if (!this.rt.warpActive) yield;
-      }
-  }
-
   // procedure: "Find player [a]"
   *Find_player__a(): ScriptGen {
       this.a = "0";
-      const _cnt78 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
-      for (let _rep78 = 0; _rep78 < _cnt78; _rep78++) {
+      const _cnt75 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
+      for (let _rep75 = 0; _rep75 < _cnt75; _rep75++) {
         if (B(equals(this.Pickupped.item(1), G.CLOUD.item((N(this.a) + N(1)))))) {
           return;
         }
@@ -4371,8 +4643,8 @@ export class Pen_All extends Sprite {
       G.Menu.replace(90, "0");
       G.Menu.replace(93, "0");
       G.Team.deleteAll();
-      const _cnt79 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
-      for (let _rep79 = 0; _rep79 < _cnt79; _rep79++) {
+      const _cnt76 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
+      for (let _rep76 = 0; _rep76 < _cnt76; _rep76++) {
         if (B((!B(equals(G.CLOUD.item((N(this.a) + N(1))), ""))))) {
           yield* this.Set_player_data_temp__b();
           if (B((compare((N((N((N(this.Temp1_2.item(3)) - N(G.X))) * N((N(this.Temp1_2.item(3)) - N(G.X))))) + N((N((N(this.Temp1_2.item(4)) - N(G.Y))) * N((N(this.Temp1_2.item(4)) - N(G.Y)))))), "90000") < 0))) {
@@ -4430,14 +4702,15 @@ export class Pen_All extends Sprite {
             }
           }
           if (B((!B(equals(this.Temp1_2.item(28), "0"))))) {
-            if (B(G.Team.contains((S("1") + S(this.Temp1_2.item(12)))))) {
-              this.c = G.Team.itemNum((S("1") + S(this.Temp1_2.item(12))));
+            this.UF_list_idx = G.Team.itemNum((S("1") + S(this.Temp1_2.item(12))));
+            if (B((compare(this.UF_list_idx, 0) > 0))) {
+              this.c = this.UF_list_idx;
               if (B(equals(this.Temp1_2.item(1), this.Temp1_2.item(12)))) {
                 G.Team.replace(this.c, (S("2") + S(this.Temp1_2.item(1))));
               } else {
                 this.b = "0";
-                const _cnt80 = Math.max(0, Math.floor(N(4)));
-                for (let _rep80 = 0; _rep80 < _cnt80; _rep80++) {
+                const _cnt77 = Math.max(0, Math.floor(N(4)));
+                for (let _rep77 = 0; _rep77 < _cnt77; _rep77++) {
                   this.c = N(this.c) + N(1);
                   if (B(equals(this.b, "0"))) {
                     if (B(equals(G.Team.item(this.c), ""))) {
@@ -4449,11 +4722,12 @@ export class Pen_All extends Sprite {
                 }
               }
             } else {
-              if (B(G.Team.contains((S("2") + S(this.Temp1_2.item(12)))))) {
-                this.c = G.Team.itemNum((S("2") + S(this.Temp1_2.item(12))));
+              this.UF_list_idx = G.Team.itemNum((S("2") + S(this.Temp1_2.item(12))));
+              if (B((compare(this.UF_list_idx, 0) > 0))) {
+                this.c = this.UF_list_idx;
                 this.b = "0";
-                const _cnt81 = Math.max(0, Math.floor(N(4)));
-                for (let _rep81 = 0; _rep81 < _cnt81; _rep81++) {
+                const _cnt78 = Math.max(0, Math.floor(N(4)));
+                for (let _rep78 = 0; _rep78 < _cnt78; _rep78++) {
                   this.c = N(this.c) + N(1);
                   if (B(equals(this.b, "0"))) {
                     if (B(equals(G.Team.item(this.c), ""))) {
@@ -4471,8 +4745,8 @@ export class Pen_All extends Sprite {
                   G.Team.add((S("1") + S(this.Temp1_2.item(12))));
                   G.Team.add(this.Temp1_2.item(1));
                 }
-                const _cnt82 = Math.max(0, Math.floor(N(3)));
-                for (let _rep82 = 0; _rep82 < _cnt82; _rep82++) {
+                const _cnt79 = Math.max(0, Math.floor(N(3)));
+                for (let _rep79 = 0; _rep79 < _cnt79; _rep79++) {
                   G.Team.add("");
                   if (!this.rt.warpActive) yield;
                 }
@@ -4582,7 +4856,7 @@ export class Pen_All extends Sprite {
                     this.f = G.Pet_data.item((N((N(this.Temp1_2.item(46)) * N(10))) + N(1)));
                     if (B(equals(this.c, "1"))) {
                       this.g = N(this.g) + N(1);
-                      this.switchCostume("Pen");
+                      this.switchCostume(this.Costume_cache___Pen);
                       this.switchCostume((S("~") + S((S(this.f) + S(this.g)))));
                       if (B(equals(this.costumeNumberName("name"), "Pen"))) {
                         this.c = "0";
@@ -4593,12 +4867,12 @@ export class Pen_All extends Sprite {
                       }
                     }
                     if (B(equals(this.c, "-"))) {
-                      this.switchCostume("Pen");
+                      this.switchCostume(this.Costume_cache___Pen);
                       this.switchCostume((S("~") + S(this.f)));
                       if (B(equals(this.costumeNumberName("name"), "Pen"))) {
                         this.c = "1";
                         this.g = "1";
-                        this.switchCostume("Pen");
+                        this.switchCostume(this.Costume_cache___Pen);
                         this.switchCostume((S("~") + S((S(this.f) + S("1")))));
                       } else {
                         this.c = "0";
@@ -4615,8 +4889,8 @@ export class Pen_All extends Sprite {
                   if (B((compare("400", this.Temp1_2.item(3)) < 0))) {
                     this.pointInDirection((N(this.rt.timer()) * N(80)));
                     if (B((compare("0", this.Temp1_2.item(52)) < 0))) {
-                      const _cnt83 = Math.max(0, Math.floor(N(this.Temp1_2.item(52))));
-                      for (let _rep83 = 0; _rep83 < _cnt83; _rep83++) {
+                      const _cnt80 = Math.max(0, Math.floor(N(this.Temp1_2.item(52))));
+                      for (let _rep80 = 0; _rep80 < _cnt80; _rep80++) {
                         yield* this.Stamp(this.x, this.y, this.b, "Buff");
                         this.turnRight(90);
                         if (!this.rt.warpActive) yield;
@@ -4624,8 +4898,8 @@ export class Pen_All extends Sprite {
                     }
                     this.pointInDirection((N((N(this.rt.timer()) * N(80))) + N(45)));
                     if (B((compare("0", this.Temp1_2.item(53)) < 0))) {
-                      const _cnt84 = Math.max(0, Math.floor(N(this.Temp1_2.item(53))));
-                      for (let _rep84 = 0; _rep84 < _cnt84; _rep84++) {
+                      const _cnt81 = Math.max(0, Math.floor(N(this.Temp1_2.item(53))));
+                      for (let _rep81 = 0; _rep81 < _cnt81; _rep81++) {
                         yield* this.Stamp(this.x, this.y, this.b, "Debuff");
                         this.turnRight(90);
                         if (!this.rt.warpActive) yield;
@@ -4655,12 +4929,11 @@ export class Pen_All extends Sprite {
                         yield* this.Stamp((N((N((N(this.Temp1_2.item(3)) + N(this.Temp1_2.item(6)))) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N((N(this.Temp1_2.item(4)) + N(this.Temp1_2.item(7)))) - N(G.All_camera_y))) * N(G.Zoom_temp)), this.b, "Shield Cannon");
                         this.pointInDirection(this.Temp1_2.item(5));
                         yield* this.Stamp((N((N(this.Temp1_2.item(3)) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(this.Temp1_2.item(4)) - N(G.All_camera_y))) * N(G.Zoom_temp)), this.b, "Shield Cannon body");
-                      } else {
                       }
                     }
                   }
                 } else {
-                  this.switchCostume("Pen");
+                  this.switchCostume(this.Costume_cache___Pen);
                   if (B(equals(this.Temp1_2.item(25), "1"))) {
                     this.switchCostume((S(this.d) + S(" hand+")));
                   }
@@ -4683,7 +4956,9 @@ export class Pen_All extends Sprite {
                         this.moveSteps((N(35) * N(G.Zoom_temp)));
                         this.switchCostume((S(":") + S(this.c)));
                         this.size = N(this.b);
-                        this.stamp();
+                        if (B((B((!B(equals(this.costumeNumberName("name"), "Pen")))) && B((B((compare(mathop("abs", this.x), 400) < 0)) && B((compare(mathop("abs", this.y), 320) < 0))))))) {
+                          this.stamp();
+                        }
                         yield* this.Pen_mode();
                         this.moveSteps((N(-35) * N(G.Zoom_temp)));
                       }
@@ -4698,7 +4973,9 @@ export class Pen_All extends Sprite {
                       this.switchCostume(this.c);
                     }
                     this.size = N(this.b);
-                    this.stamp();
+                    if (B((B((!B(equals(this.costumeNumberName("name"), "Pen")))) && B((B((compare(mathop("abs", this.x), 400) < 0)) && B((compare(mathop("abs", this.y), 320) < 0))))))) {
+                      this.stamp();
+                    }
                     yield* this.Pen_mode();
                   }
                   this.pointInDirection(this.Temp1_2.item(5));
@@ -4723,18 +5000,6 @@ export class Pen_All extends Sprite {
                 }
                 this.changeYBy((N(35) * N(G.Zoom_temp)));
                 this.setEffect("BRIGHTNESS", -100);
-                this.c = "0";
-                this.d = "0";
-                const _cnt85 = Math.max(0, Math.floor(N(S(this.Temp1_2.item(G.Number_of_data)).length)));
-                for (let _rep85 = 0; _rep85 < _cnt85; _rep85++) {
-                  this.c = N(this.c) + N(1);
-                  this.switchCostume((S("Font ") + S(letterOf(this.Temp1_2.item(G.Number_of_data), this.c))));
-                  this.d = N(this.d) + N((N((N(this.Font_size___Draw.item(this.costumeNumberName("number"))) * N(2))) + N(2)));
-                  if (!this.rt.warpActive) yield;
-                }
-                if (B((compare(this.d, "94") < 0))) {
-                  this.d = "94";
-                }
                 this.e = N(this.e) + N(2);
                 if (B((B((compare("400", this.Temp1_2.item(3)) < 0)) && B((B((!B(equals(this.Temp1_2.item(1), G.ID)))) && B((B(equals(this.Temp1_2.item(12), G.Team_ID)) || B((B(equals(G.Character_name, "Cat Bot")) && B(equals(G.Scoping, "1"))))))))))) {
                   if (B(equals(this.Temp1_2.item(12), G.Team_ID))) {
@@ -4770,12 +5035,13 @@ export class Pen_All extends Sprite {
                   this.changeYBy((N(13) * N(G.Zoom_temp)));
                 }
                 if (B(equals(this.Temp1_2.item(34), "00"))) {
-                  if (B(this.Chat_user.contains(this.Temp1_2.item(1)))) {
-                    this.f = this.Chat_user.itemNum(this.Temp1_2.item(1));
+                  this.UF_list_idx = this.Chat_user.itemNum(this.Temp1_2.item(1));
+                  if (B((compare(this.UF_list_idx, 0) > 0))) {
+                    this.f = this.UF_list_idx;
                     this.Chat_user.replace((N(this.f) + N(1)), (N(this.Chat_user.item((N(this.f) + N(1)))) - N(G.FPS_temp)));
                     if (B((compare(this.Chat_user.item((N(this.f) + N(1))), "1") < 0))) {
-                      const _cnt86 = Math.max(0, Math.floor(N(2)));
-                      for (let _rep86 = 0; _rep86 < _cnt86; _rep86++) {
+                      const _cnt82 = Math.max(0, Math.floor(N(2)));
+                      for (let _rep82 = 0; _rep82 < _cnt82; _rep82++) {
                         this.Chat_user.delete(this.f);
                         if (!this.rt.warpActive) yield;
                       }
@@ -4810,6 +5076,18 @@ export class Pen_All extends Sprite {
                       this.setEffect("COLOR", (N(G.Team_color_2.item(this.Temp1_2.item(28))) * N(2)));
                     }
                     if (B((B(equals(G.Lag_cutter, "0")) || B((B(equals(G.Lag_cutter, "1")) && B(equals(this.Temp1_2.item(12), G.Team_ID))))))) {
+                      this.c = "0";
+                      this.d = "0";
+                      const _cnt83 = Math.max(0, Math.floor(N(S(this.Temp1_2.item(G.Number_of_data)).length)));
+                      for (let _rep83 = 0; _rep83 < _cnt83; _rep83++) {
+                        this.c = N(this.c) + N(1);
+                        this.switchCostume((S("Font ") + S(letterOf(this.Temp1_2.item(G.Number_of_data), this.c))));
+                        this.d = N(this.d) + N((N((N(this.Font_size___Draw.item(this.costumeNumberName("number"))) * N(2))) + N(2)));
+                        if (!this.rt.warpActive) yield;
+                      }
+                      if (B((compare(this.d, "94") < 0))) {
+                        this.d = "94";
+                      }
                       yield* this.Draw_text(this.Temp1_2.item(G.Number_of_data), (N((N((N(65.8) / N(this.d))) * N(100))) * N(G.Zoom_temp)), "C", this.x);
                     }
                   }
@@ -4845,8 +5123,8 @@ export class Pen_All extends Sprite {
   *Set_player_data_temp__b(): ScriptGen {
       this.Temp1_2.deleteAll();
       this.b = "0";
-      const _cnt87 = Math.max(0, Math.floor(N(G.Number_of_data)));
-      for (let _rep87 = 0; _rep87 < _cnt87; _rep87++) {
+      const _cnt84 = Math.max(0, Math.floor(N(G.Number_of_data)));
+      for (let _rep84 = 0; _rep84 < _cnt84; _rep84++) {
         this.b = N(this.b) + N(1);
         this.Temp1_2.add(G.CLOUD.item((N(this.a) + N(this.b))));
         if (!this.rt.warpActive) yield;
@@ -4860,21 +5138,25 @@ export class Pen_All extends Sprite {
         this.a = mathop("floor", (N((N((N(-240) / N(G.Zoom_temp))) + N(25))) / N(50)));
         this.setPenColor("#b5b5b5");
         this.setPenSize((N(2) * N(G.Zoom_temp)));
-        const _cnt88 = Math.max(0, Math.floor(N((N((N(mathop("abs", this.a)) * N(2))) + N(1)))));
-        for (let _rep88 = 0; _rep88 < _cnt88; _rep88++) {
-          this.gotoXY((N((N((N((N(this.a) * N(50))) - N(25))) + N(mod((N(0) - N(G.All_camera_x)), 50)))) * N(G.Zoom_temp)), 180);
+        this.Render_cache___grid_offset = mod((N(0) - N(G.All_camera_x)), 50);
+        const _cnt85 = Math.max(0, Math.floor(N((N((N(mathop("abs", this.a)) * N(2))) + N(1)))));
+        for (let _rep85 = 0; _rep85 < _cnt85; _rep85++) {
+          this.Render_cache___grid_coordinate = (N((N((N((N(this.a) * N(50))) - N(25))) + N(this.Render_cache___grid_offset))) * N(G.Zoom_temp));
+          this.gotoXY(this.Render_cache___grid_coordinate, 180);
           this.penDown();
-          this.gotoXY((N((N((N((N(this.a) * N(50))) - N(25))) + N(mod((N(0) - N(G.All_camera_x)), 50)))) * N(G.Zoom_temp)), -180);
+          this.gotoXY(this.Render_cache___grid_coordinate, -180);
           this.penUp();
           this.a = N(this.a) + N(1);
           if (!this.rt.warpActive) yield;
         }
         this.a = mathop("floor", (N((N((N(180) / N(G.Zoom_temp))) + N(25))) / N(50)));
-        const _cnt89 = Math.max(0, Math.floor(N((N((N(this.a) * N(2))) + N(1)))));
-        for (let _rep89 = 0; _rep89 < _cnt89; _rep89++) {
-          this.gotoXY(-240, (N((N((N((N(this.a) * N(50))) - N(25))) + N(mod((N(0) - N(G.All_camera_y)), 50)))) * N(G.Zoom_temp)));
+        this.Render_cache___grid_offset = mod((N(0) - N(G.All_camera_y)), 50);
+        const _cnt86 = Math.max(0, Math.floor(N((N((N(this.a) * N(2))) + N(1)))));
+        for (let _rep86 = 0; _rep86 < _cnt86; _rep86++) {
+          this.Render_cache___grid_coordinate = (N((N((N((N(this.a) * N(50))) - N(25))) + N(this.Render_cache___grid_offset))) * N(G.Zoom_temp));
+          this.gotoXY(-240, this.Render_cache___grid_coordinate);
           this.penDown();
-          this.gotoXY(240, (N((N((N((N(this.a) * N(50))) - N(25))) + N(mod((N(0) - N(G.All_camera_y)), 50)))) * N(G.Zoom_temp)));
+          this.gotoXY(240, this.Render_cache___grid_coordinate);
           this.penUp();
           this.a = N(this.a) + N(-1);
           if (!this.rt.warpActive) yield;
@@ -4886,373 +5168,762 @@ export class Pen_All extends Sprite {
 
   // procedure: "Draw wall & object %s %s %s %s %s %s"
   *Draw_wall___object(size: any, Max_X: any, Max_Y: any, X: any, Y: any, Zoom_temp: any): ScriptGen {
+      this.Wall_position.deleteAll();
       this.a = "0";
       yield* this.Pen_mode();
-      const _cnt90 = Math.max(0, Math.floor(N((N(G.Wall___object.length) / N(7)))));
-      for (let _rep90 = 0; _rep90 < _cnt90; _rep90++) {
-        this.IDX = (N(G.Wall___object.item((N(this.a) + N(3)))) - N(X));
-        this.IDY = (N(G.Wall___object.item((N(this.a) + N(4)))) - N(Y));
-        if (B((B((compare(mathop("abs", this.IDX), Max_X) < 0)) && B((compare(mathop("abs", this.IDY), Max_Y) < 0))))) {
-          this.gotoXY((N(this.IDX) * N(Zoom_temp)), (N(this.IDY) * N(Zoom_temp)));
-          this.pointInDirection(90);
+      if (B((!B((compare("400", G.X) < 0))))) {
+        this.mod_wall_c_min = "-999999";
+        this.mod_wall_c_max = "9";
+      } else {
+        if (B((compare(G.X, "450") < 0))) {
+          this.mod_wall_c_min = "-999999";
+          this.mod_wall_c_max = "999999";
+        } else {
+          this.mod_wall_c_min = "8";
+          this.mod_wall_c_max = "999999";
+        }
+      }
+      if (B((compare(this.Laser_sight.length, 0) > 0))) {
+        this.mod_wall_gate_types = "04 05 11 16 17 23 28 01 06 20 21 22 24";
+      } else {
+        this.mod_wall_gate_types = "04 05 11 16 17 23 28";
+      }
+      if (B((compare(this.Laser_sight.length, 0) > 0))) {
+        if (B((B((!B((compare(400, G.All_camera_x) < 0)))) && B((!B((compare(400, G.X) < 0))))))) {
+          this.mod_wall_new_mode = 0;
+        } else {
+          if (B((B((compare(G.All_camera_x, 1300) > 0)) && B((compare(G.X, 1300) > 0))))) {
+            this.mod_wall_new_mode = 2;
+          } else {
+            this.mod_wall_new_mode = 1;
+          }
+        }
+        if (B((!B(equals(G.Wall___object.length, this.mod_wall_cached_len))))) {
+          this.mod_wall_battle_start = G.Wall___object.length;
+          this.mod_wall_battle_end = G.Wall___object.length;
+          this.mod_wall_lobby_end = G.Wall___object.length;
+          this.a = 0;
+          const _cnt87 = Math.max(0, Math.floor(N((N(G.Wall___object.length) / N(7)))));
+          for (let _rep87 = 0; _rep87 < _cnt87; _rep87++) {
+            this.c = G.Wall___object.item((N(this.a) + N(3)));
+            if (B((B((compare(this.c, 8) > 0)) && B(equals(this.mod_wall_lobby_end, G.Wall___object.length))))) {
+              this.mod_wall_lobby_end = this.a;
+            }
+            if (B((compare(this.c, 26) > 0))) {
+              if (B(equals(this.mod_wall_battle_start, G.Wall___object.length))) {
+                this.mod_wall_battle_start = this.a;
+              }
+              this.mod_wall_battle_end = (N(this.a) + N(7));
+            }
+            this.a = N(this.a) + N(7);
+            if (!this.rt.warpActive) yield;
+          }
+          this.mod_wall_cached_len = G.Wall___object.length;
+          this.mod_wall_timer_battle = 0;
+        }
+        if (B((!B(equals(this.mod_wall_new_mode, this.mod_wall_mode))))) {
+          if (B((!B(equals(this.mod_wall_new_mode, 0))))) {
+            if (B((compare(this.mod_wall_timer_battle, 0) > 0))) {
+              this.a = 0;
+              const _cnt88 = Math.max(0, Math.floor(N((N(G.Wall___object.length) / N(7)))));
+              for (let _rep88 = 0; _rep88 < _cnt88; _rep88++) {
+                this.b = G.Wall___object.item((N(this.a) + N(2)));
+                if (B(equals(S(this.b).length, 1))) {
+                  this.b = (S("0") + S(this.b));
+                }
+                this.c = G.Wall___object.item((N(this.a) + N(3)));
+                if (B((B(S("15 20 21 22 23 24 28").toLowerCase().includes(S(this.b).toLowerCase())) && B((compare(this.c, 26) > 0))))) {
+                  G.Wall___object.replace((N(this.a) + N(6)), (N(G.Wall___object.item((N(this.a) + N(6)))) - N(this.mod_wall_timer_battle)));
+                }
+                this.a = N(this.a) + N(7);
+                if (!this.rt.warpActive) yield;
+              }
+            }
+            this.mod_wall_timer_battle = 0;
+          }
+          if (B((!B(equals(this.mod_wall_new_mode, 2))))) {
+            if (B((compare(this.mod_wall_timer_lobby, 0) > 0))) {
+              this.a = 0;
+              const _cnt89 = Math.max(0, Math.floor(N((N(G.Wall___object.length) / N(7)))));
+              for (let _rep89 = 0; _rep89 < _cnt89; _rep89++) {
+                this.b = G.Wall___object.item((N(this.a) + N(2)));
+                if (B(equals(S(this.b).length, 1))) {
+                  this.b = (S("0") + S(this.b));
+                }
+                this.c = G.Wall___object.item((N(this.a) + N(3)));
+                if (B((B(S("15 20 21 22 23 24 28").toLowerCase().includes(S(this.b).toLowerCase())) && B((compare(this.c, 9) < 0))))) {
+                  G.Wall___object.replace((N(this.a) + N(6)), (N(G.Wall___object.item((N(this.a) + N(6)))) - N(this.mod_wall_timer_lobby)));
+                }
+                this.a = N(this.a) + N(7);
+                if (!this.rt.warpActive) yield;
+              }
+            }
+            this.mod_wall_timer_lobby = 0;
+          }
+          this.mod_wall_mode = this.mod_wall_new_mode;
+        }
+        if (B(equals(this.mod_wall_mode, 0))) {
+          this.mod_wall_timer_battle = N(this.mod_wall_timer_battle) + N(G.FPS_temp);
+        }
+        if (B(equals(this.mod_wall_mode, 2))) {
+          this.mod_wall_timer_lobby = N(this.mod_wall_timer_lobby) + N(G.FPS_temp);
+        }
+        if (B(equals(this.mod_wall_mode, 2))) {
+          this.a = this.mod_wall_lobby_end;
+        } else {
+          this.a = 0;
+        }
+        while (!B((!B((compare(this.a, G.Wall___object.length) < 0))))) {
           this.b = G.Wall___object.item((N(this.a) + N(2)));
+          this.c = G.Wall___object.item((N(this.a) + N(3)));
           if (B(equals(S(this.b).length, "1"))) {
             this.b = (S("0") + S(this.b));
           }
-          if (B(equals(this.b, "07"))) {
-            this.switchCostume("Warp1");
-            yield* this.Set_size(size, this.costumeNumberName("name"));
-            this.stamp();
-            if (B(equals(G.Lag_cutter, "0"))) {
-              this.switchCostume("Warp2");
-              this.setEffect("GHOST", (N((N(mathop("sin", G.Wall___object.item((N(this.a) + N(5))))) * N(20))) + N(20)));
-              this.stamp();
-              this.setEffect("GHOST", 0);
-              G.Wall___object.replace((N(this.a) + N(5)), (N(G.Wall___object.item((N(this.a) + N(5)))) + N(5)));
+          yield* this.mod_wall_effect();
+          this.IDX = (N(G.Wall___object.item((N(this.a) + N(3)))) - N(X));
+          if (B((B((compare(mathop("abs", this.IDX), Max_X) < 0)) || B(S("15 20 21 22 23 24 28").toLowerCase().includes(S(this.b).toLowerCase()))))) {
+            if (B(S("15 20 21 22 23 24 28").toLowerCase().includes(S(this.b).toLowerCase()))) {
+              G.Wall___object.replace((N(this.a) + N(6)), (N(G.Wall___object.item((N(this.a) + N(6)))) - N(G.FPS_temp)));
             }
-          } else {
-            if (B(equals(this.b, "02"))) {
-              if (B(equals(G.Lag_cutter, "0"))) {
-                this.b = "0";
-                this.Temp1_2.deleteAll();
-                const _cnt91 = Math.max(0, Math.floor(N(7)));
-                for (let _rep91 = 0; _rep91 < _cnt91; _rep91++) {
-                  this.b = N(this.b) + N(1);
-                  this.Temp1_2.add(G.Wall___object.item((N(this.a) + N(this.b))));
-                  if (!this.rt.warpActive) yield;
+            this.IDY = (N(G.Wall___object.item((N(this.a) + N(4)))) - N(Y));
+            if (B((B((compare(mathop("abs", this.IDX), Max_X) < 0)) && B((compare(mathop("abs", this.IDY), Max_Y) < 0))))) {
+              this.gotoXY((N(this.IDX) * N(Zoom_temp)), (N(this.IDY) * N(Zoom_temp)));
+              this.pointInDirection(90);
+              if (B(equals(this.b, "07"))) {
+                this.switchCostume("Warp1");
+                yield* this.Set_size(size, this.costumeNumberName("name"));
+                this.stamp();
+                if (B(equals(G.Lag_cutter, "0"))) {
+                  this.switchCostume("Warp2");
+                  this.setEffect("GHOST", (N((N(mathop("sin", G.Wall___object.item((N(this.a) + N(5))))) * N(20))) + N(20)));
+                  this.stamp();
+                  this.setEffect("GHOST", 0);
+                  G.Wall___object.replace((N(this.a) + N(5)), (N(G.Wall___object.item((N(this.a) + N(5)))) + N(5)));
                 }
-                this.IDX = (N((N(this.Temp1_2.item(3)) * N(50))) - N(G.X));
-                this.IDY = (N((N(this.Temp1_2.item(4)) * N(50))) - N(G.Y));
-                this.b = "0";
-                this.First_distance = "99999";
-                const _cnt92 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
-                for (let _rep92 = 0; _rep92 < _cnt92; _rep92++) {
-                  if (B(equals(G.CLOUD.item((N(this.b) + N(16))), "1"))) {
-                    this.c = mathop("sqrt", (N((N((N(G.CLOUD.item((N(this.b) + N(3)))) - N((N(this.Temp1_2.item(3)) * N(50))))) * N((N(G.CLOUD.item((N(this.b) + N(3)))) - N((N(this.Temp1_2.item(3)) * N(50))))))) + N((N((N(G.CLOUD.item((N(this.b) + N(4)))) - N((N(this.Temp1_2.item(4)) * N(50))))) * N((N(G.CLOUD.item((N(this.b) + N(4)))) - N((N(this.Temp1_2.item(4)) * N(50)))))))));
-                    if (B((compare(this.c, this.First_distance) < 0))) {
-                      this.First_distance = this.c;
+              } else {
+                if (B(equals(this.b, "02"))) {
+                  if (B(equals(G.Lag_cutter, "0"))) {
+                    this.b = "0";
+                    this.Temp1_2.deleteAll();
+                    const _cnt90 = Math.max(0, Math.floor(N(7)));
+                    for (let _rep90 = 0; _rep90 < _cnt90; _rep90++) {
+                      this.b = N(this.b) + N(1);
+                      this.Temp1_2.add(G.Wall___object.item((N(this.a) + N(this.b))));
+                      if (!this.rt.warpActive) yield;
+                    }
+                    this.IDX = (N((N(this.Temp1_2.item(3)) * N(50))) - N(G.X));
+                    this.IDY = (N((N(this.Temp1_2.item(4)) * N(50))) - N(G.Y));
+                    this.b = "0";
+                    this.First_distance = "999999999";
+                    const _cnt91 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
+                    for (let _rep91 = 0; _rep91 < _cnt91; _rep91++) {
+                      if (B(equals(G.CLOUD.item((N(this.b) + N(16))), "1"))) {
+                        this.c = (N((N((N(G.CLOUD.item((N(this.b) + N(3)))) - N((N(this.Temp1_2.item(3)) * N(50))))) * N((N(G.CLOUD.item((N(this.b) + N(3)))) - N((N(this.Temp1_2.item(3)) * N(50))))))) + N((N((N(G.CLOUD.item((N(this.b) + N(4)))) - N((N(this.Temp1_2.item(4)) * N(50))))) * N((N(G.CLOUD.item((N(this.b) + N(4)))) - N((N(this.Temp1_2.item(4)) * N(50))))))));
+                        if (B((compare(this.c, this.First_distance) < 0))) {
+                          this.First_distance = this.c;
+                        }
+                      }
+                      this.b = N(this.b) + N(G.Number_of_data);
+                      if (!this.rt.warpActive) yield;
+                    }
+                    if (B((compare(this.First_distance, "16900") < 0))) {
+                      if (B((compare(this.Temp1_2.item(6), "100") < 0))) {
+                        this.Temp1_2.replace(5, (N(this.Temp1_2.item(5)) + N((N(810) / N(G.FPS)))));
+                        this.Temp1_2.replace(6, (N(this.Temp1_2.item(6)) + N((N(300) / N(G.FPS)))));
+                        this.Temp1_2.replace(7, (N(this.Temp1_2.item(7)) + N((N(-300) / N(G.FPS)))));
+                      } else {
+                        this.Temp1_2.replace(5, "270");
+                        this.Temp1_2.replace(6, "100");
+                        this.Temp1_2.replace(7, "0");
+                      }
+                    } else {
+                      if (B((compare("0", this.Temp1_2.item(6)) < 0))) {
+                        this.Temp1_2.replace(5, (N(this.Temp1_2.item(5)) + N((N(810) / N(G.FPS)))));
+                        this.Temp1_2.replace(6, (N(this.Temp1_2.item(6)) + N((N(-300) / N(G.FPS)))));
+                        this.Temp1_2.replace(7, (N(this.Temp1_2.item(7)) + N((N(300) / N(G.FPS)))));
+                      } else {
+                        this.Temp1_2.replace(5, "0");
+                        this.Temp1_2.replace(6, "0");
+                        this.Temp1_2.replace(7, "100");
+                      }
+                    }
+                    this.pointInDirection(this.Temp1_2.item(5));
+                    this.setEffect("GHOST", this.Temp1_2.item(6));
+                    this.switchCostume(this.Costume_cache___Door);
+                    yield* this.Set_size((N((N(this.Temp1_2.item(7)) + N(3))) * N(G.Zoom_temp)), this.costumeNumberName("name"));
+                    this.stamp();
+                    this.setEffect("GHOST", 0);
+                    this.b = "0";
+                    const _cnt92 = Math.max(0, Math.floor(N(7)));
+                    for (let _rep92 = 0; _rep92 < _cnt92; _rep92++) {
+                      this.b = N(this.b) + N(1);
+                      G.Wall___object.replace((N(this.a) + N(this.b)), this.Temp1_2.item(this.b));
+                      if (!this.rt.warpActive) yield;
                     }
                   }
-                  this.b = N(this.b) + N(G.Number_of_data);
-                  if (!this.rt.warpActive) yield;
-                }
-                if (B((compare(this.First_distance, "130") < 0))) {
-                  if (B((compare(this.Temp1_2.item(6), "100") < 0))) {
-                    this.Temp1_2.replace(5, (N(this.Temp1_2.item(5)) + N((N(810) / N(G.FPS)))));
-                    this.Temp1_2.replace(6, (N(this.Temp1_2.item(6)) + N((N(300) / N(G.FPS)))));
-                    this.Temp1_2.replace(7, (N(this.Temp1_2.item(7)) + N((N(-300) / N(G.FPS)))));
-                  } else {
-                    this.Temp1_2.replace(5, "270");
-                    this.Temp1_2.replace(6, "100");
-                    this.Temp1_2.replace(7, "0");
-                  }
                 } else {
-                  if (B((compare("0", this.Temp1_2.item(6)) < 0))) {
-                    this.Temp1_2.replace(5, (N(this.Temp1_2.item(5)) + N((N(810) / N(G.FPS)))));
-                    this.Temp1_2.replace(6, (N(this.Temp1_2.item(6)) + N((N(-300) / N(G.FPS)))));
-                    this.Temp1_2.replace(7, (N(this.Temp1_2.item(7)) + N((N(300) / N(G.FPS)))));
+                  if (B(equals(this.b, "01"))) {
+                    this.switchCostume(this.Costume_cache___Wall);
                   } else {
-                    this.Temp1_2.replace(5, "0");
-                    this.Temp1_2.replace(6, "0");
-                    this.Temp1_2.replace(7, "100");
+                    if (B(equals(this.b, "03"))) {
+                      this.switchCostume(this.Costume_cache___Bush);
+                    } else {
+                      if (B(equals(this.b, "04"))) {
+                        this.switchCostume("Map pointer");
+                      } else {
+                        if (B(equals(this.b, "05"))) {
+                          this.switchCostume("PVP manager");
+                        } else {
+                          if (B(equals(this.b, "06"))) {
+                            this.switchCostume(this.Costume_cache___Spike_wall);
+                          } else {
+                            if (B(equals(this.b, "08"))) {
+                              this.switchCostume("Auto buffer");
+                            } else {
+                              if (B(equals(this.b, "09"))) {
+                                this.switchCostume("Teaming machine");
+                              } else {
+                                if (B(equals(this.b, "10"))) {
+                                  this.switchCostume("Information base");
+                                } else {
+                                  if (B(equals(this.b, "11"))) {
+                                    this.switchCostume("Locker");
+                                  } else {
+                                    if (B(equals(this.b, "12"))) {
+                                      this.switchCostume("Minigame hub1");
+                                    } else {
+                                      if (B(equals(this.b, "13"))) {
+                                        this.switchCostume("Minigame hub2");
+                                      } else {
+                                        if (B(equals(this.b, "14"))) {
+                                          this.switchCostume("Telescope");
+                                        } else {
+                                          if (B(equals(this.b, "15"))) {
+                                            if (B((compare("0", G.Wall___object.item((N(this.a) + N(6)))) < 0))) {
+                                              this.switchCostume("Skill spot0");
+                                            } else {
+                                              this.switchCostume("Skill spot1");
+                                            }
+                                          } else {
+                                            if (B(equals(this.b, "16"))) {
+                                              this.switchCostume("Reporter");
+                                            } else {
+                                              if (B(equals(this.b, "17"))) {
+                                                this.switchCostume("Computer");
+                                              } else {
+                                                if (B(equals(this.b, "18"))) {
+                                                  this.switchCostume(this.Costume_cache___Grid_wall);
+                                                } else {
+                                                  if (B(equals(this.b, "19"))) {
+                                                    this.pointInDirection(G.Wall___object.item((N(this.a) + N(5))));
+                                                    this.switchCostume("Booster");
+                                                  } else {
+                                                    if (B(equals(this.b, "25"))) {
+                                                      this.switchCostume("Shield");
+                                                    } else {
+                                                      if (B(equals(this.b, "26"))) {
+                                                        this.switchCostume("Record player");
+                                                      } else {
+                                                        if (B(equals(this.b, "27"))) {
+                                                          this.switchCostume(this.Costume_cache___Mud);
+                                                        } else {
+                                                          if (B(S("20 21 22 23 24 28").toLowerCase().includes(S(this.b).toLowerCase()))) {
+                                                            this.c = (N((compare(G.Wall___object.item((N(this.a) + N(6))), "0") < 0)) + N(0));
+                                                            if (B(equals(this.b, "20"))) {
+                                                              this.switchCostume((S("Flash wall") + S(this.c)));
+                                                            }
+                                                            if (B(equals(this.b, "21"))) {
+                                                              this.switchCostume((S("Heal wall") + S(this.c)));
+                                                            }
+                                                            if (B(equals(this.b, "22"))) {
+                                                              this.pointInDirection(G.Wall___object.item((N(this.a) + N(5))));
+                                                              if (B(equals(mod(this.direction, 90), "0"))) {
+                                                                yield* this.Set_size(size, "Wall");
+                                                              } else {
+                                                                yield* this.Set_size(size, "Laser wall");
+                                                              }
+                                                              this.stamp();
+                                                              this.switchCostume((S("Laser wall") + S(this.c)));
+                                                            }
+                                                            if (B(equals(this.b, "23"))) {
+                                                              this.switchCostume((S("Warp floor") + S(this.c)));
+                                                              yield* this.Set_size(size, this.costumeNumberName("name"));
+                                                              this.stamp();
+                                                              this.pointInDirection(G.Wall___object.item((N(this.a) + N(5))));
+                                                              this.switchCostume("Warp light");
+                                                              this.setEffect("GHOST", (N(100) - N((N(100) / N((N(2250) / N(G.Wall___object.item((N(this.a) + N(5))))))))));
+                                                            }
+                                                            if (B(equals(this.b, "24"))) {
+                                                              this.switchCostume((S("Energy wall") + S(this.c)));
+                                                            }
+                                                            if (B(equals(this.b, "28"))) {
+                                                              yield* this.Set_size(size, "Wall");
+                                                              this.stamp();
+                                                              this.switchCostume((S("Team gem") + S(this.c)));
+                                                              this.setEffect("BRIGHTNESS", (N(50) / N((N(G.TEAMMODE_2.item(24)) / N(G.Wall___object.item((N(this.a) + N(7))))))));
+                                                              this.setEffect("COLOR", (N(G.Team_color_2.item(G.TEAMMODE_2.item((N(8) + N((compare("64", G.Wall___object.item((N(this.a) + N(3)))) < 0)))))) * N(2)));
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
                   }
-                }
-                this.pointInDirection(this.Temp1_2.item(5));
-                this.setEffect("GHOST", this.Temp1_2.item(6));
-                this.switchCostume("Door");
-                yield* this.Set_size((N((N(this.Temp1_2.item(7)) + N(3))) * N(G.Zoom_temp)), this.costumeNumberName("name"));
-                this.stamp();
-                this.setEffect("GHOST", 0);
-                this.b = "0";
-                const _cnt93 = Math.max(0, Math.floor(N(7)));
-                for (let _rep93 = 0; _rep93 < _cnt93; _rep93++) {
-                  this.b = N(this.b) + N(1);
-                  G.Wall___object.replace((N(this.a) + N(this.b)), this.Temp1_2.item(this.b));
-                  if (!this.rt.warpActive) yield;
-                }
-              }
-            } else {
-              if (B(equals(this.b, "01"))) {
-                this.switchCostume("Wall");
-              }
-              if (B(equals(this.b, "03"))) {
-                this.switchCostume("Bush");
-              }
-              if (B(equals(this.b, "04"))) {
-                this.switchCostume("Map pointer");
-              }
-              if (B(equals(this.b, "05"))) {
-                this.switchCostume("PVP manager");
-              }
-              if (B(equals(this.b, "06"))) {
-                this.switchCostume("Spike wall");
-              }
-              if (B(equals(this.b, "08"))) {
-                this.switchCostume("Auto buffer");
-              }
-              if (B(equals(this.b, "09"))) {
-                this.switchCostume("Teaming machine");
-              }
-              if (B(equals(this.b, "10"))) {
-                this.switchCostume("Information base");
-              }
-              if (B(equals(this.b, "11"))) {
-                this.switchCostume("Locker");
-              }
-              if (B(equals(this.b, "12"))) {
-                this.switchCostume("Minigame hub1");
-              }
-              if (B(equals(this.b, "13"))) {
-                this.switchCostume("Minigame hub2");
-              }
-              if (B(equals(this.b, "14"))) {
-                this.switchCostume("Telescope");
-              }
-              if (B(equals(this.b, "15"))) {
-                if (B((compare("0", G.Wall___object.item((N(this.a) + N(5)))) < 0))) {
-                  this.switchCostume("Skill spot0");
-                  G.Wall___object.replace((N(this.a) + N(5)), (N(G.Wall___object.item((N(this.a) + N(5)))) - N(G.FPS_temp)));
-                } else {
-                  this.switchCostume("Skill spot1");
-                  if (B((B((compare(mathop("abs", (N((N(G.Wall___object.item((N(this.a) + N(3)))) * N(50))) - N(G.X))), "25") < 0)) && B((compare(mathop("abs", (N((N(G.Wall___object.item((N(this.a) + N(4)))) * N(50))) - N(G.Y))), "25") < 0))))) {
-                    G.Skill_point = G.Max_skill_point;
-                    G.Wall___object.replace((N(this.a) + N(5)), "300");
-                  }
-                }
-              }
-              if (B(equals(this.b, "16"))) {
-                this.switchCostume("Reporter");
-              }
-              if (B(equals(this.b, "17"))) {
-                this.switchCostume("Computer");
-              }
-              if (B(equals(this.b, "18"))) {
-                this.switchCostume("Grid wall");
-              }
-              if (B(equals(this.b, "19"))) {
-                this.pointInDirection(G.Wall___object.item((N(this.a) + N(5))));
-                this.switchCostume("Booster");
-              }
-              if (B(equals(this.b, "25"))) {
-                this.switchCostume("Shield");
-              }
-              if (B(equals(this.b, "26"))) {
-                this.switchCostume("Record player");
-              }
-              if (B(equals(this.b, "27"))) {
-                this.switchCostume("Mud");
-              }
-              if (B(S("20 21 22 23 24 28").toLowerCase().includes(S(this.b).toLowerCase()))) {
-                this.c = (N((compare(G.Wall___object.item((N(this.a) + N(6))), "0") < 0)) + N(0));
-                if (B(equals(this.b, "20"))) {
-                  this.switchCostume((S("Flash wall") + S(this.c)));
-                }
-                if (B(equals(this.b, "21"))) {
-                  this.switchCostume((S("Heal wall") + S(this.c)));
-                }
-                if (B(equals(this.b, "22"))) {
-                  this.pointInDirection(G.Wall___object.item((N(this.a) + N(5))));
-                  if (B(equals(mod(this.direction, 90), "0"))) {
-                    yield* this.Set_size(size, "Wall");
-                  } else {
-                    yield* this.Set_size(size, "Laser wall");
-                  }
-                  this.stamp();
-                  this.switchCostume((S("Laser wall") + S(this.c)));
-                }
-                if (B(equals(this.b, "23"))) {
-                  this.switchCostume((S("Warp floor") + S(this.c)));
                   yield* this.Set_size(size, this.costumeNumberName("name"));
                   this.stamp();
-                  this.pointInDirection(G.Wall___object.item((N(this.a) + N(5))));
-                  this.switchCostume("Warp light");
-                  this.setEffect("GHOST", (N(100) - N((N(100) / N((N(2250) / N(G.Wall___object.item((N(this.a) + N(5))))))))));
-                }
-                if (B(equals(this.b, "24"))) {
-                  this.switchCostume((S("Energy wall") + S(this.c)));
-                }
-                if (B(equals(this.b, "28"))) {
-                  yield* this.Set_size(size, "Wall");
-                  this.stamp();
-                  this.switchCostume((S("Team gem") + S(this.c)));
-                  this.setEffect("COLOR", (N(G.Team_color_2.item(G.TEAMMODE_2.item((N(8) + N((compare("64", G.Wall___object.item((N(this.a) + N(3)))) < 0)))))) * N(2)));
+                  this.clearEffects();
                 }
               }
-              yield* this.Set_size(size, this.costumeNumberName("name"));
-              this.stamp();
-              this.setEffect("COLOR", 0);
-              this.setEffect("GHOST", 0);
+              yield* this.Pen_mode();
             }
           }
-          yield* this.Pen_mode();
+          this.a = N(this.a) + N(7);
+          if (B((B(equals(this.mod_wall_mode, 0)) && B(equals(this.a, this.mod_wall_battle_start))))) {
+            this.a = this.mod_wall_battle_end;
+          }
+          if (!this.rt.warpActive) yield;
         }
-        this.a = N(this.a) + N(7);
-        if (!this.rt.warpActive) yield;
+      } else {
+        if (B((!B(equals(G.Wall___object.length, this.mod_wall_col_cached_len))))) {
+          this.mod_wall_col_offsets.deleteAll();
+          this.mod_wall_col_starts.deleteAll();
+          this.mod_wall_col_cursor.deleteAll();
+          this.mod_wall_timer_offsets.deleteAll();
+          this.mod_wall_gate_offsets.deleteAll();
+          this.mod_wall_col_min = 999999;
+          this.mod_wall_col_max = -999999;
+          this.a = 0;
+          const _cnt93 = Math.max(0, Math.floor(N((N(G.Wall___object.length) / N(7)))));
+          for (let _rep93 = 0; _rep93 < _cnt93; _rep93++) {
+            this.c = G.Wall___object.item((N(this.a) + N(3)));
+            if (B((compare(this.c, this.mod_wall_col_min) < 0))) {
+              this.mod_wall_col_min = this.c;
+            }
+            if (B((compare(this.c, this.mod_wall_col_max) > 0))) {
+              this.mod_wall_col_max = this.c;
+            }
+            this.b = G.Wall___object.item((N(this.a) + N(2)));
+            if (B(equals(S(this.b).length, 1))) {
+              this.b = (S("0") + S(this.b));
+            }
+            if (B(S("15 20 21 22 23 24 28").toLowerCase().includes(S(this.b).toLowerCase()))) {
+              this.mod_wall_timer_offsets.add(this.a);
+            }
+            if (B(S("04 05 11 16 17 23 28").toLowerCase().includes(S(this.b).toLowerCase()))) {
+              this.mod_wall_gate_offsets.add(this.a);
+            }
+            this.a = N(this.a) + N(7);
+            if (!this.rt.warpActive) yield;
+          }
+          const _cnt94 = Math.max(0, Math.floor(N((N((N(this.mod_wall_col_max) - N(this.mod_wall_col_min))) + N(2)))));
+          for (let _rep94 = 0; _rep94 < _cnt94; _rep94++) {
+            this.mod_wall_col_starts.add(0);
+            if (!this.rt.warpActive) yield;
+          }
+          this.a = 0;
+          const _cnt95 = Math.max(0, Math.floor(N((N(G.Wall___object.length) / N(7)))));
+          for (let _rep95 = 0; _rep95 < _cnt95; _rep95++) {
+            this.c = G.Wall___object.item((N(this.a) + N(3)));
+            this.e = (N((N(this.c) - N(this.mod_wall_col_min))) + N(1));
+            this.mod_wall_col_starts.replace(this.e, (N(this.mod_wall_col_starts.item(this.e)) + N(1)));
+            this.a = N(this.a) + N(7);
+            if (!this.rt.warpActive) yield;
+          }
+          this.d = 1;
+          this.e = 1;
+          const _cnt96 = Math.max(0, Math.floor(N((N((N(this.mod_wall_col_max) - N(this.mod_wall_col_min))) + N(1)))));
+          for (let _rep96 = 0; _rep96 < _cnt96; _rep96++) {
+            this.f = this.mod_wall_col_starts.item(this.e);
+            this.mod_wall_col_starts.replace(this.e, this.d);
+            this.d = N(this.d) + N(this.f);
+            this.e = N(this.e) + N(1);
+            if (!this.rt.warpActive) yield;
+          }
+          this.mod_wall_col_starts.replace(this.e, this.d);
+          const _cnt97 = Math.max(0, Math.floor(N((N(G.Wall___object.length) / N(7)))));
+          for (let _rep97 = 0; _rep97 < _cnt97; _rep97++) {
+            this.mod_wall_col_offsets.add(0);
+            if (!this.rt.warpActive) yield;
+          }
+          this.e = 1;
+          const _cnt98 = Math.max(0, Math.floor(N(this.mod_wall_col_starts.length)));
+          for (let _rep98 = 0; _rep98 < _cnt98; _rep98++) {
+            this.mod_wall_col_cursor.add(this.mod_wall_col_starts.item(this.e));
+            this.e = N(this.e) + N(1);
+            if (!this.rt.warpActive) yield;
+          }
+          this.a = 0;
+          const _cnt99 = Math.max(0, Math.floor(N((N(G.Wall___object.length) / N(7)))));
+          for (let _rep99 = 0; _rep99 < _cnt99; _rep99++) {
+            this.c = G.Wall___object.item((N(this.a) + N(3)));
+            this.e = (N((N(this.c) - N(this.mod_wall_col_min))) + N(1));
+            this.mod_wall_col_offsets.replace(this.mod_wall_col_cursor.item(this.e), this.a);
+            this.mod_wall_col_cursor.replace(this.e, (N(this.mod_wall_col_cursor.item(this.e)) + N(1)));
+            this.a = N(this.a) + N(7);
+            if (!this.rt.warpActive) yield;
+          }
+          this.mod_wall_col_cached_len = G.Wall___object.length;
+        }
+        if (B((compare(this.mod_wall_timer_battle, 0) > 0))) {
+          this.a = 0;
+          const _cnt100 = Math.max(0, Math.floor(N((N(G.Wall___object.length) / N(7)))));
+          for (let _rep100 = 0; _rep100 < _cnt100; _rep100++) {
+            this.b = G.Wall___object.item((N(this.a) + N(2)));
+            if (B(equals(S(this.b).length, 1))) {
+              this.b = (S("0") + S(this.b));
+            }
+            this.c = G.Wall___object.item((N(this.a) + N(3)));
+            if (B((B(S("15 20 21 22 23 24 28").toLowerCase().includes(S(this.b).toLowerCase())) && B((compare(this.c, 26) > 0))))) {
+              G.Wall___object.replace((N(this.a) + N(6)), (N(G.Wall___object.item((N(this.a) + N(6)))) - N(this.mod_wall_timer_battle)));
+            }
+            this.a = N(this.a) + N(7);
+            if (!this.rt.warpActive) yield;
+          }
+        }
+        this.mod_wall_timer_battle = 0;
+        if (B((compare(this.mod_wall_timer_lobby, 0) > 0))) {
+          this.a = 0;
+          const _cnt101 = Math.max(0, Math.floor(N((N(G.Wall___object.length) / N(7)))));
+          for (let _rep101 = 0; _rep101 < _cnt101; _rep101++) {
+            this.b = G.Wall___object.item((N(this.a) + N(2)));
+            if (B(equals(S(this.b).length, 1))) {
+              this.b = (S("0") + S(this.b));
+            }
+            this.c = G.Wall___object.item((N(this.a) + N(3)));
+            if (B((B(S("15 20 21 22 23 24 28").toLowerCase().includes(S(this.b).toLowerCase())) && B((compare(this.c, 9) < 0))))) {
+              G.Wall___object.replace((N(this.a) + N(6)), (N(G.Wall___object.item((N(this.a) + N(6)))) - N(this.mod_wall_timer_lobby)));
+            }
+            this.a = N(this.a) + N(7);
+            if (!this.rt.warpActive) yield;
+          }
+        }
+        this.mod_wall_timer_lobby = 0;
+        this.mod_wall_mode = 1;
+        this.mod_wall_r1_lo = mathop("floor", (N(X) - N(Max_X)));
+        this.mod_wall_r1_hi = mathop("ceiling", (N(X) + N(Max_X)));
+        this.mod_wall_r2_lo = mathop("floor", (N((N(G.X) - N(150))) / N(50)));
+        this.mod_wall_r2_hi = mathop("ceiling", (N((N(G.X) + N(150))) / N(50)));
+        if (B((B((!B((compare(this.mod_wall_r2_lo, (N(this.mod_wall_r1_hi) + N(1))) > 0)))) && B((!B((compare(this.mod_wall_r1_lo, (N(this.mod_wall_r2_hi) + N(1))) > 0))))))) {
+          if (B((compare(this.mod_wall_r2_lo, this.mod_wall_r1_lo) < 0))) {
+            this.mod_wall_r1_lo = this.mod_wall_r2_lo;
+          }
+          if (B((compare(this.mod_wall_r2_hi, this.mod_wall_r1_hi) > 0))) {
+            this.mod_wall_r1_hi = this.mod_wall_r2_hi;
+          }
+          this.mod_wall_r2_lo = 0;
+          this.mod_wall_r2_hi = -1;
+        }
+        if (B((compare(this.mod_wall_r1_lo, this.mod_wall_col_min) < 0))) {
+          this.mod_wall_r1_lo = this.mod_wall_col_min;
+        }
+        if (B((compare(this.mod_wall_r1_hi, this.mod_wall_col_max) > 0))) {
+          this.mod_wall_r1_hi = this.mod_wall_col_max;
+        }
+        if (B((compare(this.mod_wall_r2_lo, this.mod_wall_col_min) < 0))) {
+          this.mod_wall_r2_lo = this.mod_wall_col_min;
+        }
+        if (B((compare(this.mod_wall_r2_hi, this.mod_wall_col_max) > 0))) {
+          this.mod_wall_r2_hi = this.mod_wall_col_max;
+        }
+        this.mod_wall_r_y_lo = mathop("floor", (N(Y) - N(Max_Y)));
+        this.mod_wall_r_y_hi = mathop("ceiling", (N(Y) + N(Max_Y)));
+        this.mod_wall_r_y_tmp = mathop("floor", (N((N(G.Y) - N(150))) / N(50)));
+        if (B((compare(this.mod_wall_r_y_tmp, this.mod_wall_r_y_lo) < 0))) {
+          this.mod_wall_r_y_lo = this.mod_wall_r_y_tmp;
+        }
+        this.mod_wall_r_y_tmp = mathop("ceiling", (N((N(G.Y) + N(150))) / N(50)));
+        if (B((compare(this.mod_wall_r_y_tmp, this.mod_wall_r_y_hi) > 0))) {
+          this.mod_wall_r_y_hi = this.mod_wall_r_y_tmp;
+        }
+        this.mod_wall_idx = 1;
+        const _cnt102 = Math.max(0, Math.floor(N(this.mod_wall_gate_offsets.length)));
+        for (let _rep102 = 0; _rep102 < _cnt102; _rep102++) {
+          this.a = this.mod_wall_gate_offsets.item(this.mod_wall_idx);
+          this.c = G.Wall___object.item((N(this.a) + N(3)));
+          if (B((B((!B((B((B((!B((compare(this.c, this.mod_wall_r1_lo) < 0)))) && B((!B((compare(this.c, this.mod_wall_r1_hi) > 0)))))) || B((B((!B((compare(this.c, this.mod_wall_r2_lo) < 0)))) && B((!B((compare(this.c, this.mod_wall_r2_hi) > 0)))))))))) || B((B((compare(G.Wall___object.item((N(this.a) + N(4))), this.mod_wall_r_y_lo) < 0)) || B((compare(G.Wall___object.item((N(this.a) + N(4))), this.mod_wall_r_y_hi) > 0))))))) {
+            this.b = G.Wall___object.item((N(this.a) + N(2)));
+            if (B(equals(S(this.b).length, 1))) {
+              this.b = (S("0") + S(this.b));
+            }
+            yield* this.mod_wall_effect();
+          }
+          this.mod_wall_idx = N(this.mod_wall_idx) + N(1);
+          if (!this.rt.warpActive) yield;
+        }
+        this.mod_wall_pass = 0;
+        while (!B((compare(this.mod_wall_pass, 1) > 0))) {
+          if (B(equals(this.mod_wall_pass, 0))) {
+            this.mod_wall_col = this.mod_wall_r1_lo;
+            this.mod_wall_col_end = this.mod_wall_r1_hi;
+          } else {
+            this.mod_wall_col = this.mod_wall_r2_lo;
+            this.mod_wall_col_end = this.mod_wall_r2_hi;
+          }
+          while (!B((compare(this.mod_wall_col, this.mod_wall_col_end) > 0))) {
+            this.mod_wall_idx = this.mod_wall_col_starts.item((N((N(this.mod_wall_col) - N(this.mod_wall_col_min))) + N(1)));
+            this.mod_wall_idx_end = this.mod_wall_col_starts.item((N((N(this.mod_wall_col) - N(this.mod_wall_col_min))) + N(2)));
+            while (!B((!B((compare(this.mod_wall_idx, this.mod_wall_idx_end) < 0))))) {
+              this.a = this.mod_wall_col_offsets.item(this.mod_wall_idx);
+              if (B((B((!B((compare(G.Wall___object.item((N(this.a) + N(4))), this.mod_wall_r_y_lo) < 0)))) && B((!B((compare(G.Wall___object.item((N(this.a) + N(4))), this.mod_wall_r_y_hi) > 0))))))) {
+                this.b = G.Wall___object.item((N(this.a) + N(2)));
+                this.c = G.Wall___object.item((N(this.a) + N(3)));
+                if (B(equals(S(this.b).length, "1"))) {
+                  this.b = (S("0") + S(this.b));
+                }
+                yield* this.mod_wall_effect();
+                this.IDX = (N(G.Wall___object.item((N(this.a) + N(3)))) - N(X));
+                if (B((B((compare(mathop("abs", this.IDX), Max_X) < 0)) || B(S("15 20 21 22 23 24 28").toLowerCase().includes(S(this.b).toLowerCase()))))) {
+                  if (B(S("15 20 21 22 23 24 28").toLowerCase().includes(S(this.b).toLowerCase()))) {
+                    G.Wall___object.replace((N(this.a) + N(6)), (N(G.Wall___object.item((N(this.a) + N(6)))) - N(G.FPS_temp)));
+                  }
+                  this.IDY = (N(G.Wall___object.item((N(this.a) + N(4)))) - N(Y));
+                  if (B((B((compare(mathop("abs", this.IDX), Max_X) < 0)) && B((compare(mathop("abs", this.IDY), Max_Y) < 0))))) {
+                    this.gotoXY((N(this.IDX) * N(Zoom_temp)), (N(this.IDY) * N(Zoom_temp)));
+                    this.pointInDirection(90);
+                    if (B(equals(this.b, "07"))) {
+                      this.switchCostume("Warp1");
+                      yield* this.Set_size(size, this.costumeNumberName("name"));
+                      this.stamp();
+                      if (B(equals(G.Lag_cutter, "0"))) {
+                        this.switchCostume("Warp2");
+                        this.setEffect("GHOST", (N((N(mathop("sin", G.Wall___object.item((N(this.a) + N(5))))) * N(20))) + N(20)));
+                        this.stamp();
+                        this.setEffect("GHOST", 0);
+                        G.Wall___object.replace((N(this.a) + N(5)), (N(G.Wall___object.item((N(this.a) + N(5)))) + N(5)));
+                      }
+                    } else {
+                      if (B(equals(this.b, "02"))) {
+                        if (B(equals(G.Lag_cutter, "0"))) {
+                          this.b = "0";
+                          this.Temp1_2.deleteAll();
+                          const _cnt103 = Math.max(0, Math.floor(N(7)));
+                          for (let _rep103 = 0; _rep103 < _cnt103; _rep103++) {
+                            this.b = N(this.b) + N(1);
+                            this.Temp1_2.add(G.Wall___object.item((N(this.a) + N(this.b))));
+                            if (!this.rt.warpActive) yield;
+                          }
+                          this.IDX = (N((N(this.Temp1_2.item(3)) * N(50))) - N(G.X));
+                          this.IDY = (N((N(this.Temp1_2.item(4)) * N(50))) - N(G.Y));
+                          this.b = "0";
+                          this.First_distance = "999999999";
+                          const _cnt104 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
+                          for (let _rep104 = 0; _rep104 < _cnt104; _rep104++) {
+                            if (B(equals(G.CLOUD.item((N(this.b) + N(16))), "1"))) {
+                              this.c = (N((N((N(G.CLOUD.item((N(this.b) + N(3)))) - N((N(this.Temp1_2.item(3)) * N(50))))) * N((N(G.CLOUD.item((N(this.b) + N(3)))) - N((N(this.Temp1_2.item(3)) * N(50))))))) + N((N((N(G.CLOUD.item((N(this.b) + N(4)))) - N((N(this.Temp1_2.item(4)) * N(50))))) * N((N(G.CLOUD.item((N(this.b) + N(4)))) - N((N(this.Temp1_2.item(4)) * N(50))))))));
+                              if (B((compare(this.c, this.First_distance) < 0))) {
+                                this.First_distance = this.c;
+                              }
+                            }
+                            this.b = N(this.b) + N(G.Number_of_data);
+                            if (!this.rt.warpActive) yield;
+                          }
+                          if (B((compare(this.First_distance, "16900") < 0))) {
+                            if (B((compare(this.Temp1_2.item(6), "100") < 0))) {
+                              this.Temp1_2.replace(5, (N(this.Temp1_2.item(5)) + N((N(810) / N(G.FPS)))));
+                              this.Temp1_2.replace(6, (N(this.Temp1_2.item(6)) + N((N(300) / N(G.FPS)))));
+                              this.Temp1_2.replace(7, (N(this.Temp1_2.item(7)) + N((N(-300) / N(G.FPS)))));
+                            } else {
+                              this.Temp1_2.replace(5, "270");
+                              this.Temp1_2.replace(6, "100");
+                              this.Temp1_2.replace(7, "0");
+                            }
+                          } else {
+                            if (B((compare("0", this.Temp1_2.item(6)) < 0))) {
+                              this.Temp1_2.replace(5, (N(this.Temp1_2.item(5)) + N((N(810) / N(G.FPS)))));
+                              this.Temp1_2.replace(6, (N(this.Temp1_2.item(6)) + N((N(-300) / N(G.FPS)))));
+                              this.Temp1_2.replace(7, (N(this.Temp1_2.item(7)) + N((N(300) / N(G.FPS)))));
+                            } else {
+                              this.Temp1_2.replace(5, "0");
+                              this.Temp1_2.replace(6, "0");
+                              this.Temp1_2.replace(7, "100");
+                            }
+                          }
+                          this.pointInDirection(this.Temp1_2.item(5));
+                          this.setEffect("GHOST", this.Temp1_2.item(6));
+                          this.switchCostume(this.Costume_cache___Door);
+                          yield* this.Set_size((N((N(this.Temp1_2.item(7)) + N(3))) * N(G.Zoom_temp)), this.costumeNumberName("name"));
+                          this.stamp();
+                          this.setEffect("GHOST", 0);
+                          this.b = "0";
+                          const _cnt105 = Math.max(0, Math.floor(N(7)));
+                          for (let _rep105 = 0; _rep105 < _cnt105; _rep105++) {
+                            this.b = N(this.b) + N(1);
+                            G.Wall___object.replace((N(this.a) + N(this.b)), this.Temp1_2.item(this.b));
+                            if (!this.rt.warpActive) yield;
+                          }
+                        }
+                      } else {
+                        if (B(equals(this.b, "01"))) {
+                          this.switchCostume(this.Costume_cache___Wall);
+                        } else {
+                          if (B(equals(this.b, "03"))) {
+                            this.switchCostume(this.Costume_cache___Bush);
+                          } else {
+                            if (B(equals(this.b, "04"))) {
+                              this.switchCostume("Map pointer");
+                            } else {
+                              if (B(equals(this.b, "05"))) {
+                                this.switchCostume("PVP manager");
+                              } else {
+                                if (B(equals(this.b, "06"))) {
+                                  this.switchCostume(this.Costume_cache___Spike_wall);
+                                } else {
+                                  if (B(equals(this.b, "08"))) {
+                                    this.switchCostume("Auto buffer");
+                                  } else {
+                                    if (B(equals(this.b, "09"))) {
+                                      this.switchCostume("Teaming machine");
+                                    } else {
+                                      if (B(equals(this.b, "10"))) {
+                                        this.switchCostume("Information base");
+                                      } else {
+                                        if (B(equals(this.b, "11"))) {
+                                          this.switchCostume("Locker");
+                                        } else {
+                                          if (B(equals(this.b, "12"))) {
+                                            this.switchCostume("Minigame hub1");
+                                          } else {
+                                            if (B(equals(this.b, "13"))) {
+                                              this.switchCostume("Minigame hub2");
+                                            } else {
+                                              if (B(equals(this.b, "14"))) {
+                                                this.switchCostume("Telescope");
+                                              } else {
+                                                if (B(equals(this.b, "15"))) {
+                                                  if (B((compare("0", G.Wall___object.item((N(this.a) + N(6)))) < 0))) {
+                                                    this.switchCostume("Skill spot0");
+                                                  } else {
+                                                    this.switchCostume("Skill spot1");
+                                                  }
+                                                } else {
+                                                  if (B(equals(this.b, "16"))) {
+                                                    this.switchCostume("Reporter");
+                                                  } else {
+                                                    if (B(equals(this.b, "17"))) {
+                                                      this.switchCostume("Computer");
+                                                    } else {
+                                                      if (B(equals(this.b, "18"))) {
+                                                        this.switchCostume(this.Costume_cache___Grid_wall);
+                                                      } else {
+                                                        if (B(equals(this.b, "19"))) {
+                                                          this.pointInDirection(G.Wall___object.item((N(this.a) + N(5))));
+                                                          this.switchCostume("Booster");
+                                                        } else {
+                                                          if (B(equals(this.b, "25"))) {
+                                                            this.switchCostume("Shield");
+                                                          } else {
+                                                            if (B(equals(this.b, "26"))) {
+                                                              this.switchCostume("Record player");
+                                                            } else {
+                                                              if (B(equals(this.b, "27"))) {
+                                                                this.switchCostume(this.Costume_cache___Mud);
+                                                              } else {
+                                                                if (B(S("20 21 22 23 24 28").toLowerCase().includes(S(this.b).toLowerCase()))) {
+                                                                  this.c = (N((compare(G.Wall___object.item((N(this.a) + N(6))), "0") < 0)) + N(0));
+                                                                  if (B(equals(this.b, "20"))) {
+                                                                    this.switchCostume((S("Flash wall") + S(this.c)));
+                                                                  }
+                                                                  if (B(equals(this.b, "21"))) {
+                                                                    this.switchCostume((S("Heal wall") + S(this.c)));
+                                                                  }
+                                                                  if (B(equals(this.b, "22"))) {
+                                                                    this.pointInDirection(G.Wall___object.item((N(this.a) + N(5))));
+                                                                    if (B(equals(mod(this.direction, 90), "0"))) {
+                                                                      yield* this.Set_size(size, "Wall");
+                                                                    } else {
+                                                                      yield* this.Set_size(size, "Laser wall");
+                                                                    }
+                                                                    this.stamp();
+                                                                    this.switchCostume((S("Laser wall") + S(this.c)));
+                                                                  }
+                                                                  if (B(equals(this.b, "23"))) {
+                                                                    this.switchCostume((S("Warp floor") + S(this.c)));
+                                                                    yield* this.Set_size(size, this.costumeNumberName("name"));
+                                                                    this.stamp();
+                                                                    this.pointInDirection(G.Wall___object.item((N(this.a) + N(5))));
+                                                                    this.switchCostume("Warp light");
+                                                                    this.setEffect("GHOST", (N(100) - N((N(100) / N((N(2250) / N(G.Wall___object.item((N(this.a) + N(5))))))))));
+                                                                  }
+                                                                  if (B(equals(this.b, "24"))) {
+                                                                    this.switchCostume((S("Energy wall") + S(this.c)));
+                                                                  }
+                                                                  if (B(equals(this.b, "28"))) {
+                                                                    yield* this.Set_size(size, "Wall");
+                                                                    this.stamp();
+                                                                    this.switchCostume((S("Team gem") + S(this.c)));
+                                                                    this.setEffect("BRIGHTNESS", (N(50) / N((N(G.TEAMMODE_2.item(24)) / N(G.Wall___object.item((N(this.a) + N(7))))))));
+                                                                    this.setEffect("COLOR", (N(G.Team_color_2.item(G.TEAMMODE_2.item((N(8) + N((compare("64", G.Wall___object.item((N(this.a) + N(3)))) < 0)))))) * N(2)));
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                        yield* this.Set_size(size, this.costumeNumberName("name"));
+                        this.stamp();
+                        this.clearEffects();
+                      }
+                    }
+                    yield* this.Pen_mode();
+                  }
+                }
+              }
+              this.mod_wall_idx = N(this.mod_wall_idx) + N(1);
+              if (!this.rt.warpActive) yield;
+            }
+            this.mod_wall_col = N(this.mod_wall_col) + N(1);
+            if (!this.rt.warpActive) yield;
+          }
+          this.mod_wall_pass = N(this.mod_wall_pass) + N(1);
+          if (!this.rt.warpActive) yield;
+        }
+        this.mod_wall_idx = 1;
+        const _cnt106 = Math.max(0, Math.floor(N(this.mod_wall_timer_offsets.length)));
+        for (let _rep106 = 0; _rep106 < _cnt106; _rep106++) {
+          this.a = this.mod_wall_timer_offsets.item(this.mod_wall_idx);
+          this.c = G.Wall___object.item((N(this.a) + N(3)));
+          if (B((B((!B((B((B((!B((compare(this.c, this.mod_wall_r1_lo) < 0)))) && B((!B((compare(this.c, this.mod_wall_r1_hi) > 0)))))) || B((B((!B((compare(this.c, this.mod_wall_r2_lo) < 0)))) && B((!B((compare(this.c, this.mod_wall_r2_hi) > 0)))))))))) || B((B((compare(G.Wall___object.item((N(this.a) + N(4))), this.mod_wall_r_y_lo) < 0)) || B((compare(G.Wall___object.item((N(this.a) + N(4))), this.mod_wall_r_y_hi) > 0))))))) {
+            G.Wall___object.replace((N(this.a) + N(6)), (N(G.Wall___object.item((N(this.a) + N(6)))) - N(G.FPS_temp)));
+          }
+          this.mod_wall_idx = N(this.mod_wall_idx) + N(1);
+          if (!this.rt.warpActive) yield;
+        }
       }
   }
 
   // procedure: "Hit wall"
   *Hit_wall(): ScriptGen {
-      this.Wall_position.deleteAll();
-      this.a = "0";
-      const _cnt94 = Math.max(0, Math.floor(N((N(G.Wall___object.length) / N(7)))));
-      for (let _rep94 = 0; _rep94 < _cnt94; _rep94++) {
-        this.b = G.Wall___object.item((N(this.a) + N(3)));
-        this.c = G.Wall___object.item((N(this.a) + N(2)));
-        if (B(equals(S(this.c).length, "1"))) {
-          this.c = (S("0") + S(this.c));
-        }
-        if (B((B((B((compare(G.X, "450") < 0)) && B((compare(this.b, "9") < 0)))) || B((B((compare("400", G.X) < 0)) && B((compare("8", this.b) < 0))))))) {
-          this.IDX = (N((N(this.b) * N(50))) - N(G.X));
-          this.IDY = (N((N(G.Wall___object.item((N(this.a) + N(4)))) * N(50))) - N(G.Y));
-          if (B(S("01 04 05 06 08 09 10 11 12 13 16 17 18 20 21 22 24 26 28").toLowerCase().includes(S(this.c).toLowerCase()))) {
-            this.d = G.Wall___object.item((N(this.a) + N(1)));
-            if (B(S("01 06 20 21 22 24 28").toLowerCase().includes(S(this.c).toLowerCase()))) {
-              if (B(this.Laser_sight.contains(this.d))) {
-                this.b = this.Laser_sight.itemNum(this.d);
-                const _cnt95 = Math.max(0, Math.floor(N((N((N(this.Laser_sight.length) - N(this.b))) + N(1)))));
-                for (let _rep95 = 0; _rep95 < _cnt95; _rep95++) {
-                  this.Laser_sight.delete(this.b);
-                  if (!this.rt.warpActive) yield;
-                }
-              }
-            }
-            if (B((B((compare(mathop("abs", this.IDX), "100") < 0)) && B((compare(mathop("abs", this.IDY), "100") < 0))))) {
-              this.Wall_position.add(this.d);
-            }
-          }
-          if (B(equals(this.c, "28"))) {
-            if (B((B((compare(mathop("abs", this.IDX), "500") < 0)) && B((compare(mathop("abs", this.IDY), "500") < 0))))) {
-              if (B((B((B(equals(letterOf(G.Team_ID, 1), "1")) && B((compare("3200", G.X) < 0)))) || B((B(equals(letterOf(G.Team_ID, 1), "2")) && B((compare(G.X, "3200") < 0))))))) {
-                yield* this.Put_buff("負のジェムエネルギー", "5");
-              }
-            }
-          }
-          if (B((B((compare(mathop("abs", this.IDX), "150") < 0)) && B((compare(mathop("abs", this.IDY), "150") < 0))))) {
-            if (B(equals(this.c, "03"))) {
-              this.d = (N(26) + N((N(equals(G.Character_name, "Military Pico")) * N(75))));
-              if (B((B((compare(mathop("abs", this.IDX), this.d) < 0)) && B((compare(mathop("abs", this.IDY), this.d) < 0))))) {
-                G.Bush = "1";
-                G.Hiding = "1";
-              }
-            }
-            if (B(equals(this.c, "06"))) {
-              if (B((B((B((compare(mathop("abs", this.IDX), "60") < 0)) && B((compare(mathop("abs", this.IDY), "25") < 0)))) || B((B((compare(mathop("abs", this.IDX), "25") < 0)) && B((compare(mathop("abs", this.IDY), "60") < 0))))))) {
-                if (B((compare(G.Health, "1") < 0))) {
-                  this.b = "1";
-                } else {
-                  this.b = "0";
-                }
-                G.Health = N(G.Health) + N((N(-1) * N(G.FPS_temp)));
-                if (B((compare(G.Health, "1") < 0))) {
-                  if (B(equals(this.b, "1"))) {
-                    G.Health = "0";
-                  } else {
-                    G.Health = "1";
-                  }
-                }
-                this.rt.soundPlay("f9d7c0281414d973eb610d451b5f0057.wav");
-                G.Menu.replace(6, "1");
-                G.Menu.replace(7, "100");
-                G.Menu.replace(8, "1");
-              }
-            }
-            if (B(equals(this.c, "19"))) {
-              if (B((B((compare(mathop("abs", this.IDX), "25") < 0)) && B((compare(mathop("abs", this.IDY), "25") < 0))))) {
-                this.rt.soundPlay("1f677c90defb2dac32537b31704c9f29.wav");
-                G.Speed_x = N(G.Speed_x) + N((N(mathop("sin", G.Wall___object.item((N(this.a) + N(5))))) * N((N(10) * N(G.FPS_temp)))));
-                G.Speed_y = N(G.Speed_y) + N((N(mathop("cos", G.Wall___object.item((N(this.a) + N(5))))) * N((N(10) * N(G.FPS_temp)))));
-              }
-            }
-            if (B(equals(this.c, "27"))) {
-              if (B((B((compare(mathop("abs", this.IDX), "26") < 0)) && B((compare(mathop("abs", this.IDY), "26") < 0))))) {
-                this.Mud = "1";
-              }
-            }
-          }
-          if (B(equals(this.c, "23"))) {
-            if (B((B((compare(mathop("abs", this.IDX), "25") < 0)) && B((compare(mathop("abs", this.IDY), "25") < 0))))) {
-              if (B((compare(G.Wall___object.item((N(this.a) + N(6))), "0") < 0))) {
-                if (B(equals(G.Special_weapon, "0"))) {
-                  G.Wall___object.replace((N(this.a) + N(5)), (N(G.Wall___object.item((N(this.a) + N(5)))) + N((N(15) * N(G.FPS_temp)))));
-                  if (B((compare("2250", G.Wall___object.item((N(this.a) + N(5)))) < 0))) {
-                    this.rt.soundPlay("7edfcb8723fa4a5c7fa75b34b019756c.wav");
-                    yield* this.Put_buff("平和", "60");
-                    this.d = G.Wall___object.item((N(this.a) + N(7)));
-                    G.X = (N((N((S(letterOf(this.d, 1)) + S((S(letterOf(this.d, 2)) + S(letterOf(this.d, 3)))))) - N(500))) * N(50));
-                    G.Y = (N((N((S(letterOf(this.d, 4)) + S((S(letterOf(this.d, 5)) + S(letterOf(this.d, 6)))))) - N(500))) * N(50));
-                    G.Wall___object.replace((N(this.a) + N(5)), "0");
-                    G.Wall___object.replace((N(this.a) + N(6)), "300");
-                    G.Wall___object.replace((N(G.Wall___object.itemNum((S((N((S(letterOf(this.d, 1)) + S((S(letterOf(this.d, 2)) + S(letterOf(this.d, 3)))))) - N(500))) + S((S("/") + S((N((S(letterOf(this.d, 4)) + S((S(letterOf(this.d, 5)) + S(letterOf(this.d, 6)))))) - N(500)))))))) + N(5)), "300");
-                  }
-                }
-              }
-            } else {
-              G.Wall___object.replace((N(this.a) + N(5)), "0");
-            }
-          }
-          if (B(equals(this.c, "04"))) {
-            if (B((B((compare(mathop("abs", this.IDX), "75") < 0)) && B((compare(mathop("abs", this.IDY), "75") < 0))))) {
-              yield* this.CSM_menu("2", "160", "M", "5");
-            } else {
-              yield* this.CSM_menu("2", "520", "M", "5");
-            }
-          }
-          if (B(equals(this.c, "05"))) {
-            if (B((B((compare(mathop("abs", this.IDX), "25") < 0)) && B((compare(mathop("abs", this.IDY), "75") < 0))))) {
-              yield* this.CSM_menu("95", "160", "M", "4");
-            } else {
-              yield* this.CSM_menu("95", "520", "M", "4");
-            }
-          }
-          if (B(equals(this.c, "11"))) {
-            if (B((B((compare(mathop("abs", this.IDX), "75") < 0)) && B((compare(mathop("abs", this.IDY), "75") < 0))))) {
-              if (B(equals(G.Menu.item(19), "0"))) {
-                this.d = G.Got_weapon.length;
-                this.f = "0";
-                const _cnt96 = Math.max(0, Math.floor(N(G.Got_weapon.length)));
-                for (let _rep96 = 0; _rep96 < _cnt96; _rep96++) {
-                  this.e = (N(S(G.Item_list.item((N(G.Weapon.item(G.Weapon_name.itemNum(G.Got_weapon.item(this.d)))) + N(1)))).toLowerCase().includes(S("サブ").toLowerCase())) + N(0));
-                  if (B(equals(this.e, "1"))) {
-                    G.Got_weapon.insert(G.Got_weapon.item(this.d), (N((N(G.Got_weapon.length) - N(this.f))) + N(1)));
-                    G.Got_weapon.delete(this.d);
-                    this.f = N(this.f) + N(1);
-                  }
-                  this.d = N(this.d) + N(-1);
-                  if (!this.rt.warpActive) yield;
-                }
-                G.Menu.replace(25, (N(G.Got_weapon.length) - N(this.f)));
-                G.Menu.replace(26, "0");
-                G.Menu.replace(27, "0");
-                G.Menu.replace(19, "5");
-              }
-            } else {
-              if (B(equals(G.Menu.item(19), "5"))) {
-                G.Menu.replace(19, "0");
-              }
-            }
-          }
-          if (B(equals(this.c, "16"))) {
-            if (B((B((compare(mathop("abs", this.IDX), "75") < 0)) && B((compare(mathop("abs", this.IDY), "75") < 0))))) {
-              yield* this.CSM_menu("86", "160", "M", "4");
-            } else {
-              yield* this.CSM_menu("86", "520", "M", "4");
-            }
-          }
-          if (B(equals(this.c, "17"))) {
-            if (B((B((compare(mathop("abs", this.IDX), "75") < 0)) && B((compare(mathop("abs", this.IDY), "25") < 0))))) {
-              yield* this.CSM_menu("94", "160", "M", "4");
-            } else {
-              yield* this.CSM_menu("94", "520", "M", "4");
-            }
-          }
-        }
-        if (B(S("20 21 22 23 24 28").toLowerCase().includes(S(this.c).toLowerCase()))) {
-          G.Wall___object.replace((N(this.a) + N(6)), (N(G.Wall___object.item((N(this.a) + N(6)))) - N(G.FPS_temp)));
-        }
-        this.a = N(this.a) + N(7);
-        if (!this.rt.warpActive) yield;
-      }
       this.c = (N(G.X) - N(G.Menu.item(10)));
       this.d = (N(G.Y) - N(G.Menu.item(11)));
       this.b = (N(mathop("abs", this.c)) + N(mathop("abs", this.d)));
@@ -5353,12 +6024,14 @@ export class Pen_All extends Sprite {
         }
       }
       this.setPenSize(3);
-      const _cnt97 = Math.max(0, Math.floor(N(this.a)));
-      for (let _rep97 = 0; _rep97 < _cnt97; _rep97++) {
+      this.Render_cache___inventory_width = (N(v_length) - N(9));
+      this.Render_cache___inventory_reverse = (N(0) - N(this.Render_cache___inventory_width));
+      const _cnt107 = Math.max(0, Math.floor(N(this.a)));
+      for (let _rep107 = 0; _rep107 < _cnt107; _rep107++) {
         this.penDown();
-        this.changeXBy((N(v_length) - N(9)));
+        this.changeXBy(this.Render_cache___inventory_width);
         this.penUp();
-        this.changeXBy((N(0) - N((N(v_length) - N(9)))));
+        this.changeXBy(this.Render_cache___inventory_reverse);
         this.changeYBy(1.84);
         if (!this.rt.warpActive) yield;
       }
@@ -5367,12 +6040,12 @@ export class Pen_All extends Sprite {
       } else {
         this.setPenColor("#9a9a9a");
       }
-      const _cnt98 = Math.max(0, Math.floor(N((N(18) - N(this.a)))));
-      for (let _rep98 = 0; _rep98 < _cnt98; _rep98++) {
+      const _cnt108 = Math.max(0, Math.floor(N((N(18) - N(this.a)))));
+      for (let _rep108 = 0; _rep108 < _cnt108; _rep108++) {
         this.penDown();
-        this.changeXBy((N(v_length) - N(9)));
+        this.changeXBy(this.Render_cache___inventory_width);
         this.penUp();
-        this.changeXBy((N(0) - N((N(v_length) - N(9)))));
+        this.changeXBy(this.Render_cache___inventory_reverse);
         this.changeYBy(1.84);
         if (!this.rt.warpActive) yield;
       }
@@ -5381,7 +6054,9 @@ export class Pen_All extends Sprite {
       this.pointInDirection(90);
       this.switchCostume((S("@") + S(G.Inventory_2.item((N(number) + N(1))))));
       this.size = N(85);
-      this.stamp();
+      if (B((B((!B(equals(this.costumeNumberName("name"), "Pen")))) && B((B((compare(mathop("abs", this.x), 360) < 0)) && B((compare(mathop("abs", this.y), 280) < 0))))))) {
+        this.stamp();
+      }
       yield* this.Pen_mode();
       this.changeYBy(-20);
       if (B(S(G.Inventory_2.item((N(number) + N(2)))).toLowerCase().includes(S("サブ").toLowerCase()))) {
@@ -5389,15 +6064,15 @@ export class Pen_All extends Sprite {
         if (B((compare("1", this.a) < 0))) {
           this.changeXBy((N((N(this.a) - N(1))) * N(-6)));
           this.b = "0";
-          const _cnt99 = Math.max(0, Math.floor(N(this.a)));
-          for (let _rep99 = 0; _rep99 < _cnt99; _rep99++) {
+          this.setPenSize(10);
+          const _cnt109 = Math.max(0, Math.floor(N(this.a)));
+          for (let _rep109 = 0; _rep109 < _cnt109; _rep109++) {
             this.b = N(this.b) + N(1);
             if (B((compare(this.b, (N(mathop("floor", (N(G.Inventory_2.item((N(number) + N(3)))) / N(G.Inventory_2.item((N(number) + N(4))))))) + N(1))) < 0))) {
               this.setPenColor("#ffb700");
             } else {
               this.setPenColor("#4e3800");
             }
-            this.setPenSize(10);
             this.penDown();
             this.penUp();
             this.changeXBy(12);
@@ -5421,13 +6096,7 @@ export class Pen_All extends Sprite {
             yield* this.Sound(G.Item_list.item((N(G.Item_list.itemNum(G.Inventory_2.item((N(number) + N(1))))) + N(9))));
             this.c = "1";
           }
-          G.Shot = N(G.Shot) + N(1);
-          if (B((compare("99", G.Shot) < 0))) {
-            G.Shot = "0";
-          }
-          if (B(equals(S(G.Shot).length, "1"))) {
-            G.Shot = (S("0") + S(G.Shot));
-          }
+          yield* this.Shot_roll();
           if (B((compare(number, "800") < 0))) {
             if (B(equals(G.Charge, "00"))) {
               if (B((compare(G.Inventory_2.item((N(number) + N(5))), "2") < 0))) {
@@ -5513,9 +6182,9 @@ export class Pen_All extends Sprite {
               if (B((!B(S(G.Inventory_2.item((N(number) + N(2)))).toLowerCase().includes(S("サブ").toLowerCase()))))) {
                 if (B((compare(mod(this.f, 33), mod(this.g, 33)) < 0))) {
                   if (B((compare("99", this.f) < 0))) {
-                    this.rt.soundPlay("ca5eef450749e5d17ca44e9bbf99d660.wav");
+                    this.rt.soundPlay("dd62bda018f33c803acb3f0b7ed00968.wav");
                   } else {
-                    this.rt.soundPlay("86a19231efe401389c95e96209a27017.wav");
+                    this.rt.soundPlay("1778f0e3d998b89e9975ab83e3615180.wav");
                   }
                 }
               }
@@ -5541,7 +6210,7 @@ export class Pen_All extends Sprite {
         if (B((compare(this.b, G.Inventory_2.item((N(number) + N(3)))) < 0))) {
           G.Inventory_2.replace((N(number) + N(3)), this.b);
           if (B((B(equals(this.a, "0")) && B(S(G.Inventory_2.item((N(number) + N(2)))).toLowerCase().includes(S("サブ").toLowerCase()))))) {
-            this.rt.soundPlay("0f52dd6c15b191df05e0a7fadc536ffa.wav");
+            this.rt.soundPlay("f63c3a95639927b2e03040bf378334fb.wav");
           }
         }
       }
@@ -5572,8 +6241,8 @@ export class Pen_All extends Sprite {
         G.Ignored_invitation.deleteAll();
         G.My_IDs.deleteAll();
         G.Menu.deleteAll();
-        const _cnt100 = Math.max(0, Math.floor(N(116)));
-        for (let _rep100 = 0; _rep100 < _cnt100; _rep100++) {
+        const _cnt110 = Math.max(0, Math.floor(N(116)));
+        for (let _rep110 = 0; _rep110 < _cnt110; _rep110++) {
           G.Menu.add("0");
           if (!this.rt.warpActive) yield;
         }
@@ -5603,13 +6272,13 @@ export class Pen_All extends Sprite {
         G.Menu.replace(116, "-");
         this.Inventory_mode.deleteAll();
         this.Inventory_mode.add("1");
-        const _cnt101 = Math.max(0, Math.floor(N(6)));
-        for (let _rep101 = 0; _rep101 < _cnt101; _rep101++) {
+        const _cnt111 = Math.max(0, Math.floor(N(6)));
+        for (let _rep111 = 0; _rep111 < _cnt111; _rep111++) {
           this.Inventory_mode.add("");
           if (!this.rt.warpActive) yield;
         }
-        const _cnt102 = Math.max(0, Math.floor(N(15)));
-        for (let _rep102 = 0; _rep102 < _cnt102; _rep102++) {
+        const _cnt112 = Math.max(0, Math.floor(N(15)));
+        for (let _rep112 = 0; _rep112 < _cnt112; _rep112++) {
           this.Inventory_mode.add("");
           this.Inventory_mode.add("");
           this.Inventory_mode.add("0");
@@ -5626,8 +6295,8 @@ export class Pen_All extends Sprite {
         G.Turrets.add("0");
         G.Turrets.add("戦車");
         G.Turrets.add("0");
-        const _cnt103 = Math.max(0, Math.floor(N(8)));
-        for (let _rep103 = 0; _rep103 < _cnt103; _rep103++) {
+        const _cnt113 = Math.max(0, Math.floor(N(8)));
+        for (let _rep113 = 0; _rep113 < _cnt113; _rep113++) {
           G.Turrets.add("");
           if (!this.rt.warpActive) yield;
         }
@@ -5639,34 +6308,34 @@ export class Pen_All extends Sprite {
         G.Turrets.add("0");
         G.Turrets.add("0");
         G.Turrets.add("-");
-        const _cnt104 = Math.max(0, Math.floor(N(7)));
-        for (let _rep104 = 0; _rep104 < _cnt104; _rep104++) {
+        const _cnt114 = Math.max(0, Math.floor(N(7)));
+        for (let _rep114 = 0; _rep114 < _cnt114; _rep114++) {
           G.Turrets.add("0");
           if (!this.rt.warpActive) yield;
         }
         this.Team_chat.deleteAll();
         G.My_shot.deleteAll();
-        const _cnt105 = Math.max(0, Math.floor(N(9)));
-        for (let _rep105 = 0; _rep105 < _cnt105; _rep105++) {
+        const _cnt115 = Math.max(0, Math.floor(N(9)));
+        for (let _rep115 = 0; _rep115 < _cnt115; _rep115++) {
           G.My_shot.add("0000000");
           if (!this.rt.warpActive) yield;
         }
         this.Players_hit.deleteAll();
         G.My_hit.deleteAll();
-        const _cnt106 = Math.max(0, Math.floor(N(6)));
-        for (let _rep106 = 0; _rep106 < _cnt106; _rep106++) {
+        const _cnt116 = Math.max(0, Math.floor(N(6)));
+        for (let _rep116 = 0; _rep116 < _cnt116; _rep116++) {
           G.My_hit.add("000000000");
           if (!this.rt.warpActive) yield;
         }
         G.DATA.deleteAll();
-        const _cnt107 = Math.max(0, Math.floor(N(10)));
-        for (let _rep107 = 0; _rep107 < _cnt107; _rep107++) {
+        const _cnt117 = Math.max(0, Math.floor(N(10)));
+        for (let _rep117 = 0; _rep117 < _cnt117; _rep117++) {
           G.DATA.add("0");
           if (!this.rt.warpActive) yield;
         }
         G.Motion.deleteAll();
-        const _cnt108 = Math.max(0, Math.floor(N(10)));
-        for (let _rep108 = 0; _rep108 < _cnt108; _rep108++) {
+        const _cnt118 = Math.max(0, Math.floor(N(10)));
+        for (let _rep118 = 0; _rep118 < _cnt118; _rep118++) {
           G.Motion.add("0");
           if (!this.rt.warpActive) yield;
         }
@@ -5677,39 +6346,78 @@ export class Pen_All extends Sprite {
         G.Mobile_2.add("100");
         G.Mobile_2.add("0");
         G.Mobile_2.add("-");
-        const _cnt109 = Math.max(0, Math.floor(N(19)));
-        for (let _rep109 = 0; _rep109 < _cnt109; _rep109++) {
+        const _cnt119 = Math.max(0, Math.floor(N(19)));
+        for (let _rep119 = 0; _rep119 < _cnt119; _rep119++) {
           G.Mobile_2.add("0");
           if (!this.rt.warpActive) yield;
         }
         this.a = "1";
-        const _cnt110 = Math.max(0, Math.floor(N((N(G.Buff.length) / N(20)))));
-        for (let _rep110 = 0; _rep110 < _cnt110; _rep110++) {
+        const _cnt120 = Math.max(0, Math.floor(N((N(G.Buff.length) / N(20)))));
+        for (let _rep120 = 0; _rep120 < _cnt120; _rep120++) {
           this.Buff_name.add(G.Buff.item(this.a));
           this.a = N(this.a) + N(20);
           if (!this.rt.warpActive) yield;
         }
+        G.Bullet_damage.deleteAll();
         this.Bullet_name.deleteAll();
+        this.Bullet.deleteAll();
         this.a = "0";
-        const _cnt111 = Math.max(0, Math.floor(N(G.Bullet_list.length)));
-        for (let _rep111 = 0; _rep111 < _cnt111; _rep111++) {
+        while (B((compare(this.a, G.Bullet_list.length) < 0))) {
           this.a = N(this.a) + N(1);
-          if (B(equals(G.Bullet_list.item((N(this.a) - N(1))), ""))) {
-            this.Bullet_name.add(G.Bullet_list.item(this.a));
+          this.c = this.a;
+          this.b = "0";
+          this.d_2 = "5";
+          this.Bullet_name.add(G.Bullet_list.item(this.a));
+          this.Bullet.add(this.a);
+          while (!B(equals(G.Bullet_list.item(this.a), ""))) {
+            if (B((B(equals(G.Bullet_list.item(this.a), "Roll step")) || B(equals(G.Bullet_list.item(this.a), "Roll homing"))))) {
+              this.d_2 = "6";
+            }
+            if (B((B(equals(G.Bullet_list.item(this.a), "Break wall")) || B((B(equals(G.Bullet_list.item(this.a), "Set length")) || B(equals(G.Bullet_list.item(this.a), "Sword damage"))))))) {
+              this.b = "1";
+            }
+            this.a = N(this.a) + N(1);
+            if (!this.rt.warpActive) yield;
+          }
+          if (B((B((compare("1", this.c) < 0)) && B(equals(G.Bullet_list.item((N(this.c) - N(2))), ""))))) {
+            this.b = "0";
+          }
+          if (B(G.Remaining_bullet.contains(G.Bullet_list.item(this.c)))) {
+            this.b = "0";
+          }
+          if (B(equals(this.b, "1"))) {
+            this.a = this.c;
+            while (!B(equals(G.Bullet_list.item(this.a), ""))) {
+              this.b = "-";
+              if (B((B(equals(G.Bullet_list.item(this.a), "Damage")) || B(equals(G.Bullet_list.item(this.a), "Sword damage"))))) {
+                this.b = G.Bullet_list.item((N(this.a) + N(1)));
+              }
+              if (B(equals(G.Bullet_list.item(this.a), "Laser"))) {
+                this.b = G.Bullet_list.item((N(this.a) + N(5)));
+              }
+              if (B((!B(equals(this.b, "-"))))) {
+                if (B(G.Bullet_damage.contains(G.Bullet_list.item(this.c)))) {
+                  this.c = (N(G.Bullet_damage.itemNum(G.Bullet_list.item(this.c))) + N(1));
+                  G.Bullet_damage.replace(this.c, (N((N(this.b) + N(G.Bullet_damage.item(this.c)))) / N(2)));
+                } else {
+                  G.Bullet_damage.add(G.Bullet_list.item(this.c));
+                  G.Bullet_damage.add(this.b);
+                }
+                G.Bullet_damage.add(this.d_2);
+              }
+              this.a = N(this.a) + N(1);
+              if (!this.rt.warpActive) yield;
+            }
+          }
+          while (!B(equals(G.Bullet_list.item(this.a), ""))) {
+            this.a = N(this.a) + N(1);
+            if (!this.rt.warpActive) yield;
           }
           if (!this.rt.warpActive) yield;
         }
-        this.Bullet.deleteAll();
-        this.a = "0";
-        const _cnt112 = Math.max(0, Math.floor(N(this.Bullet_name.length)));
-        for (let _rep112 = 0; _rep112 < _cnt112; _rep112++) {
-          this.a = N(this.a) + N(1);
-          this.Bullet.add(G.Bullet_list.itemNum(this.Bullet_name.item(this.a)));
-          if (!this.rt.warpActive) yield;
-        }
         this.a = "6";
-        const _cnt113 = Math.max(0, Math.floor(N((N(G.Character_tree.length) / N(10)))));
-        for (let _rep113 = 0; _rep113 < _cnt113; _rep113++) {
+        const _cnt121 = Math.max(0, Math.floor(N((N(G.Character_tree.length) / N(10)))));
+        for (let _rep121 = 0; _rep121 < _cnt121; _rep121++) {
           G.Character_tree.replace(this.a, "0");
           this.a = N(this.a) + N(10);
           if (!this.rt.warpActive) yield;
@@ -5717,8 +6425,8 @@ export class Pen_All extends Sprite {
         G.Weapon_name.deleteAll();
         G.Weapon.deleteAll();
         this.a = "1";
-        const _cnt114 = Math.max(0, Math.floor(N((N(G.Item_list.length) / N(14)))));
-        for (let _rep114 = 0; _rep114 < _cnt114; _rep114++) {
+        const _cnt122 = Math.max(0, Math.floor(N((N(G.Item_list.length) / N(14)))));
+        for (let _rep122 = 0; _rep122 < _cnt122; _rep122++) {
           this.b = G.Item_list.item(this.a);
           G.Weapon_name.add(this.b);
           this.b = G.Item_list.item((N(this.a) + N(3)));
@@ -5743,8 +6451,8 @@ export class Pen_All extends Sprite {
         while (!B((!B(S(this.costumeNumberName("name")).toLowerCase().includes(S("*").toLowerCase()))))) {
           this.a = "1";
           this.b = "";
-          const _cnt115 = Math.max(0, Math.floor(N((N(S(this.costumeNumberName("name")).length) - N(1)))));
-          for (let _rep115 = 0; _rep115 < _cnt115; _rep115++) {
+          const _cnt123 = Math.max(0, Math.floor(N((N(S(this.costumeNumberName("name")).length) - N(1)))));
+          for (let _rep123 = 0; _rep123 < _cnt123; _rep123++) {
             this.a = N(this.a) + N(1);
             this.b = (S(this.b) + S(letterOf(this.costumeNumberName("name"), this.a)));
             if (!this.rt.warpActive) yield;
@@ -5795,8 +6503,8 @@ export class Pen_All extends Sprite {
         }
         this.b = "0";
         this.Temp1_2.deleteAll();
-        const _cnt116 = Math.max(0, Math.floor(N(G.Weapon_name.length)));
-        for (let _rep116 = 0; _rep116 < _cnt116; _rep116++) {
+        const _cnt124 = Math.max(0, Math.floor(N(G.Weapon_name.length)));
+        for (let _rep124 = 0; _rep124 < _cnt124; _rep124++) {
           this.b = N(this.b) + N(1);
           this.c = G.Weapon_name.item(this.b);
           if (B((!B(equals(this.c, ""))))) {
@@ -5834,8 +6542,8 @@ export class Pen_All extends Sprite {
         }
         this.b = "0";
         this.Temp1_2.deleteAll();
-        const _cnt117 = Math.max(0, Math.floor(N(G.Weapon_name.length)));
-        for (let _rep117 = 0; _rep117 < _cnt117; _rep117++) {
+        const _cnt125 = Math.max(0, Math.floor(N(G.Weapon_name.length)));
+        for (let _rep125 = 0; _rep125 < _cnt125; _rep125++) {
           this.b = N(this.b) + N(1);
           this.c = G.Weapon_name.item(this.b);
           if (B((!B(equals(this.c, ""))))) {
@@ -5857,8 +6565,8 @@ export class Pen_All extends Sprite {
         this.Starter.add(this.a);
         G.Guard.deleteAll();
         this.a = "0";
-        const _cnt118 = Math.max(0, Math.floor(N((N(G.Pet_data.length) / N(10)))));
-        for (let _rep118 = 0; _rep118 < _cnt118; _rep118++) {
+        const _cnt126 = Math.max(0, Math.floor(N((N(G.Pet_data.length) / N(10)))));
+        for (let _rep126 = 0; _rep126 < _cnt126; _rep126++) {
           G.Pet_data.replace((N(this.a) + N(3)), "0");
           G.Pet_data.replace((N(this.a) + N(6)), "0");
           if (B((compare((N(this.a) + N(1)), G.Pet_data.itemNum("uk-400")) < 0))) {
@@ -5877,14 +6585,14 @@ export class Pen_All extends Sprite {
         }
         this.Character_status.deleteAll();
         this.a = "2";
-        const _cnt119 = Math.max(0, Math.floor(N(6)));
-        for (let _rep119 = 0; _rep119 < _cnt119; _rep119++) {
+        const _cnt127 = Math.max(0, Math.floor(N(6)));
+        for (let _rep127 = 0; _rep127 < _cnt127; _rep127++) {
           this.a = N(this.a) + N(1);
           this.b = "0";
           this.c = "99999";
           this.d = "-99999";
-          const _cnt120 = Math.max(0, Math.floor(N((N(G.Character_2.length) / N(15)))));
-          for (let _rep120 = 0; _rep120 < _cnt120; _rep120++) {
+          const _cnt128 = Math.max(0, Math.floor(N((N(G.Character_2.length) / N(15)))));
+          for (let _rep128 = 0; _rep128 < _cnt128; _rep128++) {
             if (B((!B(equals(G.Character_2.item((N((N(mathop("floor", (N((N(this.b) + N(this.a))) / N(15)))) * N(15))) + N(1))), "-"))))) {
               this.e = G.Character_2.item((N(this.b) + N(this.a)));
               if (B((compare(this.e, this.c) < 0))) {
@@ -5902,15 +6610,15 @@ export class Pen_All extends Sprite {
           if (!this.rt.warpActive) yield;
         }
         G.Inventory_2.deleteAll();
-        const _cnt121 = Math.max(0, Math.floor(N(5)));
-        for (let _rep121 = 0; _rep121 < _cnt121; _rep121++) {
-          const _cnt122 = Math.max(0, Math.floor(N(2)));
-          for (let _rep122 = 0; _rep122 < _cnt122; _rep122++) {
+        const _cnt129 = Math.max(0, Math.floor(N(5)));
+        for (let _rep129 = 0; _rep129 < _cnt129; _rep129++) {
+          const _cnt130 = Math.max(0, Math.floor(N(2)));
+          for (let _rep130 = 0; _rep130 < _cnt130; _rep130++) {
             G.Inventory_2.add("");
             if (!this.rt.warpActive) yield;
           }
-          const _cnt123 = Math.max(0, Math.floor(N(4)));
-          for (let _rep123 = 0; _rep123 < _cnt123; _rep123++) {
+          const _cnt131 = Math.max(0, Math.floor(N(4)));
+          for (let _rep131 = 0; _rep131 < _cnt131; _rep131++) {
             G.Inventory_2.add("0");
             if (!this.rt.warpActive) yield;
           }
@@ -5980,9 +6688,9 @@ export class Pen_All extends Sprite {
   // procedure: "Set size %s %s"
   *Set_size(size: any, costume: any): ScriptGen {
       if (B((compare(size, "100") < 0))) {
-        this.switchCostume("Small");
+        this.switchCostume(this.Costume_cache___Small);
       } else {
-        this.switchCostume("Pen");
+        this.switchCostume(this.Costume_cache___Pen);
       }
       this.size = N(size);
       this.switchCostume(costume);
@@ -5992,12 +6700,12 @@ export class Pen_All extends Sprite {
   *Draw_bullet(size: any, Golden_Bot: any): ScriptGen {
       this.rotationStyle = "all around";
       this.a = "0";
-      const _cnt124 = Math.max(0, Math.floor(N((N(G.Bullet_and_effect.length) / N(10)))));
-      for (let _rep124 = 0; _rep124 < _cnt124; _rep124++) {
+      const _cnt132 = Math.max(0, Math.floor(N((N(G.Bullet_and_effect.length) / N(10)))));
+      for (let _rep132 = 0; _rep132 < _cnt132; _rep132++) {
         this.b = "0";
         this.Temp1_2.deleteAll();
-        const _cnt125 = Math.max(0, Math.floor(N(10)));
-        for (let _rep125 = 0; _rep125 < _cnt125; _rep125++) {
+        const _cnt133 = Math.max(0, Math.floor(N(10)));
+        for (let _rep133 = 0; _rep133 < _cnt133; _rep133++) {
           this.b = N(this.b) + N(1);
           this.Temp1_2.add(G.Bullet_and_effect.item((N(this.a) + N(this.b))));
           if (!this.rt.warpActive) yield;
@@ -6007,13 +6715,15 @@ export class Pen_All extends Sprite {
           this.IDX = (N((N(this.Temp1_2.item(3)) - N(G.All_camera_x))) * N(G.Zoom_temp));
           this.IDY = (N((N(this.Temp1_2.item(4)) - N(G.All_camera_y))) * N(G.Zoom_temp));
           this.pointInDirection(this.Temp1_2.item(5));
-          if (B((B(equals(this.Temp1_2.item(2), "Money")) && B(equals(this.rt.current("MONTH"), "12"))))) {
-            this.switchCostume(":Money star");
-          } else {
-            this.switchCostume((S(":") + S(this.Temp1_2.item(2))));
-          }
-          if (B((!B(equals(this.costumeNumberName("name"), "Pen"))))) {
-            yield* this.Stamp(this.IDX, this.IDY, size, this.costumeNumberName("name"));
+          if (B((B((compare(mathop("abs", this.IDX), 2800) < 0)) && B((compare(mathop("abs", this.IDY), 2000) < 0))))) {
+            if (B((B(equals(this.Temp1_2.item(2), "Money")) && B(equals(this.rt.current("MONTH"), "12"))))) {
+              this.switchCostume(this.Costume_cache____Money_star);
+            } else {
+              this.switchCostume((S(":") + S(this.Temp1_2.item(2))));
+            }
+            if (B((!B(equals(this.costumeNumberName("name"), "Pen"))))) {
+              yield* this.Stamp(this.IDX, this.IDY, size, this.costumeNumberName("name"));
+            }
           }
           this.First_number = "-";
           this.First_type = "0";
@@ -6047,8 +6757,8 @@ export class Pen_All extends Sprite {
           this.IF_ACT = "1";
           this.clearEffects();
           this.b = "0";
-          const _cnt126 = Math.max(0, Math.floor(N(10)));
-          for (let _rep126 = 0; _rep126 < _cnt126; _rep126++) {
+          const _cnt134 = Math.max(0, Math.floor(N(10)));
+          for (let _rep134 = 0; _rep134 < _cnt134; _rep134++) {
             this.b = N(this.b) + N(1);
             G.Bullet_and_effect.replace((N(this.a) + N(this.b)), this.Temp1_2.item(this.b));
             if (!this.rt.warpActive) yield;
@@ -6058,10 +6768,10 @@ export class Pen_All extends Sprite {
         if (!this.rt.warpActive) yield;
       }
       this.a = this.Delete_bullet.length;
-      const _cnt127 = Math.max(0, Math.floor(N(this.Delete_bullet.length)));
-      for (let _rep127 = 0; _rep127 < _cnt127; _rep127++) {
-        const _cnt128 = Math.max(0, Math.floor(N(10)));
-        for (let _rep128 = 0; _rep128 < _cnt128; _rep128++) {
+      const _cnt135 = Math.max(0, Math.floor(N(this.Delete_bullet.length)));
+      for (let _rep135 = 0; _rep135 < _cnt135; _rep135++) {
+        const _cnt136 = Math.max(0, Math.floor(N(10)));
+        for (let _rep136 = 0; _rep136 < _cnt136; _rep136++) {
           G.Bullet_and_effect.delete((N(this.Delete_bullet.item(this.a)) + N(1)));
           if (!this.rt.warpActive) yield;
         }
@@ -6105,7 +6815,7 @@ export class Pen_All extends Sprite {
               }
             }
             if (B((B((compare("0", G.Shield) < 0)) && B((compare("0", this.a) < 0))))) {
-              this.rt.soundPlay("635ae409e71a531266fe63acc4b4629f.wav");
+              this.rt.soundPlay("14bbad0f0930073ea4d56b7fc29314d9.wav");
               G.Menu.replace(98, "0");
               G.Shield = N(G.Shield) + N((N(0) - N(this.a)));
               if (B((compare(G.Shield, "0") < 0))) {
@@ -6115,7 +6825,7 @@ export class Pen_All extends Sprite {
               G.Health = N(G.Health) + N((N(0) - N(this.Bullet_damage)));
               G.Health = N(G.Health) + N((N(0) - N(this.Bomb_damage)));
               if (B((compare("0", this.a) < 0))) {
-                this.rt.soundPlay("f9d7c0281414d973eb610d451b5f0057.wav");
+                this.rt.soundPlay("c88062c14a33b3862fd63e922f22f8ab.wav");
                 G.Bush_buff = N(G.Bush_buff) + N((N(this.a) * N(-5)));
                 if (B((compare(G.Health, "0") < 0))) {
                   G.Health = "0";
@@ -6127,7 +6837,7 @@ export class Pen_All extends Sprite {
                   G.Health_timer = "450";
                 }
               } else {
-                this.rt.soundPlay("ded43f9689c20dc131459c3d712b8b32.wav");
+                this.rt.soundPlay("6d4c56c575b5ea49a97b20ddde0bdc2e.wav");
                 if (B((compare(G.Max_health, G.Health) < 0))) {
                   G.Health = G.Max_health;
                 }
@@ -6147,7 +6857,7 @@ export class Pen_All extends Sprite {
             }
             if (B((compare(G.Health, "1") < 0))) {
               if (B((compare(G.Menu.item(15), "100") < 0))) {
-                this.rt.soundPlay("27a4ce867c2ed8d17aa61411838bd238.wav");
+                this.rt.soundPlay("e1c0b19f4acf9b5e8912d7c550325f4b.wav");
                 G.My_hit.add((S(this.Hit_ID) + S((S((N(Math.round(N(this.a))) + N(300))) + S("00")))));
                 G.Menu.replace(15, "150");
                 G.Menu.replace(16, this.Hit_ID);
@@ -6156,8 +6866,8 @@ export class Pen_All extends Sprite {
                 if (B(equals(G.SURVIVAL, "1"))) {
                   this.b = "1";
                   this.Temp1_2.deleteAll();
-                  const _cnt129 = Math.max(0, Math.floor(N(5)));
-                  for (let _rep129 = 0; _rep129 < _cnt129; _rep129++) {
+                  const _cnt137 = Math.max(0, Math.floor(N(5)));
+                  for (let _rep137 = 0; _rep137 < _cnt137; _rep137++) {
                     if (B((!B(equals(G.Inventory_2.item(this.b), ""))))) {
                       this.Temp1_2.add(G.Inventory_2.item(this.b));
                     }
@@ -6168,8 +6878,8 @@ export class Pen_All extends Sprite {
                   if (B((compare("3", this.c) < 0))) {
                     this.c = "3";
                   }
-                  const _cnt130 = Math.max(0, Math.floor(N(this.c)));
-                  for (let _rep130 = 0; _rep130 < _cnt130; _rep130++) {
+                  const _cnt138 = Math.max(0, Math.floor(N(this.c)));
+                  for (let _rep138 = 0; _rep138 < _cnt138; _rep138++) {
                     this.b = random(1, this.Temp1_2.length);
                     G.My_shot.insert((S("7") + S((S(random(0, 9)) + S((S(random(0, 9)) + S((S(random(0, 9)) + S((N(G.Weapon_name.itemNum(this.Temp1_2.item(this.b))) + N(100)))))))))), (N(10) - N(this.c)));
                     this.Temp1_2.delete(this.b);
@@ -6257,10 +6967,12 @@ export class Pen_All extends Sprite {
           this.gotoXY((N((N(this.Dummy_X) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(this.Dummy_Y) - N(G.All_camera_y))) * N(G.Zoom_temp)));
         }
         G.Menu.replace(1, (N(G.Menu.item(1)) - N(G.FPS_temp)));
-        this.switchCostume("Guy");
+        this.switchCostume(this.Costume_cache___Guy);
         this.size = N(size);
         this.pointInDirection(90);
-        this.stamp();
+        if (B((B((!B(equals(this.costumeNumberName("name"), "Pen")))) && B((B((compare(mathop("abs", this.x), 400) < 0)) && B((compare(mathop("abs", this.y), 320) < 0))))))) {
+          this.stamp();
+        }
         yield* this.Stamp((N((N(-650) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(400) - N(G.All_camera_y))) * N(G.Zoom_temp)), size, (S("Schedule") + S(this.a)));
         yield* this.Stamp((N((N(-755) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(480) - N(G.All_camera_y))) * N(G.Zoom_temp)), size, "Display buff");
         this.Temp1_2.deleteAll();
@@ -6283,8 +6995,8 @@ export class Pen_All extends Sprite {
         this.Temp2_2.add("2");
         this.gotoXY((N((N(-740) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(480) - N(G.All_camera_y))) * N(G.Zoom_temp)));
         this.b = "0";
-        const _cnt131 = Math.max(0, Math.floor(N(8)));
-        for (let _rep131 = 0; _rep131 < _cnt131; _rep131++) {
+        const _cnt139 = Math.max(0, Math.floor(N(8)));
+        for (let _rep139 = 0; _rep139 < _cnt139; _rep139++) {
           this.b = N(this.b) + N(1);
           this.c = G.Buff_effect.item(this.Temp1_2.item(this.b));
           if (B((B(equals(this.Temp2_2.item(this.b), "2")) || B(equals(this.Temp2_2.item(this.b), "4"))))) {
@@ -6413,8 +7125,8 @@ export class Pen_All extends Sprite {
         if (B((B(equals(G.Not_hit, "0")) && B(equals(G.Buff_effect.item(12), "0"))))) {
           this.e = "0";
           this.First_type = type;
-          const _cnt132 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
-          for (let _rep132 = 0; _rep132 < _cnt132; _rep132++) {
+          const _cnt140 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
+          for (let _rep140 = 0; _rep140 < _cnt140; _rep140++) {
             if (B(equals(G.CLOUD.item((N(this.e) + N(16))), "0"))) {
               this.f = (N((N((N(G.CLOUD.item((N(this.e) + N(3)))) - N(this.Temp1_2.item(3)))) * N((N(G.CLOUD.item((N(this.e) + N(3)))) - N(this.Temp1_2.item(3)))))) + N((N((N(G.CLOUD.item((N(this.e) + N(4)))) - N(this.Temp1_2.item(4)))) * N((N(G.CLOUD.item((N(this.e) + N(4)))) - N(this.Temp1_2.item(4)))))));
               if (B((B((compare(this.f, this.First_distance) < 0)) && B((B((B(equals(type, "E")) && B((!B(equals(this.Bullet_team_ID, G.CLOUD.item((N(this.e) + N(12))))))))) || B((B((B(equals(type, "T")) && B((B((!B(equals(this.Temp1_2.item(1), G.CLOUD.item((N(this.e) + N(1))))))) && B(equals(this.Bullet_team_ID, G.CLOUD.item((N(this.e) + N(12))))))))) || B((B(equals(type, "U")) && B(equals(this.Bullet_team_ID, G.CLOUD.item((N(this.e) + N(12)))))))))))))) {
@@ -6523,8 +7235,8 @@ export class Pen_All extends Sprite {
             G.Bullet_and_effect.add((N(this.Temp2) * N(50)));
             G.Bullet_and_effect.add((N(this.Temp3) * N(50)));
             G.Bullet_and_effect.add("90");
-            const _cnt133 = Math.max(0, Math.floor(N(4)));
-            for (let _rep133 = 0; _rep133 < _cnt133; _rep133++) {
+            const _cnt141 = Math.max(0, Math.floor(N(4)));
+            for (let _rep141 = 0; _rep141 < _cnt141; _rep141++) {
               G.Bullet_and_effect.add("0");
               if (!this.rt.warpActive) yield;
             }
@@ -6534,8 +7246,8 @@ export class Pen_All extends Sprite {
           if (B(equals(create_type, "シールドファンネル"))) {
             yield* this.Make_sound(this.Temp1_2.item(3), this.Temp1_2.item(4), "シールドファンネル");
             this.Temp1 = (N(Math.round(N((N(this.Temp1_2.item(5)) / N(45))))) * N(45));
-            const _cnt134 = Math.max(0, Math.floor(N(2)));
-            for (let _rep134 = 0; _rep134 < _cnt134; _rep134++) {
+            const _cnt142 = Math.max(0, Math.floor(N(2)));
+            for (let _rep142 = 0; _rep142 < _cnt142; _rep142++) {
               yield* this.Fire(this.Temp1_2.item(1), "シールドファンネル", (N(this.Temp1_2.item(3)) + N((N(mathop("sin", this.Temp1)) * N(36)))), (N(this.Temp1_2.item(4)) + N((N(mathop("cos", this.Temp1)) * N(36)))), this.Temp1, this.Temp1, "0", "0", "0", "0");
               this.Temp1 = N(this.Temp1) + N(180);
               if (!this.rt.warpActive) yield;
@@ -6544,8 +7256,8 @@ export class Pen_All extends Sprite {
           }
           if (B(equals(create_type, "ガード破壊"))) {
             if (B(equals(G.Lag_cutter, "0"))) {
-              const _cnt135 = Math.max(0, Math.floor(N(5)));
-              for (let _rep135 = 0; _rep135 < _cnt135; _rep135++) {
+              const _cnt143 = Math.max(0, Math.floor(N(5)));
+              for (let _rep143 = 0; _rep143 < _cnt143; _rep143++) {
                 yield* this.Fire(this.Temp1_2.item(1), "ガード欠片", (N(this.Temp1_2.item(3)) + N((N((N(mathop("sin", this.Temp1_2.item(5))) * N(15))) + N(random(-8, 8))))), (N(this.Temp1_2.item(4)) + N((N((N(mathop("cos", this.Temp1_2.item(5))) * N(15))) + N(random(-8, 8))))), random(0, 360), random(0, 360), random(8, 12), "0", random(90, 110), this.Temp2_2.item(8));
                 if (!this.rt.warpActive) yield;
               }
@@ -6572,8 +7284,8 @@ export class Pen_All extends Sprite {
           }
           if (B(equals(create_type, "拡散爆発"))) {
             this.Temp1 = this.Temp1_2.item(5);
-            const _cnt136 = Math.max(0, Math.floor(N(temp2)));
-            for (let _rep136 = 0; _rep136 < _cnt136; _rep136++) {
+            const _cnt144 = Math.max(0, Math.floor(N(temp2)));
+            for (let _rep144 = 0; _rep144 < _cnt144; _rep144++) {
               yield* this.Fire(this.Temp1_2.item(1), temp1, (N(this.Temp1_2.item(3)) + N((N(mathop("sin", this.Temp1)) * N(20)))), (N(this.Temp1_2.item(4)) + N((N(mathop("cos", this.Temp1)) * N(20)))), this.Temp1, "0", "0", "0", "0", "0");
               this.Temp1 = N(this.Temp1) + N((N(360) / N(temp2)));
               if (!this.rt.warpActive) yield;
@@ -6582,8 +7294,8 @@ export class Pen_All extends Sprite {
           }
           if (B(equals(create_type, "スパイク爆発"))) {
             this.Temp1 = this.Temp1_2.item(5);
-            const _cnt137 = Math.max(0, Math.floor(N(5)));
-            for (let _rep137 = 0; _rep137 < _cnt137; _rep137++) {
+            const _cnt145 = Math.max(0, Math.floor(N(5)));
+            for (let _rep145 = 0; _rep145 < _cnt145; _rep145++) {
               yield* this.Fire(this.Temp1_2.item(1), "Gobo spike", this.Temp1_2.item(3), this.Temp1_2.item(4), this.Temp1, "0", "0", "0", "0", "0");
               this.Temp1 = N(this.Temp1) + N(72);
               if (!this.rt.warpActive) yield;
@@ -6591,8 +7303,8 @@ export class Pen_All extends Sprite {
             return;
           }
           if (B(equals(create_type, "クレイモア爆発"))) {
-            const _cnt138 = Math.max(0, Math.floor(N(10)));
-            for (let _rep138 = 0; _rep138 < _cnt138; _rep138++) {
+            const _cnt146 = Math.max(0, Math.floor(N(10)));
+            for (let _rep146 = 0; _rep146 < _cnt146; _rep146++) {
               this.Temp1 = (N(this.Temp1_2.item(5)) + N(random(-30, 30)));
               yield* this.Fire(this.Temp1_2.item(1), "鉄球", this.Temp1_2.item(3), this.Temp1_2.item(4), this.Temp1, temp1, temp2, (N(temp3) + N((N(random(-20, 20)) / N(10)))), temp4, "0");
               if (!this.rt.warpActive) yield;
@@ -6600,8 +7312,8 @@ export class Pen_All extends Sprite {
             return;
           }
           if (B(equals(create_type, "鉄球爆発"))) {
-            const _cnt139 = Math.max(0, Math.floor(N(temp5)));
-            for (let _rep139 = 0; _rep139 < _cnt139; _rep139++) {
+            const _cnt147 = Math.max(0, Math.floor(N(temp5)));
+            for (let _rep147 = 0; _rep147 < _cnt147; _rep147++) {
               this.Temp1 = random(1, 360);
               yield* this.Fire(this.Temp1_2.item(1), "鉄球", this.Temp1_2.item(3), this.Temp1_2.item(4), this.Temp1, temp1, temp2, (N(temp3) + N((N(random(-20, 20)) / N(10)))), temp4, "0");
               if (!this.rt.warpActive) yield;
@@ -6610,8 +7322,8 @@ export class Pen_All extends Sprite {
           }
           if (B(equals(create_type, "飛び散り爆発"))) {
             yield* this.Fire(this.Temp1_2.item(1), "爆発", this.Temp1_2.item(3), this.Temp1_2.item(4), this.Temp1_2.item(5), temp1, temp2, temp3, temp4, temp5);
-            const _cnt140 = Math.max(0, Math.floor(N(6)));
-            for (let _rep140 = 0; _rep140 < _cnt140; _rep140++) {
+            const _cnt148 = Math.max(0, Math.floor(N(6)));
+            for (let _rep148 = 0; _rep148 < _cnt148; _rep148++) {
               this.Temp1 = random(1, 360);
               yield* this.Fire(this.Temp1_2.item(1), "飛び散りボム", this.Temp1_2.item(3), this.Temp1_2.item(4), this.Temp1, this.Temp1, "2", "8", "10", "0");
               if (!this.rt.warpActive) yield;
@@ -6691,8 +7403,8 @@ export class Pen_All extends Sprite {
             yield* this.Fire(this.Pickupped.item(1), "スキル発動", (N(this.Pickupped.item(3)) + N(random(-20, 20))), (N(this.Pickupped.item(4)) + N(random(-20, 20))), random(1, 360), "100", "0", "0", "0", "0");
             this.c = (N((N(this.c) - N(900))) * N(15));
             this.Temp2 = "2";
-            const _cnt141 = Math.max(0, Math.floor(N(3)));
-            for (let _rep141 = 0; _rep141 < _cnt141; _rep141++) {
+            const _cnt149 = Math.max(0, Math.floor(N(3)));
+            for (let _rep149 = 0; _rep149 < _cnt149; _rep149++) {
               this.Temp2 = N(this.Temp2) + N(2);
               this.Temp1 = G.Skill_2.item((N(this.c) + N(this.Temp2)));
               if (B((!B(equals(this.Temp1, ""))))) {
@@ -6808,8 +7520,8 @@ export class Pen_All extends Sprite {
                   }
                 }
               }
-              const _cnt142 = Math.max(0, Math.floor(N(3)));
-              for (let _rep142 = 0; _rep142 < _cnt142; _rep142++) {
+              const _cnt150 = Math.max(0, Math.floor(N(3)));
+              for (let _rep150 = 0; _rep150 < _cnt150; _rep150++) {
                 G.Bullet_and_effect.add("0");
                 if (!this.rt.warpActive) yield;
               }
@@ -6820,11 +7532,11 @@ export class Pen_All extends Sprite {
         if (B(equals(this.f, "2"))) {
           if (B(equals(this.c, "899"))) {
             this.f = "0";
-            const _cnt143 = Math.max(0, Math.floor(N((N(G.Bullet_and_effect.length) / N(10)))));
-            for (let _rep143 = 0; _rep143 < _cnt143; _rep143++) {
+            const _cnt151 = Math.max(0, Math.floor(N((N(G.Bullet_and_effect.length) / N(10)))));
+            for (let _rep151 = 0; _rep151 < _cnt151; _rep151++) {
               if (B(equals(G.Bullet_and_effect.item((N(this.f) + N(6))), G.Charge))) {
-                const _cnt144 = Math.max(0, Math.floor(N(10)));
-                for (let _rep144 = 0; _rep144 < _cnt144; _rep144++) {
+                const _cnt152 = Math.max(0, Math.floor(N(10)));
+                for (let _rep152 = 0; _rep152 < _cnt152; _rep152++) {
                   G.Bullet_and_effect.delete((N(this.f) + N(1)));
                   if (!this.rt.warpActive) yield;
                 }
@@ -6859,8 +7571,8 @@ export class Pen_All extends Sprite {
                   if (B((compare(G.X, "400") < 0))) {
                     if (B(G.Bullet_damage.contains(weapon))) {
                       this.a = "0";
-                      const _cnt145 = Math.max(0, Math.floor(N((N(G.Bullet_and_effect.length) / N(10)))));
-                      for (let _rep145 = 0; _rep145 < _cnt145; _rep145++) {
+                      const _cnt153 = Math.max(0, Math.floor(N((N(G.Bullet_and_effect.length) / N(10)))));
+                      for (let _rep153 = 0; _rep153 < _cnt153; _rep153++) {
                         if (B(equals(G.Bullet_and_effect.item((N(this.a) + N(2))), "Gライフクリスタル"))) {
                           if (B((B((compare(mathop("abs", (N(this.Pickupped.item(3)) - N(G.Bullet_and_effect.item((N(this.a) + N(3)))))), "350") < 0)) && B((compare(mathop("abs", (N(this.Pickupped.item(4)) - N(G.Bullet_and_effect.item((N(this.a) + N(4)))))), "350") < 0))))) {
                             this.g = "1";
@@ -7127,8 +7839,8 @@ export class Pen_All extends Sprite {
           this.changeYBy(-150);
           this.changeXBy(-140);
           this.changeYBy(150);
-          const _cnt146 = Math.max(0, Math.floor(N(7)));
-          for (let _rep146 = 0; _rep146 < _cnt146; _rep146++) {
+          const _cnt154 = Math.max(0, Math.floor(N(7)));
+          for (let _rep154 = 0; _rep154 < _cnt154; _rep154++) {
             this.changeYBy(-20);
             this.changeXBy(140);
             this.changeXBy(-140);
@@ -7158,8 +7870,8 @@ export class Pen_All extends Sprite {
             this.c = "5";
           }
           this.a = "0";
-          const _cnt147 = Math.max(0, Math.floor(N(this.c)));
-          for (let _rep147 = 0; _rep147 < _cnt147; _rep147++) {
+          const _cnt155 = Math.max(0, Math.floor(N(this.c)));
+          for (let _rep155 = 0; _rep155 < _cnt155; _rep155++) {
             this.a = N(this.a) + N(1);
             if (B((B((B((compare("-10", (N(this.rt.mouse.x) - N(this.x))) < 0)) && B((compare((N(this.rt.mouse.x) - N(this.x)), "90") < 0)))) && B((compare(mathop("abs", (N(this.rt.mouse.y) - N(this.y))), "10") < 0))))) {
               this.Touch = this.a;
@@ -7205,8 +7917,8 @@ export class Pen_All extends Sprite {
           this.changeYBy(-260);
           this.changeXBy(-440);
           this.changeYBy(260);
-          const _cnt148 = Math.max(0, Math.floor(N(8)));
-          for (let _rep148 = 0; _rep148 < _cnt148; _rep148++) {
+          const _cnt156 = Math.max(0, Math.floor(N(8)));
+          for (let _rep156 = 0; _rep156 < _cnt156; _rep156++) {
             this.changeYBy(-30);
             this.changeXBy(440);
             this.changeXBy(-440);
@@ -7238,9 +7950,9 @@ export class Pen_All extends Sprite {
               this.penUp();
               this.changeYBy(3);
               if (B(equals(G.Mobile, "0"))) {
-                yield* this.Draw_text("Mobile: OFF", "80", "L", "65");
+                yield* this.Draw_text_image("Mobile: OFF", "80", "L", "65", "UI label / Mobile: OFF", 62.800000000000004, 124.80000000000001, 32, 5.6000000000000005, 11);
               } else {
-                yield* this.Draw_text("Mobile: ON", "80", "L", "65");
+                yield* this.Draw_text_image("Mobile: ON", "80", "L", "65", "UI label / Mobile: ON", 56.800000000000004, 113.60000000000001, 40, 6.4, 10);
               }
             }
             if (B(equals(G.Menu.item(50), "1"))) {
@@ -7268,7 +7980,7 @@ export class Pen_All extends Sprite {
               this.changeYBy(-260);
               this.penUp();
               this.gotoXY(189, (N(menu) - N(309)));
-              yield* this.Draw_text("Next", "88", "C", "189");
+              yield* this.Draw_text_image("Next", "88", "C", "189", "UI label / Next", 28.16, 56.32, 20, 5.28, 4);
             }
             if (B(equals(G.Menu.item(50), "0"))) {
               this.setEffect("BRIGHTNESS", 0);
@@ -7286,8 +7998,8 @@ export class Pen_All extends Sprite {
               this.a = "0";
               this.b = "0";
               this.c = "60";
-              const _cnt149 = Math.max(0, Math.floor(N((N(this.Starter.length) - N(3)))));
-              for (let _rep149 = 0; _rep149 < _cnt149; _rep149++) {
+              const _cnt157 = Math.max(0, Math.floor(N((N(this.Starter.length) - N(3)))));
+              for (let _rep157 = 0; _rep157 < _cnt157; _rep157++) {
                 this.a = N(this.a) + N(1);
                 this.gotoXY((N(this.b) - N(222)), this.c);
                 if (B((B(equals(this.Starter.item((N(this.Starter.length) - N(1))), this.a)) || B(equals(this.Starter.item("last"), this.a))))) {
@@ -7295,38 +8007,9 @@ export class Pen_All extends Sprite {
                 } else {
                   this.setPenColor("#000000");
                 }
-                this.setPenSize(5);
-                this.setPenParam(S("transparency"), 100);
-                this.changeYBy(12.5);
-                this.penDown();
-                this.setPenParam(S("transparency"), 50);
-                this.changeXBy(35);
-                this.changeYBy(-35);
-                this.changeXBy(-35);
-                this.changeYBy(35);
-                this.penUp();
-                this.changeYBy(-30);
-                this.changeXBy(5);
-                this.setPenColor("#29ff00");
-                this.setPenSize(6);
-                this.penDown();
-                const _cnt150 = Math.max(0, Math.floor(N(5)));
-                for (let _rep150 = 0; _rep150 < _cnt150; _rep150++) {
-                  this.changeXBy(25);
-                  this.changeXBy(-25);
-                  this.changeYBy(5);
-                  if (!this.rt.warpActive) yield;
-                }
-                this.changeXBy(25);
-                this.changeYBy(-25);
-                this.penUp();
-                this.changeXBy(-12.5);
-                this.changeYBy(11.5);
                 this.setEffect("BRIGHTNESS", 0);
-                yield* this.Stamp(this.x, this.y, "77", (S("@") + S(this.Starter.item(this.a))));
-                this.setEffect("BRIGHTNESS", 100);
+                yield* this.Draw_item_box(this.Starter.item(this.a));
                 this.changeXBy(40);
-                this.changeYBy(1);
                 if (B((B((B(equals(this.b, "0")) && B((compare(this.a, "4") < 0)))) || B((B(equals(this.b, "229")) && B((compare(this.a, (N(this.Starter.itemNum("")) + N(4))) < 0))))))) {
                   this.setPenColor("#000000");
                 } else {
@@ -7343,6 +8026,7 @@ export class Pen_All extends Sprite {
                   this.Touch = this.a;
                 }
                 this.changeXBy(-142);
+                this.setEffect("BRIGHTNESS", 100);
                 yield* this.Draw_text(G.English_weapon_name.item(G.Weapon_name.itemNum(this.Starter.item(this.a))), "60", "L", this.x);
                 this.c = N(this.c) + N(-48);
                 if (B(equals(this.Starter.item((N(this.a) + N(1))), ""))) {
@@ -7403,8 +8087,8 @@ export class Pen_All extends Sprite {
               }
               this.Temp1_2.deleteAll();
               this.c = "0";
-              const _cnt151 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
-              for (let _rep151 = 0; _rep151 < _cnt151; _rep151++) {
+              const _cnt158 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
+              for (let _rep158 = 0; _rep158 < _cnt158; _rep158++) {
                 this.c = N(this.c) + N(G.Number_of_data);
                 this.d = G.CLOUD.item(this.c);
                 if (B((!B(equals(this.d, ""))))) {
@@ -7415,11 +8099,6 @@ export class Pen_All extends Sprite {
                 if (!this.rt.warpActive) yield;
               }
               this.c = "*";
-              if (B((compare(this.Temp1_2.length, "4") < 0))) {
-                if (B(false)) {
-                  this.c = "";
-                }
-              }
               if (B((!B(equals(G.ID, G.Menu.item(19)))))) {
                 this.c = "";
               }
@@ -7447,12 +8126,7 @@ export class Pen_All extends Sprite {
               }
               yield* this.Stamp("-110", (N(menu) - N(86)), "170", (S("Rank plate") + S(G.CLOUD.item((N(this.a) + N(34))))));
               this.b = G.Character_2.item((N(G.CLOUD.item((N(this.a) + N(14)))) + N(1)));
-              if (B(equals(G.CLOUD.item((N(this.a) + N(24))), "1"))) {
-                yield* this.Stamp("-206", (N(menu) - N(176)), "65", (S(this.b) + S(" body+")));
-              } else {
-                yield* this.Stamp("-206", (N(menu) - N(176)), "65", (S(this.b) + S(" body")));
-              }
-              this.switchCostume("Pen");
+              this.switchCostume(this.Costume_cache___Pen);
               this.switchCostume((S(this.b) + S(" hand+")));
               if (B((B(equals(this.costumeNumberName("name"), "Pen")) || B(equals(G.CLOUD.item((N(this.a) + N(24))), "0"))))) {
                 yield* this.Stamp("-195", (N(menu) - N(160)), "65", (S(this.b) + S(" hand")));
@@ -7461,41 +8135,19 @@ export class Pen_All extends Sprite {
                 yield* this.Stamp("-195", (N(menu) - N(160)), "65", (S(this.b) + S(" hand+")));
                 yield* this.Stamp("-195", (N(menu) - N(192)), "65", (S(this.b) + S(" hand+")));
               }
+              if (B(equals(G.CLOUD.item((N(this.a) + N(24))), "1"))) {
+                yield* this.Stamp("-206", (N(menu) - N(176)), "65", (S(this.b) + S(" body+")));
+              } else {
+                yield* this.Stamp("-206", (N(menu) - N(176)), "65", (S(this.b) + S(" body")));
+              }
               this.b = "-180";
               this.c = "0";
               this.d = (N(menu) - N(170));
-              const _cnt152 = Math.max(0, Math.floor(N(5)));
-              for (let _rep152 = 0; _rep152 < _cnt152; _rep152++) {
+              const _cnt159 = Math.max(0, Math.floor(N(5)));
+              for (let _rep159 = 0; _rep159 < _cnt159; _rep159++) {
                 this.gotoXY(this.b, this.d);
                 this.setPenColor("#000000");
-                this.setPenSize(5);
-                this.setPenParam(S("transparency"), 100);
-                this.changeYBy(12.5);
-                this.penDown();
-                this.setPenParam(S("transparency"), 50);
-                this.changeXBy(35);
-                this.changeYBy(-35);
-                this.changeXBy(-35);
-                this.changeYBy(35);
-                this.penUp();
-                this.changeYBy(-30);
-                this.changeXBy(5);
-                this.setPenColor("#29ff00");
-                this.setPenSize(6);
-                this.penDown();
-                const _cnt153 = Math.max(0, Math.floor(N(5)));
-                for (let _rep153 = 0; _rep153 < _cnt153; _rep153++) {
-                  this.changeXBy(25);
-                  this.changeXBy(-25);
-                  this.changeYBy(5);
-                  if (!this.rt.warpActive) yield;
-                }
-                this.changeXBy(25);
-                this.changeYBy(-25);
-                this.penUp();
-                this.changeXBy(-12.5);
-                this.changeYBy(11.5);
-                yield* this.Stamp(this.x, this.y, "77", (S("@") + S(G.Weapon_name.item(G.CLOUD.item((N(this.a) + N((N(36) + N(this.c)))))))));
+                yield* this.Draw_item_box(G.Weapon_name.item(G.CLOUD.item((N(this.a) + N((N(36) + N(this.c)))))));
                 this.b = N(this.b) + N(45);
                 this.c = N(this.c) + N(1);
                 if (!this.rt.warpActive) yield;
@@ -7507,8 +8159,8 @@ export class Pen_All extends Sprite {
               yield* this.Draw_text("Loadout", "105", "L", "-220");
               this.b = "0";
               this.c = "0";
-              const _cnt154 = Math.max(0, Math.floor(N(G.Shop_menu.length)));
-              for (let _rep154 = 0; _rep154 < _cnt154; _rep154++) {
+              const _cnt160 = Math.max(0, Math.floor(N(G.Shop_menu.length)));
+              for (let _rep160 = 0; _rep160 < _cnt160; _rep160++) {
                 this.b = N(this.b) + N(1);
                 if (B((B((!B(equals(G.Shop_menu.item(this.b), "")))) && B(G.Weapon_name.contains(G.Shop_menu.item(this.b)))))) {
                   this.c = N(this.c) + N(1);
@@ -7545,8 +8197,8 @@ export class Pen_All extends Sprite {
                 if (B(G.Team.contains((S("2") + S(G.ID))))) {
                   this.b = G.Team.itemNum((S("2") + S(G.ID)));
                   this.c = "0";
-                  const _cnt155 = Math.max(0, Math.floor(N(5)));
-                  for (let _rep155 = 0; _rep155 < _cnt155; _rep155++) {
+                  const _cnt161 = Math.max(0, Math.floor(N(5)));
+                  for (let _rep161 = 0; _rep161 < _cnt161; _rep161++) {
                     this.b = N(this.b) + N(1);
                     if (B((!B(equals(G.Team.item(this.b), ""))))) {
                       this.c = N(this.c) + N(1);
@@ -7570,12 +8222,12 @@ export class Pen_All extends Sprite {
                   this.penUp();
                   this.changeXBy(-155);
                   if (B((compare("4", this.c) < 0))) {
-                    yield* this.Draw_text("Team is full", "85", "L", "45");
+                    yield* this.Draw_text_image("Team is full", "85", "L", "45", "UI label / Team is full", 69.27499999999999, 136, 12, 3.4, 12);
                   } else {
                     if (B(equals(G.Menu.item(111), "0000"))) {
-                      yield* this.Draw_text("Team request", "85", "L", "45");
+                      yield* this.Draw_text_image("Team request", "85", "L", "45", "UI label / Team request", 78.625, 156.4, 20, 5.1, 12);
                     } else {
-                      yield* this.Draw_text("Sending...", "85", "L", "45");
+                      yield* this.Draw_text_image("Sending...", "85", "L", "45", "UI label / Sending...", 56.525, 110.5, 82, 2.55, 10);
                     }
                   }
                 }
@@ -7593,7 +8245,7 @@ export class Pen_All extends Sprite {
               this.changeXBy(440);
               this.penUp();
               this.Temp1 = (N(G.Menu.item(25)) * N(10));
-              this.switchCostume("Pen");
+              this.switchCostume(this.Costume_cache___Pen);
               this.switchCostume((S("~") + S(G.Pet_data.item((N(this.Temp1) + N(1))))));
               if (B(equals(this.costumeNumberName("name"), "Pen"))) {
                 yield* this.Stamp("-175", (N(menu) - N(100)), "200", (S(this.costumeNumberName("name")) + S("*")));
@@ -7693,8 +8345,8 @@ export class Pen_All extends Sprite {
               this.a = "0";
               this.b = "-99999";
               this.gotoXY((N((N(G.Menu.item(88)) - N(1))) * N(-7)), (N(menu) - N(317)));
-              const _cnt156 = Math.max(0, Math.floor(N(G.Menu.item(88))));
-              for (let _rep156 = 0; _rep156 < _cnt156; _rep156++) {
+              const _cnt162 = Math.max(0, Math.floor(N(G.Menu.item(88))));
+              for (let _rep162 = 0; _rep162 < _cnt162; _rep162++) {
                 if (B((compare(this.distanceToMouse(), "5") < 0))) {
                   this.setPenColor("#ff7fed");
                   this.b = this.x;
@@ -7731,8 +8383,8 @@ export class Pen_All extends Sprite {
                 this.changeXBy(-40);
                 this.changeYBy(-25);
                 this.changeXBy(20);
-                const _cnt157 = Math.max(0, Math.floor(N(3)));
-                for (let _rep157 = 0; _rep157 < _cnt157; _rep157++) {
+                const _cnt163 = Math.max(0, Math.floor(N(3)));
+                for (let _rep163 = 0; _rep163 < _cnt163; _rep163++) {
                   this.changeYBy(7);
                   this.changeXBy(19);
                   this.changeXBy(-38);
@@ -7783,40 +8435,13 @@ export class Pen_All extends Sprite {
               this.b = "-216";
               this.c = (N(menu) - N(115));
               this.Temp1_2.deleteAll();
-              const _cnt158 = Math.max(0, Math.floor(N(5)));
-              for (let _rep158 = 0; _rep158 < _cnt158; _rep158++) {
+              const _cnt164 = Math.max(0, Math.floor(N(5)));
+              for (let _rep164 = 0; _rep164 < _cnt164; _rep164++) {
                 this.gotoXY(this.b, this.c);
                 this.setPenColor("#000000");
-                this.setPenSize(5);
-                this.setPenParam(S("transparency"), 100);
-                this.changeYBy(12.5);
-                this.penDown();
-                this.setPenParam(S("transparency"), 50);
-                this.changeXBy(35);
-                this.changeYBy(-35);
-                this.changeXBy(-35);
-                this.changeYBy(35);
-                this.penUp();
-                this.changeYBy(-30);
-                this.changeXBy(5);
-                this.setPenColor("#29ff00");
-                this.setPenSize(6);
-                this.penDown();
-                const _cnt159 = Math.max(0, Math.floor(N(5)));
-                for (let _rep159 = 0; _rep159 < _cnt159; _rep159++) {
-                  this.changeXBy(25);
-                  this.changeXBy(-25);
-                  this.changeYBy(5);
-                  if (!this.rt.warpActive) yield;
-                }
-                this.changeXBy(25);
-                this.changeYBy(-25);
-                this.penUp();
-                this.changeXBy(-12.5);
-                this.changeYBy(11.5);
                 this.d = G.Inventory_2.item(this.a);
                 this.Temp1_2.add(this.d);
-                yield* this.Stamp(this.x, this.y, "77", (S("@") + S(this.d)));
+                yield* this.Draw_item_box(this.d);
                 if (B((compare(this.distanceToMouse(), "17") < 0))) {
                   this.Mouse_touch = "Inventory weapon";
                   this.Touch = this.a;
@@ -7828,8 +8453,8 @@ export class Pen_All extends Sprite {
               this.a = "0";
               this.b = "-180";
               this.c = (N(menu) - N(215));
-              const _cnt160 = Math.max(0, Math.floor(N(G.Menu.item(25))));
-              for (let _rep160 = 0; _rep160 < _cnt160; _rep160++) {
+              const _cnt165 = Math.max(0, Math.floor(N(G.Menu.item(25))));
+              for (let _rep165 = 0; _rep165 < _cnt165; _rep165++) {
                 this.a = N(this.a) + N(1);
                 this.d = G.Got_weapon.item(this.a);
                 if (B((!B(this.Temp1_2.contains(this.d))))) {
@@ -7848,8 +8473,8 @@ export class Pen_All extends Sprite {
               }
               this.c = N(this.c) + N(-80);
               this.b = "-180";
-              const _cnt161 = Math.max(0, Math.floor(N((N(G.Got_weapon.length) - N(this.a)))));
-              for (let _rep161 = 0; _rep161 < _cnt161; _rep161++) {
+              const _cnt166 = Math.max(0, Math.floor(N((N(G.Got_weapon.length) - N(this.a)))));
+              for (let _rep166 = 0; _rep166 < _cnt166; _rep166++) {
                 this.a = N(this.a) + N(1);
                 this.d = G.Got_weapon.item(this.a);
                 if (B((!B(this.Temp1_2.contains(this.d))))) {
@@ -7969,8 +8594,8 @@ export class Pen_All extends Sprite {
               this.Inventory_mode.replace((N(this.Inventory_mode.item(1)) + N(4)), G.Special_skin);
               this.a = (N(7) + N((N((N(this.Inventory_mode.item(1)) - N(1))) * N(30))));
               this.b = "0";
-              const _cnt162 = Math.max(0, Math.floor(N(30)));
-              for (let _rep162 = 0; _rep162 < _cnt162; _rep162++) {
+              const _cnt167 = Math.max(0, Math.floor(N(30)));
+              for (let _rep167 = 0; _rep167 < _cnt167; _rep167++) {
                 this.a = N(this.a) + N(1);
                 this.b = N(this.b) + N(1);
                 this.Inventory_mode.replace(this.a, G.Inventory_2.item(this.b));
@@ -7978,8 +8603,8 @@ export class Pen_All extends Sprite {
               }
               this.gotoXY(35, (N(menu) - N(70)));
               this.a = "0";
-              const _cnt163 = Math.max(0, Math.floor(N(3)));
-              for (let _rep163 = 0; _rep163 < _cnt163; _rep163++) {
+              const _cnt168 = Math.max(0, Math.floor(N(3)));
+              for (let _rep168 = 0; _rep168 < _cnt168; _rep168++) {
                 this.a = N(this.a) + N(1);
                 if (B(equals(this.Inventory_mode.item(1), this.a))) {
                   this.setPenColor("#ff0000");
@@ -8068,8 +8693,8 @@ export class Pen_All extends Sprite {
               }
               this.a = "102";
               this.b = G.Menu.item(27);
-              const _cnt164 = Math.max(0, Math.floor(N(this.c)));
-              for (let _rep164 = 0; _rep164 < _cnt164; _rep164++) {
+              const _cnt169 = Math.max(0, Math.floor(N(this.c)));
+              for (let _rep169 = 0; _rep169 < _cnt169; _rep169++) {
                 this.a = N(this.a) + N(-48);
                 this.b = N(this.b) + N(1);
                 this.c = (N(this.a) - N(G.Menu.item(28)));
@@ -8088,36 +8713,8 @@ export class Pen_All extends Sprite {
                       this.setPenColor("#000000");
                     }
                   }
-                  this.setPenSize(5);
-                  this.setPenParam(S("transparency"), 100);
-                  this.changeYBy(12.5);
-                  this.penDown();
-                  this.setPenParam(S("transparency"), 50);
-                  this.changeXBy(35);
-                  this.changeYBy(-35);
-                  this.changeXBy(-35);
-                  this.changeYBy(35);
-                  this.penUp();
-                  this.changeYBy(-30);
-                  this.changeXBy(5);
-                  this.setPenColor("#29ff00");
-                  this.setPenSize(6);
-                  this.penDown();
-                  const _cnt165 = Math.max(0, Math.floor(N(5)));
-                  for (let _rep165 = 0; _rep165 < _cnt165; _rep165++) {
-                    this.changeXBy(25);
-                    this.changeXBy(-25);
-                    this.changeYBy(5);
-                    if (!this.rt.warpActive) yield;
-                  }
-                  this.changeXBy(25);
-                  this.changeYBy(-25);
-                  this.penUp();
-                  this.changeXBy(-12.5);
-                  this.changeYBy(11.5);
-                  yield* this.Stamp(this.x, this.y, "77", (S("@") + S(G.Shop_menu.item(this.b))));
+                  yield* this.Draw_item_box(G.Shop_menu.item(this.b));
                   this.changeXBy(45);
-                  this.changeYBy(1);
                   this.setPenColor("#000000");
                   this.setPenSize(40);
                   this.setPenParam(S("transparency"), 100);
@@ -8223,8 +8820,8 @@ export class Pen_All extends Sprite {
                 this.setPenColor("#5a5a5a");
                 this.setPenSize(10);
                 this.b = "0";
-                const _cnt166 = Math.max(0, Math.floor(N(this.a)));
-                for (let _rep166 = 0; _rep166 < _cnt166; _rep166++) {
+                const _cnt170 = Math.max(0, Math.floor(N(this.a)));
+                for (let _rep170 = 0; _rep170 < _cnt170; _rep170++) {
                   this.b = N(this.b) + N(1);
                   if (B((compare(this.distanceToMouse(), "5") < 0))) {
                     this.Mouse_touch = "Shop page button";
@@ -8364,8 +8961,8 @@ export class Pen_All extends Sprite {
                 this.setPenColor("#0a4000");
                 this.setPenSize(31);
                 this.penDown();
-                const _cnt167 = Math.max(0, Math.floor(N(7)));
-                for (let _rep167 = 0; _rep167 < _cnt167; _rep167++) {
+                const _cnt171 = Math.max(0, Math.floor(N(7)));
+                for (let _rep171 = 0; _rep171 < _cnt171; _rep171++) {
                   this.changeYBy(-30);
                   this.changeXBy(440);
                   this.changeXBy(-440);
@@ -8377,8 +8974,8 @@ export class Pen_All extends Sprite {
                 }
                 this.setPenSize(12);
                 this.a = "0";
-                const _cnt168 = Math.max(0, Math.floor(N((N((N(G.Character_tree.length) / N(10))) - N(1)))));
-                for (let _rep168 = 0; _rep168 < _cnt168; _rep168++) {
+                const _cnt172 = Math.max(0, Math.floor(N((N((N(G.Character_tree.length) / N(10))) - N(1)))));
+                for (let _rep172 = 0; _rep172 < _cnt172; _rep172++) {
                   this.a = N(this.a) + N(10);
                   if (B((!B((B(equals(G.Character_tree.item((N(this.a) + N(1))), "-")) || B(equals(letterOf(G.Character_tree.item((N(this.a) + N(7))), 1), "m"))))))) {
                     this.d = G.Character_tree.item((N(this.a) + N(7)));
@@ -8393,8 +8990,8 @@ export class Pen_All extends Sprite {
                     this.c = (N(G.Character_tree.item((N(this.d) + N(3)))) - N(G.Menu.item(31)));
                     this.d = (N(menu) - N(173));
                     this.e = "0";
-                    const _cnt169 = Math.max(0, Math.floor(N(11)));
-                    for (let _rep169 = 0; _rep169 < _cnt169; _rep169++) {
+                    const _cnt173 = Math.max(0, Math.floor(N(11)));
+                    for (let _rep173 = 0; _rep173 < _cnt173; _rep173++) {
                       this.f = (N((N((N(this.IDX) * N(this.e))) + N((N(this.b) * N((N(10) - N(this.e))))))) / N(10));
                       this.g = (N((N((N(this.IDY) * N(this.e))) + N((N(this.c) * N((N(10) - N(this.e))))))) / N(10));
                       if (B((B((compare(mathop("abs", this.f), "220") < 0)) && B((compare(mathop("abs", this.g), "112") < 0))))) {
@@ -8411,8 +9008,8 @@ export class Pen_All extends Sprite {
                   if (!this.rt.warpActive) yield;
                 }
                 this.a = "0";
-                const _cnt170 = Math.max(0, Math.floor(N((N(G.Character_tree.length) / N(10)))));
-                for (let _rep170 = 0; _rep170 < _cnt170; _rep170++) {
+                const _cnt174 = Math.max(0, Math.floor(N((N(G.Character_tree.length) / N(10)))));
+                for (let _rep174 = 0; _rep174 < _cnt174; _rep174++) {
                   if (B((!B(equals(G.Character_tree.item((N(this.a) + N(1))), "-"))))) {
                     this.IDX = (N(G.Character_tree.item((N(this.a) + N(2)))) - N(G.Menu.item(27)));
                     this.IDY = (N(G.Character_tree.item((N(this.a) + N(3)))) - N(G.Menu.item(31)));
@@ -8437,7 +9034,7 @@ export class Pen_All extends Sprite {
                           if (B(equals((S(letterOf(this.d, 2)) + S(letterOf(this.d, 3))), this.rt.current("MONTH")))) {
                             this.d = "1";
                           } else {
-                            if (B((compare("1", G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(G.ID))) + N(42)))) < 0))) {
+                            if (B((compare("5", G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(G.ID))) + N(42)))) < 0))) {
                               this.d = "1";
                             } else {
                               this.d = "0";
@@ -8508,7 +9105,7 @@ export class Pen_All extends Sprite {
                 this.penUp();
                 this.setEffect("BRIGHTNESS", 100);
                 this.gotoXY(162, (N(menu) - N(317)));
-                yield* this.Draw_text("Status", "85", "C", "162");
+                yield* this.Draw_text_image("Status", "85", "C", "162", "UI label / Status", 38.25, 76.5, 19, 5.1, 6);
                 this.gotoXY(-227, (N(menu) - N(60)));
                 yield* this.Draw_text("Drag to scroll", "95", "L", "-227");
                 this.gotoXY(-215, (N(menu) - N(285)));
@@ -8535,9 +9132,9 @@ export class Pen_All extends Sprite {
                 this.changeXBy(-168);
                 this.setPenColor("#e8aa00");
                 this.penDown();
-                this.changeXBy((N(this.a) / N((N(280) / N(168)))));
+                this.changeXBy((N(this.a) / N(1.6666666666666667)));
                 this.penUp();
-                this.changeXBy((N((N(0) - N(this.a))) / N((N(280) / N(168)))));
+                this.changeXBy((N((N(0) - N(this.a))) / N(1.6666666666666667)));
                 this.setEffect("BRIGHTNESS", 100);
                 yield* this.Draw_text(this.c, "100", "L", "-205");
                 this.setEffect("BRIGHTNESS", 0);
@@ -8578,8 +9175,8 @@ export class Pen_All extends Sprite {
                 this.setPenColor("#1d00ff");
                 this.setPenParam(S("saturation"), (N(80) + N((N(mathop("sin", (N(this.rt.timer()) * N(250)))) * N(20)))));
                 this.setPenSize(3);
-                const _cnt171 = Math.max(0, Math.floor(N(18)));
-                for (let _rep171 = 0; _rep171 < _cnt171; _rep171++) {
+                const _cnt175 = Math.max(0, Math.floor(N(18)));
+                for (let _rep175 = 0; _rep175 < _cnt175; _rep175++) {
                   this.penDown();
                   this.changeXBy(31);
                   this.penUp();
@@ -8593,16 +9190,18 @@ export class Pen_All extends Sprite {
                 this.a = G.Character_2.item((N(G.Character) + N(2)));
                 this.switchCostume((S("@") + S(this.a)));
                 this.size = N(85);
-                this.stamp();
+                if (B((B((!B(equals(this.costumeNumberName("name"), "Pen")))) && B((B((compare(mathop("abs", this.x), 480) < 0)) && B((compare(mathop("abs", this.y), 360) < 0))))))) {
+                  this.stamp();
+                }
                 yield* this.Pen_mode();
                 this.changeYBy(-20);
                 this.b = G.Skill_2.item((N(G.Skill) + N(3)));
                 if (B((compare("1", this.b) < 0))) {
                   this.changeXBy((N((N(this.b) - N(1))) * N(-6)));
-                  const _cnt172 = Math.max(0, Math.floor(N(this.b)));
-                  for (let _rep172 = 0; _rep172 < _cnt172; _rep172++) {
-                    this.setPenColor("#00ffff");
-                    this.setPenSize(10);
+                  this.setPenColor("#00ffff");
+                  this.setPenSize(10);
+                  const _cnt176 = Math.max(0, Math.floor(N(this.b)));
+                  for (let _rep176 = 0; _rep176 < _cnt176; _rep176++) {
                     this.penDown();
                     this.penUp();
                     this.changeXBy(12);
@@ -8661,8 +9260,8 @@ export class Pen_All extends Sprite {
             this.setPenParam(S("transparency"), 100);
             this.penDown();
             this.setPenParam(S("transparency"), 5);
-            const _cnt173 = Math.max(0, Math.floor(N(4)));
-            for (let _rep173 = 0; _rep173 < _cnt173; _rep173++) {
+            const _cnt177 = Math.max(0, Math.floor(N(4)));
+            for (let _rep177 = 0; _rep177 < _cnt177; _rep177++) {
               this.changeXBy(430);
               this.changeYBy(-30);
               this.changeXBy(-430);
@@ -8692,8 +9291,8 @@ export class Pen_All extends Sprite {
               this.gotoXY(-177, (N(menu) - N(50)));
               this.setPenSize(36);
               this.a = "1";
-              const _cnt174 = Math.max(0, Math.floor(N(5)));
-              for (let _rep174 = 0; _rep174 < _cnt174; _rep174++) {
+              const _cnt178 = Math.max(0, Math.floor(N(5)));
+              for (let _rep178 = 0; _rep178 < _cnt178; _rep178++) {
                 this.changeYBy(-45);
                 this.setX(-177);
                 if (B((B((compare(mathop("abs", this.rt.mouse.x), "195") < 0)) && B((compare(mathop("abs", (N(this.rt.mouse.y) - N(this.y))), "18") < 0))))) {
@@ -8701,8 +9300,8 @@ export class Pen_All extends Sprite {
                   if (B(equals(letterOf(G.Team.item(this.a), 1), "2"))) {
                     this.Mouse_touch = "About team";
                     this.Touch = (N(G.Team.item(this.a)) - N(20000));
-                    const _cnt175 = Math.max(0, Math.floor(N((N(4) - N(S(this.Touch).length)))));
-                    for (let _rep175 = 0; _rep175 < _cnt175; _rep175++) {
+                    const _cnt179 = Math.max(0, Math.floor(N((N(4) - N(S(this.Touch).length)))));
+                    for (let _rep179 = 0; _rep179 < _cnt179; _rep179++) {
                       this.Touch = (S("0") + S(this.Touch));
                       if (!this.rt.warpActive) yield;
                     }
@@ -8726,8 +9325,8 @@ export class Pen_All extends Sprite {
               this.setEffect("BRIGHTNESS", 0);
               this.a = "1";
               this.b = (N(menu) - N(95));
-              const _cnt176 = Math.max(0, Math.floor(N(5)));
-              for (let _rep176 = 0; _rep176 < _cnt176; _rep176++) {
+              const _cnt180 = Math.max(0, Math.floor(N(5)));
+              for (let _rep180 = 0; _rep180 < _cnt180; _rep180++) {
                 if (B(equals(letterOf(G.Team.item(this.a), 1), "2"))) {
                   this.c = G.ID_num.item(G.IDs.itemNum((N(G.Team.item(this.a)) - N(20000))));
                   this.gotoXY(-185, this.b);
@@ -8744,7 +9343,7 @@ export class Pen_All extends Sprite {
                   if (B(equals(mod(G.CLOUD.item((N(this.c) + N(28))), 2), "0"))) {
                     yield* this.Draw_text("Free", "66", "R", "185");
                   } else {
-                    yield* this.Draw_text("Privete", "66", "R", "185");
+                    yield* this.Draw_text("Private", "66", "R", "185");
                   }
                   this.setEffect("BRIGHTNESS", 0);
                 } else {
@@ -8779,7 +9378,7 @@ export class Pen_All extends Sprite {
                 this.setEffect("BRIGHTNESS", 100);
               } else {
                 this.setEffect("BRIGHTNESS", 100);
-                yield* this.Draw_text("New team", "140", "L", "-185");
+                yield* this.Draw_text_image("New team", "140", "L", "-185", "UI label / New team", 89.6, 184.79999999999998, 13, 14, 8);
               }
               this.setPenColor("#4d4d4d");
               this.setPenSize(20);
@@ -8793,8 +9392,8 @@ export class Pen_All extends Sprite {
               this.gotoXY(-178, (N(menu) - N(117)));
               this.setPenSize(40);
               this.penDown();
-              const _cnt177 = Math.max(0, Math.floor(N(2)));
-              for (let _rep177 = 0; _rep177 < _cnt177; _rep177++) {
+              const _cnt181 = Math.max(0, Math.floor(N(2)));
+              for (let _rep181 = 0; _rep181 < _cnt181; _rep181++) {
                 this.changeXBy(356);
                 this.changeYBy(-38);
                 this.changeXBy(-356);
@@ -8810,7 +9409,7 @@ export class Pen_All extends Sprite {
               this.setY((N(menu) - N(230)));
               this.penUp();
               this.gotoXY(70, (N(menu) - N(96)));
-              yield* this.Draw_text("Team skill", "80", "L", "70");
+              yield* this.Draw_text_image("Team skill", "80", "L", "70", "UI label / Team skill", 56.400000000000006, 110.4, 12, 3.2, 10);
               this.changeYBy(-66);
               yield* this.Draw_text("Team type", "80", "L", "70");
               if (B(equals(G.ID, G.Menu.item(40)))) {
@@ -8850,9 +9449,9 @@ export class Pen_All extends Sprite {
               this.penUp();
               this.setX(103);
               if (B((compare(this.a, "2") < 0))) {
-                yield* this.Draw_text("OFF", "80", "C", "103");
+                yield* this.Draw_text_image("OFF", "80", "C", "103", "UI label / OFF", 20.8, 41.6, 32, 5.6000000000000005, 3);
               } else {
-                yield* this.Draw_text("ON", "80", "C", "103");
+                yield* this.Draw_text_image("ON", "80", "C", "103", "UI label / ON", 14.8, 30.400000000000002, 40, 6.4, 2);
               }
               this.gotoXY(160, (N(menu) - N(188)));
               if (B((B((compare(G.Menu.item(40), "9") < 0)) || B(equals(G.ID, G.Menu.item(40)))))) {
@@ -8871,9 +9470,9 @@ export class Pen_All extends Sprite {
               this.penUp();
               this.setX(120);
               if (B(equals(mod(this.a, 2), "0"))) {
-                yield* this.Draw_text("Free", "80", "C", "120");
+                yield* this.Draw_text_image("Free", "80", "C", "120", "UI label / Free", 23.200000000000003, 48, 5, 5.6000000000000005, 4);
               } else {
-                yield* this.Draw_text("Private", "80", "C", "120");
+                yield* this.Draw_text_image("Private", "80", "C", "120", "UI label / Private", 38.800000000000004, 78.4, 5, 5.6000000000000005, 7);
               }
               this.setPenSize(46);
               this.gotoXY(-165, (N(menu) - N(265)));
@@ -8893,8 +9492,8 @@ export class Pen_All extends Sprite {
                 if (B((compare("13", S(this.d).length) < 0))) {
                   this.e = "0";
                   this.f = "";
-                  const _cnt178 = Math.max(0, Math.floor(N(12)));
-                  for (let _rep178 = 0; _rep178 < _cnt178; _rep178++) {
+                  const _cnt182 = Math.max(0, Math.floor(N(12)));
+                  for (let _rep182 = 0; _rep182 < _cnt182; _rep182++) {
                     this.e = N(this.e) + N(1);
                     this.f = (S(this.f) + S(letterOf(this.d, this.e)));
                     if (!this.rt.warpActive) yield;
@@ -8905,8 +9504,8 @@ export class Pen_All extends Sprite {
                 if (B(equals(this.a, "0"))) {
                   G.Menu.replace(40, "0");
                 }
-                const _cnt179 = Math.max(0, Math.floor(N(4)));
-                for (let _rep179 = 0; _rep179 < _cnt179; _rep179++) {
+                const _cnt183 = Math.max(0, Math.floor(N(4)));
+                for (let _rep183 = 0; _rep183 < _cnt183; _rep183++) {
                   this.a = N(this.a) + N(1);
                   if (B((!B(equals(G.Team.item(this.a), ""))))) {
                     this.b = N(this.b) + N(1);
@@ -8914,8 +9513,8 @@ export class Pen_All extends Sprite {
                     if (B((compare("13", S(this.d).length) < 0))) {
                       this.e = "0";
                       this.f = "";
-                      const _cnt180 = Math.max(0, Math.floor(N(12)));
-                      for (let _rep180 = 0; _rep180 < _cnt180; _rep180++) {
+                      const _cnt184 = Math.max(0, Math.floor(N(12)));
+                      for (let _rep184 = 0; _rep184 < _cnt184; _rep184++) {
                         this.e = N(this.e) + N(1);
                         this.f = (S(this.f) + S(letterOf(this.d, this.e)));
                         if (!this.rt.warpActive) yield;
@@ -8965,7 +9564,7 @@ export class Pen_All extends Sprite {
               this.setX(165);
               this.penUp();
               this.gotoXY(-130, (N(menu) - N(265)));
-              yield* this.Draw_text("Back", "110", "C", "-130");
+              yield* this.Draw_text_image("Back", "110", "C", "-130", "UI label / Back", 33.550000000000004, 68.2, 11, 7.700000000000001, 4);
               if (B(equals(S(G.Menu.item(40)).length, "4"))) {
                 this.gotoXY(62, (N(menu) - N(265)));
                 if (B(equals(G.Team_ID, G.Menu.item(40)))) {
@@ -8995,14 +9594,14 @@ export class Pen_All extends Sprite {
                 this.gotoXY(-185, (N(menu) - N(100)));
                 yield* this.Draw_text("Team color", "130", "L", "-185");
                 this.Temp1_2.deleteAll();
-                const _cnt181 = Math.max(0, Math.floor(N(8)));
-                for (let _rep181 = 0; _rep181 < _cnt181; _rep181++) {
+                const _cnt185 = Math.max(0, Math.floor(N(8)));
+                for (let _rep185 = 0; _rep185 < _cnt185; _rep185++) {
                   this.Temp1_2.add("0");
                   if (!this.rt.warpActive) yield;
                 }
                 this.a = "1";
-                const _cnt182 = Math.max(0, Math.floor(N(5)));
-                for (let _rep182 = 0; _rep182 < _cnt182; _rep182++) {
+                const _cnt186 = Math.max(0, Math.floor(N(5)));
+                for (let _rep186 = 0; _rep186 < _cnt186; _rep186++) {
                   if (B(equals(letterOf(G.Team.item(this.a), 1), "2"))) {
                     this.Temp1_2.replace(G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum((N(G.Team.item(this.a)) - N(20000))))) + N(27))), "1");
                   }
@@ -9013,10 +9612,10 @@ export class Pen_All extends Sprite {
                 this.setPenColor("#ff0000");
                 this.setPenSize(20);
                 this.gotoXY(-171, (N(menu) - N(136)));
-                const _cnt183 = Math.max(0, Math.floor(N(3)));
-                for (let _rep183 = 0; _rep183 < _cnt183; _rep183++) {
-                  const _cnt184 = Math.max(0, Math.floor(N(3)));
-                  for (let _rep184 = 0; _rep184 < _cnt184; _rep184++) {
+                const _cnt187 = Math.max(0, Math.floor(N(3)));
+                for (let _rep187 = 0; _rep187 < _cnt187; _rep187++) {
+                  const _cnt188 = Math.max(0, Math.floor(N(3)));
+                  for (let _rep188 = 0; _rep188 < _cnt188; _rep188++) {
                     this.a = N(this.a) + N(1);
                     if (B((!B(equals(G.Team_color_2.item(this.a), ""))))) {
                       if (B(equals(this.a, G.Menu.item(40)))) {
@@ -9066,8 +9665,8 @@ export class Pen_All extends Sprite {
           this.setPenParam(S("transparency"), 100);
           this.penDown();
           this.setPenParam(S("transparency"), 5);
-          const _cnt185 = Math.max(0, Math.floor(N(4)));
-          for (let _rep185 = 0; _rep185 < _cnt185; _rep185++) {
+          const _cnt189 = Math.max(0, Math.floor(N(4)));
+          for (let _rep189 = 0; _rep189 < _cnt189; _rep189++) {
             this.changeXBy(430);
             this.changeYBy(-30);
             this.changeXBy(-430);
@@ -9091,8 +9690,8 @@ export class Pen_All extends Sprite {
           if (B((compare(G.Menu.item(96), "4") < 0))) {
             this.Temp1_2.deleteAll();
             this.a = "0";
-            const _cnt186 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
-            for (let _rep186 = 0; _rep186 < _cnt186; _rep186++) {
+            const _cnt190 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
+            for (let _rep190 = 0; _rep190 < _cnt190; _rep190++) {
               if (B((!B(equals(G.CLOUD.item((N(this.a) + N(1))), ""))))) {
                 if (B(equals(G.Menu.item(96), "3"))) {
                   this.Temp1_2.add(G.CLOUD.item((N(this.a) + N(G.Number_of_data))));
@@ -9108,8 +9707,8 @@ export class Pen_All extends Sprite {
                     }
                   } else {
                     this.b = "36";
-                    const _cnt187 = Math.max(0, Math.floor(N(5)));
-                    for (let _rep187 = 0; _rep187 < _cnt187; _rep187++) {
+                    const _cnt191 = Math.max(0, Math.floor(N(5)));
+                    for (let _rep191 = 0; _rep191 < _cnt191; _rep191++) {
                       this.b = N(this.b) + N(1);
                       this.c = G.CLOUD.item((N(this.a) + N(this.b)));
                       this.d = (N(S(G.Item_list.item((N(G.Weapon.item(this.c)) + N(1)))).toLowerCase().includes(S("サブ").toLowerCase())) + N(0));
@@ -9134,13 +9733,13 @@ export class Pen_All extends Sprite {
             }
             this.Temp2_2.deleteAll();
             this.a = "0";
-            const _cnt188 = Math.max(0, Math.floor(N((N(this.Temp1_2.length) / N(2)))));
-            for (let _rep188 = 0; _rep188 < _cnt188; _rep188++) {
+            const _cnt192 = Math.max(0, Math.floor(N((N(this.Temp1_2.length) / N(2)))));
+            for (let _rep192 = 0; _rep192 < _cnt192; _rep192++) {
               this.a = N(this.a) + N(2);
               this.b = "0";
               this.c = "0";
-              const _cnt189 = Math.max(0, Math.floor(N((N(this.Temp2_2.length) / N(2)))));
-              for (let _rep189 = 0; _rep189 < _cnt189; _rep189++) {
+              const _cnt193 = Math.max(0, Math.floor(N((N(this.Temp2_2.length) / N(2)))));
+              for (let _rep193 = 0; _rep193 < _cnt193; _rep193++) {
                 if (B(equals(this.c, "0"))) {
                   this.b = N(this.b) + N(2);
                   if (B((compare(this.Temp2_2.item(this.b), this.Temp1_2.item(this.a)) < 0))) {
@@ -9162,8 +9761,8 @@ export class Pen_All extends Sprite {
               this.a = "0";
               this.setPenColor("#00b7b7");
               this.setPenSize(20);
-              const _cnt190 = Math.max(0, Math.floor(N(8)));
-              for (let _rep190 = 0; _rep190 < _cnt190; _rep190++) {
+              const _cnt194 = Math.max(0, Math.floor(N(8)));
+              for (let _rep194 = 0; _rep194 < _cnt194; _rep194++) {
                 if (B((!B(equals(this.Temp2_2.item((N(this.a) + N(2))), "0"))))) {
                   this.b = (N(230) / N((N(this.Temp2_2.item(2)) / N(this.Temp2_2.item((N(this.a) + N(2)))))));
                   this.penDown();
@@ -9195,14 +9794,14 @@ export class Pen_All extends Sprite {
             } else {
               this.gotoXY(-195, (N(menu) - N(35)));
               this.a = "0";
-              const _cnt191 = Math.max(0, Math.floor(N(5)));
-              for (let _rep191 = 0; _rep191 < _cnt191; _rep191++) {
+              const _cnt195 = Math.max(0, Math.floor(N(5)));
+              for (let _rep195 = 0; _rep195 < _cnt195; _rep195++) {
                 if (B((compare("0", this.Temp2_2.item((N(this.a) + N(2)))) < 0))) {
                   if (B((compare("10", S(this.Temp2_2.item((N(this.a) + N(1)))).length) < 0))) {
                     this.b = "";
                     this.c = "0";
-                    const _cnt192 = Math.max(0, Math.floor(N(10)));
-                    for (let _rep192 = 0; _rep192 < _cnt192; _rep192++) {
+                    const _cnt196 = Math.max(0, Math.floor(N(10)));
+                    for (let _rep196 = 0; _rep196 < _cnt196; _rep196++) {
                       this.c = N(this.c) + N(1);
                       this.b = (S(this.b) + S(letterOf(this.Temp2_2.item((N(this.a) + N(1))), this.c)));
                       if (!this.rt.warpActive) yield;
@@ -9222,8 +9821,8 @@ export class Pen_All extends Sprite {
           if (B(equals(G.Menu.item(96), "4"))) {
             this.a = "0";
             this.Temp1_2.deleteAll();
-            const _cnt193 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
-            for (let _rep193 = 0; _rep193 < _cnt193; _rep193++) {
+            const _cnt197 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
+            for (let _rep197 = 0; _rep197 < _cnt197; _rep197++) {
               if (B((!B(equals(G.CLOUD.item((N(this.a) + N(1))), ""))))) {
                 this.Temp1_2.add(G.CLOUD.item((N(this.a) + N(36))));
               }
@@ -9232,8 +9831,8 @@ export class Pen_All extends Sprite {
             }
             this.a = "0";
             this.b = "0";
-            const _cnt194 = Math.max(0, Math.floor(N(this.Temp1_2.length)));
-            for (let _rep194 = 0; _rep194 < _cnt194; _rep194++) {
+            const _cnt198 = Math.max(0, Math.floor(N(this.Temp1_2.length)));
+            for (let _rep198 = 0; _rep198 < _cnt198; _rep198++) {
               this.a = N(this.a) + N(1);
               this.b = N(this.b) + N(this.Temp1_2.item(this.a));
               if (!this.rt.warpActive) yield;
@@ -9241,8 +9840,8 @@ export class Pen_All extends Sprite {
             this.b = (N(this.b) / N(this.Temp1_2.length));
             this.a = "0";
             this.c = "0";
-            const _cnt195 = Math.max(0, Math.floor(N(this.Temp1_2.length)));
-            for (let _rep195 = 0; _rep195 < _cnt195; _rep195++) {
+            const _cnt199 = Math.max(0, Math.floor(N(this.Temp1_2.length)));
+            for (let _rep199 = 0; _rep199 < _cnt199; _rep199++) {
               this.a = N(this.a) + N(1);
               this.c = N(this.c) + N((N((N(this.Temp1_2.item(this.a)) - N(this.b))) * N((N(this.Temp1_2.item(this.a)) - N(this.b)))));
               if (!this.rt.warpActive) yield;
@@ -9341,8 +9940,8 @@ export class Pen_All extends Sprite {
           this.setPenParam(S("transparency"), 100);
           this.penDown();
           this.setPenParam(S("transparency"), 5);
-          const _cnt196 = Math.max(0, Math.floor(N(4)));
-          for (let _rep196 = 0; _rep196 < _cnt196; _rep196++) {
+          const _cnt200 = Math.max(0, Math.floor(N(4)));
+          for (let _rep200 = 0; _rep200 < _cnt200; _rep200++) {
             this.changeXBy(430);
             this.changeYBy(-30);
             this.changeXBy(-430);
@@ -9356,8 +9955,8 @@ export class Pen_All extends Sprite {
           this.setEffect("BRIGHTNESS", 100);
           this.a = "0";
           this.c = "0";
-          const _cnt197 = Math.max(0, Math.floor(N((N(G.Wall___object.length) / N(7)))));
-          for (let _rep197 = 0; _rep197 < _cnt197; _rep197++) {
+          const _cnt201 = Math.max(0, Math.floor(N((N(G.Wall___object.length) / N(7)))));
+          for (let _rep201 = 0; _rep201 < _cnt201; _rep201++) {
             this.d = G.Wall___object.item((N(this.a) + N(2)));
             if (B(equals(S(this.d).length, "1"))) {
               this.d = (S("0") + S(this.d));
@@ -9368,13 +9967,13 @@ export class Pen_All extends Sprite {
                 this.gotoXY((N((N(G.Wall___object.item((N(this.a) + N(3)))) - N(64))) * N(6.9)), (N((N(G.Wall___object.item((N(this.a) + N(4)))) * N(6.9))) + N((N(menu) - N(160)))));
                 this.b = G.Wall___object.item((N(this.a) + N(2)));
                 if (B((B(equals(this.b, "1")) || B((B(equals(this.b, "20")) || B((B(equals(this.b, "21")) || B((B(equals(this.b, "22")) || B(equals(this.b, "24"))))))))))) {
-                  this.switchCostume("Wall");
+                  this.switchCostume(this.Costume_cache___Wall);
                 }
                 if (B(equals(this.b, "6"))) {
-                  this.switchCostume("Spike wall");
+                  this.switchCostume(this.Costume_cache___Spike_wall);
                 }
                 if (B(equals(this.b, "18"))) {
-                  this.switchCostume("Grid wall");
+                  this.switchCostume(this.Costume_cache___Grid_wall);
                 }
                 if (B((B(equals(this.b, "7")) && B(equals(UI_name, "Map pointer"))))) {
                   if (B((B(equals(G.TEAMMODE, "0")) || B((B(equals(G.TEAMMODE_2.item(5), "1")) && B((B((B(equals(letterOf(G.Team_ID, 1), "1")) && B((compare(this.x, "0") < 0)))) || B((B(equals(letterOf(G.Team_ID, 1), "2")) && B((compare("0", this.x) < 0))))))))))) {
@@ -9392,7 +9991,9 @@ export class Pen_All extends Sprite {
                   }
                 } else {
                   this.size = N(15);
-                  this.stamp();
+                  if (B((B((!B(equals(this.costumeNumberName("name"), "Pen")))) && B((B((compare(mathop("abs", this.x), 480) < 0)) && B((compare(mathop("abs", this.y), 360) < 0))))))) {
+                    this.stamp();
+                  }
                 }
               }
             }
@@ -9403,8 +10004,8 @@ export class Pen_All extends Sprite {
           yield* this.Pen_mode();
           if (B(equals(UI_name, "Map pointer"))) {
             this.a = "0";
-            const _cnt198 = Math.max(0, Math.floor(N((N(G.Bullet_and_effect.length) / N(10)))));
-            for (let _rep198 = 0; _rep198 < _cnt198; _rep198++) {
+            const _cnt202 = Math.max(0, Math.floor(N((N(G.Bullet_and_effect.length) / N(10)))));
+            for (let _rep202 = 0; _rep202 < _cnt202; _rep202++) {
               if (B(equals(G.Bullet_and_effect.item((N(this.a) + N(2))), "Gライフクリスタル"))) {
                 if (B((compare("150", G.Bullet_and_effect.item((N(this.a) + N(8)))) < 0))) {
                   if (B(equals(G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(G.Bullet_and_effect.item((N(this.a) + N(1)))))) + N(11))), G.Team_ID))) {
@@ -9429,8 +10030,8 @@ export class Pen_All extends Sprite {
           }
           this.a = "0";
           this.b = "99999";
-          const _cnt199 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
-          for (let _rep199 = 0; _rep199 < _cnt199; _rep199++) {
+          const _cnt203 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
+          for (let _rep203 = 0; _rep203 < _cnt203; _rep203++) {
             if (B((compare("400", G.CLOUD.item((N(this.a) + N(3)))) < 0))) {
               this.gotoXY((N((N(G.CLOUD.item((N(this.a) + N(3)))) - N(3200))) / N(7.25)), (N((N(G.CLOUD.item((N(this.a) + N(4)))) / N(7.25))) + N((N(menu) - N(160)))));
               if (B((B(equals(G.CLOUD.item((N(this.a) + N(12))), G.Team_ID)) && B((!B(equals(G.CLOUD.item((N(this.a) + N(1))), G.ID))))))) {
@@ -9557,7 +10158,7 @@ export class Pen_All extends Sprite {
             this.penUp();
             this.changeYBy(5);
             this.setPenColor("#ff0000");
-            this.setPenSize((N(800) / N(7.25)));
+            this.setPenSize(110.34482758620689);
             this.setPenParam(S("transparency"), 70);
             this.penDown();
             this.penUp();
@@ -9647,9 +10248,11 @@ export class Pen_All extends Sprite {
               } else {
                 this.moveSteps((N(10) * N(G.Zoom_temp)));
               }
-              this.switchCostume("Center lock on");
+              this.switchCostume(this.Costume_cache___Center_lock_on);
               this.size = N(100);
-              this.stamp();
+              if (B((B((!B(equals(this.costumeNumberName("name"), "Pen")))) && B((B((compare(mathop("abs", this.x), 480) < 0)) && B((compare(mathop("abs", this.y), 360) < 0))))))) {
+                this.stamp();
+              }
               yield* this.Pen_mode();
               if (B(equals(G.Scoping, "1"))) {
                 this.moveSteps((N(-6) * N(G.Zoom_temp)));
@@ -9663,24 +10266,26 @@ export class Pen_All extends Sprite {
         this.pointInDirection(G.Motion.item(3));
         this.a = G.Inventory_2.item((N(G.Inventory) + N(5)));
         if (B(equals(this.a, "0"))) {
-          this.switchCostume("Center lock on");
+          this.switchCostume(this.Costume_cache___Center_lock_on);
         } else {
           if (B((compare(this.a, "33") < 0))) {
-            this.switchCostume("Center lock on0");
+            this.switchCostume(this.Costume_cache___Center_lock_on0);
           } else {
             if (B((compare(this.a, "66") < 0))) {
-              this.switchCostume("Center lock on1");
+              this.switchCostume(this.Costume_cache___Center_lock_on1);
             } else {
               if (B((compare(this.a, "100") < 0))) {
-                this.switchCostume("Center lock on2");
+                this.switchCostume(this.Costume_cache___Center_lock_on2);
               } else {
-                this.switchCostume("Center lock on3");
+                this.switchCostume(this.Costume_cache___Center_lock_on3);
               }
             }
           }
         }
         this.size = N(100);
-        this.stamp();
+        if (B((B((!B(equals(this.costumeNumberName("name"), "Pen")))) && B((B((compare(mathop("abs", this.x), 480) < 0)) && B((compare(mathop("abs", this.y), 360) < 0))))))) {
+          this.stamp();
+        }
         this.a = G.Item_list.item((N(G.Use_Item_ID) + N(7)));
         if (B((B(equals(G.Scoping, "0")) && B((B(equals(G.Item_list.item((N(G.Use_Item_ID) + N(6))), "1")) && B((compare(this.a, "2") < 0))))))) {
           this.a = N(this.a) + N(25);
@@ -9700,15 +10305,19 @@ export class Pen_All extends Sprite {
               }
             }
             this.moveSteps((N(this.a) * N(G.Zoom_temp)));
-            this.switchCostume("Side lock on");
+            this.switchCostume(this.Costume_cache___Side_lock_on);
             this.size = N(100);
-            this.stamp();
+            if (B((B((!B(equals(this.costumeNumberName("name"), "Pen")))) && B((B((compare(mathop("abs", this.x), 480) < 0)) && B((compare(mathop("abs", this.y), 360) < 0))))))) {
+              this.stamp();
+            }
             yield* this.Pen_mode();
             this.turnRight(180);
             this.moveSteps((N((N(this.a) * N(2))) * N(G.Zoom_temp)));
-            this.switchCostume("Side lock on");
+            this.switchCostume(this.Costume_cache___Side_lock_on);
             this.size = N(100);
-            this.stamp();
+            if (B((B((!B(equals(this.costumeNumberName("name"), "Pen")))) && B((B((compare(mathop("abs", this.x), 480) < 0)) && B((compare(mathop("abs", this.y), 360) < 0))))))) {
+              this.stamp();
+            }
           }
         }
       }
@@ -9814,8 +10423,8 @@ export class Pen_All extends Sprite {
         this.a = "1";
         this.b = "0";
         this.c = "0";
-        const _cnt200 = Math.max(0, Math.floor(N((N(this.Rank.length) / N(2)))));
-        for (let _rep200 = 0; _rep200 < _cnt200; _rep200++) {
+        const _cnt204 = Math.max(0, Math.floor(N((N(this.Rank.length) / N(2)))));
+        for (let _rep204 = 0; _rep204 < _cnt204; _rep204++) {
           if (B((compare((N(this.Rank.item((N(this.a) + N(1)))) - N(0.1)), this.Kill_point) < 0))) {
             this.b = this.Rank.item((N((N(mathop("ceiling", (N(this.a) / N(6)))) * N(6))) + N(2)));
             this.d = this.Rank.item((N((N(mathop("ceiling", (N(this.a) / N(6)))) * N(6))) - N(4)));
@@ -9859,8 +10468,8 @@ export class Pen_All extends Sprite {
         G.Menu.replace(105, "0");
         G.Menu.replace(106, "0");
       }
-      const _cnt201 = Math.max(0, Math.floor(N((N(G.Buff_Debuff.length) / N(2)))));
-      for (let _rep201 = 0; _rep201 < _cnt201; _rep201++) {
+      const _cnt205 = Math.max(0, Math.floor(N((N(G.Buff_Debuff.length) / N(2)))));
+      for (let _rep205 = 0; _rep205 < _cnt205; _rep205++) {
         if (B((compare(G.Buff_Debuff.item((N(this.a) + N(1))), "150") < 0))) {
           this.setEffect("GHOST", (N(30) + N((N(mathop("sin", (N(this.rt.timer()) * N(450)))) * N(30)))));
         }
@@ -9937,8 +10546,8 @@ export class Pen_All extends Sprite {
   *Set_bullet_val(v_length: any): ScriptGen {
       this.Temp2_2.deleteAll();
       this.e = "0";
-      const _cnt202 = Math.max(0, Math.floor(N(v_length)));
-      for (let _rep202 = 0; _rep202 < _cnt202; _rep202++) {
+      const _cnt206 = Math.max(0, Math.floor(N(v_length)));
+      for (let _rep206 = 0; _rep206 < _cnt206; _rep206++) {
         this.e = N(this.e) + N(1);
         this.f = G.Bullet_list.item((N(this.d) + N(this.e)));
         if (B(equals(letterOf(this.f, 1), "["))) {
@@ -9980,7 +10589,6 @@ export class Pen_All extends Sprite {
             if (B(equals(this.a, "シールドキャノンサブ"))) {
               G.Motion.replace(1, "-62");
               G.Motion.replace(2, "7");
-            } else {
             }
           }
         }
@@ -10134,8 +10742,8 @@ export class Pen_All extends Sprite {
                     if (B((B(equals(G.Mobile_2.item(23), "0")) || B((B(equals(G.Mobile_2.item(23), "1")) && B((compare(G.Mobile_2.item(24), "100") < 0))))))) {
                       this.c = "5";
                       this.d = "-1";
-                      const _cnt203 = Math.max(0, Math.floor(N(5)));
-                      for (let _rep203 = 0; _rep203 < _cnt203; _rep203++) {
+                      const _cnt207 = Math.max(0, Math.floor(N(5)));
+                      for (let _rep207 = 0; _rep207 < _cnt207; _rep207++) {
                         this.c = N(this.c) + N(-1);
                         if (B((B(S(G.Inventory_2.item((N((N(this.c) * N(6))) + N(2)))).toLowerCase().includes(S("サブ").toLowerCase())) && B((!B((compare(G.Inventory_2.item((N((N(this.c) * N(6))) + N(3))), G.Inventory_2.item((N((N(this.c) * N(6))) + N(4)))) < 0))))))) {
                           this.d = this.c;
@@ -10234,12 +10842,12 @@ export class Pen_All extends Sprite {
       }
       this.rotationStyle = "all around";
       this.a = "0";
-      const _cnt204 = Math.max(0, Math.floor(N((N(this.Screen_effect.length) / N(10)))));
-      for (let _rep204 = 0; _rep204 < _cnt204; _rep204++) {
+      const _cnt208 = Math.max(0, Math.floor(N((N(this.Screen_effect.length) / N(10)))));
+      for (let _rep208 = 0; _rep208 < _cnt208; _rep208++) {
         this.b = "0";
         this.Temp1_2.deleteAll();
-        const _cnt205 = Math.max(0, Math.floor(N(10)));
-        for (let _rep205 = 0; _rep205 < _cnt205; _rep205++) {
+        const _cnt209 = Math.max(0, Math.floor(N(10)));
+        for (let _rep209 = 0; _rep209 < _cnt209; _rep209++) {
           this.b = N(this.b) + N(1);
           this.Temp1_2.add(this.Screen_effect.item((N(this.a) + N(this.b))));
           if (!this.rt.warpActive) yield;
@@ -10251,12 +10859,14 @@ export class Pen_All extends Sprite {
           this.pointInDirection(90);
           this.size = N(100);
           this.switchCostume("Kill effect");
-          this.stamp();
+          if (B((B((!B(equals(this.costumeNumberName("name"), "Pen")))) && B((B((compare(mathop("abs", this.x), 480) < 0)) && B((compare(mathop("abs", this.y), 360) < 0))))))) {
+            this.stamp();
+          }
           if (B(equals(this.Temp1_2.item(2), "Kill message"))) {
             this.b = "0";
             this.c = "0";
-            const _cnt206 = Math.max(0, Math.floor(N((N(this.Screen_effect.length) / N(10)))));
-            for (let _rep206 = 0; _rep206 < _cnt206; _rep206++) {
+            const _cnt210 = Math.max(0, Math.floor(N((N(this.Screen_effect.length) / N(10)))));
+            for (let _rep210 = 0; _rep210 < _cnt210; _rep210++) {
               if (B((!B(equals(this.a, this.b))))) {
                 if (B(equals(this.Screen_effect.item((N(this.b) + N(2))), "Kill message"))) {
                   if (B((compare(this.a, this.b) < 0))) {
@@ -10358,8 +10968,8 @@ export class Pen_All extends Sprite {
         }
         this.clearEffects();
         this.b = "0";
-        const _cnt207 = Math.max(0, Math.floor(N(10)));
-        for (let _rep207 = 0; _rep207 < _cnt207; _rep207++) {
+        const _cnt211 = Math.max(0, Math.floor(N(10)));
+        for (let _rep211 = 0; _rep211 < _cnt211; _rep211++) {
           this.b = N(this.b) + N(1);
           this.Screen_effect.replace((N(this.a) + N(this.b)), this.Temp1_2.item(this.b));
           if (!this.rt.warpActive) yield;
@@ -10368,10 +10978,10 @@ export class Pen_All extends Sprite {
         if (!this.rt.warpActive) yield;
       }
       this.a = this.Delete_screen_effect.length;
-      const _cnt208 = Math.max(0, Math.floor(N(this.Delete_screen_effect.length)));
-      for (let _rep208 = 0; _rep208 < _cnt208; _rep208++) {
-        const _cnt209 = Math.max(0, Math.floor(N(10)));
-        for (let _rep209 = 0; _rep209 < _cnt209; _rep209++) {
+      const _cnt212 = Math.max(0, Math.floor(N(this.Delete_screen_effect.length)));
+      for (let _rep212 = 0; _rep212 < _cnt212; _rep212++) {
+        const _cnt213 = Math.max(0, Math.floor(N(10)));
+        for (let _rep213 = 0; _rep213 < _cnt213; _rep213++) {
           this.Screen_effect.delete((N(this.Delete_screen_effect.item(this.a)) + N(1)));
           if (!this.rt.warpActive) yield;
         }
@@ -10456,8 +11066,8 @@ export class Pen_All extends Sprite {
             }
             this.a = Math.round(N((N((N(G.X) + N(this.c))) / N(50))));
             this.b = Math.round(N((N((N(G.Y) + N(this.d))) / N(50))));
-            const _cnt210 = Math.max(0, Math.floor(N(40)));
-            for (let _rep210 = 0; _rep210 < _cnt210; _rep210++) {
+            const _cnt214 = Math.max(0, Math.floor(N(40)));
+            for (let _rep214 = 0; _rep214 < _cnt214; _rep214++) {
               this.a = N(this.a) + N((N(mathop("sin", G.Motion.item(3))) * N(1)));
               this.b = N(this.b) + N((N(mathop("cos", G.Motion.item(3))) * N(1)));
               this.Laser_sight.add((S(Math.round(N(this.a))) + S((S("/") + S(Math.round(N(this.b)))))));
@@ -10470,10 +11080,19 @@ export class Pen_All extends Sprite {
 
   // procedure: "Stamp %s %s %s %s"
   *Stamp(X: any, Y: any, size: any, costume: any): ScriptGen {
-      yield* this.Pen_mode();
+      if (B((!B(equals(this.costumeNumberName("name"), "Pen"))))) {
+        yield* this.Pen_mode();
+      }
       this.gotoXY(X, Y);
-      yield* this.Set_size(size, costume);
-      this.stamp();
+      if (B((compare(size, 100) < 0))) {
+        yield* this.Set_size(size, costume);
+      } else {
+        this.size = N(size);
+        this.switchCostume(costume);
+      }
+      if (B((B((!B(equals(this.costumeNumberName("name"), "Pen")))) && B((B((compare(mathop("abs", this.x), 480) < 0)) && B((compare(mathop("abs", this.y), 360) < 0))))))) {
+        this.stamp();
+      }
       yield* this.Pen_mode();
   }
 
@@ -10484,8 +11103,8 @@ export class Pen_All extends Sprite {
       } else {
         this.a = (N(13) + N(Math.round(N((N(14) / N((N((N(max) - N(center))) / N((N(val) - N(center))))))))));
       }
-      const _cnt211 = Math.max(0, Math.floor(N(this.a)));
-      for (let _rep211 = 0; _rep211 < _cnt211; _rep211++) {
+      const _cnt215 = Math.max(0, Math.floor(N(this.a)));
+      for (let _rep215 = 0; _rep215 < _cnt215; _rep215++) {
         this.penDown();
         this.changeYBy(-19);
         this.changeYBy(19);
@@ -10552,8 +11171,8 @@ export class Pen_All extends Sprite {
 
   // procedure: "Fix position %s %s %s %s %s"
   *Fix_position(speed: any, X: any, Y: any, sen_x: any, sen_y: any): ScriptGen {
-      const _cnt212 = Math.max(0, Math.floor(N(speed)));
-      for (let _rep212 = 0; _rep212 < _cnt212; _rep212++) {
+      const _cnt216 = Math.max(0, Math.floor(N(speed)));
+      for (let _rep216 = 0; _rep216 < _cnt216; _rep216++) {
         if (B((!B(equals(this.f, "0"))))) {
           this.e = G.X;
           G.X = N(G.X) + N(this.f);
@@ -10576,8 +11195,8 @@ export class Pen_All extends Sprite {
   *Set_weapon(): ScriptGen {
       this.a = "0";
       this.b = "";
-      const _cnt213 = Math.max(0, Math.floor(N(5)));
-      for (let _rep213 = 0; _rep213 < _cnt213; _rep213++) {
+      const _cnt217 = Math.max(0, Math.floor(N(5)));
+      for (let _rep217 = 0; _rep217 < _cnt217; _rep217++) {
         if (B((B(equals(this.b, "")) && B(equals(G.Inventory_2.item((N(this.a) + N(1))), ""))))) {
           this.b = this.a;
         }
@@ -10653,8 +11272,8 @@ export class Pen_All extends Sprite {
         this.d = "1";
       }
       this.setPenSize(3);
-      const _cnt214 = Math.max(0, Math.floor(N(18)));
-      for (let _rep214 = 0; _rep214 < _cnt214; _rep214++) {
+      const _cnt218 = Math.max(0, Math.floor(N(18)));
+      for (let _rep218 = 0; _rep218 < _cnt218; _rep218++) {
         this.penDown();
         this.changeXBy(31);
         this.penUp();
@@ -10667,22 +11286,24 @@ export class Pen_All extends Sprite {
       this.pointInDirection(90);
       this.switchCostume((S("@") + S(G.Skill_2.item((N(G.Skill) + N(1))))));
       this.size = N(85);
-      this.stamp();
+      if (B((B((!B(equals(this.costumeNumberName("name"), "Pen")))) && B((B((compare(mathop("abs", this.x), 480) < 0)) && B((compare(mathop("abs", this.y), 360) < 0))))))) {
+        this.stamp();
+      }
       yield* this.Pen_mode();
       this.changeYBy(-20);
       this.a = G.Skill_2.item((N(G.Skill) + N(3)));
       if (B((compare("1", this.a) < 0))) {
         this.changeXBy((N((N(this.a) - N(1))) * N(-6)));
         this.b = "0";
-        const _cnt215 = Math.max(0, Math.floor(N(this.a)));
-        for (let _rep215 = 0; _rep215 < _cnt215; _rep215++) {
+        this.setPenSize(10);
+        const _cnt219 = Math.max(0, Math.floor(N(this.a)));
+        for (let _rep219 = 0; _rep219 < _cnt219; _rep219++) {
           this.b = N(this.b) + N(1);
           if (B((compare(this.b, (N(mathop("floor", (N(G.Skill_point) / N(G.Max_skill_point)))) + N(1))) < 0))) {
             this.setPenColor("#00ffff");
           } else {
             this.setPenColor("#004e4e");
           }
-          this.setPenSize(10);
           this.penDown();
           this.penUp();
           this.changeXBy(12);
@@ -10695,8 +11316,8 @@ export class Pen_All extends Sprite {
       this.gotoXY(203.5, -129);
       this.setPenColor("#9a9a9a");
       this.setPenSize(3.3);
-      const _cnt216 = Math.max(0, Math.floor(N(8)));
-      for (let _rep216 = 0; _rep216 < _cnt216; _rep216++) {
+      const _cnt220 = Math.max(0, Math.floor(N(8)));
+      for (let _rep220 = 0; _rep220 < _cnt220; _rep220++) {
         this.changeXBy(3);
         this.penDown();
         this.changeYBy(112);
@@ -10718,12 +11339,12 @@ export class Pen_All extends Sprite {
       }
       this.a = mathop("floor", (N(G.Skill_point) / N(G.Max_skill_point)));
       if (B((compare(G.Menu.item(39), this.a) < 0))) {
-        this.rt.soundPlay("e3f0b80290225024e439f82d7fe85d8d.wav");
+        this.rt.soundPlay("08f870c107b7d9e6d4d128760790c5cd.wav");
       }
       G.Menu.replace(39, this.a);
       this.setPenColor("#7664ff");
-      const _cnt217 = Math.max(0, Math.floor(N(8)));
-      for (let _rep217 = 0; _rep217 < _cnt217; _rep217++) {
+      const _cnt221 = Math.max(0, Math.floor(N(8)));
+      for (let _rep221 = 0; _rep221 < _cnt221; _rep221++) {
         this.changeXBy(3);
         this.penDown();
         this.changeYBy(G.Menu.item(37));
@@ -10751,8 +11372,8 @@ export class Pen_All extends Sprite {
           yield* this.Shot__c((N(Math.round(N((N(G.Skill) / N(15))))) + N(900)), equals("", ""));
           this.a = "3";
           this.b = "0";
-          const _cnt218 = Math.max(0, Math.floor(N(3)));
-          for (let _rep218 = 0; _rep218 < _cnt218; _rep218++) {
+          const _cnt222 = Math.max(0, Math.floor(N(3)));
+          for (let _rep222 = 0; _rep222 < _cnt222; _rep222++) {
             this.a = N(this.a) + N(2);
             this.c = (N((N(G.Skill_2.item((N(G.Skill) + N(this.a)))) + N(1))) - N(1));
             if (B((compare(this.b, this.c) < 0))) {
@@ -10782,8 +11403,8 @@ export class Pen_All extends Sprite {
       this.d = (N(163) + N((N(G.Menu.item(23)) - N(40))));
       this.h = (N((compare("1", G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(G.Team_ID))) + N(28)))) < 0)) + N(0));
       this.i = "0";
-      const _cnt219 = Math.max(0, Math.floor(N(5)));
-      for (let _rep219 = 0; _rep219 < _cnt219; _rep219++) {
+      const _cnt223 = Math.max(0, Math.floor(N(5)));
+      for (let _rep223 = 0; _rep223 < _cnt223; _rep223++) {
         this.e = G.Team.item(this.c);
         if (B(equals(this.e, ""))) {
           this.i = N(this.i) + N(1);
@@ -10791,8 +11412,8 @@ export class Pen_All extends Sprite {
         } else {
           if (B(equals(S(this.e).length, "5"))) {
             this.e = N(this.e) + N(-20000);
-            const _cnt220 = Math.max(0, Math.floor(N((N(4) - N(S(this.e).length)))));
-            for (let _rep220 = 0; _rep220 < _cnt220; _rep220++) {
+            const _cnt224 = Math.max(0, Math.floor(N((N(4) - N(S(this.e).length)))));
+            for (let _rep224 = 0; _rep224 < _cnt224; _rep224++) {
               this.e = (S("0") + S(this.e));
               if (!this.rt.warpActive) yield;
             }
@@ -10857,8 +11478,8 @@ export class Pen_All extends Sprite {
               this.f = G.CLOUD.item((N(this.e) + N((N(G.Number_of_data) - N(1)))));
               this.a = "0";
               this.b = "0";
-              const _cnt221 = Math.max(0, Math.floor(N(S(this.f).length)));
-              for (let _rep221 = 0; _rep221 < _cnt221; _rep221++) {
+              const _cnt225 = Math.max(0, Math.floor(N(S(this.f).length)));
+              for (let _rep225 = 0; _rep225 < _cnt225; _rep225++) {
                 this.a = N(this.a) + N(1);
                 this.switchCostume((S("Font ") + S(letterOf(this.f, this.a))));
                 this.b = N(this.b) + N((N((N(this.Font_size___Draw.item(this.costumeNumberName("number"))) * N(2))) + N(2)));
@@ -10881,8 +11502,8 @@ export class Pen_All extends Sprite {
                 this.changeXBy(-32);
                 this.setY((N(this.d) - N(14)));
                 this.a = "0";
-                const _cnt222 = Math.max(0, Math.floor(N(G.Skill_2.item((N(this.g) + N(2))))));
-                for (let _rep222 = 0; _rep222 < _cnt222; _rep222++) {
+                const _cnt226 = Math.max(0, Math.floor(N(G.Skill_2.item((N(this.g) + N(2))))));
+                for (let _rep226 = 0; _rep226 < _cnt226; _rep226++) {
                   this.a = N(this.a) + N(1);
                   if (B((compare(mathop("floor", (N(G.CLOUD.item((N(this.e) + N(29)))) / N(G.Skill_2.item((N(this.g) + N(1)))))), this.a) < 0))) {
                     this.setPenColor("#252525");
@@ -10934,8 +11555,8 @@ export class Pen_All extends Sprite {
   // procedure: "Draw screen stamp"
   *Draw_screen_stamp(): ScriptGen {
       this.a = "1";
-      const _cnt223 = Math.max(0, Math.floor(N((N(this.Screen_stamp.length) / N(6)))));
-      for (let _rep223 = 0; _rep223 < _cnt223; _rep223++) {
+      const _cnt227 = Math.max(0, Math.floor(N((N(this.Screen_stamp.length) / N(6)))));
+      for (let _rep227 = 0; _rep227 < _cnt227; _rep227++) {
         this.setEffect("GHOST", this.Screen_stamp.item((N(this.a) + N(5))));
         this.pointInDirection(this.Screen_stamp.item((N(this.a) + N(3))));
         yield* this.Stamp((N((N(this.Screen_stamp.item((N(this.a) + N(1)))) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(this.Screen_stamp.item((N(this.a) + N(2)))) - N(G.All_camera_y))) * N(G.Zoom_temp)), (N(this.Screen_stamp.item((N(this.a) + N(4)))) * N(G.Zoom_temp)), this.Screen_stamp.item(this.a));
@@ -10949,8 +11570,8 @@ export class Pen_All extends Sprite {
   *Draw_map_object(X: any, Y: any, num: any): ScriptGen {
       this.Temp1_2.deleteAll();
       this.a = "0";
-      const _cnt224 = Math.max(0, Math.floor(N(15)));
-      for (let _rep224 = 0; _rep224 < _cnt224; _rep224++) {
+      const _cnt228 = Math.max(0, Math.floor(N(15)));
+      for (let _rep228 = 0; _rep228 < _cnt228; _rep228++) {
         this.a = N(this.a) + N(1);
         this.Temp1_2.add(G.Turrets.item((N(num) + N(this.a))));
         if (!this.rt.warpActive) yield;
@@ -10977,20 +11598,20 @@ export class Pen_All extends Sprite {
               G.Health = G.Max_health;
               G.Temp_inventory.deleteAll();
               this.b = "0";
-              const _cnt225 = Math.max(0, Math.floor(N(31)));
-              for (let _rep225 = 0; _rep225 < _cnt225; _rep225++) {
+              const _cnt229 = Math.max(0, Math.floor(N(31)));
+              for (let _rep229 = 0; _rep229 < _cnt229; _rep229++) {
                 this.b = N(this.b) + N(1);
                 G.Temp_inventory.add(G.Inventory_2.item(this.b));
                 if (!this.rt.warpActive) yield;
               }
               G.Special_weapon = "1";
               G.Inventory_2.deleteAll();
-              const _cnt226 = Math.max(0, Math.floor(N(5)));
-              for (let _rep226 = 0; _rep226 < _cnt226; _rep226++) {
+              const _cnt230 = Math.max(0, Math.floor(N(5)));
+              for (let _rep230 = 0; _rep230 < _cnt230; _rep230++) {
                 G.Inventory_2.add("");
                 G.Inventory_2.add("");
-                const _cnt227 = Math.max(0, Math.floor(N(4)));
-                for (let _rep227 = 0; _rep227 < _cnt227; _rep227++) {
+                const _cnt231 = Math.max(0, Math.floor(N(4)));
+                for (let _rep231 = 0; _rep231 < _cnt231; _rep231++) {
                   G.Inventory_2.add("0");
                   if (!this.rt.warpActive) yield;
                 }
@@ -10999,8 +11620,8 @@ export class Pen_All extends Sprite {
               G.Inventory_2.add("1");
               this.a = N(this.a) + N(2);
               this.b = "0";
-              const _cnt228 = Math.max(0, Math.floor(N(G.Special_weapon_2.item(this.a))));
-              for (let _rep228 = 0; _rep228 < _cnt228; _rep228++) {
+              const _cnt232 = Math.max(0, Math.floor(N(G.Special_weapon_2.item(this.a))));
+              for (let _rep232 = 0; _rep232 < _cnt232; _rep232++) {
                 this.a = N(this.a) + N(1);
                 G.Inventory_2.replace((N(this.b) + N(1)), G.Special_weapon_2.item(this.a));
                 this.c = G.Item_list.item((N(G.Weapon.item(G.Weapon_name.itemNum(G.Special_weapon_2.item(this.a)))) + N(1)));
@@ -11141,7 +11762,7 @@ export class Pen_All extends Sprite {
             this.Temp1_2.replace(10, (N(this.Temp1_2.item(10)) - N(G.FPS_temp)));
             if (B(equals(this.Temp1_2.item(11), "Cannon"))) {
               if (B((compare(this.Temp1_2.item(10), "-60") < 0))) {
-                this.rt.soundPlay("1a0664981cae1abcf8aa27d85bd7c19e.wav");
+                this.rt.soundPlay("cb2303c485b0e35bee97117839f54038.wav");
                 G.Bullet_and_effect.add(this.Temp1_2.item(4));
                 G.Bullet_and_effect.add("迫撃砲弾");
                 G.Bullet_and_effect.add(this.Temp1_2.item(1));
@@ -11166,7 +11787,7 @@ export class Pen_All extends Sprite {
                 this.g = (N((N(this.Temp1_2.item(13)) + N((N(mathop("cos", this.d)) * N(this.e))))) - N(this.Temp1_2.item(2)));
                 this.d = (N(mathop("sqrt", (N((N(this.f) * N(this.f))) + N((N(this.g) * N(this.g)))))) / N(20));
                 if (B((compare("0", (N(this.a) + N(this.b))) < 0))) {
-                  this.rt.soundPlay("bf6911c79a4d6788bdde9cceee2c821b.wav");
+                  this.rt.soundPlay("d781211549b5e4f1c52329f0137d5094.wav");
                   G.Bullet_and_effect.add(this.Temp1_2.item(4));
                   G.Bullet_and_effect.add("ミサイル");
                   G.Bullet_and_effect.add((N((N(this.Temp1_2.item(1)) + N((N(mathop("sin", this.Temp1_2.item(3))) * N(15))))) + N((N(mathop("sin", (N(this.Temp1_2.item(3)) + N(90)))) * N((N(23) - N((N(this.b) * N(46)))))))));
@@ -11210,10 +11831,10 @@ export class Pen_All extends Sprite {
       }
       this.a = this.b;
       this.c = mathop("floor", (N(this.a) / N(18)));
-      const _cnt229 = Math.max(0, Math.floor(N(2)));
-      for (let _rep229 = 0; _rep229 < _cnt229; _rep229++) {
-        const _cnt230 = Math.max(0, Math.floor(N(this.c)));
-        for (let _rep230 = 0; _rep230 < _cnt230; _rep230++) {
+      const _cnt233 = Math.max(0, Math.floor(N(2)));
+      for (let _rep233 = 0; _rep233 < _cnt233; _rep233++) {
+        const _cnt234 = Math.max(0, Math.floor(N(this.c)));
+        for (let _rep234 = 0; _rep234 < _cnt234; _rep234++) {
           this.gotoXY((N(X) + N((N(mathop("sin", this.a)) * N((N(43) * N(G.Zoom_temp)))))), (N(Y) + N((N(mathop("cos", this.a)) * N((N(43) * N(G.Zoom_temp)))))));
           this.penDown();
           this.gotoXY((N(X) + N((N(mathop("sin", this.a)) * N((N(-43) * N(G.Zoom_temp)))))), (N(Y) + N((N(mathop("cos", this.a)) * N((N(43) * N(G.Zoom_temp)))))));
@@ -11258,8 +11879,8 @@ export class Pen_All extends Sprite {
             this.turnRight(90);
             this.setPenColor("#5a5a5a");
             this.setPenSize((N(18) * N(this.c)));
-            const _cnt231 = Math.max(0, Math.floor(N(2)));
-            for (let _rep231 = 0; _rep231 < _cnt231; _rep231++) {
+            const _cnt235 = Math.max(0, Math.floor(N(2)));
+            for (let _rep235 = 0; _rep235 < _cnt235; _rep235++) {
               this.penDown();
               this.moveSteps((N(34) * N(this.c)));
               this.moveSteps((N(-34) * N(this.c)));
@@ -11304,8 +11925,8 @@ export class Pen_All extends Sprite {
             this.setPenColor("#737373");
             this.setPenSize((N(20) * N(this.c)));
             this.penDown();
-            const _cnt232 = Math.max(0, Math.floor(N(20)));
-            for (let _rep232 = 0; _rep232 < _cnt232; _rep232++) {
+            const _cnt236 = Math.max(0, Math.floor(N(20)));
+            for (let _rep236 = 0; _rep236 < _cnt236; _rep236++) {
               this.moveSteps((N(mathop("sin", this.Temp1_2.item(6))) * N((N(1.2) * N(this.c)))));
               this.changePenParam(S("brightness"), (N(mathop("cos", this.Temp1_2.item(6))) * N(1.25)));
               if (!this.rt.warpActive) yield;
@@ -11315,8 +11936,8 @@ export class Pen_All extends Sprite {
             this.setPenColor("#737373");
             this.setPenSize((N(16) * N(this.c)));
             this.penDown();
-            const _cnt233 = Math.max(0, Math.floor(N(20)));
-            for (let _rep233 = 0; _rep233 < _cnt233; _rep233++) {
+            const _cnt237 = Math.max(0, Math.floor(N(20)));
+            for (let _rep237 = 0; _rep237 < _cnt237; _rep237++) {
               this.moveSteps((N(mathop("sin", this.Temp1_2.item(6))) * N((N(2) * N(this.c)))));
               this.changePenParam(S("brightness"), (N(mathop("cos", this.Temp1_2.item(6))) * N(1.25)));
               if (!this.rt.warpActive) yield;
@@ -11332,8 +11953,8 @@ export class Pen_All extends Sprite {
         }
       }
       this.a = "0";
-      const _cnt234 = Math.max(0, Math.floor(N(15)));
-      for (let _rep234 = 0; _rep234 < _cnt234; _rep234++) {
+      const _cnt238 = Math.max(0, Math.floor(N(15)));
+      for (let _rep238 = 0; _rep238 < _cnt238; _rep238++) {
         this.a = N(this.a) + N(1);
         G.Turrets.replace((N(num) + N(this.a)), this.Temp1_2.item(this.a));
         if (!this.rt.warpActive) yield;
@@ -11506,6 +12127,18 @@ export class Pen_All extends Sprite {
           this.IF_T_F = "F";
         } else {
           this.IF_T_F = "T";
+        }
+        return;
+      }
+      if (B(equals(v_name, "Draw circle"))) {
+        yield* this.Set_bullet_val("3");
+        if (B(equals(this.IF_ACT, "1"))) {
+          this.gotoXY(this.IDX, this.IDY);
+          this.setPenColor(this.Temp2_2.item(1));
+          this.setPenSize((N((N(this.Temp2_2.item(2)) * N(2))) * N(G.Zoom_temp)));
+          this.setPenParam(S("transparency"), this.Temp2_2.item(3));
+          this.penDown();
+          this.penUp();
         }
         return;
       }
@@ -11740,8 +12373,8 @@ export class Pen_All extends Sprite {
             if (B(equals(this.Temp2_2.item(1), "Fire"))) {
               this.setPenColor("#ff0000");
               this.f = "1";
-              const _cnt235 = Math.max(0, Math.floor(N(10)));
-              for (let _rep235 = 0; _rep235 < _cnt235; _rep235++) {
+              const _cnt239 = Math.max(0, Math.floor(N(10)));
+              for (let _rep239 = 0; _rep239 < _cnt239; _rep239++) {
                 this.gotoXY(this.IDX, this.IDY);
                 this.setPenSize((N((N(this.Temp2_2.item(3)) * N(this.f))) * N(G.Zoom_temp)));
                 this.setPenParam(S("transparency"), 100);
@@ -12084,14 +12717,14 @@ export class Pen_All extends Sprite {
             this.e = mathop("sqrt", (N((N((N(G.X) - N(this.Temp1_2.item(3)))) * N((N(G.X) - N(this.Temp1_2.item(3)))))) + N((N((N(G.Y) - N(this.Temp1_2.item(4)))) * N((N(G.Y) - N(this.Temp1_2.item(4))))))));
             if (B((compare(this.e, "25") < 0))) {
               if (B(equals(v_name, "About money"))) {
-                this.rt.soundPlay("65f288cceaea2acbefc24b6fcf26328c.wav");
+                this.rt.soundPlay("10cb089e1f363053b470eff97baf5769.wav");
                 G.Money = N(G.Money) + N(1);
               } else {
                 if (B(equals(v_name, "About tektite"))) {
-                  this.rt.soundPlay("dbd2ab018683b851fca684d1b1300b08.wav");
+                  this.rt.soundPlay("e30469068edc6015a288d1af1e17de0c.wav");
                   G.Tektite = N(G.Tektite) + N(1);
                 } else {
-                  this.rt.soundPlay("bd0b008d0333fa780e214df904586806.wav");
+                  this.rt.soundPlay("8e3b323f0713225b7c104b3d2daa952c.wav");
                   if (B(equals(this.Temp1_2.item(1), "0000"))) {
                     this.f = random(1, 10);
                   } else {
@@ -12120,15 +12753,15 @@ export class Pen_All extends Sprite {
           this.f = this.IDY;
           this.g = (N(this.Temp1_2.item(6)) + N(180));
           this.k = "0";
-          const _cnt236 = Math.max(0, Math.floor(N(3)));
-          for (let _rep236 = 0; _rep236 < _cnt236; _rep236++) {
+          const _cnt240 = Math.max(0, Math.floor(N(3)));
+          for (let _rep240 = 0; _rep240 < _cnt240; _rep240++) {
             this.k = N(this.k) + N(1);
             this.h = this.e;
             this.i = this.f;
             this.setPenColor("#ff0000");
             this.setPenSize((N(9) * N(G.Zoom_temp)));
-            const _cnt237 = Math.max(0, Math.floor(N(10)));
-            for (let _rep237 = 0; _rep237 < _cnt237; _rep237++) {
+            const _cnt241 = Math.max(0, Math.floor(N(10)));
+            for (let _rep241 = 0; _rep241 < _cnt241; _rep241++) {
               this.j = (N((N(mathop("sin", this.g)) * N(18))) * N(G.Zoom_temp));
               this.gotoXY((N(this.h) + N((N(mathop("sin", (N(this.Temp1_2.item(5)) + N(90)))) * N(this.j)))), (N(this.i) + N((N(mathop("cos", (N(this.Temp1_2.item(5)) + N(90)))) * N(this.j)))));
               this.penDown();
@@ -12150,8 +12783,8 @@ export class Pen_All extends Sprite {
         }
         if (B(equals(v_name, "About JJ-100"))) {
           this.setPenColor("#00ffb6");
-          const _cnt238 = Math.max(0, Math.floor(N(random(5, 10))));
-          for (let _rep238 = 0; _rep238 < _cnt238; _rep238++) {
+          const _cnt242 = Math.max(0, Math.floor(N(random(5, 10))));
+          for (let _rep242 = 0; _rep242 < _cnt242; _rep242++) {
             this.gotoXY(this.IDX, this.IDY);
             this.setPenSize((N(random(5, 10)) * N(G.Zoom_temp)));
             this.setPenParam(S("transparency"), 100);
@@ -12257,8 +12890,8 @@ export class Pen_All extends Sprite {
             yield* this.Fire(this.Pickupped.item(1), weapon, (N(this.Pickupped.item(3)) + N((N(mathop("sin", this.Pickupped.item(5))) * N(50)))), (N(this.Pickupped.item(4)) + N((N(mathop("cos", this.Pickupped.item(5))) * N(50)))), direction, (N(direction) * N(S(create_type).toLowerCase().includes(S("回転").toLowerCase()))), "0", "0", "0", "0");
           }
           if (B(S(create_type).toLowerCase().includes(S("背面").toLowerCase()))) {
-            const _cnt239 = Math.max(0, Math.floor(N(2)));
-            for (let _rep239 = 0; _rep239 < _cnt239; _rep239++) {
+            const _cnt243 = Math.max(0, Math.floor(N(2)));
+            for (let _rep243 = 0; _rep243 < _cnt243; _rep243++) {
               yield* this.Fire(this.Pickupped.item(1), weapon, (N(this.Pickupped.item(3)) + N((N((N(mathop("sin", this.Pickupped.item(5))) * N(-50))) + N(random((N(mathop("abs", mathop("cos", this.Pickupped.item(5)))) * N(20)), (N(mathop("abs", mathop("cos", this.Pickupped.item(5)))) * N(-20))))))), (N(this.Pickupped.item(4)) + N((N((N(mathop("cos", this.Pickupped.item(5))) * N(-50))) + N(random((N(mathop("abs", mathop("sin", this.Pickupped.item(5)))) * N(20)), (N(mathop("abs", mathop("sin", this.Pickupped.item(5)))) * N(-20))))))), direction, "0", "0", "0", "0", "0");
               if (!this.rt.warpActive) yield;
             }
@@ -12350,8 +12983,8 @@ export class Pen_All extends Sprite {
         G.Bullet_and_effect.add("0");
         if (B(equals(create_type, "シールドキャノン"))) {
           if (B(equals(G.Lag_cutter, "0"))) {
-            const _cnt240 = Math.max(0, Math.floor(N(8)));
-            for (let _rep240 = 0; _rep240 < _cnt240; _rep240++) {
+            const _cnt244 = Math.max(0, Math.floor(N(8)));
+            for (let _rep244 = 0; _rep244 < _cnt244; _rep244++) {
               yield* this.Fire(this.Pickupped.item(1), "煙", (N(this.Pickupped.item(3)) + N((N((N(mathop("sin", this.Pickupped.item(5))) * N(30))) + N((N(mathop("sin", (N(this.Pickupped.item(5)) + N(90)))) * N(23)))))), (N(this.Pickupped.item(4)) + N((N((N(mathop("cos", this.Pickupped.item(5))) * N(30))) + N((N(mathop("cos", (N(this.Pickupped.item(5)) + N(90)))) * N(23)))))), (N(direction) + N(random(160, 200))), (N(random(120, 150)) / N(10)), "0", "0", "0", "0");
               if (!this.rt.warpActive) yield;
             }
@@ -12359,8 +12992,8 @@ export class Pen_All extends Sprite {
         }
         if (B(equals(create_type, "煙ランチャー"))) {
           if (B(equals(G.Lag_cutter, "0"))) {
-            const _cnt241 = Math.max(0, Math.floor(N(5)));
-            for (let _rep241 = 0; _rep241 < _cnt241; _rep241++) {
+            const _cnt245 = Math.max(0, Math.floor(N(5)));
+            for (let _rep245 = 0; _rep245 < _cnt245; _rep245++) {
               yield* this.Fire(this.Pickupped.item(1), "煙", (N(this.Pickupped.item(3)) + N((N((N(mathop("sin", this.Pickupped.item(5))) * N(30))) + N((N(mathop("sin", (N(this.Pickupped.item(5)) + N(90)))) * N(15)))))), (N(this.Pickupped.item(4)) + N((N((N(mathop("cos", this.Pickupped.item(5))) * N(30))) + N((N(mathop("cos", (N(this.Pickupped.item(5)) + N(90)))) * N(15)))))), (N(direction) + N(random(160, 200))), (N(random(110, 140)) / N(10)), "0", "0", "0", "0");
               if (!this.rt.warpActive) yield;
             }
@@ -12379,8 +13012,8 @@ export class Pen_All extends Sprite {
         } else {
           this.Temp2 = "1";
         }
-        const _cnt242 = Math.max(0, Math.floor(N(this.Temp2)));
-        for (let _rep242 = 0; _rep242 < _cnt242; _rep242++) {
+        const _cnt246 = Math.max(0, Math.floor(N(this.Temp2)));
+        for (let _rep246 = 0; _rep246 < _cnt246; _rep246++) {
           G.Bullet_and_effect.add(this.Pickupped.item(1));
           if (B(S(create_type).toLowerCase().includes(S("二種拳銃").toLowerCase()))) {
             if (B(equals(G.Charge, "01"))) {
@@ -12438,8 +13071,8 @@ export class Pen_All extends Sprite {
           this.Temp1 = this.Chat_2.item((N(this.c) + N(100)));
           this.Temp2 = "0";
           this.Temp3 = "-2";
-          const _cnt243 = Math.max(0, Math.floor(N(S(this.Temp1).length)));
-          for (let _rep243 = 0; _rep243 < _cnt243; _rep243++) {
+          const _cnt247 = Math.max(0, Math.floor(N(S(this.Temp1).length)));
+          for (let _rep247 = 0; _rep247 < _cnt247; _rep247++) {
             this.Temp2 = N(this.Temp2) + N(1);
             this.switchCostume((S("Font ") + S(letterOf(this.Temp1, this.Temp2))));
             this.Temp3 = N(this.Temp3) + N((N((N(this.Font_size___Draw.item(this.costumeNumberName("number"))) * N(2))) + N(2)));
@@ -12459,8 +13092,8 @@ export class Pen_All extends Sprite {
       if (B(equals(create_type, "戦車発火弾"))) {
         this.Temp1 = "15";
         this.Temp2 = "戦車発煙弾";
-        const _cnt244 = Math.max(0, Math.floor(N(2)));
-        for (let _rep244 = 0; _rep244 < _cnt244; _rep244++) {
+        const _cnt248 = Math.max(0, Math.floor(N(2)));
+        for (let _rep248 = 0; _rep248 < _cnt248; _rep248++) {
           yield* this.Fire(this.Pickupped.item(1), this.Temp2, (N(this.Pickupped.item(3)) + N((N((N(mathop("sin", this.Pickupped.item(5))) * N(15))) + N((N(mathop("sin", (N(this.Pickupped.item(5)) + N(90)))) * N(12)))))), (N(this.Pickupped.item(4)) + N((N((N(mathop("cos", this.Pickupped.item(5))) * N(15))) + N((N(mathop("cos", (N(this.Pickupped.item(5)) + N(90)))) * N(12)))))), (N(direction) + N(this.Temp1)), "0", "0", "0", "0", "0");
           yield* this.Fire(this.Pickupped.item(1), this.Temp2, (N(this.Pickupped.item(3)) + N((N((N(mathop("sin", this.Pickupped.item(5))) * N(15))) + N((N(mathop("sin", (N(this.Pickupped.item(5)) + N(90)))) * N(-12)))))), (N(this.Pickupped.item(4)) + N((N((N(mathop("cos", this.Pickupped.item(5))) * N(15))) + N((N(mathop("cos", (N(this.Pickupped.item(5)) + N(90)))) * N(-12)))))), (N(direction) - N(this.Temp1)), "0", "0", "0", "0", "0");
           this.Temp1 = "20";
@@ -12475,14 +13108,14 @@ export class Pen_All extends Sprite {
         G.Bullet_and_effect.add(this.Pickupped.item(3));
         G.Bullet_and_effect.add(this.Pickupped.item(4));
         G.Bullet_and_effect.add(direction);
-        const _cnt245 = Math.max(0, Math.floor(N((N(letterOf(create_type, 1)) - N(6)))));
-        for (let _rep245 = 0; _rep245 < _cnt245; _rep245++) {
+        const _cnt249 = Math.max(0, Math.floor(N((N(letterOf(create_type, 1)) - N(6)))));
+        for (let _rep249 = 0; _rep249 < _cnt249; _rep249++) {
           G.Bullet_and_effect.add("0");
           if (!this.rt.warpActive) yield;
         }
         G.Bullet_and_effect.add((N((S(letterOf(create_type, 5)) + S((S(letterOf(create_type, 6)) + S(letterOf(create_type, 7)))))) - N(500)));
-        const _cnt246 = Math.max(0, Math.floor(N((N(10) - N(letterOf(create_type, 1))))));
-        for (let _rep246 = 0; _rep246 < _cnt246; _rep246++) {
+        const _cnt250 = Math.max(0, Math.floor(N((N(10) - N(letterOf(create_type, 1))))));
+        for (let _rep250 = 0; _rep250 < _cnt250; _rep250++) {
           G.Bullet_and_effect.add("0");
           if (!this.rt.warpActive) yield;
         }
@@ -12494,8 +13127,8 @@ export class Pen_All extends Sprite {
         return;
       }
       if (B(S(create_type).toLowerCase().includes(S("ショット").toLowerCase()))) {
-        const _cnt247 = Math.max(0, Math.floor(N((N((S(letterOf(create_type, 5)) + S(letterOf(create_type, 6)))) - N(10)))));
-        for (let _rep247 = 0; _rep247 < _cnt247; _rep247++) {
+        const _cnt251 = Math.max(0, Math.floor(N((N((S(letterOf(create_type, 5)) + S(letterOf(create_type, 6)))) - N(10)))));
+        for (let _rep251 = 0; _rep251 < _cnt251; _rep251++) {
           yield* this.Fire(this.Pickupped.item(1), weapon, (N(this.Pickupped.item(3)) + N((N(mathop("sin", this.Pickupped.item(5))) * N(50)))), (N(this.Pickupped.item(4)) + N((N(mathop("cos", this.Pickupped.item(5))) * N(50)))), (N(this.Pickupped.item(5)) + N(random((N(0) - N(this.e)), this.e))), "0", "0", "0", "0", "0");
           if (!this.rt.warpActive) yield;
         }
@@ -12524,8 +13157,8 @@ export class Pen_All extends Sprite {
         if (B(equals(create_type, "半円ガード"))) {
           this.Temp1 = N(this.Temp1) + N(-90);
         }
-        const _cnt248 = Math.max(0, Math.floor(N(3)));
-        for (let _rep248 = 0; _rep248 < _cnt248; _rep248++) {
+        const _cnt252 = Math.max(0, Math.floor(N(3)));
+        for (let _rep252 = 0; _rep252 < _cnt252; _rep252++) {
           if (B(equals(create_type, "半円ガード"))) {
             this.Temp1 = N(this.Temp1) + N(45);
           }
@@ -12558,8 +13191,8 @@ export class Pen_All extends Sprite {
       }
       if (B(equals(create_type, "ばらまき"))) {
         this.Temp1 = direction;
-        const _cnt249 = Math.max(0, Math.floor(N(5)));
-        for (let _rep249 = 0; _rep249 < _cnt249; _rep249++) {
+        const _cnt253 = Math.max(0, Math.floor(N(5)));
+        for (let _rep253 = 0; _rep253 < _cnt253; _rep253++) {
           yield* this.Fire(this.Pickupped.item(1), weapon, this.Pickupped.item(3), this.Pickupped.item(4), this.Temp1, this.Temp1, "10", "0", "0", "0");
           this.Temp1 = N(this.Temp1) + N(72);
           if (!this.rt.warpActive) yield;
@@ -12633,7 +13266,7 @@ export class Pen_All extends Sprite {
         G.Menu.replace(57, (N(G.Menu.item(57)) + N((N(10) * N(G.FPS_temp)))));
         G.Menu.replace(59, (N(G.Menu.item(59)) + N((N(30) * N(G.FPS_temp)))));
         if (B((B((compare(mod(G.Menu.item(59), 180), "90") < 0)) && B((compare("90", mod((N(G.Menu.item(59)) - N((N(30) * N(G.FPS_temp)))), 180)) < 0))))) {
-          this.rt.soundPlay("19389bc0a610c3bca91a7128d96c4c63.wav");
+          this.rt.soundPlay("7ab638fa69c195bb946651c3c005f6e9.wav");
         }
         if (B((!B(equals(G.Menu.item(56), "OK"))))) {
           G.Menu.replace(56, (N(G.Menu.item(56)) - N(G.FPS_temp)));
@@ -12649,7 +13282,7 @@ export class Pen_All extends Sprite {
           }
         }
         if (B((compare("900", (N(G.Menu.item(57)) - N(G.Menu.item(60)))) < 0))) {
-          this.rt.soundPlay("7edfcb8723fa4a5c7fa75b34b019756c.wav");
+          this.rt.soundPlay("2d5191d05c09d1e96a43283d3c3b4915.wav");
           yield* this.Respawn();
           G.Menu.replace(56, "0");
           yield* this.Add_combat_data("Back", "", "");
@@ -12677,8 +13310,8 @@ export class Pen_All extends Sprite {
   // procedure: "Respawn"
   *Respawn(): ScriptGen {
       if (B((B((compare(G.Kill_counter, "1") < 0)) && B((compare("29", this.Match_damage) < 0))))) {
-        const _cnt250 = Math.max(0, Math.floor(N(mathop("floor", (N(this.Match_damage) / N(35))))));
-        for (let _rep250 = 0; _rep250 < _cnt250; _rep250++) {
+        const _cnt254 = Math.max(0, Math.floor(N(mathop("floor", (N(this.Match_damage) / N(35))))));
+        for (let _rep254 = 0; _rep254 < _cnt254; _rep254++) {
           yield* this.Get_mission_point("Money", "1");
           G.Bullet_and_effect.add("0000");
           G.Bullet_and_effect.add("Money");
@@ -12708,8 +13341,8 @@ export class Pen_All extends Sprite {
       G.Health = G.Max_health;
       if (B((B(equals(G.Special_weapon, "1")) || B(equals(G.SURVIVAL, "1"))))) {
         this.a = "0";
-        const _cnt251 = Math.max(0, Math.floor(N(31)));
-        for (let _rep251 = 0; _rep251 < _cnt251; _rep251++) {
+        const _cnt255 = Math.max(0, Math.floor(N(31)));
+        for (let _rep255 = 0; _rep255 < _cnt255; _rep255++) {
           this.a = N(this.a) + N(1);
           G.Inventory_2.replace(this.a, G.Temp_inventory.item(this.a));
           if (!this.rt.warpActive) yield;
@@ -12740,18 +13373,45 @@ export class Pen_All extends Sprite {
     this.rt.pushWarp();
     try {
         this.b = "1";
+        this.UF_best_slot = random(0, 9);
+        this.UF_start_slot = this.UF_best_slot;
+        this.UF_best_count = 99999;
+        this.UF_total_recs = (N(G.CLOUD.length) / N(G.Number_of_data));
+        this.UF_slot_s = 0;
+        if (B((compare(this.UF_total_recs, 0) > 0))) {
+          const _cnt256 = Math.max(0, Math.floor(N(10)));
+          for (let _rep256 = 0; _rep256 < _cnt256; _rep256++) {
+            this.UF_cand_slot = mod((N(this.UF_start_slot) + N(this.UF_slot_s)), 10);
+            this.UF_slot_count = 0;
+            this.UF_scan_off = 0;
+            const _cnt257 = Math.max(0, Math.floor(N(this.UF_total_recs)));
+            for (let _rep257 = 0; _rep257 < _cnt257; _rep257++) {
+              if (B((B((!B(equals(G.CLOUD.item((N(this.UF_scan_off) + N(1))), "")))) && B(equals(mod(G.CLOUD.item((N(this.UF_scan_off) + N(1))), 10), this.UF_cand_slot))))) {
+                this.UF_slot_count = N(this.UF_slot_count) + N(1);
+              }
+              this.UF_scan_off = N(this.UF_scan_off) + N(G.Number_of_data);
+              if (!this.rt.warpActive) yield;
+            }
+            if (B((compare(this.UF_slot_count, this.UF_best_count) < 0))) {
+              this.UF_best_count = this.UF_slot_count;
+              this.UF_best_slot = this.UF_cand_slot;
+            }
+            this.UF_slot_s = N(this.UF_slot_s) + N(1);
+            if (!this.rt.warpActive) yield;
+          }
+        }
         while (!B(equals(this.b, "0"))) {
           if (B(equals(level, "1"))) {
             G.ID = "0000";
             while (!B((!B((B(equals(G.ID, "0000")) || B((B(equals(G.ID, "1000")) || B(equals(G.ID, "2000"))))))))) {
-              G.ID = (S(random(0, 9)) + S((S(random(0, 9)) + S((S(random(0, 9)) + S(random(0, 9)))))));
+              G.ID = (S(random(0, 9)) + S((S(random(0, 9)) + S((S(random(0, 9)) + S(this.UF_best_slot))))));
               if (!this.rt.warpActive) yield;
             }
           }
           this.a = "0";
           this.b = "0";
-          const _cnt252 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
-          for (let _rep252 = 0; _rep252 < _cnt252; _rep252++) {
+          const _cnt258 = Math.max(0, Math.floor(N((N(G.CLOUD.length) / N(G.Number_of_data)))));
+          for (let _rep258 = 0; _rep258 < _cnt258; _rep258++) {
             if (B(equals(G.CLOUD.item((N(this.a) + N(1))), G.ID))) {
               this.b = N(this.b) + N(1);
             }
@@ -12762,7 +13422,7 @@ export class Pen_All extends Sprite {
             if (B((!B(equals(this.b, "1"))))) {
               G.ID = "0000";
               while (!B((!B((B(equals(G.ID, "0000")) || B((B(equals(G.ID, "1000")) || B(equals(G.ID, "2000"))))))))) {
-                G.ID = (S(random(0, 9)) + S((S(random(0, 9)) + S((S(random(0, 9)) + S(random(0, 9)))))));
+                G.ID = (S(random(0, 9)) + S((S(random(0, 9)) + S((S(random(0, 9)) + S(this.UF_best_slot))))));
                 if (!this.rt.warpActive) yield;
               }
             }
@@ -12823,8 +13483,8 @@ export class Pen_All extends Sprite {
   *Laser_detect(): ScriptGen {
       this.e = "0";
       this.k = (N(0) - N(G.Number_of_data));
-      const _cnt253 = Math.max(0, Math.floor(N(this.f)));
-      for (let _rep253 = 0; _rep253 < _cnt253; _rep253++) {
+      const _cnt259 = Math.max(0, Math.floor(N(this.f)));
+      for (let _rep259 = 0; _rep259 < _cnt259; _rep259++) {
         if (B(equals(this.Temp2_2.item(5), "0"))) {
           if (B((compare("-1", this.k) < 0))) {
             this.f = "0";
@@ -12907,15 +13567,15 @@ export class Pen_All extends Sprite {
   *Create_user_ID(): ScriptGen {
       this.a = "0";
       G.User_ID = "";
-      const _cnt254 = Math.max(0, Math.floor(N(S(this.rt.username).length)));
-      for (let _rep254 = 0; _rep254 < _cnt254; _rep254++) {
+      const _cnt260 = Math.max(0, Math.floor(N(S(this.rt.username).length)));
+      for (let _rep260 = 0; _rep260 < _cnt260; _rep260++) {
         this.a = N(this.a) + N(1);
         this.switchCostume((S("Font ") + S(letterOf(this.rt.username, this.a))));
         G.User_ID = (S(G.User_ID) + S((N(this.costumeNumberName("number")) + N(10))));
         if (!this.rt.warpActive) yield;
       }
-      const _cnt255 = Math.max(0, Math.floor(N((N(20) - N(S(this.rt.username).length)))));
-      for (let _rep255 = 0; _rep255 < _cnt255; _rep255++) {
+      const _cnt261 = Math.max(0, Math.floor(N((N(20) - N(S(this.rt.username).length)))));
+      for (let _rep261 = 0; _rep261 < _cnt261; _rep261++) {
         G.User_ID = (S(G.User_ID) + S("00"));
         if (!this.rt.warpActive) yield;
       }
@@ -12950,23 +13610,21 @@ export class Pen_All extends Sprite {
         this.Bullet_wall = "1";
         if (B(equals(G.ID, this.Temp1_2.item(1)))) {
           if (B(equals(damage, "1"))) {
-            if (B(this.Gimmick_wall.contains(position))) {
-              G.Shot = N(G.Shot) + N(1);
-              if (B((compare("99", G.Shot) < 0))) {
-                G.Shot = "0";
+            if (B(this.Gem_wall.contains(position))) {
+              this.Gem_wall.replace((N(this.Gem_wall.itemNum(position)) + N(1)), (N(this.Gem_wall.item((N(this.Gem_wall.itemNum(position)) + N(1)))) + N((N(G.Bullet_damage.item((N(G.Bullet_damage.itemNum(this.Temp1_2.item(2))) + N(1)))) * N(G.CLOUD.item((N(G.ID_num.item(G.IDs.itemNum(this.Temp1_2.item(1)))) + N(23))))))));
+            } else {
+              if (B(this.Gimmick_wall.contains(position))) {
+                yield* this.Shot_roll();
+                G.My_shot.add((S((N(this.Gimmick_wall.itemNum(position)) + N(800))) + S((S(G.Shot) + S("00")))));
               }
-              if (B(equals(S(G.Shot).length, "1"))) {
-                G.Shot = (S("0") + S(G.Shot));
-              }
-              G.My_shot.add((S((N(this.Gimmick_wall.itemNum(position)) + N(800))) + S((S(G.Shot) + S("00")))));
             }
           }
         }
       } else {
         this.Bullet_wall = "0";
         G.Menu.replace(104, "0");
-        const _cnt256 = Math.max(0, Math.floor(N((N(G.Guard.length) / N(3)))));
-        for (let _rep256 = 0; _rep256 < _cnt256; _rep256++) {
+        const _cnt262 = Math.max(0, Math.floor(N((N(G.Guard.length) / N(3)))));
+        for (let _rep262 = 0; _rep262 < _cnt262; _rep262++) {
           if (B(equals(G.Guard.item((N(G.Menu.item(104)) + N(1))), position))) {
             if (B((B(equals(G.Guard.item((N(G.Menu.item(104)) + N(2))), "A")) || B((compare(mathop("abs", (N(mod((N((N(G.Guard.item((N(G.Menu.item(104)) + N(2)))) - N(this.Temp1_2.item(G.Bullet_damage.item((N(G.Bullet_damage.itemNum(this.Temp1_2.item(2))) + N(2))))))) + N(180)), 360)) - N(180))), "60") < 0))))) {
               this.Bullet_wall = "1";
@@ -12984,8 +13642,9 @@ export class Pen_All extends Sprite {
 
   // procedure: "Add player movement %s"
   *Add_player_movement(ID: any): ScriptGen {
-      if (B(this.Player_movement.contains(ID))) {
-        this.Player_movement.replace((N(this.Player_movement.itemNum(ID)) + N(3)), this.c);
+      this.UF_list_idx = this.Player_movement.itemNum(ID);
+      if (B((compare(this.UF_list_idx, 0) > 0))) {
+        this.Player_movement.replace((N(this.UF_list_idx) + N(3)), this.c);
       } else {
         this.Player_movement.add(ID);
         this.Player_movement.add(this.a);
@@ -13006,8 +13665,8 @@ export class Pen_All extends Sprite {
       if (B((compare(G.Menu.item(113), "232") < 0))) {
         this.a = G.Team.itemNum((S("2") + S(G.Menu.item(112))));
         this.b = "0";
-        const _cnt257 = Math.max(0, Math.floor(N(5)));
-        for (let _rep257 = 0; _rep257 < _cnt257; _rep257++) {
+        const _cnt263 = Math.max(0, Math.floor(N(5)));
+        for (let _rep263 = 0; _rep263 < _cnt263; _rep263++) {
           this.a = N(this.a) + N(1);
           if (B((!B(equals(G.Team.item(this.a), ""))))) {
             this.b = N(this.b) + N(1);
@@ -13021,8 +13680,8 @@ export class Pen_All extends Sprite {
         this.setPenColor("#404040");
         this.setPenSize(20);
         this.penDown();
-        const _cnt258 = Math.max(0, Math.floor(N(4)));
-        for (let _rep258 = 0; _rep258 < _cnt258; _rep258++) {
+        const _cnt264 = Math.max(0, Math.floor(N(4)));
+        for (let _rep264 = 0; _rep264 < _cnt264; _rep264++) {
           this.changeXBy(150);
           this.changeXBy(-150);
           this.changeYBy(-10);
@@ -13100,8 +13759,8 @@ export class Pen_All extends Sprite {
       this.setY((N(G.Mobile_2.item(2)) + N(35)));
       this.setPenSize(20);
       this.a = "7";
-      const _cnt259 = Math.max(0, Math.floor(N(3)));
-      for (let _rep259 = 0; _rep259 < _cnt259; _rep259++) {
+      const _cnt265 = Math.max(0, Math.floor(N(3)));
+      for (let _rep265 = 0; _rep265 < _cnt265; _rep265++) {
         this.setX((N(G.Mobile_2.item(1)) + N(17)));
         this.setPenColor("#828282");
         this.penDown();
@@ -13128,8 +13787,8 @@ export class Pen_All extends Sprite {
       this.setX((N(G.Mobile_2.item(1)) + N(7)));
       this.setPenColor("#828282");
       this.a = "10";
-      const _cnt260 = Math.max(0, Math.floor(N(4)));
-      for (let _rep260 = 0; _rep260 < _cnt260; _rep260++) {
+      const _cnt266 = Math.max(0, Math.floor(N(4)));
+      for (let _rep266 = 0; _rep266 < _cnt266; _rep266++) {
         this.penDown();
         if (B((B(equals(this.Clicking, "1")) && B((compare(this.distanceToMouse(), "10") < 0))))) {
           if (B((compare("11", this.a) < 0))) {
@@ -13146,8 +13805,8 @@ export class Pen_All extends Sprite {
       }
       this.gotoXY((N(G.Mobile_2.item(1)) + N(37)), (N(G.Mobile_2.item(2)) + N(35)));
       this.a = "0";
-      const _cnt261 = Math.max(0, Math.floor(N(3)));
-      for (let _rep261 = 0; _rep261 < _cnt261; _rep261++) {
+      const _cnt267 = Math.max(0, Math.floor(N(3)));
+      for (let _rep267 = 0; _rep267 < _cnt267; _rep267++) {
         this.a = N(this.a) + N(1);
         if (B((B(equals(this.Clicking, "1")) && B((B((compare(mathop("abs", (N(this.rt.mouse.x) - N(this.x))), "30") < 0)) && B((compare(mathop("abs", (N(this.rt.mouse.y) - N(this.y))), "10") < 0))))))) {
           G.Mobile_2.replace(6, this.a);
@@ -13163,11 +13822,11 @@ export class Pen_All extends Sprite {
       this.setPenColor("#828282");
       this.setPenSize(13);
       this.a = "3";
-      const _cnt262 = Math.max(0, Math.floor(N(2)));
-      for (let _rep262 = 0; _rep262 < _cnt262; _rep262++) {
+      const _cnt268 = Math.max(0, Math.floor(N(2)));
+      for (let _rep268 = 0; _rep268 < _cnt268; _rep268++) {
         this.setX((N(G.Mobile_2.item(3)) + N(-53)));
-        const _cnt263 = Math.max(0, Math.floor(N(this.a)));
-        for (let _rep263 = 0; _rep263 < _cnt263; _rep263++) {
+        const _cnt269 = Math.max(0, Math.floor(N(this.a)));
+        for (let _rep269 = 0; _rep269 < _cnt269; _rep269++) {
           this.penDown();
           this.changeXBy(13);
           this.changeYBy(-13);
@@ -13185,11 +13844,11 @@ export class Pen_All extends Sprite {
       this.b = "0";
       this.setY((N(G.Mobile_2.item(4)) + N(10)));
       this.setEffect("BRIGHTNESS", 100);
-      const _cnt264 = Math.max(0, Math.floor(N(2)));
-      for (let _rep264 = 0; _rep264 < _cnt264; _rep264++) {
+      const _cnt270 = Math.max(0, Math.floor(N(2)));
+      for (let _rep270 = 0; _rep270 < _cnt270; _rep270++) {
         this.setX((N(G.Mobile_2.item(3)) + N(-53)));
-        const _cnt265 = Math.max(0, Math.floor(N(this.a)));
-        for (let _rep265 = 0; _rep265 < _cnt265; _rep265++) {
+        const _cnt271 = Math.max(0, Math.floor(N(this.a)));
+        for (let _rep271 = 0; _rep271 < _cnt271; _rep271++) {
           this.b = N(this.b) + N(1);
           if (B((B(equals(this.b, "2")) || B((compare("3", this.b) < 0))))) {
             G.Mobile_2.replace((N(this.b) + N(13)), "0");
@@ -13263,8 +13922,9 @@ export class Pen_All extends Sprite {
         this.setEffect("BRIGHTNESS", 0);
         this.a = "0";
         this.gotoXY(-30, 160);
-        const _cnt266 = Math.max(0, Math.floor(N(2)));
-        for (let _rep266 = 0; _rep266 < _cnt266; _rep266++) {
+        this.setPenSize(20);
+        const _cnt272 = Math.max(0, Math.floor(N(2)));
+        for (let _rep272 = 0; _rep272 < _cnt272; _rep272++) {
           if (B(equals(G.TEAMMODE_2.item(6), (N(this.a) + N(1))))) {
             this.setPenColor("#ff0000");
           } else {
@@ -13279,7 +13939,6 @@ export class Pen_All extends Sprite {
               this.setPenColor("#820000");
             }
           }
-          this.setPenSize(20);
           this.setPenParam(S("color"), G.Team_color_2.item(G.TEAMMODE_2.item((N(this.a) + N(8)))));
           this.penDown();
           this.changeXBy(100);
@@ -13370,6 +14029,515 @@ export class Pen_All extends Sprite {
       G.Bullet_and_effect.add(temp3);
       G.Bullet_and_effect.add(temp4);
       G.Bullet_and_effect.add(temp5);
+  }
+
+  // procedure: "Draw item box %s"
+  *Draw_item_box(Item: any): ScriptGen {
+      this.setPenSize(5);
+      this.setPenParam(S("transparency"), 100);
+      this.changeYBy(12.5);
+      this.penDown();
+      this.setPenParam(S("transparency"), 50);
+      this.changeXBy(35);
+      this.changeYBy(-35);
+      this.changeXBy(-35);
+      this.changeYBy(35);
+      this.penUp();
+      this.changeYBy(-30);
+      this.changeXBy(5);
+      this.setPenColor("#29ff00");
+      this.setPenSize(6);
+      this.penDown();
+      const _cnt273 = Math.max(0, Math.floor(N(5)));
+      for (let _rep273 = 0; _rep273 < _cnt273; _rep273++) {
+        this.changeXBy(25);
+        this.changeXBy(-25);
+        this.changeYBy(5);
+        if (!this.rt.warpActive) yield;
+      }
+      this.changeXBy(25);
+      this.changeYBy(-25);
+      this.penUp();
+      this.changeXBy(-12.5);
+      this.changeYBy(11.5);
+      yield* this.Stamp(this.x, this.y, "77", (S("@") + S(Item)));
+      this.changeYBy(1);
+  }
+
+  // procedure: "Pick up fixed 1 [b,c] %s"
+  *Pick_up_fixed_1__b_c(data: any): ScriptGen {
+      this.c = letterOf(data, this.b);
+      this.b = N(this.b) + N(1);
+  }
+
+  // procedure: "Pick up fixed 2 [b,c] %s"
+  *Pick_up_fixed_2__b_c(data: any): ScriptGen {
+      this.c = (S(letterOf(data, this.b)) + S(letterOf(data, (N(this.b) + N(1)))));
+      this.b = N(this.b) + N(2);
+  }
+
+  // procedure: "Pick up fixed 3 [b,c] %s"
+  *Pick_up_fixed_3__b_c(data: any): ScriptGen {
+      this.c = (S((S(letterOf(data, this.b)) + S(letterOf(data, (N(this.b) + N(1)))))) + S(letterOf(data, (N(this.b) + N(2)))));
+      this.b = N(this.b) + N(3);
+  }
+
+  // procedure: "Pick up fixed 4 [b,c] %s"
+  *Pick_up_fixed_4__b_c(data: any): ScriptGen {
+      this.c = (S((S((S(letterOf(data, this.b)) + S(letterOf(data, (N(this.b) + N(1)))))) + S(letterOf(data, (N(this.b) + N(2)))))) + S(letterOf(data, (N(this.b) + N(3)))));
+      this.b = N(this.b) + N(4);
+  }
+
+  // procedure: "Pick up fixed 5 [b,c] %s"
+  *Pick_up_fixed_5__b_c(data: any): ScriptGen {
+      this.c = (S((S((S((S(letterOf(data, this.b)) + S(letterOf(data, (N(this.b) + N(1)))))) + S(letterOf(data, (N(this.b) + N(2)))))) + S(letterOf(data, (N(this.b) + N(3)))))) + S(letterOf(data, (N(this.b) + N(4)))));
+      this.b = N(this.b) + N(5);
+  }
+
+  // procedure: "Pick up fixed 7 [b,c] %s"
+  *Pick_up_fixed_7__b_c(data: any): ScriptGen {
+      this.c = (S((S((S((S((S((S(letterOf(data, this.b)) + S(letterOf(data, (N(this.b) + N(1)))))) + S(letterOf(data, (N(this.b) + N(2)))))) + S(letterOf(data, (N(this.b) + N(3)))))) + S(letterOf(data, (N(this.b) + N(4)))))) + S(letterOf(data, (N(this.b) + N(5)))))) + S(letterOf(data, (N(this.b) + N(6)))));
+      this.b = N(this.b) + N(7);
+  }
+
+  // procedure: "Pick up fixed 9 [b,c] %s"
+  *Pick_up_fixed_9__b_c(data: any): ScriptGen {
+      this.c = (S((S((S((S((S((S((S((S(letterOf(data, this.b)) + S(letterOf(data, (N(this.b) + N(1)))))) + S(letterOf(data, (N(this.b) + N(2)))))) + S(letterOf(data, (N(this.b) + N(3)))))) + S(letterOf(data, (N(this.b) + N(4)))))) + S(letterOf(data, (N(this.b) + N(5)))))) + S(letterOf(data, (N(this.b) + N(6)))))) + S(letterOf(data, (N(this.b) + N(7)))))) + S(letterOf(data, (N(this.b) + N(8)))));
+      this.b = N(this.b) + N(9);
+  }
+
+  // procedure: "Build costume cache" (warp)
+  *Build_costume_cache(): ScriptGen {
+    this.rt.pushWarp();
+    try {
+        this.Costume_cache___previous_costume = this.costumeNumberName("number");
+        this.Costume_cache____Money_star = ":Money star";
+        this.switchCostume(this.Costume_cache____Money_star);
+        if (B(equals(this.costumeNumberName("name"), this.Costume_cache____Money_star))) {
+          this.Costume_cache____Money_star = this.costumeNumberName("number");
+        }
+        this.Costume_cache___Bush = "Bush";
+        this.switchCostume(this.Costume_cache___Bush);
+        if (B(equals(this.costumeNumberName("name"), this.Costume_cache___Bush))) {
+          this.Costume_cache___Bush = this.costumeNumberName("number");
+        }
+        this.Costume_cache___Center_lock_on = "Center lock on";
+        this.switchCostume(this.Costume_cache___Center_lock_on);
+        if (B(equals(this.costumeNumberName("name"), this.Costume_cache___Center_lock_on))) {
+          this.Costume_cache___Center_lock_on = this.costumeNumberName("number");
+        }
+        this.Costume_cache___Center_lock_on0 = "Center lock on0";
+        this.switchCostume(this.Costume_cache___Center_lock_on0);
+        if (B(equals(this.costumeNumberName("name"), this.Costume_cache___Center_lock_on0))) {
+          this.Costume_cache___Center_lock_on0 = this.costumeNumberName("number");
+        }
+        this.Costume_cache___Center_lock_on1 = "Center lock on1";
+        this.switchCostume(this.Costume_cache___Center_lock_on1);
+        if (B(equals(this.costumeNumberName("name"), this.Costume_cache___Center_lock_on1))) {
+          this.Costume_cache___Center_lock_on1 = this.costumeNumberName("number");
+        }
+        this.Costume_cache___Center_lock_on2 = "Center lock on2";
+        this.switchCostume(this.Costume_cache___Center_lock_on2);
+        if (B(equals(this.costumeNumberName("name"), this.Costume_cache___Center_lock_on2))) {
+          this.Costume_cache___Center_lock_on2 = this.costumeNumberName("number");
+        }
+        this.Costume_cache___Center_lock_on3 = "Center lock on3";
+        this.switchCostume(this.Costume_cache___Center_lock_on3);
+        if (B(equals(this.costumeNumberName("name"), this.Costume_cache___Center_lock_on3))) {
+          this.Costume_cache___Center_lock_on3 = this.costumeNumberName("number");
+        }
+        this.Costume_cache___Door = "Door";
+        this.switchCostume(this.Costume_cache___Door);
+        if (B(equals(this.costumeNumberName("name"), this.Costume_cache___Door))) {
+          this.Costume_cache___Door = this.costumeNumberName("number");
+        }
+        this.Costume_cache___Grid_wall = "Grid wall";
+        this.switchCostume(this.Costume_cache___Grid_wall);
+        if (B(equals(this.costumeNumberName("name"), this.Costume_cache___Grid_wall))) {
+          this.Costume_cache___Grid_wall = this.costumeNumberName("number");
+        }
+        this.Costume_cache___Guy = "Guy";
+        this.switchCostume(this.Costume_cache___Guy);
+        if (B(equals(this.costumeNumberName("name"), this.Costume_cache___Guy))) {
+          this.Costume_cache___Guy = this.costumeNumberName("number");
+        }
+        this.Costume_cache___Mud = "Mud";
+        this.switchCostume(this.Costume_cache___Mud);
+        if (B(equals(this.costumeNumberName("name"), this.Costume_cache___Mud))) {
+          this.Costume_cache___Mud = this.costumeNumberName("number");
+        }
+        this.Costume_cache___Pen = "Pen";
+        this.switchCostume(this.Costume_cache___Pen);
+        if (B(equals(this.costumeNumberName("name"), this.Costume_cache___Pen))) {
+          this.Costume_cache___Pen = this.costumeNumberName("number");
+        }
+        this.Costume_cache___Side_lock_on = "Side lock on";
+        this.switchCostume(this.Costume_cache___Side_lock_on);
+        if (B(equals(this.costumeNumberName("name"), this.Costume_cache___Side_lock_on))) {
+          this.Costume_cache___Side_lock_on = this.costumeNumberName("number");
+        }
+        this.Costume_cache___Small = "Small";
+        this.switchCostume(this.Costume_cache___Small);
+        if (B(equals(this.costumeNumberName("name"), this.Costume_cache___Small))) {
+          this.Costume_cache___Small = this.costumeNumberName("number");
+        }
+        this.Costume_cache___Spike_wall = "Spike wall";
+        this.switchCostume(this.Costume_cache___Spike_wall);
+        if (B(equals(this.costumeNumberName("name"), this.Costume_cache___Spike_wall))) {
+          this.Costume_cache___Spike_wall = this.costumeNumberName("number");
+        }
+        this.Costume_cache___Wall = "Wall";
+        this.switchCostume(this.Costume_cache___Wall);
+        if (B(equals(this.costumeNumberName("name"), this.Costume_cache___Wall))) {
+          this.Costume_cache___Wall = this.costumeNumberName("number");
+        }
+        this.switchCostume(this.Costume_cache___previous_costume);
+    } finally {
+      this.rt.popWarp();
+    }
+  }
+
+  // procedure: "Draw text %s %s %s %s"
+  *Draw_text(text: any, size: any, position: any, X: any): ScriptGen {
+      this.Text_cache___scale = (N(size) / N(100));
+      this.rotationStyle = "don't rotate";
+      if (B((B(equals(position, "R")) || B(equals(position, "C"))))) {
+        this.setX(-220);
+        this.Font_size___Draw.replace(88, "0");
+        const _cnt274 = Math.max(0, Math.floor(N(S(text).length)));
+        for (let _rep274 = 0; _rep274 < _cnt274; _rep274++) {
+          this.Font_size___Draw.replace(88, (N(this.Font_size___Draw.item(88)) + N(1)));
+          this.Text_cache___character = letterOf(text, this.Font_size___Draw.item(88));
+          if (B(equals(this.Text_cache___character, "`"))) {
+            this.setX(X);
+            this.changeYBy((N(size) * N(-0.28)));
+          } else {
+            if (B(equals(this.Text_cache___character, " "))) {
+              this.changeXBy((N(size) * N(0.08)));
+            } else {
+              this.switchCostume((S("Font ") + S(this.Text_cache___character)));
+              this.Font_size___Draw.replace(89, this.costumeNumberName("number"));
+              this.Text_cache___glyph_width = (N(this.Text_cache___scale) * N(this.Font_size___Draw.item(this.Font_size___Draw.item(89))));
+              this.changeXBy(this.Text_cache___glyph_width);
+              this.changeXBy((N(this.Text_cache___glyph_width) + N((N(size) * N(0.02)))));
+            }
+          }
+          if (!this.rt.warpActive) yield;
+        }
+      }
+      yield* this.Pen_mode();
+      if (B(equals(position, "R"))) {
+        this.setX((N(X) - N((N(this.x) + N(220)))));
+      }
+      if (B(equals(position, "C"))) {
+        this.setX((N(X) - N((N((N(this.x) + N(220))) / N(2)))));
+      }
+      this.Font_size___Draw.replace(88, "0");
+      if (B((B((compare(mathop("abs", this.y), 300) < 0)) && B((B((compare(this.x, 350) < 0)) && B((compare(this.x, -700) > 0))))))) {
+        const _cnt275 = Math.max(0, Math.floor(N(S(text).length)));
+        for (let _rep275 = 0; _rep275 < _cnt275; _rep275++) {
+          this.Font_size___Draw.replace(88, (N(this.Font_size___Draw.item(88)) + N(1)));
+          this.Text_cache___character = letterOf(text, this.Font_size___Draw.item(88));
+          if (B(equals(this.Text_cache___character, "`"))) {
+            yield* this.Pen_mode();
+            this.setX(X);
+            this.changeYBy((N(size) * N(-0.28)));
+          } else {
+            if (B(equals(this.Text_cache___character, " "))) {
+              yield* this.Pen_mode();
+              this.changeXBy((N(size) * N(0.08)));
+            } else {
+              this.switchCostume((S("Font ") + S(this.Text_cache___character)));
+              this.Font_size___Draw.replace(89, this.costumeNumberName("number"));
+              yield* this.Pen_mode();
+              this.Text_cache___glyph_width = (N(this.Text_cache___scale) * N(this.Font_size___Draw.item(this.Font_size___Draw.item(89))));
+              this.changeXBy(this.Text_cache___glyph_width);
+              this.switchCostume(this.Font_size___Draw.item(89));
+              this.size = N(size);
+              if (B((B((!B(equals(this.costumeNumberName("name"), "Pen")))) && B((B((compare(mathop("abs", this.x), 300) < 0)) && B((compare(mathop("abs", this.y), 240) < 0))))))) {
+                this.stamp();
+              }
+              yield* this.Pen_mode();
+              this.changeXBy((N(this.Text_cache___glyph_width) + N((N(size) * N(0.02)))));
+            }
+          }
+          if (!this.rt.warpActive) yield;
+        }
+      }
+      this.rotationStyle = "all around";
+      this.setX(X);
+      yield* this.Pen_mode();
+  }
+
+  // procedure: "Draw text image %s %s %s %s %s %s %s %s %s %s"
+  *Draw_text_image(text: any, size: any, position: any, X: any, image_costume: any, image_shift: any, text_advance: any, last_glyph: any, last_width: any, text_length: any): ScriptGen {
+      this.Text_cache___scale = (N(size) / N(100));
+      this.rotationStyle = "don't rotate";
+      if (B((B(equals(position, "R")) || B(equals(position, "C"))))) {
+        this.setX(-220);
+        this.Font_size___Draw.replace(88, "0");
+        yield* this.Pen_mode();
+        const _cnt276 = Math.max(0, Math.floor(N(S(text).length)));
+        for (let _rep276 = 0; _rep276 < _cnt276; _rep276++) {
+          this.Font_size___Draw.replace(88, (N(this.Font_size___Draw.item(88)) + N(1)));
+          this.Text_cache___character = letterOf(text, this.Font_size___Draw.item(88));
+          if (B(equals(this.Text_cache___character, "`"))) {
+            yield* this.Pen_mode();
+            this.setX(X);
+            this.changeYBy((N(size) * N(-0.28)));
+          } else {
+            if (B(equals(this.Text_cache___character, " "))) {
+              yield* this.Pen_mode();
+              this.changeXBy((N(size) * N(0.08)));
+            } else {
+              this.switchCostume((S("Font ") + S(this.Text_cache___character)));
+              this.Font_size___Draw.replace(89, this.costumeNumberName("number"));
+              yield* this.Pen_mode();
+              this.Text_cache___glyph_width = (N(this.Text_cache___scale) * N(this.Font_size___Draw.item(this.Font_size___Draw.item(89))));
+              this.changeXBy(this.Text_cache___glyph_width);
+              yield* this.Pen_mode();
+              this.changeXBy((N(this.Text_cache___glyph_width) + N((N(size) * N(0.02)))));
+            }
+          }
+          if (!this.rt.warpActive) yield;
+        }
+      }
+      yield* this.Pen_mode();
+      if (B(equals(position, "R"))) {
+        this.setX((N(X) - N((N(this.x) + N(220)))));
+      }
+      if (B(equals(position, "C"))) {
+        this.setX((N(X) - N((N((N(this.x) + N(220))) / N(2)))));
+      }
+      this.Font_size___Draw.replace(88, "0");
+      if (B((B((B((compare(this.x, -215) > 0)) && B((compare((N(this.x) + N(text_advance)), 220) < 0)))) && B((compare(mathop("abs", this.y), 125) < 0))))) {
+        this.changeXBy(image_shift);
+        this.switchCostume(image_costume);
+        this.size = N(size);
+        if (B((B((!B(equals(this.costumeNumberName("name"), "Pen")))) && B((B((compare(mathop("abs", this.x), 360) < 0)) && B((compare(mathop("abs", this.y), 280) < 0))))))) {
+          this.stamp();
+        }
+        yield* this.Pen_mode();
+        this.changeXBy((N(text_advance) - N(image_shift)));
+        this.Font_size___Draw.replace(88, text_length);
+        this.Font_size___Draw.replace(89, last_glyph);
+        this.Text_cache___character = letterOf(text, text_length);
+        this.Text_cache___glyph_width = last_width;
+      } else {
+        const _cnt277 = Math.max(0, Math.floor(N(S(text).length)));
+        for (let _rep277 = 0; _rep277 < _cnt277; _rep277++) {
+          this.Font_size___Draw.replace(88, (N(this.Font_size___Draw.item(88)) + N(1)));
+          this.Text_cache___character = letterOf(text, this.Font_size___Draw.item(88));
+          if (B(equals(this.Text_cache___character, "`"))) {
+            yield* this.Pen_mode();
+            this.setX(X);
+            this.changeYBy((N(size) * N(-0.28)));
+          } else {
+            if (B(equals(this.Text_cache___character, " "))) {
+              yield* this.Pen_mode();
+              this.changeXBy((N(size) * N(0.08)));
+            } else {
+              this.switchCostume((S("Font ") + S(this.Text_cache___character)));
+              this.Font_size___Draw.replace(89, this.costumeNumberName("number"));
+              yield* this.Pen_mode();
+              this.Text_cache___glyph_width = (N(this.Text_cache___scale) * N(this.Font_size___Draw.item(this.Font_size___Draw.item(89))));
+              this.changeXBy(this.Text_cache___glyph_width);
+              this.switchCostume(this.Font_size___Draw.item(89));
+              this.size = N(size);
+              if (B((B((!B(equals(this.costumeNumberName("name"), "Pen")))) && B((B((compare(mathop("abs", this.x), 360) < 0)) && B((compare(mathop("abs", this.y), 280) < 0))))))) {
+                this.stamp();
+              }
+              yield* this.Pen_mode();
+              this.changeXBy((N(this.Text_cache___glyph_width) + N((N(size) * N(0.02)))));
+            }
+          }
+          if (!this.rt.warpActive) yield;
+        }
+      }
+      this.rotationStyle = "all around";
+      this.setX(X);
+      yield* this.Pen_mode();
+  }
+
+  // procedure: "mod wall effect"
+  *mod_wall_effect(): ScriptGen {
+      if (B((B((compare(this.c, this.mod_wall_c_min) > 0)) && B((compare(this.c, this.mod_wall_c_max) < 0))))) {
+        this.IDX = (N((N(this.c) * N(50))) - N(G.X));
+        this.IDY = (N((N(G.Wall___object.item((N(this.a) + N(4)))) * N(50))) - N(G.Y));
+        if (B((B((B((compare(mathop("abs", this.IDX), "150") < 0)) && B((compare(mathop("abs", this.IDY), "150") < 0)))) || B(S(this.mod_wall_gate_types).toLowerCase().includes(S(this.b).toLowerCase()))))) {
+          if (B(S("01 04 05 06 08 09 10 11 12 13 16 17 18 20 21 22 24 26 28").toLowerCase().includes(S(this.b).toLowerCase()))) {
+            this.d = G.Wall___object.item((N(this.a) + N(1)));
+            if (B(S("01 06 20 21 22 24 28").toLowerCase().includes(S(this.b).toLowerCase()))) {
+              if (B((compare(this.Laser_sight.length, 0) > 0))) {
+                if (B(this.Laser_sight.contains(this.d))) {
+                  this.c = this.Laser_sight.itemNum(this.d);
+                  const _cnt278 = Math.max(0, Math.floor(N((N((N(this.Laser_sight.length) - N(this.c))) + N(1)))));
+                  for (let _rep278 = 0; _rep278 < _cnt278; _rep278++) {
+                    this.Laser_sight.delete(this.c);
+                    if (!this.rt.warpActive) yield;
+                  }
+                }
+              }
+            }
+            if (B((B((compare(mathop("abs", this.IDX), "100") < 0)) && B((compare(mathop("abs", this.IDY), "100") < 0))))) {
+              this.Wall_position.add(this.d);
+            }
+          }
+          if (B(equals(this.b, "28"))) {
+            this.f = (N(this.Gem_wall.itemNum(G.Wall___object.item((N(this.a) + N(1))))) + N(1));
+            if (B((compare(0, G.Wall___object.item((N(this.a) + N(6)))) < 0))) {
+              G.Wall___object.replace((N(this.a) + N(7)), "0");
+              this.Gem_wall.replace(this.f, "0");
+            } else {
+              if (B((compare("0", this.Gem_wall.item(this.f)) < 0))) {
+                this.rt.soundPlay("973391be977e36a49510ff084d6be8d4.wav");
+                G.Wall___object.replace((N(this.a) + N(7)), (N(G.Wall___object.item((N(this.a) + N(7)))) + N(this.Gem_wall.item(this.f))));
+                G.Wall___object.replace((N(this.a) + N(5)), "0");
+                this.Gem_wall.replace(this.f, "0");
+                if (B((compare(G.TEAMMODE_2.item(24), G.Wall___object.item((N(this.a) + N(7)))) < 0))) {
+                  yield* this.Shot_roll();
+                  G.My_shot.add((S((N(this.Gimmick_wall.itemNum(G.Wall___object.item((N(this.a) + N(1))))) + N(800))) + S((S(G.Shot) + S("00")))));
+                }
+              }
+            }
+            if (B((B((compare(mathop("abs", this.IDX), "500") < 0)) && B((compare(mathop("abs", this.IDY), "500") < 0))))) {
+              if (B((B((B(equals(letterOf(G.Team_ID, 1), "1")) && B((compare("3200", G.X) < 0)))) || B((B(equals(letterOf(G.Team_ID, 1), "2")) && B((compare(G.X, "3200") < 0))))))) {
+                yield* this.Put_buff("負のジェムエネルギー", "5");
+              }
+              G.Wall___object.replace((N(this.a) + N(5)), (N(G.Wall___object.item((N(this.a) + N(5)))) + N(G.FPS_temp)));
+              if (B((compare("150", G.Wall___object.item((N(this.a) + N(5)))) < 0))) {
+                G.Wall___object.replace((N(this.a) + N(7)), "0");
+              }
+            }
+          }
+          if (B((B((compare(mathop("abs", this.IDX), "150") < 0)) && B((compare(mathop("abs", this.IDY), "150") < 0))))) {
+            if (B(equals(this.b, "03"))) {
+              this.d = (N(26) + N((N(equals(G.Character_name, "Military Pico")) * N(75))));
+              if (B((B((compare(mathop("abs", this.IDX), this.d) < 0)) && B((compare(mathop("abs", this.IDY), this.d) < 0))))) {
+                G.Bush = "1";
+                G.Hiding = "1";
+              }
+            }
+            if (B(equals(this.b, "06"))) {
+              if (B((B((B((compare(mathop("abs", this.IDX), "60") < 0)) && B((compare(mathop("abs", this.IDY), "25") < 0)))) || B((B((compare(mathop("abs", this.IDX), "25") < 0)) && B((compare(mathop("abs", this.IDY), "60") < 0))))))) {
+                G.Health = N(G.Health) + N((N(-1) * N(G.FPS_temp)));
+                if (B((compare(G.Health, "1") < 0))) {
+                  G.Health = "1";
+                }
+                this.rt.soundPlay("c88062c14a33b3862fd63e922f22f8ab.wav");
+                G.Menu.replace(6, "1");
+                G.Menu.replace(7, "100");
+                G.Menu.replace(8, "1");
+              }
+            }
+            if (B(equals(this.b, "19"))) {
+              if (B((B((compare(mathop("abs", this.IDX), "25") < 0)) && B((compare(mathop("abs", this.IDY), "25") < 0))))) {
+                this.rt.soundPlay("03fdd47e033ee79e7873032d7ed1442a.wav");
+                G.Speed_x = N(G.Speed_x) + N((N(mathop("sin", G.Wall___object.item((N(this.a) + N(5))))) * N((N(10) * N(G.FPS_temp)))));
+                G.Speed_y = N(G.Speed_y) + N((N(mathop("cos", G.Wall___object.item((N(this.a) + N(5))))) * N((N(10) * N(G.FPS_temp)))));
+              }
+            }
+            if (B(equals(this.b, "27"))) {
+              if (B((B((compare(mathop("abs", this.IDX), "26") < 0)) && B((compare(mathop("abs", this.IDY), "26") < 0))))) {
+                this.Mud = "1";
+              }
+            }
+          }
+          if (B(equals(this.b, "23"))) {
+            if (B((B((compare(mathop("abs", this.IDX), "25") < 0)) && B((compare(mathop("abs", this.IDY), "25") < 0))))) {
+              if (B((compare(G.Wall___object.item((N(this.a) + N(6))), "0") < 0))) {
+                if (B(equals(G.Special_weapon, "0"))) {
+                  G.Wall___object.replace((N(this.a) + N(5)), (N(G.Wall___object.item((N(this.a) + N(5)))) + N((N(15) * N(G.FPS_temp)))));
+                  if (B((compare("2250", G.Wall___object.item((N(this.a) + N(5)))) < 0))) {
+                    this.rt.soundPlay("2d5191d05c09d1e96a43283d3c3b4915.wav");
+                    yield* this.Put_buff("平和", "60");
+                    this.d = G.Wall___object.item((N(this.a) + N(7)));
+                    G.X = (N((N((S(letterOf(this.d, 1)) + S((S(letterOf(this.d, 2)) + S(letterOf(this.d, 3)))))) - N(500))) * N(50));
+                    G.Y = (N((N((S(letterOf(this.d, 4)) + S((S(letterOf(this.d, 5)) + S(letterOf(this.d, 6)))))) - N(500))) * N(50));
+                    G.Wall___object.replace((N(this.a) + N(5)), "0");
+                    G.Wall___object.replace((N(this.a) + N(6)), "300");
+                    G.Wall___object.replace((N(G.Wall___object.itemNum((S((N((S(letterOf(this.d, 1)) + S((S(letterOf(this.d, 2)) + S(letterOf(this.d, 3)))))) - N(500))) + S((S("/") + S((N((S(letterOf(this.d, 4)) + S((S(letterOf(this.d, 5)) + S(letterOf(this.d, 6)))))) - N(500)))))))) + N(5)), "300");
+                  }
+                }
+              }
+            } else {
+              G.Wall___object.replace((N(this.a) + N(5)), "0");
+            }
+          }
+          if (B(equals(this.b, "04"))) {
+            if (B((B((compare(mathop("abs", this.IDX), "75") < 0)) && B((compare(mathop("abs", this.IDY), "75") < 0))))) {
+              yield* this.CSM_menu("2", "160", "M", "5");
+            } else {
+              yield* this.CSM_menu("2", "520", "M", "5");
+            }
+          }
+          if (B(equals(this.b, "05"))) {
+            if (B((B((compare(mathop("abs", this.IDX), "25") < 0)) && B((compare(mathop("abs", this.IDY), "75") < 0))))) {
+              yield* this.CSM_menu("95", "160", "M", "4");
+            } else {
+              yield* this.CSM_menu("95", "520", "M", "4");
+            }
+          }
+          if (B(equals(this.b, "11"))) {
+            if (B((B((compare(mathop("abs", this.IDX), "75") < 0)) && B((compare(mathop("abs", this.IDY), "75") < 0))))) {
+              if (B(equals(G.Menu.item(19), "0"))) {
+                this.d = G.Got_weapon.length;
+                this.f = "0";
+                const _cnt279 = Math.max(0, Math.floor(N(G.Got_weapon.length)));
+                for (let _rep279 = 0; _rep279 < _cnt279; _rep279++) {
+                  this.e = (N(S(G.Item_list.item((N(G.Weapon.item(G.Weapon_name.itemNum(G.Got_weapon.item(this.d)))) + N(1)))).toLowerCase().includes(S("サブ").toLowerCase())) + N(0));
+                  if (B(equals(this.e, "1"))) {
+                    G.Got_weapon.insert(G.Got_weapon.item(this.d), (N((N(G.Got_weapon.length) - N(this.f))) + N(1)));
+                    G.Got_weapon.delete(this.d);
+                    this.f = N(this.f) + N(1);
+                  }
+                  this.d = N(this.d) + N(-1);
+                  if (!this.rt.warpActive) yield;
+                }
+                G.Menu.replace(25, (N(G.Got_weapon.length) - N(this.f)));
+                G.Menu.replace(26, "0");
+                G.Menu.replace(27, "0");
+                G.Menu.replace(19, "5");
+              }
+            } else {
+              if (B(equals(G.Menu.item(19), "5"))) {
+                G.Menu.replace(19, "0");
+              }
+            }
+          }
+          if (B((B(equals(this.b, "15")) && B((!B((compare("0", G.Wall___object.item((N(this.a) + N(6)))) < 0))))))) {
+            if (B((B((compare(mathop("abs", this.IDX), "25") < 0)) && B((compare(mathop("abs", this.IDY), "25") < 0))))) {
+              G.Skill_point = G.Max_skill_point;
+              G.Wall___object.replace((N(this.a) + N(6)), "300");
+            }
+          }
+          if (B(equals(this.b, "16"))) {
+            if (B((B((compare(mathop("abs", this.IDX), "75") < 0)) && B((compare(mathop("abs", this.IDY), "75") < 0))))) {
+              yield* this.CSM_menu("86", "160", "M", "4");
+            } else {
+              yield* this.CSM_menu("86", "520", "M", "4");
+            }
+          }
+          if (B(equals(this.b, "17"))) {
+            if (B((B((compare(mathop("abs", this.IDX), "75") < 0)) && B((compare(mathop("abs", this.IDY), "25") < 0))))) {
+              yield* this.CSM_menu("94", "160", "M", "4");
+            } else {
+              yield* this.CSM_menu("94", "520", "M", "4");
+            }
+          }
+        }
+      }
+  }
+
+  // procedure: "Shot roll"
+  *Shot_roll(): ScriptGen {
+      G.Shot = N(G.Shot) + N(1);
+      if (B((compare("99", G.Shot) < 0))) {
+        G.Shot = "0";
+      }
+      if (B(equals(S(G.Shot).length, "1"))) {
+        G.Shot = (S("0") + S(G.Shot));
+      }
   }
 
 }

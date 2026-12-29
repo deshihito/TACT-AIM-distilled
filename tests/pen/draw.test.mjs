@@ -65,7 +65,10 @@ G.ID = '1111';
 G.FPS = '60'; G.FPS_temp = '1';
 while (G.Buff_effect.length < 12) G.Buff_effect.add('0');
 
-// ================= Hit wall =================
+// ================= Hit wall / mod wall effect =================
+// 17.1: Hit wall 前半の壁走査は mod wall effect へ移り、Draw wall & object
+// 経由で呼ばれる。ここでは Draw_wall を駆動して同じ効果を検証する。
+function hitWall() { drive(pen.Draw_wall___object('100', '10', '10', '2', '3', '1')); drive(pen.Hit_wall()); }
 function hitWallSetup() {
   G.Wall___object.deleteAll();
   pen.Wall_position.deleteAll();
@@ -80,7 +83,7 @@ function hitWallSetup() {
 hitWallSetup();
 addWall('2/3', '1', '2', '3', '0', '0', '0');
 fill(pen.Laser_sight, ['0/0', '2/3', '3/3']);
-drive(pen.Hit_wall());
+hitWall();
 expectEq('hitwall: wall position', JSON.stringify(arr(pen.Wall_position)), JSON.stringify(['2/3']));
 expectEq('hitwall: laser truncated', JSON.stringify(arr(pen.Laser_sight)), JSON.stringify(['0/0']));
 expectEq('hitwall: laser length', G.Laser_sight_length, 45);
@@ -89,7 +92,7 @@ expectEq('hitwall: camera x', G.All_camera_x, 100);
 hitWallSetup();
 addWall('2/3', '3', '2', '3', '0', '0', '0');
 G.Bush = '0'; G.Hiding = '0';
-drive(pen.Hit_wall());
+hitWall();
 expectEq('hitwall: bush', G.Bush, '1');
 expectEq('hitwall: hiding', G.Hiding, '1');
 expectEq('hitwall: bush not solid', pen.Wall_position.length, 0);
@@ -97,24 +100,24 @@ expectEq('hitwall: bush not solid', pen.Wall_position.length, 0);
 hitWallSetup();
 addWall('2/3', '6', '2', '3', '0', '0', '0');
 G.Health = '50';
-drive(pen.Hit_wall());
+hitWall();
 expectEq('hitwall: spike damage', G.Health, 49);
 expectEq('hitwall: spike menu6', G.Menu.item(6), '1');
 expectEq('hitwall: spike menu8', G.Menu.item(8), '1');
 G.Health = '1';
-drive(pen.Hit_wall());
+hitWall();
 expectEq('hitwall: spike cannot kill', G.Health, '1');
 // ブースター: 向き 90 → Speed_x += sin(90)*10
 hitWallSetup();
 addWall('2/3', '19', '2', '3', '90', '0', '0');
-drive(pen.Hit_wall());
+hitWall();
 expectEq('hitwall: booster x', G.Speed_x, 10);
 expectClose('hitwall: booster y', G.Speed_y, 0);
 // 泥
 hitWallSetup();
 addWall('2/3', '27', '2', '3', '0', '0', '0');
 pen.Mud = '0';
-drive(pen.Hit_wall());
+hitWall();
 expectEq('hitwall: mud', pen.Mud, '1');
 // 敵陣ジェム: 近づくと負のジェムエネルギー。ギミック減衰 f6 も進む
 hitWallSetup();
@@ -123,7 +126,7 @@ G.Menu.replace(10, '3300'); G.Menu.replace(11, '150');
 G.Team_ID = '1000';
 addWall('66/3', '28', '66', '3', '0', '100', '0');
 G.Buff_Debuff.deleteAll();
-drive(pen.Hit_wall());
+hitWall();
 expectEq('hitwall: gem debuff', G.Buff_Debuff.contains('負のジェムエネルギー'), true);
 expectEq('hitwall: gimmick decay', G.Wall___object.item(6), 99);
 // ギミック減衰のみ（遠方）
@@ -131,7 +134,7 @@ hitWallSetup();
 G.X = '1000'; G.Y = '0';
 G.Menu.replace(10, '1000'); G.Menu.replace(11, '0');
 addWall('20/3', '20', '20', '3', '0', '100', '0');
-drive(pen.Hit_wall());
+hitWall();
 expectEq('hitwall: decay far', G.Wall___object.item(6), 99);
 expectEq('hitwall: decay far not solid', pen.Wall_position.length, 0);
 
@@ -152,7 +155,7 @@ addWall('2/3', '15', '2', '3', '0', '0', '0');
 G.X = '100'; G.Y = '150'; G.Skill_point = '0'; G.Max_skill_point = '300';
 drawWall();
 expectEq('drawwall: skill point filled', G.Skill_point, '300');
-expectEq('drawwall: skill spot cooldown', G.Wall___object.item(5), '300');
+expectEq('drawwall: skill spot cooldown', G.Wall___object.item(6), '299'); // 17.1: f5→f6 へ移動し、同フレームの減衰で 300→299
 // ドア: プレイヤーが居なければ閉じる側へ（FPS 60: 810/60=13.5、300/60=5）
 drawWallSetup();
 addWall('2/3', '2', '2', '3', '0', '50', '0');

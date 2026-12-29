@@ -25,13 +25,13 @@ export class TEAMMODE extends Sprite {
   constructor(rt: Runtime) {
     super(rt, "TEAMMODE");
     this.costumes = [
-      { name: "costume1", assetFile: "828fc65528880b4fa33ebc1c0fc4ac1d.svg", rotationCenterX: 0, rotationCenterY: 0 },
+      { name: "costume1", assetFile: "0b2526f8f7264a76277bde0ed0ca84d7.svg", rotationCenterX: 0, rotationCenterY: 0 },
     ];
     this.loadCostumeImages();
     this.sounds = [
-      { name: "ワープ", assetFile: "7edfcb8723fa4a5c7fa75b34b019756c.wav" },
-      { name: "WIN", assetFile: "d141ba6c25323489e1af62c929e4d49c.wav" },
-      { name: "LOSE", assetFile: "6dcae9b6255c45dfa98120fd329ec444.wav" },
+      { name: "ワープ", assetFile: "2d5191d05c09d1e96a43283d3c3b4915.wav" },
+      { name: "WIN", assetFile: "185bb2f491007259c78118b2cb98b5a7.wav" },
+      { name: "LOSE", assetFile: "4ec28d134a1773233113599ef4e1601f.wav" },
     ];
     this.x = 36;
     this.y = 28;
@@ -74,27 +74,33 @@ export class TEAMMODE extends Sprite {
         if (!this.rt.warpActive) yield;
       }
       G.TEAMMODE_2.add("");
-      G.TEAMMODE_2.add("3");
-      G.TEAMMODE_2.add("6");
+      G.TEAMMODE_2.add("2");
+      G.TEAMMODE_2.add("5");
       G.TEAMMODE_2.add("3200");
       G.TEAMMODE_2.add("0");
       G.TEAMMODE_2.add("250");
       G.TEAMMODE_2.add("250");
       G.TEAMMODE_2.add("1");
-      G.TEAMMODE_2.add("6");
-      G.TEAMMODE_2.add("30");
+      G.TEAMMODE_2.add("15");
+      G.TEAMMODE_2.add("80");
       G.TEAMMODE_2.add("0000");
       const _cnt2 = Math.max(0, Math.floor(N(2)));
       for (let _rep2 = 0; _rep2 < _cnt2; _rep2++) {
         G.TEAMMODE_2.add("");
         if (!this.rt.warpActive) yield;
       }
+      G.TEAMMODE_2.add("10");
+      G.TEAMMODE_2.add("15");
       G.TEAMMODE_2.add("5");
       G.TEAMMODE_2.add("10");
-      G.TEAMMODE_2.add("2");
-      G.TEAMMODE_2.add("10");
+      G.TEAMMODE_2.add("350");
       yield { waitSeconds: N(0.5) };
-      yield { waitUntil: () => B((B(equals(mathop("floor", (N(this.rt.daysSince2000()) + N(0.375))), "9697")) || B(equals(mathop("floor", (N(this.rt.daysSince2000()) + N(0.375))), "9584")))) };
+      yield { waitUntil: () => B((B(equals(mathop("floor", (N(this.rt.daysSince2000()) + N(0.375))), "9854")) || B(equals(mathop("floor", (N(this.rt.daysSince2000()) + N(0.375))), "9855")))) };
+      G.Skill_2.replace(77, "200");
+      G.Skill_2.replace(78, "1");
+      G.Skill_2.replace(122, "200");
+      G.Skill_2.replace(123, "1");
+      G.Skill_2.replace(137, "200");
       G.Version_name = (S(G.Version_name) + S(" Team"));
       G.TEAMMODE = "1";
       this.player_reload = "0";
@@ -149,7 +155,7 @@ export class TEAMMODE extends Sprite {
   // hat: event_whenbroadcastreceived (broadcast:TEAMMODE)
   *script3(): ScriptGen {
       while (true) {
-        if (B((!B((B(equals(mathop("floor", (N(this.rt.daysSince2000()) + N(0.375))), "9697")) || B(equals(mathop("floor", (N(this.rt.daysSince2000()) + N(0.375))), "9584"))))))) {
+        if (B((!B((B(equals(mathop("floor", (N(this.rt.daysSince2000()) + N(0.375))), "9854")) || B(equals(mathop("floor", (N(this.rt.daysSince2000()) + N(0.375))), "9855"))))))) {
           yield* this.Respawn();
           return;
         }
@@ -172,7 +178,7 @@ export class TEAMMODE extends Sprite {
   *Respawn(): ScriptGen {
     this.rt.pushWarp();
     try {
-        this.rt.soundPlay("7edfcb8723fa4a5c7fa75b34b019756c.wav");
+        this.rt.soundPlay("2d5191d05c09d1e96a43283d3c3b4915.wav");
         G.X = "0";
         G.Y = "0";
         G.Speed_x = "0";
@@ -304,7 +310,7 @@ export class TEAMMODE extends Sprite {
       G.TEAMMODE_2.replace(5, "2");
       if (B((B((compare("100", (N(G.TEAMMODE_2.item(3)) + N(G.TEAMMODE_2.item(4)))) < 0)) && B((compare("1", G.Active_players) < 0))))) {
         if (B((B((B(equals(letterOf(G.Team_ID, 1), "1")) && B((compare(G.TEAMMODE_2.item(4), G.TEAMMODE_2.item(3)) < 0)))) || B((B(equals(letterOf(G.Team_ID, 1), "2")) && B((compare(G.TEAMMODE_2.item(3), G.TEAMMODE_2.item(4)) < 0))))))) {
-          this.rt.soundPlay("d141ba6c25323489e1af62c929e4d49c.wav");
+          this.rt.soundPlay("185bb2f491007259c78118b2cb98b5a7.wav");
           const _cnt6 = Math.max(0, Math.floor(N(25)));
           for (let _rep6 = 0; _rep6 < _cnt6; _rep6++) {
             G.Bullet_and_effect.add("0000");
@@ -334,7 +340,7 @@ export class TEAMMODE extends Sprite {
             if (!this.rt.warpActive) yield;
           }
         } else {
-          this.rt.soundPlay("6dcae9b6255c45dfa98120fd329ec444.wav");
+          this.rt.soundPlay("4ec28d134a1773233113599ef4e1601f.wav");
         }
       }
   }
@@ -358,12 +364,15 @@ export class TEAMMODE extends Sprite {
             }
           }
         }
-        G.TEAMMODE_2.replace(10, (N(G.TEAMMODE_2.item(10)) + N((N((N((N(3200) + N((N(650) / N((N(150) / N(this.Score_dif))))))) - N(G.TEAMMODE_2.item(10)))) / N(4)))));
-        if (B((compare("3850", G.TEAMMODE_2.item(10)) < 0))) {
-          G.TEAMMODE_2.replace(10, "3850");
-        }
-        if (B((compare(G.TEAMMODE_2.item(10), "2550") < 0))) {
-          G.TEAMMODE_2.replace(10, "2550");
+        if (B(false)) {
+          G.TEAMMODE_2.replace(10, (N(G.TEAMMODE_2.item(10)) + N((N((N((N(3200) + N((N(650) / N((N(150) / N(this.Score_dif))))))) - N(G.TEAMMODE_2.item(10)))) / N(4)))));
+          if (B((compare("3850", G.TEAMMODE_2.item(10)) < 0))) {
+            G.TEAMMODE_2.replace(10, "3850");
+          }
+          if (B((compare(G.TEAMMODE_2.item(10), "2550") < 0))) {
+            G.TEAMMODE_2.replace(10, "2550");
+          }
+          G.TEAMMODE_2.replace(11, "-99999");
         }
         if (!this.rt.warpActive) yield;
       }

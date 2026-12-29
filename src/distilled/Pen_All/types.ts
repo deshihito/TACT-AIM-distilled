@@ -17,7 +17,6 @@ export interface PenAllMethods {
   script13(): ScriptGen;
   script14(): ScriptGen;
   script15(): ScriptGen;
-  script16(): ScriptGen;
   Draw_text(text: any, size: any, position: any, X: any): ScriptGen;
   All(UI_closed: any): ScriptGen;
   Cloud(Save: any): ScriptGen;
@@ -25,7 +24,18 @@ export interface PenAllMethods {
   Button(): ScriptGen;
   Pen_mode(): ScriptGen;
   Load_cloud_data(number: any, v_var: any): ScriptGen;
-  Pick_up_data__b_c(lange: any, data: any): ScriptGen;
+  Draw_item_box(Item: any): ScriptGen;
+  Pick_up_fixed_1__b_c(data: any): ScriptGen;
+  Pick_up_fixed_2__b_c(data: any): ScriptGen;
+  Pick_up_fixed_3__b_c(data: any): ScriptGen;
+  Pick_up_fixed_4__b_c(data: any): ScriptGen;
+  Pick_up_fixed_5__b_c(data: any): ScriptGen;
+  Pick_up_fixed_7__b_c(data: any): ScriptGen;
+  Pick_up_fixed_9__b_c(data: any): ScriptGen;
+  Build_costume_cache(): ScriptGen;
+  Draw_text_image(text: any, size: any, position: any, X: any, image_costume: any, image_shift: any, text_advance: any, last_glyph: any, last_width: any, text_length: any): ScriptGen;
+  mod_wall_effect(): ScriptGen;
+  Shot_roll(): ScriptGen;
   Find_player__a(): ScriptGen;
   Draw_players(UI_closed: any): ScriptGen;
   Set_player_data_temp__b(): ScriptGen;

@@ -1,4 +1,4 @@
-// Pen/All（全体の約 90% が集まるモノリス。手順 82 件 + スクリプト 16 本）— 蒸留完了。
+// Pen/All（全体の約 90% が集まるモノリス。手順 93 件 + スクリプト 15 本）— 蒸留完了。
 // 生成版 src/generated/Pen_All.ts の置換。チャンク単位で手順を置き換えていく。
 // 完了条件は各チャンク共通: 対応する単体テスト（手計算の期待値）+ 起動ダイジェスト不変。
 //
@@ -24,10 +24,16 @@
 //   チャンク8（メニュー・移動・その他）: Step / CS val / Break wall / Set motion /
 //     CSM menu / Sound / Put buff / Get skill point / Get mission point / Make sound /
 //     Respawn / Set inventory / Team invitation / Mobile + スクリプト 17 本
-//   → Pen/All の全 82 手順 + 16 スクリプトの蒸留が完了した。
+//   → Pen/All の全 82 手順 + 16 スクリプトの蒸留が完了した（16.9 時点）。
 //
 // 16.9 更新（2026-11-24）: 手順 Fire（Bullet_and_effect への10フィールド追加）を新設。
 //   空スクリプトが1本消え、script3 以降の番号が繰り上がった（旧 script4 が新 script3）。
+//
+// 17.1 更新（2026-12-29）: 手順が 82 → 93 件（Pick up data が Pick up fixed 1..9
+//   へ分割、Draw item box / Build costume cache / Draw text image /
+//   mod wall effect / Shot roll を新設）。空の script16 が消えて 15 本になった。
+//   Costume/Text/Render cache・UF 系・mod wall 系の変数/リストが追加され、
+//   位置予測の初期値が 100 になった（ULTRAFAST 系の最適化の本家取り込み）。
 //
 // 共有フィールドの方針（このスプライト特有）:
 //   a〜i 等の 1 文字フィールドは手順間の受け渡しインターフェースそのもの
@@ -109,11 +115,94 @@ import type { PenAllMethods } from "./types.js";
 // list: "Quick chat" -> this.Quick_chat
 // list: "Creator" -> this.Creator
 
+// var: "mod wall r1 hi" -> this.mod_wall_r1_hi
+// var: "UF base lead" -> this.UF_base_lead
+// var: "mod wall r2 lo" -> this.mod_wall_r2_lo
+// var: "Render cache / grid offset" -> this.Render_cache___grid_offset
+// var: "Text cache / character" -> this.Text_cache___character
+// var: "Text cache / scale" -> this.Text_cache___scale
+// var: "Text cache / glyph width" -> this.Text_cache___glyph_width
+// var: "Render cache / inventory width" -> this.Render_cache___inventory_width
+// var: "Render cache / inventory reverse" -> this.Render_cache___inventory_reverse
+// var: "Render cache / grid coordinate" -> this.Render_cache___grid_coordinate
+// var: "Costume cache / :Money star" -> this.Costume_cache____Money_star
+// var: "Costume cache / Bush" -> this.Costume_cache___Bush
+// var: "Costume cache / Center lock on" -> this.Costume_cache___Center_lock_on
+// var: "Costume cache / Center lock on0" -> this.Costume_cache___Center_lock_on0
+// var: "Costume cache / Center lock on1" -> this.Costume_cache___Center_lock_on1
+// var: "Costume cache / Center lock on2" -> this.Costume_cache___Center_lock_on2
+// var: "Costume cache / Center lock on3" -> this.Costume_cache___Center_lock_on3
+// var: "Costume cache / Door" -> this.Costume_cache___Door
+// var: "Costume cache / Grid wall" -> this.Costume_cache___Grid_wall
+// var: "Costume cache / Guy" -> this.Costume_cache___Guy
+// var: "Costume cache / Mud" -> this.Costume_cache___Mud
+// var: "Costume cache / Pen" -> this.Costume_cache___Pen
+// var: "Costume cache / Side lock on" -> this.Costume_cache___Side_lock_on
+// var: "Costume cache / Small" -> this.Costume_cache___Small
+// var: "Costume cache / Spike wall" -> this.Costume_cache___Spike_wall
+// var: "Costume cache / Wall" -> this.Costume_cache___Wall
+// var: "Costume cache / previous costume" -> this.Costume_cache___previous_costume
+// var: "UF skew idx" -> this.UF_skew_idx
+// var: "UF prev seq" -> this.UF_prev_seq
+// var: "UF raw delta" -> this.UF_raw_delta
+// var: "UF min off" -> this.UF_min_off
+// var: "UF jitter" -> this.UF_jitter
+// var: "UF d seq" -> this.UF_d_seq
+// var: "UF vel" -> this.UF_vel
+// var: "UF lead" -> this.UF_lead
+// var: "UF proj" -> this.UF_proj
+// var: "UF old vel" -> this.UF_old_vel
+// var: "UF obs vel" -> this.UF_obs_vel
+// var: "UF best slot" -> this.UF_best_slot
+// var: "UF slot count" -> this.UF_slot_count
+// var: "UF best count" -> this.UF_best_count
+// var: "UF start slot" -> this.UF_start_slot
+// var: "UF list idx" -> this.UF_list_idx
+// var: "UF expired id" -> this.UF_expired_id
+// var: "UF cand slot" -> this.UF_cand_slot
+// var: "UF scan off" -> this.UF_scan_off
+// var: "UF total recs" -> this.UF_total_recs
+// var: "UF slot s" -> this.UF_slot_s
+// var: "UF vx" -> this.UF_vx
+// var: "UF vy" -> this.UF_vy
+// var: "UF old min" -> this.UF_old_min
+// var: "mod wall c min" -> this.mod_wall_c_min
+// var: "mod wall c max" -> this.mod_wall_c_max
+// var: "mod wall gate types" -> this.mod_wall_gate_types
+// var: "mod wall mode" -> this.mod_wall_mode
+// var: "mod wall new mode" -> this.mod_wall_new_mode
+// var: "mod wall cached len" -> this.mod_wall_cached_len
+// var: "mod wall battle start" -> this.mod_wall_battle_start
+// var: "mod wall battle end" -> this.mod_wall_battle_end
+// var: "mod wall lobby end" -> this.mod_wall_lobby_end
+// var: "mod wall timer battle" -> this.mod_wall_timer_battle
+// var: "mod wall timer lobby" -> this.mod_wall_timer_lobby
+// var: "mod wall col min" -> this.mod_wall_col_min
+// var: "mod wall col max" -> this.mod_wall_col_max
+// var: "mod wall col cached len" -> this.mod_wall_col_cached_len
+// var: "mod wall col" -> this.mod_wall_col
+// var: "mod wall col end" -> this.mod_wall_col_end
+// var: "mod wall idx" -> this.mod_wall_idx
+// var: "mod wall idx end" -> this.mod_wall_idx_end
+// var: "mod wall r1 lo" -> this.mod_wall_r1_lo
+// var: "mod wall r2 hi" -> this.mod_wall_r2_hi
+// var: "mod wall pass" -> this.mod_wall_pass
+// var: "mod wall r y lo" -> this.mod_wall_r_y_lo
+// var: "mod wall r y hi" -> this.mod_wall_r_y_hi
+// var: "mod wall r y tmp" -> this.mod_wall_r_y_tmp
+// list: "Clock skew" -> this.Clock_skew
+// list: "mod wall col offsets" -> this.mod_wall_col_offsets
+// list: "mod wall col starts" -> this.mod_wall_col_starts
+// list: "mod wall col cursor" -> this.mod_wall_col_cursor
+// list: "mod wall timer offsets" -> this.mod_wall_timer_offsets
+// list: "mod wall gate offsets" -> this.mod_wall_gate_offsets
+// list: "Gem wall" -> this.Gem_wall
+
 export interface Pen_All_State extends PenAllMethods {}
 export class Pen_All_State extends Sprite {
-  a: any = 2000;
-  c: any = 1;
-  b: any = 31;
+  a: any = 6203;
+  c: any = 211;
+  b: any = "-";
   Temp1: any = 3;
   Mouse_touch: any = "Shot";
   Clicking: any = 0;
@@ -142,23 +231,23 @@ export class Pen_All_State extends Sprite {
   Hit: any = 0;
   a_2: any = 0;
   c_2: any = 0;
-  d_2: any = 0;
+  d_2: any = 5;
   b_2: any = 0;
   e_2: any = 0;
   Temp2: any = 0;
   F_key: any = 0;
   Temp3: any = 300;
-  h: any = 264.91499703224605;
+  h: any = 264.915;
   Bullet_team_ID: any = 6802;
   i: any = 0;
-  j: any = -759.9136700477335;
+  j: any = -759.9137;
   k: any = 0;
   Drag_x: any = "";
   Drag_y: any = "";
   Drag_touch: any = "";
   Match_damage: any = 0;
-  Dummy_X: any = -437.5064719416598;
-  Dummy_Y: any = 487.5064719416598;
+  Dummy_X: any = -437.5065;
+  Dummy_Y: any = 487.5065;
   Chat: any = "00";
   Frame_cutter: any = 182;
   Turreting: any = 0;
@@ -179,8 +268,8 @@ export class Pen_All_State extends Sprite {
   Screen_effect = new SList([]);
   Delete_screen_effect = new SList([]);
   Laser_sight = new SList([]);
-  Bullet = new SList([1, 31, 61, 82, 103, 133, 160, 220, 158, 280, 328, 345, 386, 423, 440, 457, 478, 500, 533, 564, 574, 604, 635, 665, 695, 716, 746, 776, 829, 846, 874, 902, 932, 957, 974, 1004, 1034, 1065, 1095, 1125, 1155, 1185, 1232, 1286, 1320, 1344, 1384, 1418, 1442, 1477, 1507, 1574, 1627, 1660, 1690, 1720, 1767, 1796, 1833, 1887, 1940, 2006, 2042, 2066, 2107, 2148, 2165, 2201, 2226, 2258, 2301, 2347, 2377, 2421, 2487, 2497, 2515, 2546, 2591, 2608, 2625, 2662, 2698, 2714, 2730, 2801, 2837, 2854, 2889, 2953, 3002, 3005, 3037, 3048, 3066, 3156, 3192, 3222, 3253, 3350, 3392, 3428, 3464, 3491, 3561, 3591, 3627, 3650, 3671, 3701, 3722, 3768, 3804, 3840, 3872, 3900, 3936, 3969, 3992, 4019, 4040, 4075, 4085, 4121, 4151, 4182, 4223, 4253, 4278, 4311, 4356, 4391, 4402, 4413, 4424, 4435, 4446, 4486, 4520, 4556, 4576, 4597, 4622, 4658, 4698, 4738, 4790, 4817, 4857, 4912, 4932, 4959, 4970, 4990, 5037, 5068, 5096, 5149, 5169, 5180, 5191, 5202, 5243, 5260, 5300, 5327, 5344, 5381, 5417, 5451, 5473, 5507, 5543, 5588]);
-  Bullet_name = new SList(["ピストル", "マシンガン", "アサルトライフル", "スナイパーライフル", "コンバットライフル", "Damage val", "My kill", "Other kill", "IF END", "爆発", "手榴弾", "中回復エフェクト", "フラッシュ爆発", "フラッシュボム", "ミニ手榴弾", "サイレンサ付スナイパーライフル", "レーザーサイト付スナイパーライフル", "自然回復短縮エフェクト", "Gobo spike", "Money", "サイレンサ付ピストル", "レーザーサイト付ピストル", "ハンドガン", "ウージー", "ヘビーアサルトライフル", "ショットガン", "タクティカルショットガン", "火炎爆発", "モロトフカクテル", "ポテトマッシャー", "強化型ポテトマッシャー", "早打ち銃", "銛スナイパー", "飛び散りボム", "空の魔導書", "マジックスティック", "幻夢のハープ", "コンパクトサブマシンガン", "FA-MAS", "火縄銃", "セミオートライフル", "ロケット", "カースバレット", "鉄球", "地雷", "自然の奇跡", "水晶玉", "クレイモア", "魔法の水", "ヘキサスコープカスタム", "Sマイン", "大地の杖", "テラァシューター", "ダブルバレルショットガン", "煙", "四連ロケットランチャー", "スキル発動", "スモーク", "ヒーリングゾーン", "破壊レーザー", "魔剣", "護身エフェクト", "Sシェアパック", "シェアパック", "回復爆発", "回復スプレー", "シールド3", "スーパーバリア", "シェアバリア", "Sシェアバリア", "ネット爆発", "ネットランチャー", "お祓いエフェクト", "擲弾発射機", "シールドキャノン", "戦車主砲", "戦車重機関銃", "スモーク爆発", "戦車火炎弾", "戦車発煙弾", "マキビシ", "ゼンマイ式ライフル", "大剣", "騎士の剣", "投擲用ナイフ", "シャドウスナイパー", "パワーボム", "スパイクボール", "神秘のトーテム", "死神の鎌", "Chat", "迫撃砲弾", "Tektite", "US-144", "TM-016", "力の塗り薬", "スイカSMG", "コインガン", "レーザートラップ", "スパークリングドリンク", "視野アップエフェクト", "トリート", "トリック", "Pumpkin soul", "スモークマイン", "リジェネタブレット", "力の祭壇", "ショットスナイパー", "バレットミニガン", "エンジンライフル", "パワーマイン", "絆創膏", "ソードポーション", "近接カウンター", "羽衣の加護", "炎の魔導書", "バッテリー", "雷の塔", "灯台", "スノードーム", "サンタ", "Present", "アイスブーツエフェクト", "雪玉", "かまくら", "粉雪爆発", "スノーボールキャノン", "つらら", "マジックインゴット", "救急箱", "ガード欠片", "Cクイックガード", "Cラージガード", "Sラージガード", "Cサークルガード", "Sサークルガード", "CS-M", "追尾ミサイル", "ガードレーザー", "Cレーザーガード", "ゴ棒", "シールドバッシュエフェクト", "シールドバッシュ", "シールドファンネル", "ファンネルポッドガード", "ポイズンチャクラム", "ファイヤーマイン", "デストロイヤーレーザー", "デストロイヤー", "JJ-100", "BS-0001エフェクト", "BSガード", "BS-0002", "BS-0001", "KIPI missile", "KIPI", "毒ガス", "Cポイズンガード", "Gウォールガード", "Cステルスガード", "Gライフクリスタル", "サンライト爆発", "サンライトボム", "レーザーキャノン", "ボールバズーカ", "マジックワープ", "回復フラッシュ爆発", "レーザーギミック", "ミサイル", "エネルギーボール", "AK-47", "BPレーザー", "GBP-080", "Team kill"]);
+  Bullet = new SList([]);
+  Bullet_name = new SList([]);
   Character_status = new SList([0.85, 1.2, 100, 250, 4.5, 6.2, 0.7, 1.5, 200, 2200, -2, -0.7]);
   Rank = new SList(["Wood I", 0, "Wood II", 1, "Wood III", 2, "Stone I", 5, "Stone II", 6, "Stone III", 7, "Iron I", 10, "Iron II", 13, "Iron III", 16, "Gold I", 20, "Gold II", 25, "Gold III", 30, "Ruby I", 50, "Ruby II", 65, "Ruby III", 80]);
   Wall_position = new SList([]);
@@ -197,6 +286,91 @@ export class Pen_All_State extends Sprite {
   Gimmick_wall = new SList(["-11/12", "-8/12", "-9/4", "-13/6", "-13/10", "6/12", "8/10", "-1/12", "-2/12", "-3/12", "-11/12", "-8/12", "-9/4", "-13/6", "-13/10", "6/12", "8/10", "-1/12", "-2/12", "-3/12", "-11/12", "-8/12", "-9/4", "-13/6", "-13/10", "6/12", "8/10", "67/-18", "69/-18", "65/-18", "62/-19", "57/-14", "40/-16", "39/-15", "47/-14", "37/1", "51/-6", "49/-7", "46/9", "43/12", "48/7", "71/-7", "57/7", "66/15", "86/15", "74/17", "87/12", "87/5", "80/12", "78/14", "89/14", "89/3", "79/-4", "92/-1", "91/-2", "90/-3", "76/-13", "76/-14", "78/3", "51/4", "69/18", "40/7"]);
   Quick_chat = new SList([13, 14, "04", 15]);
   Creator = new SList(["uk-300", "kz-104", "urukazu", "Takomaru-s", "011208tree", "TACT-AIM", "Nichium"]);
+
+  // 以下 17.1 で追加された変数・リスト群（Costume/Text/Render cache、UF 系の
+  // 位置予測・スロット割当、mod wall 系の壁キャッシュ、Clock skew、Gem wall）。
+  mod_wall_r1_hi: any = -1;
+  UF_base_lead: any = 0;
+  mod_wall_r2_lo: any = 0;
+  Render_cache___grid_offset: any = 0;
+  Text_cache___character: any = 0;
+  Text_cache___scale: any = 0;
+  Text_cache___glyph_width: any = 0;
+  Render_cache___inventory_width: any = 0;
+  Render_cache___inventory_reverse: any = 0;
+  Render_cache___grid_coordinate: any = 0;
+  Costume_cache____Money_star: any = ":Money star";
+  Costume_cache___Bush: any = "Bush";
+  Costume_cache___Center_lock_on: any = "Center lock on";
+  Costume_cache___Center_lock_on0: any = "Center lock on0";
+  Costume_cache___Center_lock_on1: any = "Center lock on1";
+  Costume_cache___Center_lock_on2: any = "Center lock on2";
+  Costume_cache___Center_lock_on3: any = "Center lock on3";
+  Costume_cache___Door: any = "Door";
+  Costume_cache___Grid_wall: any = "Grid wall";
+  Costume_cache___Guy: any = "Guy";
+  Costume_cache___Mud: any = "Mud";
+  Costume_cache___Pen: any = "Pen";
+  Costume_cache___Side_lock_on: any = "Side lock on";
+  Costume_cache___Small: any = "Small";
+  Costume_cache___Spike_wall: any = "Spike wall";
+  Costume_cache___Wall: any = "Wall";
+  Costume_cache___previous_costume: any = 1;
+  UF_skew_idx: any = 0;
+  UF_prev_seq: any = 0;
+  UF_raw_delta: any = 0;
+  UF_min_off: any = 0;
+  UF_jitter: any = 0;
+  UF_d_seq: any = 0;
+  UF_vel: any = 0;
+  UF_lead: any = 0;
+  UF_proj: any = 0;
+  UF_old_vel: any = 0;
+  UF_obs_vel: any = 0;
+  UF_best_slot: any = 0;
+  UF_slot_count: any = 0;
+  UF_best_count: any = 0;
+  UF_start_slot: any = 0;
+  UF_list_idx: any = 0;
+  UF_expired_id: any = 0;
+  UF_cand_slot: any = 0;
+  UF_scan_off: any = 0;
+  UF_total_recs: any = 0;
+  UF_slot_s: any = 0;
+  UF_vx: any = 0;
+  UF_vy: any = 0;
+  UF_old_min: any = 0;
+  mod_wall_c_min: any = -999999;
+  mod_wall_c_max: any = 999999;
+  mod_wall_gate_types: any = "04 05 11 16 17 23 28";
+  mod_wall_mode: any = -1;
+  mod_wall_new_mode: any = 1;
+  mod_wall_cached_len: any = -1;
+  mod_wall_battle_start: any = 0;
+  mod_wall_battle_end: any = 0;
+  mod_wall_lobby_end: any = 0;
+  mod_wall_timer_battle: any = 0;
+  mod_wall_timer_lobby: any = 0;
+  mod_wall_col_min: any = 0;
+  mod_wall_col_max: any = 0;
+  mod_wall_col_cached_len: any = -1;
+  mod_wall_col: any = 0;
+  mod_wall_col_end: any = 0;
+  mod_wall_idx: any = 0;
+  mod_wall_idx_end: any = 0;
+  mod_wall_r1_lo: any = 0;
+  mod_wall_r2_hi: any = -1;
+  mod_wall_pass: any = 0;
+  mod_wall_r_y_lo: any = 0;
+  mod_wall_r_y_hi: any = -1;
+  mod_wall_r_y_tmp: any = 0;
+  Clock_skew = new SList([]);
+  mod_wall_col_offsets = new SList([]);
+  mod_wall_col_starts = new SList([]);
+  mod_wall_col_cursor = new SList([]);
+  mod_wall_timer_offsets = new SList([]);
+  mod_wall_gate_offsets = new SList([]);
+  Gem_wall = new SList([]);
 
   constructor(rt: Runtime) {
     super(rt, "Pen/All");
@@ -269,6 +443,81 @@ export class Pen_All_State extends Sprite {
       case "OtherCP": return this.OtherCP;
       case "Mud?": return this.Mud;
       case "timer temp": return this.timer_temp;
+      case "mod wall r1 hi": return this.mod_wall_r1_hi;
+      case "UF base lead": return this.UF_base_lead;
+      case "mod wall r2 lo": return this.mod_wall_r2_lo;
+      case "Render cache / grid offset": return this.Render_cache___grid_offset;
+      case "Text cache / character": return this.Text_cache___character;
+      case "Text cache / scale": return this.Text_cache___scale;
+      case "Text cache / glyph width": return this.Text_cache___glyph_width;
+      case "Render cache / inventory width": return this.Render_cache___inventory_width;
+      case "Render cache / inventory reverse": return this.Render_cache___inventory_reverse;
+      case "Render cache / grid coordinate": return this.Render_cache___grid_coordinate;
+      case "Costume cache / :Money star": return this.Costume_cache____Money_star;
+      case "Costume cache / Bush": return this.Costume_cache___Bush;
+      case "Costume cache / Center lock on": return this.Costume_cache___Center_lock_on;
+      case "Costume cache / Center lock on0": return this.Costume_cache___Center_lock_on0;
+      case "Costume cache / Center lock on1": return this.Costume_cache___Center_lock_on1;
+      case "Costume cache / Center lock on2": return this.Costume_cache___Center_lock_on2;
+      case "Costume cache / Center lock on3": return this.Costume_cache___Center_lock_on3;
+      case "Costume cache / Door": return this.Costume_cache___Door;
+      case "Costume cache / Grid wall": return this.Costume_cache___Grid_wall;
+      case "Costume cache / Guy": return this.Costume_cache___Guy;
+      case "Costume cache / Mud": return this.Costume_cache___Mud;
+      case "Costume cache / Pen": return this.Costume_cache___Pen;
+      case "Costume cache / Side lock on": return this.Costume_cache___Side_lock_on;
+      case "Costume cache / Small": return this.Costume_cache___Small;
+      case "Costume cache / Spike wall": return this.Costume_cache___Spike_wall;
+      case "Costume cache / Wall": return this.Costume_cache___Wall;
+      case "Costume cache / previous costume": return this.Costume_cache___previous_costume;
+      case "UF skew idx": return this.UF_skew_idx;
+      case "UF prev seq": return this.UF_prev_seq;
+      case "UF raw delta": return this.UF_raw_delta;
+      case "UF min off": return this.UF_min_off;
+      case "UF jitter": return this.UF_jitter;
+      case "UF d seq": return this.UF_d_seq;
+      case "UF vel": return this.UF_vel;
+      case "UF lead": return this.UF_lead;
+      case "UF proj": return this.UF_proj;
+      case "UF old vel": return this.UF_old_vel;
+      case "UF obs vel": return this.UF_obs_vel;
+      case "UF best slot": return this.UF_best_slot;
+      case "UF slot count": return this.UF_slot_count;
+      case "UF best count": return this.UF_best_count;
+      case "UF start slot": return this.UF_start_slot;
+      case "UF list idx": return this.UF_list_idx;
+      case "UF expired id": return this.UF_expired_id;
+      case "UF cand slot": return this.UF_cand_slot;
+      case "UF scan off": return this.UF_scan_off;
+      case "UF total recs": return this.UF_total_recs;
+      case "UF slot s": return this.UF_slot_s;
+      case "UF vx": return this.UF_vx;
+      case "UF vy": return this.UF_vy;
+      case "UF old min": return this.UF_old_min;
+      case "mod wall c min": return this.mod_wall_c_min;
+      case "mod wall c max": return this.mod_wall_c_max;
+      case "mod wall gate types": return this.mod_wall_gate_types;
+      case "mod wall mode": return this.mod_wall_mode;
+      case "mod wall new mode": return this.mod_wall_new_mode;
+      case "mod wall cached len": return this.mod_wall_cached_len;
+      case "mod wall battle start": return this.mod_wall_battle_start;
+      case "mod wall battle end": return this.mod_wall_battle_end;
+      case "mod wall lobby end": return this.mod_wall_lobby_end;
+      case "mod wall timer battle": return this.mod_wall_timer_battle;
+      case "mod wall timer lobby": return this.mod_wall_timer_lobby;
+      case "mod wall col min": return this.mod_wall_col_min;
+      case "mod wall col max": return this.mod_wall_col_max;
+      case "mod wall col cached len": return this.mod_wall_col_cached_len;
+      case "mod wall col": return this.mod_wall_col;
+      case "mod wall col end": return this.mod_wall_col_end;
+      case "mod wall idx": return this.mod_wall_idx;
+      case "mod wall idx end": return this.mod_wall_idx_end;
+      case "mod wall r1 lo": return this.mod_wall_r1_lo;
+      case "mod wall r2 hi": return this.mod_wall_r2_hi;
+      case "mod wall pass": return this.mod_wall_pass;
+      case "mod wall r y lo": return this.mod_wall_r_y_lo;
+      case "mod wall r y hi": return this.mod_wall_r_y_hi;
+      case "mod wall r y tmp": return this.mod_wall_r_y_tmp;
       default: return 0;
     }
   }
@@ -306,11 +555,7 @@ export class Pen_All_State extends Sprite {
 
   // hat: event_whenflagclicked (flag)
   *script2(): ScriptGen {
-    // 起動 + メインループ。Set val のあと、クラウドへ接続して空き ID が確定するまで
-    // Cloud("0") を回す（変化が無ければ ID タイマーを進め、30 超で確定）。ID_check を通し、
-    // 作者（uk-400 / kz-104）は "u" キーでテストプレイ解禁（Character_tree 全解放、Money 500、Tektite 50）。
-    // コスチュームと定義リスト（Bullet_list / Item_list）の全走査は初回ロードの重さの主因。
-    // "Hide title" を送ってから All(UI_closed) を回し続ける。
+      yield* this.Build_costume_cache();
       this.rt.penLayer.clear();
       yield* this.Set_val();
       if (B(equals(this.Temp2, "0"))) {
@@ -557,19 +802,19 @@ export class Pen_All_State extends Sprite {
           for (let r = 0; r < chatFrames; r++) {
             if (B((!B(this.Quick_chat.contains(this.Chat))))) {
               if (B((B(this.rt.keyIsPressed(S("z"))) || B(equals(G.Mobile_2.item(17), "1"))))) {
-                this.rt.soundPlay("f3ea94f779760e8ae3413d42751bd52b.wav");
+                this.rt.soundPlay("77ef4f722b545284cce45758dfbde980.wav");
                 this.Quick_chat.replace(1, this.Chat);
               }
               if (B((B(this.rt.keyIsPressed(S("x"))) || B(equals(G.Mobile_2.item(18), "1"))))) {
-                this.rt.soundPlay("f3ea94f779760e8ae3413d42751bd52b.wav");
+                this.rt.soundPlay("77ef4f722b545284cce45758dfbde980.wav");
                 this.Quick_chat.replace(2, this.Chat);
               }
               if (B((B(this.rt.keyIsPressed(S("c"))) || B(equals(G.Mobile_2.item(19), "1"))))) {
-                this.rt.soundPlay("f3ea94f779760e8ae3413d42751bd52b.wav");
+                this.rt.soundPlay("77ef4f722b545284cce45758dfbde980.wav");
                 this.Quick_chat.replace(3, this.Chat);
               }
               if (B((B(this.rt.keyIsPressed(S("v"))) || B(equals(G.Mobile_2.item(20), "1"))))) {
-                this.rt.soundPlay("f3ea94f779760e8ae3413d42751bd52b.wav");
+                this.rt.soundPlay("77ef4f722b545284cce45758dfbde980.wav");
                 this.Quick_chat.replace(4, this.Chat);
               }
             }
@@ -611,10 +856,5 @@ export class Pen_All_State extends Sprite {
         if (!this.rt.warpActive || this.rt.warpBudgetExceeded()) yield;
       }
   }
-
-  // hat: control_if
-  *script16(): ScriptGen {
-  }
-    // 空のハット（if の残骸）。何もしない。
 
 }

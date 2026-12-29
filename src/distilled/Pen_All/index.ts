@@ -30,6 +30,7 @@ export class Pen_All extends Pen_All_UI {
           G.Bullet_wall.deleteAll();
           this.Player_wall.deleteAll();
           this.Gimmick_wall.deleteAll();
+          this.Gem_wall.deleteAll();
           this.a = "0";
           const wallRecs = Math.max(0, Math.floor(N((N(G.Wall___object.length) / N(7)))));
           for (let r = 0; r < wallRecs; r++) {
@@ -37,14 +38,19 @@ export class Pen_All extends Pen_All_UI {
             if (B(equals(S(this.b).length, "1"))) {
               this.b = (S("0") + S(this.b));
             }
+            this.c = G.Wall___object.item((N(this.a) + N(1)));
             if (B(S("01 02 06 20 21 22 24 25 28").toLowerCase().includes(S(this.b).toLowerCase()))) {
-              G.Bullet_wall.add(G.Wall___object.item((N(this.a) + N(1))));
+              G.Bullet_wall.add(this.c);
             }
             if (B(S("01 04 05 06 08 09 10 11 12 13 16 17 18 20 21 22 24 26 28").toLowerCase().includes(S(this.b).toLowerCase()))) {
-              this.Player_wall.add(G.Wall___object.item((N(this.a) + N(1))));
+              this.Player_wall.add(this.c);
             }
             if (B(S("20 21 22 24 28").toLowerCase().includes(S(this.b).toLowerCase()))) {
-              this.Gimmick_wall.add(G.Wall___object.item((N(this.a) + N(1))));
+              this.Gimmick_wall.add(this.c);
+            }
+            if (B(equals(this.b, "28"))) {
+              this.Gem_wall.add(this.c);
+              this.Gem_wall.add("0");
             }
             this.a = N(this.a) + N(7);
             if (!this.rt.warpActive) yield;
@@ -81,7 +87,7 @@ export class Pen_All extends Pen_All_UI {
         if (B((compare("0", G.Menu.item(15)) < 0))) {
           yield* this.CSM_menu("15", "-1", "C", "0");
           if (B((compare(G.Menu.item(15), "0.1") < 0))) {
-            this.rt.soundPlay("ded43f9689c20dc131459c3d712b8b32.wav");
+            this.rt.soundPlay("6d4c56c575b5ea49a97b20ddde0bdc2e.wav");
             yield* this.Respawn();
           }
           if (B((compare(G.Menu.item(15), "135") < 0))) {
@@ -318,7 +324,7 @@ export class Pen_All extends Pen_All_UI {
           if (B((compare("0.5", this.a) < 0))) {
             yield* this.Sound("10");
             if (B(equals(G.Inventory_2.item(2), "戦車"))) {
-              this.rt.soundPlay("206dc0e2c022d31ba8a1e01f26de32cf.wav");
+              this.rt.soundPlay("6642bb14c1f6bf8cd63e34ebb787f1b3.wav");
             }
           }
           if (B((B((compare("0.5", this.a) < 0)) || B((compare("0.5", (N(mathop("abs", (N(this.rt.mouse.x) - N(G.Menu.item(54))))) + N(mathop("abs", (N(this.rt.mouse.y) - N(G.Menu.item(55))))))) < 0))))) {
@@ -439,11 +445,11 @@ export class Pen_All extends Pen_All_UI {
             if (B((B(equals(G.Scoping, "1")) && B((compare("1", G.Skill_point) < 0))))) {
               this.a = G.Inventory_2.item((N(G.Inventory) + N(3)));
               if (B((compare("6", (N(G.Inventory_2.item((N(G.Inventory) + N(4)))) - N(mathop("abs", this.a)))) < 0))) {
-                G.Skill_point = N(G.Skill_point) + N((N(-0.2) * N(G.FPS_temp)));
+                G.Skill_point = N(G.Skill_point) + N((N(-0.23) * N(G.FPS_temp)));
                 if (B((compare("0", this.a) < 0))) {
-                  G.Inventory_2.replace((N(G.Inventory) + N(3)), (N(this.a) + N((N(0.6) * N(G.FPS_temp)))));
+                  G.Inventory_2.replace((N(G.Inventory) + N(3)), (N(this.a) + N((N(0.8) * N(G.FPS_temp)))));
                 } else {
-                  G.Inventory_2.replace((N(G.Inventory) + N(3)), (N(this.a) - N((N(0.6) * N(G.FPS_temp)))));
+                  G.Inventory_2.replace((N(G.Inventory) + N(3)), (N(this.a) - N((N(0.8) * N(G.FPS_temp)))));
                 }
               }
             }
@@ -479,7 +485,6 @@ export class Pen_All extends Pen_All_UI {
           }
           if (!this.rt.warpActive) yield;
         }
-        this.Mud = "0";
         yield* this.Hit_wall();
         if (B(UI_closed)) {
           yield* this.CSM_menu("38", "-1", "C", "0");
@@ -488,8 +493,10 @@ export class Pen_All extends Pen_All_UI {
           // [11]=摩擦 [12]=平和 [13]=めまい [14]=ズーム倍率
           G.Buff_effect.deleteAll();
           G.Buff_effect.add("0");
-          G.Buff_effect.add((N(1) - N((N(this.Mud) * N(0.2)))));
-          for (let i = 0; i < 3; i++) {
+          G.Buff_effect.add((N(1) - N((N(this.Mud) * N(0.35)))));
+          this.Mud = "0";
+          const _cnt4 = Math.max(0, Math.floor(N(3)));
+          for (let _rep4 = 0; _rep4 < _cnt4; _rep4++) {
             G.Buff_effect.add("1");
             if (!this.rt.warpActive) yield;
           }
@@ -543,7 +550,6 @@ export class Pen_All extends Pen_All_UI {
             // タレット配置は 300 フレームごと、日付から決まる位置へ回る
             if (B(equals(mod(this.Frame_cutter, 300), "0"))) {
               this.a = mathop("floor", (N(this.rt.daysSince2000()) + N(0.2666)));
-              this.b = (N((S(letterOf(this.a, (N(S(this.a).length) - N(1)))) + S(letterOf(this.a, S(this.a).length)))) + N((N(letterOf(this.a, S(this.a).length)) - N(letterOf(this.a, (N(S(this.a).length) - N(1)))))));
               this.b = (N(mod(this.a, 4)) * N(2));
               G.Turrets.replace(16, G.Turret_position.item((N(this.b) + N(1))));
               G.Turrets.replace(17, G.Turret_position.item((N(this.b) + N(2))));
@@ -634,7 +640,7 @@ export class Pen_All extends Pen_All_UI {
                       }
                     }
                   }
-                  G.Menu.replace(7, (N(10) * N(mathop("abs", this.d_2))));
+                  G.Menu.replace(7, (N(40) * N(mathop("abs", this.d_2))));
                   if (B((compare("100", G.Menu.item(7)) < 0))) {
                     G.Menu.replace(7, "100");
                   }
@@ -810,18 +816,38 @@ export class Pen_All extends Pen_All_UI {
         // 速度推定（Menu[107]/[108]）: World_timer の差分から割り出す。
         // 差分の基準に Menu[108] を使うのは原作のまま（107 側も同じ a で割る）
         G.World_timer = (N(mod(mathop("floor", (N(this.rt.daysSince2000()) * N(8640000))), 90000)) + N(10000));
-        this.a = (N(mod((N((N(G.World_timer) - N(G.Menu.item(108)))) + N(45000)), 89999)) - N(45000));
-        G.Menu.replace(107, (N(mathop("floor", (N((N(G.X) - N(G.Menu.item(107)))) / N(this.a)))) + N(50)));
-        G.Menu.replace(108, (N(mathop("floor", (N((N(G.Y) - N(G.Menu.item(108)))) / N(this.a)))) + N(50)));
-        if (B((!B((B(equals(S(G.Menu.item(107)).length, "2")) && B(equals(S(G.Menu.item(108)).length, "2"))))))) {
-          G.Menu.replace(107, "50");
-          G.Menu.replace(108, "50");
+        this.a = (N(mod((N((N(G.World_timer) - N(G.Menu.item(109)))) + N(45000)), 89999)) - N(45000));
+        if (B((B((compare(this.a, 4) > 0)) || B((compare(this.a, 0) < 0))))) {
+          if (B((compare(this.a, 0) > 0))) {
+            this.UF_vx = (N(mathop("round", (N((N(G.X) - N(G.Menu.item(107)))) / N(this.a)))) + N(50));
+            this.UF_vy = (N(mathop("round", (N((N(G.Y) - N(G.Menu.item(108)))) / N(this.a)))) + N(50));
+            if (B((compare(this.UF_vx, 10) < 0))) {
+              this.UF_vx = 10;
+            }
+            if (B((compare(this.UF_vx, 90) > 0))) {
+              this.UF_vx = 90;
+            }
+            if (B((compare(this.UF_vy, 10) < 0))) {
+              this.UF_vy = 10;
+            }
+            if (B((compare(this.UF_vy, 90) > 0))) {
+              this.UF_vy = 90;
+            }
+            this.a = this.UF_vx;
+            this.b = this.UF_vy;
+          } else {
+            this.a = 50;
+            this.b = 50;
+          }
+          G.Menu.replace(107, G.X);
+          G.Menu.replace(108, G.Y);
+          G.Menu.replace(109, G.World_timer);
         }
-        // ワイヤ形式への連結（デコード順は Load cloud data と対）
-        G.Cloud_data = (S(G.ID) + S((S(G.World_timer) + S((S(G.Version) + S((S((N(Math.round(N(G.X))) + N(5000))) + S((S((N(Math.round(N(G.Y))) + N(5000))) + S((S(this.Temp1_2.item(1)) + S((S(G.Team_ID) + S((S((N(G.Laser_sight_length) + N(1000))) + S((S(this.Temp1_2.item(2)) + S((S((N((N(G.Character) / N(15))) + N(10))) + S((S((N((B(equals(G.Not_hit, "1")) || B(equals(G.Buff_effect.item(12), "1")))) - N(0))) + S((S(G.Use_item) + S((S(G.Hiding) + S((S(this.Temp1_2.item(4)) + S((S(this.Temp1_2.item(3)) + S((S((N(Math.round(N(G.Health))) + N(2000))) + S((S((N(Math.round(N(G.Max_health))) + N(2000))) + S((S(this.Temp1_2.item(5)) + S((S(Math.round(N((N((N(this.Attack_power) * N(100))) + N(100))))) + S((S(G.Special_skin) + S((S(G.Scoping) + S((S(this.Temp1_2.item(7)) + S((S(G.Team_color) + S((S(G.Team_menu) + S((S((N(Math.round(N(G.Skill_point))) + N(100))) + S((S(G.Lock_on_player) + S((S(G.Object_trigger) + S((S(G.Menu.item(65)) + S((S(this.Chat) + S((S(this.Temp1_2.item(8)) + S((S(this.Turreting) + S((S(G.Special_weapon) + S((S((N(Math.round(N(G.Pet_x))) + N(500))) + S((S((N(Math.round(N(G.Pet_y))) + N(500))) + S((S((N(mod(Math.round(N(G.Pet_direction)), 360)) + N(500))) + S((S((N(Math.round(N(G.Pet_animation))) + N(100))) + S((S(G.Menu.item(105)) + S((S(G.Menu.item(106)) + S((S(G.Menu.item(107)) + S((S(G.Menu.item(108)) + S((S(G.Menu.item(111)) + S((S(this.Temp1_2.item(9)) + S(this.Temp1_2.item(6)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))));
-        G.Menu.replace(107, G.X);
-        G.Menu.replace(108, G.Y);
-        G.Menu.replace(109, G.World_timer);
+        if (B((!B((B(equals(S(this.a).length, 2)) && B(equals(S(this.b).length, 2))))))) {
+          this.a = 50;
+          this.b = 50;
+        }
+        G.Cloud_data = (S(G.ID) + S((S(G.World_timer) + S((S(G.Version) + S((S((N(Math.round(N(G.X))) + N(5000))) + S((S((N(Math.round(N(G.Y))) + N(5000))) + S((S(this.Temp1_2.item(1)) + S((S(G.Team_ID) + S((S((N(G.Laser_sight_length) + N(1000))) + S((S(this.Temp1_2.item(2)) + S((S((N((N(G.Character) / N(15))) + N(10))) + S((S((N((B(equals(G.Not_hit, "1")) || B(equals(G.Buff_effect.item(12), "1")))) - N(0))) + S((S(G.Use_item) + S((S(G.Hiding) + S((S(this.Temp1_2.item(4)) + S((S(this.Temp1_2.item(3)) + S((S((N(Math.round(N(G.Health))) + N(2000))) + S((S((N(Math.round(N(G.Max_health))) + N(2000))) + S((S(this.Temp1_2.item(5)) + S((S(Math.round(N((N((N(this.Attack_power) * N(100))) + N(100))))) + S((S(G.Special_skin) + S((S(G.Scoping) + S((S(this.Temp1_2.item(7)) + S((S(G.Team_color) + S((S(G.Team_menu) + S((S((N(Math.round(N(G.Skill_point))) + N(100))) + S((S(G.Lock_on_player) + S((S(G.Object_trigger) + S((S(G.Menu.item(65)) + S((S(this.Chat) + S((S(this.Temp1_2.item(8)) + S((S(this.Turreting) + S((S(G.Special_weapon) + S((S((N(Math.round(N(G.Pet_x))) + N(500))) + S((S((N(Math.round(N(G.Pet_y))) + N(500))) + S((S((N(mod(Math.round(N(G.Pet_direction)), 360)) + N(500))) + S((S((N(Math.round(N(G.Pet_animation))) + N(100))) + S((S(G.Menu.item(105)) + S((S(G.Menu.item(106)) + S((S(this.a) + S((S(this.b) + S((S(G.Menu.item(111)) + S((S(this.Temp1_2.item(9)) + S(this.Temp1_2.item(6)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))));
         G.Lock_on_player = "0000";
         this.Turreting = "0";
         G.Menu.replace(52, "0");
@@ -862,6 +888,7 @@ export class Pen_All extends Pen_All_UI {
         if (B(equals(G.Buff_effect.item(13), "0"))) {
           yield* this.Draw_square();
         }
+        yield* this.Laser_sight_2();
         yield* this.Draw_wall___object((N(103) * N(G.Zoom_temp)), (N(6) * N((N(G.Zoom) / N(100)))), (N(5) * N((N(G.Zoom) / N(100)))), (N(G.All_camera_x) / N(50)), (N(G.All_camera_y) / N(50)), (N(50) * N(G.Zoom_temp)));
         if (B(equals(G.TEAMMODE, "0"))) {
           if (B(equals(G.SURVIVAL, "0"))) {
@@ -884,7 +911,6 @@ export class Pen_All extends Pen_All_UI {
           this.penUp();
         }
         yield* this.Draw_map_object((N((N(G.Turrets.item(16)) - N(G.All_camera_x))) * N(G.Zoom_temp)), (N((N(G.Turrets.item(17)) - N(G.All_camera_y))) * N(G.Zoom_temp)), "15");
-        yield* this.Laser_sight_2();
         if (B((B((compare(G.X, "400") < 0)) && B(UI_closed)))) {
           yield* this.Draw_dummy_rail();
         }
@@ -943,9 +969,11 @@ export class Pen_All extends Pen_All_UI {
               this.pointInDirection(90);
               this.switchCostume("狙撃センサー");
               this.size = N(100);
-              this.stamp();
+              if (B((B((!B(equals(this.costumeNumberName("name"), "Pen")))) && B((B((compare(mathop("abs", this.x), 480) < 0)) && B((compare(mathop("abs", this.y), 360) < 0))))))) {
+                this.stamp();
+              }
               if (B(equals(G.Menu.item(47), "0"))) {
-                this.rt.soundPlay("10eed3b68e75c3b8655bbd3968e4a14f.wav");
+                this.rt.soundPlay("7a9c59e18b8f271586870d428c566e8a.wav");
               }
               G.Menu.replace(47, "1");
             } else {

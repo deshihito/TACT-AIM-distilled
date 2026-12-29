@@ -119,7 +119,19 @@ if (alive === 0) failures.push('all threads finished before the end');
 //       All 14,974 / threads 34 は 16.8 基準値と完全一致（描画挙動は不変）。
 //       純生成版（蒸留フックなし）の 16.9 起動は Festival 有効の原作挙動になるため
 //       値が異なるが、それは従来どおり蒸留側の意図的乖離によるもの。
-const EXPECTED_DIGESTS = { 9000: '648883ff', 12000: '51648265', 14999: '42afe643' };
+//       2026-12-29 原作 17.1 へ更新したため再基準化。
+//       新旧 G 状態（frame 14999）を項目別に全比較し、差分は 150 キー中 14 キーだけ
+//       であることを確認済み: ID 割当の変更（9348→3489、UF スロット割当とクラウド
+//       初期スナップショット差に伴う ID/IDs/My_IDs/Team_ID/CLOUD/DATA/Cloud_data/
+//       Blocked_player）、Buff 1,580→1,620 件、Bullet_list 6,203→6,198 件、
+//       TEAMMODE_2 23→24 件、Version 5→0、Version_name "v16.9"→"v17.1"、
+//       プレイヤー位置予測機能 0→100。penLines 5,308,362→5,308,368（+6）、
+//       stamps 1,935,089→1,287,625（-647,464、テキスト/コスチュームキャッシュと
+//       Draw text image による描画経路変更）、All 14,974 / threads 34 / errors 0 は不変。
+//       純生成版（蒸留なし）の 17.1 起動とダイジェスト・カウンタ・G 全項目が完全一致
+//       することも確認済み（決定論エポックでは新フェス窓 9857 日目に当たらず、
+//       フェス無効化の意図的乖離はこの基準では現れない）。
+const EXPECTED_DIGESTS = { 9000: 'c3d4abba', 12000: 'd5b6482a', 14999: 'd46d3f2e' };
 for (const [frame, expected] of Object.entries(EXPECTED_DIGESTS)) {
   if (digests[frame] !== expected) {
     failures.push(`digest mismatch at frame ${frame}: got ${digests[frame]}, expected ${expected}`);

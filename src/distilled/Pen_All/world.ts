@@ -7,181 +7,16 @@ import { Pen_All_Cloud } from "./cloud.js";
 export class Pen_All_World extends Pen_All_Cloud {
   // procedure: "Hit wall"
   *Hit_wall(): ScriptGen {
-      // 壁との相互作用と移動補正を毎フレーム行う。
-      // 前半: Wall___object を走査し、当たり判定キー（Wall_position）と
-      //   近接オブジェクトの効果（茂み・トゲ・ブースター・泥・ジェム・ワープ床・
-      //   ロッカー、施設メニューの接近アニメーション）を処理する。
-      //   対象ゾーンは (X < 450 かつ gridX < 9) || (X > 400 かつ gridX > 8)
-      //   （ロビー側と対戦側で見るグリッド範囲が切り替わる）。
-      // 後半: 前フレーム位置（Menu[10]/[11]）からの移動量を小刻みに再現し、
-      //   Fix position で壁へめり込まない位置まで進める。f/g は Fix position が
-      //   読む共有フィールド（1 ステップの移動量）なので this.f / this.g のまま渡す。
-      // ギミック壁（20〜24, 28）の f6 はゾーン外でも毎フレーム減衰する。
-      this.Wall_position.deleteAll();
-      this.a = "0";
-      const records = Math.max(0, Math.floor(N(G.Wall___object.length) / N(7)));
-      for (let r = 0; r < records; r++) {
-        const base = N(this.a);
-        const gridX = G.Wall___object.item(base + 3);
-        let type = S(G.Wall___object.item(base + 2));
-        if (B(equals(S(type).length, "1"))) {
-          type = (S("0") + S(type));
-        }
-        const inZone = (B(compare(G.X, "450") < 0) && B(compare(gridX, "9") < 0))
-          || (B(compare("400", G.X) < 0) && B(compare("8", gridX) < 0));
-        if (inZone) {
-          this.IDX = (N((N(gridX) * N(50))) - N(G.X));
-          this.IDY = (N((N(G.Wall___object.item(base + 4)) * N(50))) - N(G.Y));
-          if (B(S("01 04 05 06 08 09 10 11 12 13 16 17 18 20 21 22 24 26 28").includes(S(type)))) {
-            const key = G.Wall___object.item(base + 1);
-            if (B(S("01 06 20 21 22 24 28").includes(S(type)))) {
-              // レーザーで切断できる壁は、照準線（Laser_sight）に入った時点で
-              // そのキー以降の照準を全部打ち切る
-              if (B(this.Laser_sight.contains(key))) {
-                const cut = this.Laser_sight.itemNum(key);
-                const tail = Math.max(0, Math.floor(N((N(this.Laser_sight.length) - N(cut)) + N(1))));
-                for (let k = 0; k < tail; k++) {
-                  this.Laser_sight.delete(cut);
-                  if (!this.rt.warpActive) yield;
-                }
-              }
-            }
-            if (B(compare(mathop("abs", this.IDX), "100") < 0) && B(compare(mathop("abs", this.IDY), "100") < 0)) {
-              this.Wall_position.add(key);
-            }
-          }
-          if (B(equals(type, "28"))) {
-            // 敵陣ジェム: 相手側の陣地に居ると負のジェムエネルギーが溜まる
-            if (B(compare(mathop("abs", this.IDX), "500") < 0) && B(compare(mathop("abs", this.IDY), "500") < 0)) {
-              if (B((B(equals(letterOf(G.Team_ID, 1), "1")) && B(compare("3200", G.X) < 0))
-                  || (B(equals(letterOf(G.Team_ID, 1), "2")) && B(compare(G.X, "3200") < 0)))) {
-                yield* this.Put_buff("負のジェムエネルギー", "5");
-              }
-            }
-          }
-          if (B(compare(mathop("abs", this.IDX), "150") < 0) && B(compare(mathop("abs", this.IDY), "150") < 0)) {
-            if (B(equals(type, "03"))) {
-              // 茂み: 半径内（Military Pico は広い）で隠れる
-              const radius = (N(26) + N((N(equals(G.Character_name, "Military Pico")) * N(75))));
-              if (B(compare(mathop("abs", this.IDX), radius) < 0) && B(compare(mathop("abs", this.IDY), radius) < 0)) {
-                G.Bush = "1";
-                G.Hiding = "1";
-              }
-            }
-            if (B(equals(type, "06"))) {
-              // トゲ: 十字（60×25 / 25×60）内で毎フレーム 1 ダメージ。
-              // 1 未満から減ったときだけ 0 になり、1 からは 1 に戻る（トゲでは死なない）
-              if (B((B(compare(mathop("abs", this.IDX), "60") < 0) && B(compare(mathop("abs", this.IDY), "25") < 0))
-                  || (B(compare(mathop("abs", this.IDX), "25") < 0) && B(compare(mathop("abs", this.IDY), "60") < 0)))) {
-                const wasBelow1 = B(compare(G.Health, "1") < 0) ? "1" : "0";
-                G.Health = N(G.Health) + N((N(-1) * N(G.FPS_temp)));
-                if (B(compare(G.Health, "1") < 0)) {
-                  G.Health = B(equals(wasBelow1, "1")) ? "0" : "1";
-                }
-                this.rt.soundPlay("f9d7c0281414d973eb610d451b5f0057.wav");
-                G.Menu.replace(6, "1");
-                G.Menu.replace(7, "100");
-                G.Menu.replace(8, "1");
-              }
-            }
-            if (B(equals(type, "19"))) {
-              // ブースター: f5 の向きへ加速
-              if (B(compare(mathop("abs", this.IDX), "25") < 0) && B(compare(mathop("abs", this.IDY), "25") < 0)) {
-                this.rt.soundPlay("1f677c90defb2dac32537b31704c9f29.wav");
-                G.Speed_x = N(G.Speed_x) + N((N(mathop("sin", G.Wall___object.item(base + 5))) * N((N(10) * N(G.FPS_temp)))));
-                G.Speed_y = N(G.Speed_y) + N((N(mathop("cos", G.Wall___object.item(base + 5))) * N((N(10) * N(G.FPS_temp)))));
-              }
-            }
-            if (B(equals(type, "27"))) {
-              if (B(compare(mathop("abs", this.IDX), "26") < 0) && B(compare(mathop("abs", this.IDY), "26") < 0)) {
-                this.Mud = "1";
-              }
-            }
-          }
-          if (B(equals(type, "23"))) {
-            // ワープ床: f6 が負のあいだ踏み続けると f5 が溜まり、2250 超で
-            // f7 の 6 桁（行き先グリッド×2、−500 オフセット）へ転送される
-            if (B(compare(mathop("abs", this.IDX), "25") < 0) && B(compare(mathop("abs", this.IDY), "25") < 0)) {
-              if (B(compare(G.Wall___object.item(base + 6), "0") < 0)) {
-                if (B(equals(G.Special_weapon, "0"))) {
-                  G.Wall___object.replace(base + 5, (N(G.Wall___object.item(base + 5)) + N((N(15) * N(G.FPS_temp)))));
-                  if (B(compare("2250", G.Wall___object.item(base + 5)) < 0)) {
-                    this.rt.soundPlay("7edfcb8723fa4a5c7fa75b34b019756c.wav");
-                    yield* this.Put_buff("平和", "60");
-                    const dest = G.Wall___object.item(base + 7);
-                    const destX = (N((S(letterOf(dest, 1)) + S((S(letterOf(dest, 2)) + S(letterOf(dest, 3)))))) - N(500));
-                    const destY = (N((S(letterOf(dest, 4)) + S((S(letterOf(dest, 5)) + S(letterOf(dest, 6)))))) - N(500));
-                    G.X = (N(destX) * N(50));
-                    G.Y = (N(destY) * N(50));
-                    G.Wall___object.replace(base + 5, "0");
-                    G.Wall___object.replace(base + 6, "300");
-                    G.Wall___object.replace((N(G.Wall___object.itemNum((S(destX) + S((S("/") + S(destY)))))) + N(5)), "300");
-                  }
-                }
-              }
-            } else {
-              G.Wall___object.replace(base + 5, "0");
-            }
-          }
-          if (B(equals(type, "04"))) {
-            const near = B(compare(mathop("abs", this.IDX), "75") < 0) && B(compare(mathop("abs", this.IDY), "75") < 0);
-            yield* this.CSM_menu("2", near ? "160" : "520", "M", "5");
-          }
-          if (B(equals(type, "05"))) {
-            const near = B(compare(mathop("abs", this.IDX), "25") < 0) && B(compare(mathop("abs", this.IDY), "75") < 0);
-            yield* this.CSM_menu("95", near ? "160" : "520", "M", "4");
-          }
-          if (B(equals(type, "11"))) {
-            // ロッカー: 近づいたら所持武器をサブ武器が前へ来るよう並べ替える（1 回だけ）
-            if (B(compare(mathop("abs", this.IDX), "75") < 0) && B(compare(mathop("abs", this.IDY), "75") < 0)) {
-              if (B(equals(G.Menu.item(19), "0"))) {
-                let d = G.Got_weapon.length;
-                let moved: any = "0";
-                const count = Math.max(0, Math.floor(N(G.Got_weapon.length)));
-                for (let k = 0; k < count; k++) {
-                  const isSub = (N(S(G.Item_list.item((N(G.Weapon.item(G.Weapon_name.itemNum(G.Got_weapon.item(d)))) + N(1)))).toLowerCase().includes(S("サブ"))) + N(0));
-                  if (B(equals(isSub, "1"))) {
-                    G.Got_weapon.insert(G.Got_weapon.item(d), (N((N(G.Got_weapon.length) - N(moved))) + N(1)));
-                    G.Got_weapon.delete(d);
-                    moved = N(moved) + N(1);
-                  }
-                  d = N(d) + N(-1);
-                  if (!this.rt.warpActive) yield;
-                }
-                G.Menu.replace(25, (N(G.Got_weapon.length) - N(moved)));
-                G.Menu.replace(26, "0");
-                G.Menu.replace(27, "0");
-                G.Menu.replace(19, "5");
-              }
-            } else {
-              if (B(equals(G.Menu.item(19), "5"))) {
-                G.Menu.replace(19, "0");
-              }
-            }
-          }
-          if (B(equals(type, "16"))) {
-            const near = B(compare(mathop("abs", this.IDX), "75") < 0) && B(compare(mathop("abs", this.IDY), "75") < 0);
-            yield* this.CSM_menu("86", near ? "160" : "520", "M", "4");
-          }
-          if (B(equals(type, "17"))) {
-            const near = B(compare(mathop("abs", this.IDX), "75") < 0) && B(compare(mathop("abs", this.IDY), "25") < 0);
-            yield* this.CSM_menu("94", near ? "160" : "520", "M", "4");
-          }
-        }
-        if (B(S("20 21 22 23 24 28").includes(S(type)))) {
-          G.Wall___object.replace(base + 6, (N(G.Wall___object.item(base + 6)) - N(G.FPS_temp)));
-        }
-        this.a = N(this.a) + N(7);
-        if (!this.rt.warpActive) yield;
-      }
-      // 移動補正: 前フレーム位置からの差分を 1 ずつ刻んで Fix position に通す
-      let dx = (N(G.X) - N(G.Menu.item(10)));
-      let dy = (N(G.Y) - N(G.Menu.item(11)));
-      const total = (N(mathop("abs", dx)) + N(mathop("abs", dy)));
-      const speedSum = (N(mathop("abs", G.Speed_x)) + N(mathop("abs", G.Speed_y)));
-      if (B(compare(G.FPS, "15") < 0) || B(compare("1.5", speedSum) < 0) || B(compare(total, "100") < 0)) {
-        if (B(compare("10", speedSum) < 0) && B(compare("100", total) < 0)) {
-          // 速すぎる移動は前位置へ戻す（壁抜け・テレポート対策）
+      // 17.1: 前半の壁走査は mod wall effect へ切り出され、ここは移動補正のみ。
+      // f/g は Fix position が読む共有フィールド（1 ステップの移動量）。
+      this.c = (N(G.X) - N(G.Menu.item(10)));
+      this.d = (N(G.Y) - N(G.Menu.item(11)));
+      this.b = (N(mathop("abs", this.c)) + N(mathop("abs", this.d)));
+      let dx = this.c;
+      let dy = this.d;
+      const total = this.b;
+      if (B((B((B((compare(G.FPS, "15") < 0)) || B((compare("1.5", (N(mathop("abs", G.Speed_x)) + N(mathop("abs", G.Speed_y)))) < 0)))) || B((compare(this.b, "100") < 0))))) {
+        if (B((B((compare("10", (N(mathop("abs", G.Speed_x)) + N(mathop("abs", G.Speed_y)))) < 0)) && B((compare("100", this.b) < 0))))) {
           G.X = G.Menu.item(10);
           G.Y = G.Menu.item(11);
         } else {
@@ -300,7 +135,7 @@ export class Pen_All_World extends Pen_All_Cloud {
       if (B(compare(this.b, G.Inventory_2.item(ammoIdx)) < 0)) {
         G.Inventory_2.replace(ammoIdx, this.b);
         if (B(equals(this.a, "0")) && type.toLowerCase().includes(S("サブ").toLowerCase())) {
-          this.rt.soundPlay("0f52dd6c15b191df05e0a7fadc536ffa.wav");
+          this.rt.soundPlay("f63c3a95639927b2e03040bf378334fb.wav");
         }
       }
   }
@@ -421,24 +256,61 @@ export class Pen_All_World extends Pen_All_Cloud {
           this.a = N(this.a) + 20;
           if (!this.rt.warpActive) yield;
         }
-        // Bullet name: Bullet list の "" 区切りの直後にある名前を集める。
-        // Bullet にはその名前の Bullet list 内の位置（先頭オフセット）を入れる。
+        G.Bullet_damage.deleteAll();
         this.Bullet_name.deleteAll();
-        this.a = "0";
-        const bulletFields = Math.max(0, Math.floor(N(G.Bullet_list.length)));
-        for (let i = 0; i < bulletFields; i++) {
-          this.a = N(this.a) + 1;
-          if (B(equals(G.Bullet_list.item(N(this.a) - 1), ""))) {
-            this.Bullet_name.add(G.Bullet_list.item(this.a));
-          }
-          if (!this.rt.warpActive) yield;
-        }
         this.Bullet.deleteAll();
         this.a = "0";
-        const bulletNames = Math.max(0, Math.floor(N(this.Bullet_name.length)));
-        for (let i = 0; i < bulletNames; i++) {
-          this.a = N(this.a) + 1;
-          this.Bullet.add(G.Bullet_list.itemNum(this.Bullet_name.item(this.a)));
+        while (B((compare(this.a, G.Bullet_list.length) < 0))) {
+          this.a = N(this.a) + N(1);
+          this.c = this.a;
+          this.b = "0";
+          this.d_2 = "5";
+          this.Bullet_name.add(G.Bullet_list.item(this.a));
+          this.Bullet.add(this.a);
+          while (!B(equals(G.Bullet_list.item(this.a), ""))) {
+            if (B((B(equals(G.Bullet_list.item(this.a), "Roll step")) || B(equals(G.Bullet_list.item(this.a), "Roll homing"))))) {
+              this.d_2 = "6";
+            }
+            if (B((B(equals(G.Bullet_list.item(this.a), "Break wall")) || B((B(equals(G.Bullet_list.item(this.a), "Set length")) || B(equals(G.Bullet_list.item(this.a), "Sword damage"))))))) {
+              this.b = "1";
+            }
+            this.a = N(this.a) + N(1);
+            if (!this.rt.warpActive) yield;
+          }
+          if (B((B((compare("1", this.c) < 0)) && B(equals(G.Bullet_list.item((N(this.c) - N(2))), ""))))) {
+            this.b = "0";
+          }
+          if (B(G.Remaining_bullet.contains(G.Bullet_list.item(this.c)))) {
+            this.b = "0";
+          }
+          if (B(equals(this.b, "1"))) {
+            this.a = this.c;
+            while (!B(equals(G.Bullet_list.item(this.a), ""))) {
+              this.b = "-";
+              if (B((B(equals(G.Bullet_list.item(this.a), "Damage")) || B(equals(G.Bullet_list.item(this.a), "Sword damage"))))) {
+                this.b = G.Bullet_list.item((N(this.a) + N(1)));
+              }
+              if (B(equals(G.Bullet_list.item(this.a), "Laser"))) {
+                this.b = G.Bullet_list.item((N(this.a) + N(5)));
+              }
+              if (B((!B(equals(this.b, "-"))))) {
+                if (B(G.Bullet_damage.contains(G.Bullet_list.item(this.c)))) {
+                  this.c = (N(G.Bullet_damage.itemNum(G.Bullet_list.item(this.c))) + N(1));
+                  G.Bullet_damage.replace(this.c, (N((N(this.b) + N(G.Bullet_damage.item(this.c)))) / N(2)));
+                } else {
+                  G.Bullet_damage.add(G.Bullet_list.item(this.c));
+                  G.Bullet_damage.add(this.b);
+                }
+                G.Bullet_damage.add(this.d_2);
+              }
+              this.a = N(this.a) + N(1);
+              if (!this.rt.warpActive) yield;
+            }
+          }
+          while (!B(equals(G.Bullet_list.item(this.a), ""))) {
+            this.a = N(this.a) + N(1);
+            if (!this.rt.warpActive) yield;
+          }
           if (!this.rt.warpActive) yield;
         }
         // Character tree の進行度（10 ごとに並ぶ 6 番目）を 0 に戻す

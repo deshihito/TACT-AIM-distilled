@@ -38,17 +38,20 @@ function expectTrue(name, cond) {
   if (!cond) failures++;
 }
 
-// ---- Idea: 'l' キーのスクリプトは原作で恒 false により無効化されている ----
+// ---- Idea: 'l' キーの位置予測設定。16.9 まで恒 false で無効化されていたが
+// 17.1 で有効化され、初期値も 100 になった ----
 {
   const rt = new Runtime();
   rt.username = 'unittest';
   rt.enableDeterministic();
   createProject(rt);
   const idea = rt.sprites.find(s => s.name === 'Idea');
+  expectEq('prediction default is 100', G.プレイヤー位置予測機能, 100);
+  rt.answer = '42';
   const gen = idea.script1();
   let r = gen.next();
-  expectTrue('Idea script completes immediately (disabled)', r.done === true);
-  expectEq('prediction setting untouched', G.プレイヤー位置予測機能, 0);
+  while (!r.done) r = gen.next();
+  expectEq('prediction setting updated from answer', G.プレイヤー位置予測機能, '42');
 }
 
 // ---- April: 4/1 にだけ現れる猫。60〜120 秒ごとにせり上がって覗く ----

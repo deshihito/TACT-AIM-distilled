@@ -1,6 +1,7 @@
 // Title サブシステムの単体テスト。
-// Check bullet damage（武器定義リスト→ダメージ表の構築）と、
-// script5 のエイプリルフール処理（キャラ名シャッフル）を合成データで検証する。
+// 17.1 で Check bullet damage は Title から Pen/All の Set val へ移ったため、
+// ダメージ表の構築は Set val 経由で検証する。script3 のエイプリルフール処理
+// （キャラ名シャッフル）も合成データで検証する。
 // 蒸留（generated → distilled 置換）の前後で同じ期待値が通ることが置換の等価条件。
 function makeCtx() {
   const t = {};
@@ -51,25 +52,25 @@ function drive(gen) { let r = gen.next(); while (!r.done) r = gen.next(); }
   rt.username = 'unittest';
   rt.enableDeterministic();
   createProject(rt);
-  const title = rt.sprites.find(s => s.name === 'Title');
+  const pen = rt.sprites.find(s => s.name === 'Pen/All');
   G.Bullet_list.items = [
     'GunA', 'Damage', '50', '',
     'GunB', 'Break wall', 'Damage', '30', 'Laser', 'x', 'x', 'x', 'x', '77', '',
     'GunC', 'Roll step', 'Sword damage', '40', '',
   ];
   G.Remaining_bullet.items = [];
-  drive(title.Check_bullet_damage());
+  drive(pen.Set_val());
   // GunA は登録条件なし → 不在。GunB は Damage=30 と Laser=77 の平均 53.5、range "5" が2回。
   // GunC は Sword damage=40、Roll step なので range "6"。
   expectEq('Bullet_damage', G.Bullet_damage.items.map(String).join(','), 'GunB,53.5,5,5,GunC,40,6');
 
   // Remaining_bullet に載っている武器は除外される
   G.Remaining_bullet.items = ['GunC'];
-  drive(title.Check_bullet_damage());
+  drive(pen.Set_val());
   expectEq('Bullet_damage (GunC excluded)', G.Bullet_damage.items.map(String).join(','), 'GunB,53.5,5,5');
 }
 
-// ---- script5: エイプリルフール（4/1）のキャラ名シャッフル ----
+// ---- script3: エイプリルフール（4/1）のキャラ名シャッフル ----
 {
   const rt = new Runtime();
   rt.username = 'unittest';
@@ -95,7 +96,7 @@ function drive(gen) { let r = gen.next(); while (!r.done) r = gen.next(); }
   }
   rt.greenFlag();
   for (let f = 0; f < 300; f++) rt.stepThreads();
-  expectEq('Version_name gets April suffix', G.Version_name, 'v16.9 April');
+  expectEq('Version_name gets April suffix', G.Version_name, 'v17.1 April');
   expectEq('April Cat keeps its field2', G.Character_2.item(2), '狙撃ワープ');
   const v2 = String(G.Character_2.item(17));
   const v3 = String(G.Character_2.item(32));
